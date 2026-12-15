@@ -8,22 +8,24 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../index.html">&#8592; CSS 555</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design</p>
   <h1>The Evaluation Project</h1>
   <p class="meta">Teams of 3 or 4 · five milestones · 200 points, 40% of the course grade</p>
 
   <p class="lead">Your team evaluates one open-source system across the quarter and delivers an evaluation its
-  developers could act on. The labs teach each method on a shared reference app; the milestones apply the same
-  method to your system.</p>
+  developers could act on. The labs teach each method, four of them on a shared reference app and one on your
+  own repository; the milestones apply the same method to your system. Propose your system on Canvas by
+  <strong>Mon Jan 11</strong> (see <a href="E0.html">E0</a>).</p>
 
   <h2>Milestones</h2>
   <table>
-    <tr><th style="width:8%"></th><th>Deliverable</th><th style="width:20%">Due (11:59 PM)</th><th class="num" style="width:9%">Points</th></tr>
+    <thead><tr><th scope="col" style="width:8%"></th><th scope="col">Deliverable</th><th scope="col" style="width:20%">Due (11:59 PM)</th><th scope="col" class="num" style="width:9%">Points</th></tr></thead><tbody>
     <tr><td><a href="E0.html">E0</a></td><td>Evaluation plan: the system, a utility tree of 10 to 15 measurable scenarios across all five dimensions, a method per scenario, one measurement plan</td><td>Sun Jan 17</td><td class="num">15</td></tr>
     <tr><td><a href="E1.html">E1</a></td><td>Performance, scalability, resilience: predictions, load and fault tests, a scalability fit, and an analysis of the gap between prediction and measurement</td><td>Sun Feb 7</td><td class="num">45</td></tr>
     <tr><td><a href="E2.html">E2</a></td><td>Maintainability: structural metrics at module and architecture level, design smells, hotspots, defect and architectural-debt analysis</td><td>Sun Feb 21</td><td class="num">35</td></tr>
     <tr><td><a href="E3.html">E3</a></td><td>Usability and security: a heuristic evaluation, a five-user test with the System Usability Scale, a threat model, a verification check against a standard</td><td>Sun Mar 7</td><td class="num">45</td></tr>
-    <tr><td><a href="E4.html">E4</a></td><td>Final report in the form of an architecture review (risks, non-risks, sensitivity and tradeoff points, risk themes), fitness functions and conformance checks in the system's build, and a presentation</td><td>Presentations Mar 8 and 10; report Sun Mar 14</td><td class="num">60</td></tr>
+    <tr><td><a href="E4.html">E4</a></td><td>Final report in the form of an architecture review (risks, non-risks, sensitivity and tradeoff points, risk themes), fitness functions and conformance checks in the system's build, and a presentation</td><td>Presentations Mar 8 and 10; report Sun Mar 14</td><td class="num">60</td></tr></tbody>
   </table>
 
   <h2>One rule for every finding</h2>
@@ -36,6 +38,17 @@
   </ol>
   <p>A measurement with no prediction, or a claim with no data, earns partial credit however good the rest is.</p>
 
+  <h2>How the parts are graded</h2>
+  <p>Each milestone page gives the points for each part. A part is graded at one of four levels:</p>
+  <table>
+    <thead><tr><th scope="col" style="width:16%">Share of the points</th><th scope="col">The part</th></tr></thead><tbody>
+    <tr><td>100%</td><td>has every element the page asks for; each claim rests on data shown in the report; predictions are given as first written; the gap is explained with evidence</td></tr>
+    <tr><td>85%</td><td>is complete, with a minor gap: an interval missing, a figure without units, one explanation that names no evidence</td></tr>
+    <tr><td>60%</td><td>lacks a required element, or rests a main claim on data that is not shown or on a single run</td></tr>
+    <tr><td>30%</td><td>is attempted, with little that another team could repeat</td></tr></tbody>
+  </table>
+  <p>The &ldquo;loses points&rdquo; table on each page lists the commonest ways of dropping a level.</p>
+
   <h2>Testing rules</h2>
   <ul>
     <li>Load tests, fault injection and security scans target only the reference app and your own local deployment of your system. Never point them at a public instance, or at any system you do not own or have written permission to test.</li>
@@ -44,7 +57,9 @@
 
   <h2>Working as a team</h2>
   <ul>
-    <li>Every milestone ends with a short statement of who contributed what.</li>
+    <li>Every milestone ends with a short statement of who contributed what, and an AI disclosure: the tools used, what for, and where they were wrong.</li>
+    <li>Project grades are team grades. Each member submits a confidential peer evaluation with E2 (for feedback) and with E4; a member who contributed materially less than a fair share has the project grade adjusted individually (see the syllabus).</li>
+    <li>The unit of analysis is the code. Reports name no person and rank nobody; analyses of history report authors as counts.</li>
     <li>Teams share work freely inside the team. Data, scripts and write-ups are not shared between teams.</li>
     <li>Cite any public dataset, benchmark or earlier evaluation you build on.</li>
   </ul>

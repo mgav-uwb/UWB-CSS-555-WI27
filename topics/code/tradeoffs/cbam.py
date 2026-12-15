@@ -6,9 +6,14 @@ every weight, curve, response level and cost is illustrative.
 Part 1  scenarios: weights and utility-response curves
 Part 2  strategies: the benefit of each, scenario by scenario, including the side effects
 Part 3  return on investment, and three rankings (by benefit, by cost, by return)
-Part 4  choosing under a budget: by return in order, and the best subset by exhaustive search
+Part 4  choosing under a budget: by return in order, and the best subset by exhaustive search;
+        strategies that act on the same scenario, whose benefits do not add
 Part 5  uncertainty: how stable the ranking and the choice are when the estimates are ranges
         (simulation, seed 555)
+
+Combining strategies: each strategy is taken to multiply a scenario's response by its own factor
+(expected level / current level), so two strategies on one scenario compound, and the utility
+is read once, at the combined level.
 
     python3 cbam.py
 """
@@ -58,6 +63,17 @@ def benefit(effects):
     return sum(parts.values()), parts
 
 
+def combined_benefit(effects_list):
+    """Benefit of several strategies done together. On each scenario their factors multiply;
+    the utility is read at the combined response level, so it can never pass the curve's top."""
+    factor = {}
+    for effects in effects_list:
+        for scenario, expected in effects.items():
+            factor[scenario] = factor.get(scenario, 1.0) * expected / SCENARIOS[scenario][3]
+    levels = {scenario: SCENARIOS[scenario][3] * f for scenario, f in factor.items()}
+    return benefit(levels)[0], levels
+
+
 def table():
     rows = []
     for name, (cost, effects) in STRATEGIES.items():
@@ -66,13 +82,17 @@ def table():
     return rows
 
 
-def best_subset(rows, budget):
+def best_subset(rows, budget, effects=None):
+    """The affordable subset with the largest benefit. Without `effects` the strategies' benefits
+    are added; with it ({name: {scenario: level}}) the subset is valued by combined_benefit."""
     best = (0, 0, ())
     for r in range(len(rows) + 1):
         for combo in itertools.combinations(rows, r):
             cost = sum(c[1] for c in combo)
-            gain = sum(c[2] for c in combo)
-            if cost <= budget and gain > best[0]:
+            if cost > budget:
+                continue
+            gain = sum(c[2] for c in combo) if effects is None else combined_benefit([effects[c[0]] for c in combo])[0]
+            if gain > best[0]:
                 best = (gain, cost, tuple(c[0] for c in combo))
     return best
 
@@ -120,14 +140,20 @@ def main():
     print(f"  best subset (all {2 ** len(rows)} tried): benefit {g2:.0f}, cost {c2}: " + "; ".join(n[:1] for n in names2))
     g3, c3, names3 = best_subset([r for r in rows if not r[0].startswith("A")], BUDGET)
     print(f"  best subset if A is ruled out: benefit {g3:.0f}, cost {c3}: " + "; ".join(n[:1] for n in names3))
-    print("  A and C together: both act on latency; their benefits do not add (see the text)")
-    both = SCENARIOS["latency"][0] * (utility("latency", 500) - utility("latency", 1800))
-    print(f"    if A and C together reach 500 ms: latency benefit {both:.0f}, against "
+    print("  A and C together: both act on latency; their benefits do not add")
+    effects = {name: e for name, (_, e) in STRATEGIES.items()}
+    a_name, c_name = rows[0][0], rows[2][0]
+    _, levels = combined_benefit([effects[a_name], effects[c_name]])
+    both = SCENARIOS["latency"][0] * (utility("latency", levels["latency"]) - utility("latency", 1800))
+    print(f"    compounded, A and C reach {levels['latency']:.0f} ms: latency benefit {both:.0f}, against "
           f"{rows[0][4]['latency']:.0f} + {rows[2][4]['latency']:.0f} = {rows[0][4]['latency'] + rows[2][4]['latency']:.0f} when added")
     marginal = both - rows[0][4]["latency"]
     print(f"    C's benefit once A is in place: {marginal:.0f} for {rows[2][1]} thousand dollars, a return of {marginal / rows[2][1]:.1f}")
-    corrected = g - (rows[0][4]["latency"] + rows[2][4]["latency"]) + both
-    print(f"    the chosen set's benefit, corrected: {corrected:.0f}, not {g:.0f}; without C: {g - rows[2][2]:.0f} for {c - rows[2][1]} thousand dollars")
+    corrected = combined_benefit([effects[n] for n in names])[0]
+    without_c = combined_benefit([effects[n] for n in names if n != c_name])[0]
+    print(f"    the chosen set's benefit, valued together: {corrected:.0f}, not {g:.0f}; without C: {without_c:.0f} for {c - rows[2][1]} thousand dollars")
+    g4, c4, names4 = best_subset(rows, BUDGET, effects)
+    print(f"  best subset when every subset is valued together: benefit {g4:.0f}, cost {c4}: " + "; ".join(n[:1] for n in names4))
     print()
 
     print("Part 5: the estimates as ranges (improvement and side effect within 40% either way, cost within 25%; 10,000 draws)")
@@ -136,9 +162,10 @@ def main():
     first = {name: 0 for name in STRATEGIES}
     top3 = {name: 0 for name in STRATEGIES}
     chosen = {name: 0 for name in STRATEGIES}
+    chosen_together = {name: 0 for name in STRATEGIES}
     negative = {name: 0 for name in STRATEGIES}
     for _ in range(draws):
-        sample = []
+        sample, drawn_effects = [], {}
         for name, (cost, effects) in STRATEGIES.items():
             drawn = {}
             for scenario, expected in effects.items():
@@ -147,6 +174,7 @@ def main():
             total, _ = benefit(drawn)
             c = cost * rng.uniform(0.75, 1.25)
             sample.append((name, c, total, total / c, None))
+            drawn_effects[name] = drawn
             negative[name] += total < 0
         order = [r[0] for r in sorted(sample, key=lambda r: -r[3])]
         first[order[0]] += 1
@@ -154,10 +182,13 @@ def main():
             top3[n] += 1
         for n in best_subset(sample, BUDGET)[2]:
             chosen[n] += 1
-    print("  strategy                               first by return   in the top three   in the best subset   benefit below zero")
+        for n in best_subset(sample, BUDGET, drawn_effects)[2]:
+            chosen_together[n] += 1
+    print("                                                                               in the best subset")
+    print("  strategy                               first by return   in the top three   benefits added   valued together   benefit below zero")
     for name in STRATEGIES:
         print(f"  {name:36s} {100 * first[name] / draws:14.0f}%   {100 * top3[name] / draws:15.0f}%   "
-              f"{100 * chosen[name] / draws:17.0f}%   {100 * negative[name] / draws:16.0f}%")
+              f"{100 * chosen[name] / draws:13.0f}%   {100 * chosen_together[name] / draws:14.0f}%   {100 * negative[name] / draws:16.0f}%")
 
 
 if __name__ == "__main__":

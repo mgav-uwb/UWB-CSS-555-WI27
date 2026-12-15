@@ -33,7 +33,7 @@
 
 ## The bike-share service
 
-<div><img src="../../topics/figures/security/se-dfd.svg" style="height:400px" alt="A data-flow diagram. Outside a dashed trust boundary labelled the service network: the Rider's phone app on the internet, the Operator on the staff network, the Bike lock among the devices, and the Payment provider, a third party. Inside: four processes, the API gateway, Ride service, Billing service and Admin console, and three data stores, the Accounts store, Rides store and Audit log. Eleven flows, F1 to F11. Five cross the boundary and are drawn in red: F1 rider to gateway, F4 ride service to lock, F5 lock to ride service, F8 billing to payment provider, F9 operator to admin console."></div>
+<div><img src="../../topics/figures/security/se-dfd.svg" style="height:400px" alt="A data-flow diagram. Outside a dashed trust boundary labeled the service network: the Rider's phone app on the internet, the Operator on the staff network, the Bike lock among the devices, and the Payment provider, a third party. Inside: four processes, the API gateway, Ride service, Billing service and Admin console, and three data stores, the Accounts store, Rides store and Audit log. Eleven flows, F1 to F11. Five cross the boundary and are drawn in red: F1 rider to gateway, F4 ride service to lock, F5 lock to ride service, F8 billing to payment provider, F9 operator to admin console."></div>
 
 --
 

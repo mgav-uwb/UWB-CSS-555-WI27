@@ -117,12 +117,15 @@ def closure(pkg, seen=None):
 
 def path_to(pkg, target):
     """The shortest chain of dependencies from pkg to target (breadth first)."""
-    queue = [(pkg,)]
+    queue, visited = [(pkg,)], {pkg}
     while queue:
         trail = queue.pop(0)
         if trail[-1] == target:
             return trail
-        queue += [trail + (d,) for d in DEPENDS[trail[-1]]]
+        for d in DEPENDS[trail[-1]]:
+            if d not in visited:            # a dependency cycle must not loop for ever
+                visited.add(d)
+                queue.append(trail + (d,))
     return None
 
 

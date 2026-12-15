@@ -29,9 +29,13 @@ METHOD = re.compile(r"^\s*(?:(?:public|protected|private|static|final|abstract|s
 TYPE = re.compile(r"^\s*(?:public\s+|final\s+|abstract\s+)*(class|interface|enum|@interface)\s+(\w+)", re.M)
 
 
+STRING = r'"(?:\\.|[^"\\\n])*"'
+COMMENT_OR_STRING = re.compile(r"/\*.*?\*/|//[^\n]*|" + STRING, re.S)
+
+
 def strip_comments(text):
-    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-    return re.sub(r"//[^\n]*", "", text)
+    """Remove comments. A string literal is matched first and kept, so "http://..." is not cut at its //."""
+    return COMMENT_OR_STRING.sub(lambda m: m.group(0) if m.group(0).startswith('"') else "", text)
 
 
 class Source:
@@ -56,8 +60,11 @@ class Source:
         self.abstract = self.kind == "interface" or bool(
             re.search(r"^\s*(?:public\s+)?abstract\s+class\s+" + re.escape(self.name) + r"\b", code, re.M))
         self.calls = re.findall(r"\bService\.([A-Z]+)\b", code)   # TeaStore names a remote service this way
-        body = code[code.index("{"):] if "{" in code else ""
-        self.words = set(re.findall(r"\b[A-Z]\w*\b", body))
+        # every capitalized word after the package and import lines, the class header included
+        # (extends, implements), with string literals removed
+        body = re.sub(r"^\s*(?:package|import)\s[^;]*;", "", code, flags=re.M)
+        body = re.sub(STRING, '""', body)
+        self.words = set(re.findall(r"\b[A-Z]\w*\b", body)) - {self.name}
         self.uses = set()           # project classes this one depends on (fully qualified names)
 
 
@@ -203,11 +210,14 @@ def main():
                 ce[s.package].add(s.fqn)
                 ca[p].add(s.fqn)
                 pkg_edges[s.package].add(p)
-    rows = []
+    rows, isolated = [], []
     for p, ss in by_package.items():
         a, e = len(ca[p]), len(ce[p])
-        inst = e / (a + e) if a + e else 0.0
         abst = sum(1 for s in ss if s.abstract) / len(ss)
+        if a + e == 0:                      # no dependency in either direction: I is undefined
+            isolated.append(p)
+            continue
+        inst = e / (a + e)
         rows.append((abs(abst + inst - 1), p, len(ss), a, e, inst, abst))
     print(f"  {'package':40s} types   Ca   Ce      I      A      D")
     for d, p, n, a, e, inst, abst in sorted(rows, key=lambda r: (-r[3], r[1]))[:8]:
@@ -221,6 +231,8 @@ def main():
     stable_concrete = [r for r in rows if r[5] <= 0.3 and r[6] <= 0.3 and r[3] >= 5]
     print("  stable and concrete (I <= 0.3, A <= 0.3, Ca >= 5): "
           + ", ".join(f"{short(r[1], prefix)} (D {r[0]:.2f})" for r in sorted(stable_concrete, key=lambda r: -r[0])))
+    print(f"  packages with Ca + Ce = 0 (I and D undefined, left out): {len(isolated)}"
+          + (": " + ", ".join(short(p, prefix) for p in sorted(isolated)) if isolated else ""))
     print()
 
     # ---- Part 4
@@ -284,7 +296,9 @@ def main():
         inside = [s for s in sources if short(s.module, prefix) == m]
         if inside:
             k = len(inside)
-            t = sum(len([g for g in closure[s.fqn] if by_fqn[g].module == s.module]) for s in inside)
+            own = {s.fqn for s in inside}                    # the module's own dependency graph
+            local = {f: uses[f] & own for f in own}
+            t = sum(len(reach(f, local)) for f in own)
             print(f"  inside {m} alone: {100 * t / (k * k):.1f}%")
 
     if json_out:
@@ -296,6 +310,7 @@ def main():
             "packages": [{"name": short(p, prefix), "module": short(by_package[p][0].module, prefix), "types": k,
                           "ca": a, "ce": e, "I": round(inst, 3), "A": round(abst, 3), "D": round(d, 3)}
                          for d, p, k, a, e, inst, abst in sorted(rows, key=lambda r: r[1])],
+            "isolated_packages": [short(p, prefix) for p in sorted(isolated)],
             "package_uses": [[short(p, prefix), short(q, prefix),
                               sum(1 for s in by_package[p] for u in s.uses if by_fqn[u].package == q)]
                              for p in sorted(pkg_edges) for q in sorted(pkg_edges[p])],

@@ -159,16 +159,6 @@
    "D": 0.0
   },
   {
-   "name": "dockermemoryconfigurator",
-   "module": "dockermemoryconfigurator",
-   "types": 1,
-   "ca": 0,
-   "ce": 0,
-   "I": 0.0,
-   "A": 0.0,
-   "D": 1.0
-  },
-  {
    "name": "entities",
    "module": "entities",
    "types": 7,
@@ -289,16 +279,6 @@
    "D": 0.5
   },
   {
-   "name": "kieker.rabbitmq",
-   "module": "kieker.rabbitmq",
-   "types": 8,
-   "ca": 0,
-   "ce": 0,
-   "I": 0.0,
-   "A": 0.0,
-   "D": 1.0
-  },
-  {
    "name": "persistence.daemons",
    "module": "persistence",
    "types": 1,
@@ -319,16 +299,6 @@
    "D": 0.412
   },
   {
-   "name": "persistence.domain.converters",
-   "module": "persistence",
-   "types": 2,
-   "ca": 0,
-   "ce": 0,
-   "I": 0.0,
-   "A": 0.0,
-   "D": 1.0
-  },
-  {
    "name": "persistence.repository",
    "module": "persistence",
    "types": 5,
@@ -347,16 +317,6 @@
    "I": 1.0,
    "A": 0.0,
    "D": 0.0
-  },
-  {
-   "name": "persistence.servlet",
-   "module": "persistence",
-   "types": 1,
-   "ca": 0,
-   "ce": 0,
-   "I": 0.0,
-   "A": 0.0,
-   "D": 1.0
   },
   {
    "name": "recommender.algorithm",
@@ -429,26 +389,6 @@
    "D": 0.25
   },
   {
-   "name": "registry.rest",
-   "module": "registry",
-   "types": 4,
-   "ca": 0,
-   "ce": 0,
-   "I": 0.0,
-   "A": 0.0,
-   "D": 1.0
-  },
-  {
-   "name": "registry.servlet",
-   "module": "registry",
-   "types": 1,
-   "ca": 0,
-   "ce": 0,
-   "I": 0.0,
-   "A": 0.0,
-   "D": 1.0
-  },
-  {
    "name": "registryclient",
    "module": "registryclient",
    "types": 5,
@@ -499,16 +439,6 @@
    "D": 0.75
   },
   {
-   "name": "webui.rest",
-   "module": "webui",
-   "types": 1,
-   "ca": 0,
-   "ce": 0,
-   "I": 0.0,
-   "A": 0.0,
-   "D": 1.0
-  },
-  {
    "name": "webui.servlet",
    "module": "webui",
    "types": 15,
@@ -538,6 +468,15 @@
    "A": 0.0,
    "D": 0.0
   }
+ ],
+ "isolated_packages": [
+  "dockermemoryconfigurator",
+  "kieker.rabbitmq",
+  "persistence.domain.converters",
+  "persistence.servlet",
+  "registry.rest",
+  "registry.servlet",
+  "webui.rest"
  ],
  "package_uses": [
   [

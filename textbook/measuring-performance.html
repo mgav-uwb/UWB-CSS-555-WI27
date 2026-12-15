@@ -16,7 +16,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 7 of 17 &middot; <a href="predicting-performance.html">&#8592; Predicting Performance</a> &middot; <a href="scalability-models.html">Scalability Models &#8594;</a></p>
   <h1>Measuring Performance: Load Tests, Resources, and the Gap</h1>
   <blockquote class="epigraph">
     The first principle is that you must not fool yourself, and you are the easiest person to fool.
@@ -56,26 +56,26 @@
 
   <h2 id="experiment">1. A load test is an experiment</h2>
   <table>
-    <tr><th>Part of the plan</th><th>Question it answers</th></tr>
+    <thead><tr><th scope="col">Part of the plan</th><th scope="col">Question it answers</th></tr></thead><tbody>
     <tr><td>Claim</td><td>which scenario, or which prediction, is being tested?</td></tr>
     <tr><td>Workload</td><td>which requests, in what mix, at what rate?</td></tr>
     <tr><td>Environment</td><td>which machine, versions, data, and what else is running?</td></tr>
     <tr><td>Measure</td><td>which percentile of response time, measured where?</td></tr>
     <tr><td>Runs</td><td>how long, how many, in what order?</td></tr>
-    <tr><td>Pass rule</td><td>what result would refute the claim?</td></tr>
+    <tr><td>Pass rule</td><td>what result would refute the claim?</td></tr></tbody>
   </table>
   <p>
     The pass rule is written before the run. A test whose outcome could not have contradicted the
     claim has shown nothing about it. The plan for this chapter's test:
   </p>
   <table>
-    <tr><th>Part</th><th>Here</th></tr>
+    <thead><tr><th scope="col">Part</th><th scope="col">Here</th></tr></thead><tbody>
     <tr><td>Claim</td><td>the response-time curve predicted from measured demands, and the bound \(1 / D_{\max}\)</td></tr>
     <tr><td>Workload</td><td>product pages only, products chosen at random among 500, open load at a steady rate</td></tr>
     <tr><td>Environment</td><td>TeaStore 1.4.2, seven containers on one 16-core laptop, each limited to one processor; the load generator on the same machine</td></tr>
     <tr><td>Measure</td><td>mean and 99th percentile of response time at the load generator; processor time per container</td></tr>
-    <tr><td>Runs</td><td>nine loads, 10 to 90 pages per second, 60 seconds each, the whole series three times, after a warm-up</td></tr>
-    <tr><td>Pass rule</td><td>the prediction holds if the measured mean is within 25% of it at every load below the bound</td></tr>
+    <tr><td>Runs</td><td>nine loads, 10 to 90 pages per second, 60 seconds each, the whole series three times, after a warm-up (the runs at 20 supply the demands, so the comparison below has eight rows)</td></tr>
+    <tr><td>Pass rule</td><td>the prediction holds if the measured mean is within 25% of it at every load below the bound</td></tr></tbody>
   </table>
 
   <h2 id="workload">2. The workload model</h2>
@@ -94,11 +94,11 @@
 
   <h2 id="open">3. Open and closed load</h2>
   <table>
-    <tr><th></th><th>Closed</th><th>Open</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Closed</th><th scope="col">Open</th></tr></thead><tbody>
     <tr><td>Model</td><td>a fixed number of users; each waits for an answer before sending the next request</td><td>requests arrive at a set rate, whether or not earlier ones were answered</td></tr>
     <tr><td>When the system slows</td><td>the users send less</td><td>arrivals continue, and the line grows</td></tr>
     <tr><td>Stands for</td><td>a fixed staff, a batch of workers</td><td>the public internet</td></tr>
-    <tr><td>In a tool</td><td>&ldquo;virtual users&rdquo;</td><td>&ldquo;arrival rate&rdquo;</td></tr>
+    <tr><td>In a tool</td><td>&ldquo;virtual users&rdquo;</td><td>&ldquo;arrival rate&rdquo;</td></tr></tbody>
   </table>
   <p>
     The formulas of the previous chapter describe open load. A closed test cannot overload a system:
@@ -128,17 +128,17 @@ Part 2: requests sent while the server was stalled
     the open generator sent 100. The requests it did not send are the ones that would have waited
     longest. Its 99th percentile, 400 ms, is a tenth of the open test's 4,300 ms, for the same
     server and the same stall. Gil Tene named the effect <em>coordinated omission</em>: the generator
-    slows down together with the system it measures and omits the samples that matter. The defence
+    slows down together with the system it measures and omits the samples that matter. The defense
     is open load at a set arrival rate.
   </p>
 
   <h2 id="runs">5. Warm-up, duration, repetition</h2>
   <table>
-    <tr><th>Concern</th><th>Why</th><th>Practice</th></tr>
+    <thead><tr><th scope="col">Concern</th><th scope="col">Why</th><th scope="col">Practice</th></tr></thead><tbody>
     <tr><td>warm-up</td><td>the first minutes differ: compilers still optimizing, caches and connection pools empty</td><td>run load first and discard it</td></tr>
     <tr><td>duration</td><td>some effects are periodic: garbage collection, scheduled jobs, cache expiry</td><td>run several periods of the slowest one</td></tr>
     <tr><td>repetition</td><td>one run is one sample</td><td>repeat; report the spread (<a href="measurement-as-evidence.html"><em>Measurement as Evidence</em></a>)</td></tr>
-    <tr><td>order</td><td>a run can leave a backlog or a warm cache for the next</td><td>pause between runs; repeat the series in order, or randomize it</td></tr>
+    <tr><td>order</td><td>a run can leave a backlog or a warm cache for the next</td><td>pause between runs; repeat the series in order, or randomize it</td></tr></tbody>
   </table>
   <p>
     With every run, record the versions, the configuration, the machine, the start time, the load
@@ -160,22 +160,27 @@ export const options = {
       rate: RATE,                          // pages per second
       timeUnit: '1s',
       duration: DURATION,
+      gracefulStop: '5s',                  // at the end, wait at most this long for late answers
       preAllocatedVUs: 50,                 // a worker for every request in flight
       maxVUs: 1000,                        // if it runs out, requests are dropped and counted
     },
   },
 };
 
+function statusIs200(response) {           // what counts as a correct answer
+  return response.status === 200;
+}
+
 export default function () {
   const id = FIRST_ID + Math.floor(Math.random() * PRODUCTS);
   const res = http.get(`${BASE}/product?id=${id}`, { timeout: '30s' });
-  check(res, { 'status is 200': (r) => r.status === 200 });
+  check(res, { 'status is 200': statusIs200 });
 }</pre>
   <table>
-    <tr><th>Executor</th><th>Load</th><th>Use when</th></tr>
+    <thead><tr><th scope="col">Executor</th><th scope="col">Load</th><th scope="col">Use when</th></tr></thead><tbody>
     <tr><td><code>constant-vus</code></td><td>closed: a fixed number of users</td><td>the scenario names a fixed population</td></tr>
     <tr><td><code>constant-arrival-rate</code></td><td>open: a fixed rate</td><td>the scenario names a rate, or the public</td></tr>
-    <tr><td><code>ramping-arrival-rate</code></td><td>open, with a changing rate</td><td>finding where the curve bends</td></tr>
+    <tr><td><code>ramping-arrival-rate</code></td><td>open, with a changing rate</td><td>finding where the curve bends</td></tr></tbody>
   </table>
   <p>
     A scenario's response measure can be written as a threshold, so that the tool decides pass or
@@ -212,14 +217,15 @@ export default function () {
   </div>
   <div class="def"><span class="tag">Method (RED)</span>
     For every service: <strong>rate</strong>, requests per second; <strong>errors</strong>, failed
-    requests per second; <strong>duration</strong>, the distribution of response time.
+    requests per second; <strong>duration</strong>, the distribution of response time
+    (Wilkie, 2018).
   </div>
   <table>
-    <tr><th>Resource</th><th>Utilization</th><th>Saturation</th></tr>
+    <thead><tr><th scope="col">Resource</th><th scope="col">Utilization</th><th scope="col">Saturation</th></tr></thead><tbody>
     <tr><td>processor</td><td>percent busy</td><td>threads waiting to run; time held back by a quota</td></tr>
     <tr><td>memory</td><td>percent used</td><td>swapping, garbage-collection time</td></tr>
     <tr><td>connection pool</td><td>connections in use</td><td>requests waiting for a connection</td></tr>
-    <tr><td>thread pool</td><td>threads busy</td><td>queued requests</td></tr>
+    <tr><td>thread pool</td><td>threads busy</td><td>queued requests</td></tr></tbody>
   </table>
   <p>
     The service view finds that there is a problem and for whom; the resource view finds why. Rate is
@@ -236,10 +242,10 @@ export default function () {
     <li>Check with the utilization law: is \(U \approx X \times D\) for the demand assumed?</li>
   </ol>
   <table>
-    <tr><th>If you see</th><th>Then</th></tr>
+    <thead><tr><th scope="col">If you see</th><th scope="col">Then</th></tr></thead><tbody>
     <tr><td>one service's processor near 100%, a line behind it</td><td>the bottleneck as the model describes it</td></tr>
     <tr><td>no resource busy, yet requests wait</td><td>a pool or a lock: look for a small fixed limit</td></tr>
-    <tr><td>every service slow at once</td><td>something shared: the database, the host machine</td></tr>
+    <tr><td>every service slow at once</td><td>something shared: the database, the host machine</td></tr></tbody>
   </table>
 
   <h2 id="demand">9. Measuring a demand</h2>
@@ -257,13 +263,13 @@ export default function () {
   <h2 id="assumed">10. The assumptions, checked</h2>
   <figure>
     <img src="../topics/figures/perfmeasure/pm-demands.svg" alt="Assumed and measured processor demand per product page for six services. WebUI: assumed 4 ms, measured 10.5. Auth: 1 and 0.6. Persistence: 3 and 6.2. Database: 6 and 0.1. Image Provider: 2 and 2.9. Recommender: not in the prediction, measured 0.8.">
-    <figcaption>Demand per product page: assumed in <em>Predicting Performance</em>, and measured.</figcaption>
+    <figcaption>Demand per product page: assumed in <a href="predicting-performance.html"><em>Predicting Performance</em></a>, and measured.</figcaption>
   </figure>
   <table>
-    <tr><th></th><th>From assumed demands</th><th>From measured demands</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">From assumed demands</th><th scope="col">From measured demands</th></tr></thead><tbody>
     <tr><td>Bottleneck</td><td>the database</td><td>WebUI</td></tr>
     <tr><td>Throughput bound</td><td class="num">167 pages per second</td><td class="num">\(1000 / 10.47 = 96\) pages per second</td></tr>
-    <tr><td>Sum of demands</td><td class="num">16.0 ms</td><td class="num">21.0 ms</td></tr>
+    <tr><td>Sum of demands</td><td class="num">16.0 ms</td><td class="num">21.0 ms</td></tr></tbody>
   </table>
   <p>
     The database does almost nothing for this page: the persistence service answers product reads
@@ -298,7 +304,7 @@ Bottleneck: webui; throughput bound 1000 / 10.47 = 96 pages per second
     80          81.9 ms        426.0 ms (  312.9 to   533.8)      1127.0 ms   0.84, 0.98
     90         200.7 ms       1745.2 ms ( 1450.0 to  1790.6)      5028.0 ms   0.94, 0.99</pre>
   <p>
-    By the pass rule of section 1 the prediction fails: the measured mean is more than 25% away from
+    By the pass rule of Section 1 the prediction fails: the measured mean is more than 25% away from
     it at seven of the eight loads. The errors have opposite signs. Up to 70 pages per second the
     model is pessimistic, by a factor of two at 50. At 80 it is optimistic by a factor of five. The
     measured curve is flat and then a wall; the model's bends gradually. The largest throughput
@@ -310,17 +316,20 @@ Bottleneck: webui; throughput bound 1000 / 10.47 = 96 pages per second
     A gap is explained by naming an assumption of the model that does not hold, with evidence.
   </p>
   <table>
-    <tr><th>Assumption of the model</th><th>Evidence against it</th></tr>
+    <thead><tr><th scope="col">Assumption of the model</th><th scope="col">Evidence against it</th></tr></thead><tbody>
     <tr><td>each service is one server, handling one request at a time</td><td>a container runs many threads on a 16-core machine; its limit is a quota of processor time per 100 ms period, and requests run side by side until the quota is spent</td></tr>
     <tr><td>the demand is constant</td><td>WebUI's demand is 10.5 ms at 20 pages per second and 12.3 ms at 80</td></tr>
-    <tr><td>stages are visited one after another</td><td>the demands sum to 21.0 ms; the measured response time at light load is 18.2 ms</td></tr>
+    <tr><td>stages are visited one after another</td><td>the demands sum to 21.0 ms; the measured response time at light load is 18.2 ms</td></tr></tbody>
   </table>
   <p>
     The first row accounts for both errors. Below the limit, requests that the model has waiting in
     line run in parallel, so there is almost no queueing. At the limit, the container's threads are
     stopped until the next period: in the 60-second runs at 80 pages per second, WebUI's threads were
-    held back for a total of 359 seconds. The second row moves the true bound: at 12.3 ms per page it
-    is 81 pages per second, not 96. The third says that some of the measured processor time is spent
+    held back for a total of 359 thread-seconds (the kernel adds up the time each stopped thread
+    waited, so many threads stopped at once can accumulate more than the 60 seconds of the run). The
+    second row moves the true bound: at the 12.3 ms per page measured at 80 it is 81 pages per second,
+    not 96. The demand itself varies from run to run: at 90 it was 11.8 ms, a bound of 85, which is
+    where the largest measured throughput of 86 comes from. The third says that some of the measured processor time is spent
     outside the request's own path, in parallel with it or after the answer has gone.
   </p>
   <p>
@@ -332,15 +341,15 @@ Bottleneck: webui; throughput bound 1000 / 10.47 = 96 pages per second
 
   <h2 id="disturbed">13. One disturbed run</h2>
   <table>
-    <tr><th>Run at 30 pages per second</th><th class="num">Mean</th><th class="num">99th percentile</th><th class="num">Dropped</th></tr>
+    <thead><tr><th scope="col">Run at 30 pages per second</th><th scope="col" class="num">Mean</th><th scope="col" class="num">99th percentile</th><th scope="col" class="num">Dropped</th></tr></thead><tbody>
     <tr><td>1</td><td class="num">18.1 ms</td><td class="num">39 ms</td><td class="num">0</td></tr>
     <tr><td>2</td><td class="num">18.0 ms</td><td class="num">29 ms</td><td class="num">0</td></tr>
-    <tr><td>3</td><td class="num">179.6 ms</td><td class="num">3,329 ms</td><td class="num">25</td></tr>
+    <tr><td>3</td><td class="num">179.6 ms</td><td class="num">3,329 ms</td><td class="num">25</td></tr></tbody>
   </table>
   <p>
     The load, the system and the script were the same. The mean of the three runs is 71.9 ms and the
     median 18.1 ms. A single run would have been right two times in three. The disturbed run is
-    reported, not deleted: the median describes the system's usual behaviour, and the third run is a
+    reported, not deleted: the median describes the system's usual behavior, and the third run is a
     finding of its own, that something on this machine can stall the store for seconds at a third of
     its capacity. Whether the cause lies in the store or in the laptop is a question for a trace.
   </p>
@@ -358,11 +367,11 @@ Bottleneck: webui; throughput bound 1000 / 10.47 = 96 pages per second
     where the time went, and a flame graph draws the samples with width as time and height as call depth.
   </p>
   <table>
-    <tr><th>Question</th><th>Instrument</th></tr>
+    <thead><tr><th scope="col">Question</th><th scope="col">Instrument</th></tr></thead><tbody>
     <tr><td>which service is slow for this request?</td><td>a trace</td></tr>
     <tr><td>why is this service slow?</td><td>a profile of that service</td></tr>
     <tr><td>is it slow for everyone, or for some requests?</td><td>the duration distribution</td></tr>
-    <tr><td>is a resource exhausted?</td><td>USE</td></tr>
+    <tr><td>is a resource exhausted?</td><td>USE</td></tr></tbody>
   </table>
   <p>
     Observation has a cost. A profiler interrupts the program; every span is created, timed and sent
@@ -372,17 +381,30 @@ Bottleneck: webui; throughput bound 1000 / 10.47 = 96 pages per second
     describes the instrumented system.
   </p>
 
+  <div class="ex"><span class="tag">Sidebar: OpenTelemetry</span>
+    OpenTelemetry is a vendor-neutral standard, with libraries for most languages, for three kinds of
+    signal: traces, metrics and logs. It was formed in 2019 from two earlier projects, OpenTracing and
+    OpenCensus. A service creates spans through the library; the trace identifier travels to the next
+    service in the <code>traceparent</code> request header (the W3C Trace Context format); and the
+    spans are exported in one protocol (OTLP) to a collector, which forwards them to whatever tool
+    stores and draws them. For a Java service an agent attached at startup produces spans for
+    incoming and outgoing calls with no change to the code. For an evaluator this means that the
+    resource view of Section 8 and the trace view above can be had from a system without adopting
+    one vendor's tooling, and that a trace recorded during a load test names the service where a
+    slow request spent its time.
+  </div>
+
   <h2 id="hands">15. Hands-on</h2>
   <div class="demo"><span class="tag">Run it</span>
     <a href="../topics/code/perfmeasure/omission.py"><code>omission.py</code></a> produces the table
-    of section 4. Predict, then run:
+    of Section 4. Predict, then run:
     <ul>
       <li>Lengthen the stall from 5 to 20 seconds. What happens to each generator's 99th percentile?</li>
       <li>Give the closed test 200 users at one request each per 10 seconds (the same 20 per second). Does its 99th percentile move toward the open test's?</li>
     </ul>
     With the store installed (<a href="../labs/setup.html">setup guide</a>), the measurements of
     sections 9 to 13 are reproduced by <a href="../labs/lab1/LAB.html">Lab 1</a>; the data behind this
-    chapter is <a href="../labs/lab1/data/sweep.csv"><code>sweep.csv</code></a>.
+    chapter is <a href="../topics/code/perfmeasure/sweep.csv"><code>sweep.csv</code></a>.
   </div>
 
   <h2 id="pitfalls">16. Pitfalls</h2>
@@ -414,7 +436,7 @@ Bottleneck: webui; throughput bound 1000 / 10.47 = 96 pages per second
   <ul>
     <li>B. Schroeder, A. Wierman and M. Harchol-Balter, &ldquo;Open Versus Closed: A Cautionary Tale&rdquo;, Networked Systems Design and Implementation, 2006.</li>
     <li>B. Gregg, &ldquo;Thinking Methodically about Performance&rdquo;, <em>Communications of the ACM</em>, 56(2), 2013.</li>
-    <li>Optional: R. Ewaschuk, &ldquo;Monitoring Distributed Systems&rdquo;, in B. Beyer et al. (eds.), <em>Site Reliability Engineering</em>, O'Reilly, 2016, chapter 6.</li>
+    <li>Optional: R. Ewaschuk, &ldquo;Monitoring Distributed Systems&rdquo;, in B. Beyer et al. (eds.), <em>Site Reliability Engineering</em>, O'Reilly, 2016, Chapter 6.</li>
   </ul>
 
   <h2 id="ex">18. Exercises (with solutions)</h2>
@@ -499,8 +521,11 @@ Bottleneck: webui; throughput bound 1000 / 10.47 = 96 pages per second
     <li>Grafana Labs, k6 documentation, &ldquo;Executors&rdquo;.</li>
     <li>B. Schroeder, A. Wierman and M. Harchol-Balter, &ldquo;Open Versus Closed: A Cautionary Tale&rdquo;, Networked Systems Design and Implementation, 2006.</li>
     <li>G. Tene, &ldquo;How NOT to Measure Latency&rdquo;, conference talk, 2013 and later versions.</li>
+    <li>T. Wilkie, &ldquo;The RED Method: How to Instrument Your Services&rdquo;, Grafana Labs, 2018.</li>
     <li>J. von Kistowski et al., &ldquo;TeaStore: A Micro-Service Reference Application for Benchmarking, Modeling and Resource Management Research&rdquo;, MASCOTS, 2018.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="predicting-performance.html">&#8592; Predicting Performance</a> <a href="index.html">Contents</a> <a href="scalability-models.html">Scalability Models &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Measuring Performance v1.0 &middot; prepared by Dr. Marcel Gavriliu.

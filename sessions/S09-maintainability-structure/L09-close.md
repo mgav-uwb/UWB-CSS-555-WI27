@@ -5,7 +5,7 @@
 
 ### Activity and wrap
 
-<small>(~35 min)</small>
+<small>(~45 min)</small>
 
 --
 
@@ -18,7 +18,7 @@
 - build the matrix, find the cycle, compute the package metrics
 - walk two changes through the design and count what they touch
 - write one finding in the strong form
-- submit on Canvas before you leave, one per team
+- submit on Canvas by 11:59 PM tonight, one per team
 
 --
 

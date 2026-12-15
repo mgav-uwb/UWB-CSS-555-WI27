@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 3 of 17 &middot; <a href="quality-attribute-scenarios.html">&#8592; Quality-Attribute Scenarios and Utility Trees</a> &middot; <a href="scenario-based-evaluation.html">Scenario-Based Evaluation &#8594;</a></p>
   <h1>Service Levels: Indicators, Objectives, Error Budgets</h1>
   <blockquote class="epigraph">
     &ldquo;100% is the wrong reliability target for basically everything.&rdquo;
@@ -60,7 +60,7 @@
   <p>
     An event is usually one request. &ldquo;Good&rdquo; needs a rule that can be applied to each event,
     such as <em>answered correctly within 50 ms</em>. &ldquo;Valid&rdquo; excludes what should not count,
-    such as requests the client cancelled. Engineers work with indicators and objectives; an agreement
+    such as requests the client canceled. Engineers work with indicators and objectives; an agreement
     is a business document whose level is set looser than the internal objective, so that the objective
     is missed, and acted on, first.
   </p>
@@ -72,11 +72,11 @@
     100 shoppers request product pages in normal operation, and 99% receive the page within 50 ms.
   </p>
   <table>
-    <tr><th>A scenario</th><th>A service-level objective</th></tr>
+    <thead><tr><th scope="col">A scenario</th><th scope="col">A service-level objective</th></tr></thead><tbody>
     <tr><td>is judged once, in a test</td><td>is judged continuously, in production</td></tr>
     <tr><td>under a stated load</td><td>under whatever load arrives</td></tr>
     <tr><td>in a stated environment</td><td>across every state the system passes through</td></tr>
-    <tr><td>and passes or fails</td><td>and reports how much of its allowance is left</td></tr>
+    <tr><td>and passes or fails</td><td>and reports how much of its allowance is left</td></tr></tbody>
   </table>
   <p>
     The scenario's response measure becomes the rule for a good event. Two things are added that a test
@@ -87,14 +87,14 @@
   <h2 id="designs">3. The indicator on two designs</h2>
   <p>
     The two designs are those of <a href="evaluation-as-evidence.html#claim"><em>Evaluation as Evidence</em></a>:
-    A reads the database on every request, B looks in a cache first. Each row is 100 000 simulated requests.
+    A reads the database on every request, B looks in a cache first. Each row is 100,000 simulated requests.
   </p>
   <table>
-    <tr><th>Design</th><th class="num">SLI: within 50 ms</th><th>Against 99%</th></tr>
+    <thead><tr><th scope="col">Design</th><th scope="col" class="num">SLI: within 50 ms</th><th scope="col">Against 99%</th></tr></thead><tbody>
     <tr><td>A: database only</td><td class="num">96.69%</td><td>misses</td></tr>
     <tr><td>B: cache, 90% hits</td><td class="num">99.64%</td><td>meets</td></tr>
     <tr><td>B: cache, 50% hits</td><td class="num">98.15%</td><td>misses</td></tr>
-    <tr><td>B: cache, 0% hits</td><td class="num">96.26%</td><td>misses</td></tr>
+    <tr><td>B: cache, 0% hits</td><td class="num">96.26%</td><td>misses</td></tr></tbody>
   </table>
   <p>
     In production the system spends time in each of design B's states: mostly warm, cold after every
@@ -109,15 +109,15 @@
   </div>
   <p>
     For an availability objective, with events counted as minutes of a 30-day window
-    (\(30 \times 24 \times 60 = 43\,200\) minutes):
+    (\(30 \times 24 \times 60 = 43{,}200\) minutes):
   </p>
   <table>
-    <tr><th class="num">Objective</th><th class="num">Allowed bad</th><th class="num">Budget per 30 days</th></tr>
+    <thead><tr><th scope="col" class="num">Objective</th><th scope="col" class="num">Allowed bad</th><th scope="col" class="num">Budget per 30 days</th></tr></thead><tbody>
     <tr><td class="num">99%</td><td class="num">1%</td><td class="num">432 minutes (7.2 hours)</td></tr>
     <tr><td class="num">99.5%</td><td class="num">0.5%</td><td class="num">216 minutes (3.6 hours)</td></tr>
     <tr><td class="num">99.9%</td><td class="num">0.1%</td><td class="num">43.2 minutes</td></tr>
     <tr><td class="num">99.95%</td><td class="num">0.05%</td><td class="num">21.6 minutes</td></tr>
-    <tr><td class="num">99.99%</td><td class="num">0.01%</td><td class="num">4.3 minutes</td></tr>
+    <tr><td class="num">99.99%</td><td class="num">0.01%</td><td class="num">4.3 minutes</td></tr></tbody>
   </table>
   <p>
     Each added nine divides the budget by ten. At 99.99% the month's allowance is shorter than the time
@@ -128,7 +128,7 @@
   <h2 id="month">5. A month with one incident</h2>
   <p>
     A service receives one million requests a day. Its objective is 99.9% of requests good over 30 days,
-    so its budget is \(0.001 \times 30\,000\,000 = 30\,000\) bad requests. On ordinary days 0.04% of
+    so its budget is \(0.001 \times 30{,}000{,}000 = 30{,}000\) bad requests. On ordinary days 0.04% of
     requests fail. On day 12, a fault makes 2% of requests fail for the whole day.
   </p>
   <figure>
@@ -136,20 +136,29 @@
     <figcaption>Error budget remaining, day by day (computed by <code>slo.py</code>).</figcaption>
   </figure>
   <table>
-    <tr><th class="num">Day</th><th class="num">Bad requests</th><th class="num">Burn rate</th><th class="num">Budget spent so far</th></tr>
+    <thead><tr><th scope="col" class="num">Day</th><th scope="col" class="num">Bad requests</th><th scope="col" class="num">Burn rate</th><th scope="col" class="num">Budget spent so far</th></tr></thead><tbody>
     <tr><td class="num">1</td><td class="num">404</td><td class="num">0.40</td><td class="num">1.3%</td></tr>
     <tr><td class="num">11</td><td class="num">404</td><td class="num">0.40</td><td class="num">14.5%</td></tr>
-    <tr><td class="num">12</td><td class="num">20 027</td><td class="num">20.03</td><td class="num">81.2%</td></tr>
+    <tr><td class="num">12</td><td class="num">20,027</td><td class="num">20.03</td><td class="num">81.2%</td></tr>
     <tr><td class="num">13</td><td class="num">394</td><td class="num">0.39</td><td class="num">82.5%</td></tr>
     <tr><td class="num">26</td><td class="num">369</td><td class="num">0.37</td><td class="num">99.8%</td></tr>
     <tr><td class="num">27</td><td class="num">427</td><td class="num">0.43</td><td class="num">101.2%</td></tr>
-    <tr><td class="num">30</td><td class="num">416</td><td class="num">0.42</td><td class="num">105.3%</td></tr>
+    <tr><td class="num">30</td><td class="num">416</td><td class="num">0.42</td><td class="num">105.3%</td></tr></tbody>
   </table>
   <p>
-    The month ends with 31 587 bad requests, an indicator of 99.8947%, and a missed objective. Day 12
-    alone spent two thirds of the budget (20 027 of 30 000). Without the incident the month would have
+    The month ends with 31,587 bad requests, an indicator of 99.8947%, and a missed objective. Day 12
+    alone spent two thirds of the budget (20,027 of 30,000). Without the incident the month would have
     spent 39.9% of it. A complete outage of 29 minutes would have cost the same as the day-long 2%
-    failure (2% of 1 440 minutes is 28.8 minutes), provided requests arrive evenly.
+    failure (2% of 1,440 minutes is 28.8 minutes), provided requests arrive evenly.
+  </p>
+  <p>
+    Requests do not arrive evenly, and the two ways of counting diverge. A <strong>request-based</strong>
+    indicator (good requests over valid requests) weighs an hour by its traffic: 29 minutes of outage at
+    the evening peak spends several times the budget that 29 minutes at 4 AM does. A
+    <strong>time-based</strong> indicator (good minutes over all minutes) weighs every minute alike and
+    counts a quiet night's outage in full. The request-based form follows what users experienced; the
+    time-based form is what an agreement written in &ldquo;minutes of downtime&rdquo; means. An
+    objective states which.
   </p>
 
   <h2 id="burn">6. Burn rate</h2>
@@ -158,13 +167,24 @@
     At burn rate 1 the budget lasts exactly the window; at burn rate \(r\) it lasts the window divided by \(r\).
   </div>
   <table>
-    <tr><th></th><th class="num">Bad fraction</th><th class="num">Burn rate</th><th class="num">A 30-day budget lasts</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col" class="num">Bad fraction</th><th scope="col" class="num">Burn rate</th><th scope="col" class="num">A 30-day budget lasts</th></tr></thead><tbody>
     <tr><td>Ordinary day</td><td class="num">0.04%</td><td class="num">0.40</td><td class="num">75 days</td></tr>
-    <tr><td>Day 12</td><td class="num">2%</td><td class="num">20.03</td><td class="num">1.5 days</td></tr>
+    <tr><td>Day 12</td><td class="num">2.003%</td><td class="num">20.03</td><td class="num">1.5 days</td></tr></tbody>
   </table>
   <p>
     Alerts are set on the burn rate because it says how soon the budget runs out: a high rate needs a
-    person now, a rate slightly above 1 needs a ticket this week. The budget also carries a policy,
+    person now, a rate slightly above 1 needs a ticket this week. A common scheme
+    (<em>The Site Reliability Workbook</em>, chapter 5) uses several windows at once:
+  </p>
+  <table>
+    <thead><tr><th scope="col">Burn rate</th><th scope="col">Over the last</th><th scope="col" class="num">Budget spent in that time</th><th scope="col">Action</th></tr></thead><tbody>
+    <tr><td class="num">14.4</td><td>1 hour</td><td class="num">2%</td><td>page a person</td></tr>
+    <tr><td class="num">6</td><td>6 hours</td><td class="num">5%</td><td>page a person</td></tr>
+    <tr><td class="num">1</td><td>3 days</td><td class="num">10%</td><td>open a ticket</td></tr></tbody>
+  </table>
+  <p>
+    Each rule is also required to hold over a short window (one twelfth of the long one), so that the
+    alert stops soon after the failure does. The budget also carries a policy,
     agreed in advance. While budget remains, it is spent on change: deployments, migrations,
     experiments. When it is gone, risky change stops until the window recovers. The policy turns a
     standing argument between those who ship features and those who keep the service up into a number
@@ -191,7 +211,7 @@
     <a href="../topics/code/evaluation-as-evidence/cache_claim.py"><code>cache_claim.py</code></a> (keep
     the folder layout or put both files in one folder) and run <code>python3 slo.py</code>. Parts 1 and 3
     of the output:
-<pre>Part 1: error budget of an availability objective, 30-day window (43 200 minutes)
+<pre>Part 1: error budget of an availability objective, 30-day window (43,200 minutes)
  objective  allowed bad   minutes   as time
     99.00%        1.00%     432.0   7.2 hours
     99.50%        0.50%     216.0   3.6 hours
@@ -238,8 +258,10 @@ without the incident: 11,960 bad, 39.9% of the budget</pre>
     within 50 ms&rdquo;. The rule has to include correctness.
   </div>
   <div class="aside"><span class="tag">Pitfall: the window</span>
-    A rolling 30 days forgets the incident on day 31. A service that fails badly once every five weeks
-    can meet its objective most of the time.
+    A calendar-month window resets on the first. An incident on the 29th and another on the 2nd, each
+    spending 80% of a month's budget, both pass, although the 30 days that contain both spent 160%. A
+    rolling window has no such seam, and its own blind spot: the incident drops out after 30 days and
+    the indicator recovers whether or not anything was fixed.
   </div>
   <p>
     Each is a choice made when the indicator was defined. Read the definition before trusting the number.
@@ -255,27 +277,27 @@ without the incident: 11,960 bad, 39.9% of the budget</pre>
     <li>
       An availability objective of 99.9% is judged over 7 days. What is its error budget in minutes?
       <details><summary>solution</summary>
-        7 days is 10 080 minutes; 0.1% of that is 10.08 minutes.
+        7 days is 10,080 minutes; 0.1% of that is 10.08 minutes.
       </details>
     </li>
     <li>
-      A service handles 250 000 requests a day with an objective of 99.5% good over 30 days. How many bad requests does the budget allow? A deployment causes 1% of requests to fail for 6 hours; what fraction of the budget does it spend, assuming even traffic?
+      A service handles 250,000 requests a day with an objective of 99.5% good over 30 days. How many bad requests does the budget allow? A deployment causes 1% of requests to fail for 6 hours; what fraction of the budget does it spend, assuming even traffic?
       <details><summary>solution</summary>
-        Valid events: 7 500 000. Budget: 0.5% of that, 37 500 bad requests. Six hours is a quarter of
-        a day, 62 500 requests; 1% fail, 625 bad requests, which is 1.7% of the budget.
+        Valid events: 7,500,000. Budget: 0.5% of that, 37,500 bad requests. Six hours is a quarter of
+        a day, 62,500 requests; 1% fail, 625 bad requests, which is 1.7% of the budget.
       </details>
     </li>
     <li>
       In the month of Section 5, what is the burn rate on day 12, and how long would the whole budget last at that rate? Check against the table.
       <details><summary>solution</summary>
         \(0.020027 / 0.001 = 20.03\). The budget would last \(30 / 20.03 = 1.5\) days. The table agrees:
-        one day at that rate spent 20 027 / 30 000 = 66.8% of the budget.
+        one day at that rate spent 20,027 / 30,000 = 66.8% of the budget.
       </details>
     </li>
     <li>
       Using the model of the month (0.04% bad on ordinary days, one million requests a day, objective 99.9%), what is the largest bad fraction on a single incident day that still lets the month meet its objective?
       <details><summary>solution</summary>
-        The other 29 days spend \(29 \times 400 = 11\,600\) bad requests, leaving 18 400 for the
+        The other 29 days spend \(29 \times 400 = 11{,}600\) bad requests, leaving 18,400 for the
         incident day: 1.84% of that day's requests. Day 12's 2% was just over.
       </details>
     </li>
@@ -319,7 +341,10 @@ without the incident: 11,960 bad, 39.9% of the budget</pre>
   <h2>References</h2>
   <ul class="note">
     <li>B. Beyer, C. Jones, J. Petoff and N. R. Murphy (eds.), <em>Site Reliability Engineering: How Google Runs Production Systems</em>, O'Reilly, 2016.</li>
+    <li>B. Beyer, N. R. Murphy, D. K. Rensin, K. Kawahara and S. Thorne (eds.), <em>The Site Reliability Workbook</em>, O'Reilly, 2018, chapter 5, &ldquo;Alerting on SLOs&rdquo;.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="quality-attribute-scenarios.html">&#8592; Quality-Attribute Scenarios and Utility Trees</a> <a href="index.html">Contents</a> <a href="scenario-based-evaluation.html">Scenario-Based Evaluation &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Service Levels v1.0 &middot; prepared by Dr. Marcel Gavriliu.

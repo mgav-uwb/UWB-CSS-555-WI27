@@ -61,7 +61,7 @@ In a system of services, "serial" means: work that every request must queue for,
 - one coordinator, one leader, one registry
 - a single-threaded stage in a pipeline
 
-The review question from Lecture 3 was Amdahl's: *adding WebUI instances does not relieve the database*.
+The architecture review's question was Amdahl's: *adding WebUI instances does not relieve the database*.
 
 --
 

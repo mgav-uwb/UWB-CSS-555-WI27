@@ -8,9 +8,10 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../../index.html">&#8592; CSS 555</a> &middot; <a href="../index.html">Labs</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Lab 2</p>
   <h1>Capacity against Instances; Fit the Scalability Law</h1>
-  <p class="meta">The same teams as Lab 1 · starts in Lecture 7 · report due before Lecture 8 (Mon Feb 1, start of class) · one PDF per team on Canvas · 20 points</p>
+  <p class="meta">The same teams as Lab 1 · starts in Lecture 7 · report due Mon Feb 1, 11:59 PM · one PDF per team on Canvas · 20 points</p>
 
   <p class="lead">Lab 1 found the service that limits the store. In this lab you add instances of that service,
   measure the store's capacity at each size, fit the Universal Scalability Law, and say what the fitted
@@ -23,18 +24,20 @@
       <a href="scale.yaml"><code>scale.yaml</code></a>, <a href="series.sh"><code>series.sh</code></a>; and
       <a href="../../topics/code/scalability/usl.py"><code>usl.py</code></a> from Lecture 7.</li>
     <li><strong>Memory.</strong> Every instance is a Java process that takes most of a gigabyte. Four WebUI
-      instances need about 8 GB given to Docker (Docker Desktop, Settings, Resources). With 6 GB, stop at three.
+      instances need about 8 GB given to Docker (Docker Desktop, Settings, Resources). With 6 GB, stop at three
+      (<code>sh series.sh "1 2 3"</code>) and read the note in Part 3; with 10 GB or more, add a fifth
+      (<code>sh series.sh "1 2 3 4 5"</code>), which is the most useful extra point.
       A container that vanishes with exit code 137 was killed for lack of memory: see the last section.</li>
     <li>The laptop on mains power, other programs closed, the same laptop for every run.</li>
   </ul>
 
   <h2>Part 1: predict (10 minutes, before running anything)</h2>
   <table>
-    <tr><th style="width:60%">Prediction</th><th>Your answer</th></tr>
+    <thead><tr><th scope="col" style="width:60%">Prediction</th><th scope="col">Your answer</th></tr></thead><tbody>
     <tr><td>From Lab 1: the bottleneck service, its demand per page, and the capacity that bound gives for one instance</td><td class="fill" style="height:3em"></td></tr>
     <tr><td>From Lab 1: the service with the <strong>second-largest</strong> demand, and the bound it sets on the whole store however many WebUI instances there are</td><td class="fill" style="height:3em"></td></tr>
     <tr><td>Capacity with 2, 3 and 4 WebUI instances</td><td class="fill"></td></tr>
-    <tr><td>What do WebUI instances share? From that: do you expect contention (σ), coherency cost (κ), both, or neither?</td><td class="fill" style="height:3em"></td></tr>
+    <tr><td>What do WebUI instances share? From that: do you expect contention (σ), coherency cost (κ), both, or neither?</td><td class="fill" style="height:3em"></td></tr></tbody>
   </table>
 
   <h2>Part 2: measure (30 minutes, mostly waiting)</h2>
@@ -45,23 +48,28 @@
   pages per second, the response time, and each service's utilization, and appends to <code>out/usl.csv</code>
   and <code>out/capacity.csv</code>. A run takes a little over three minutes.</p>
   <table>
-    <tr><th>Instances</th><th>Capacity, run 1 and run 2</th><th>Capacity per instance</th><th>U of WebUI (mean over instances)</th><th>U of Persistence</th><th>U of Image Provider</th></tr>
+    <thead><tr><th scope="col">Instances</th><th scope="col">Capacity, run 1 and run 2</th><th scope="col">Capacity per instance</th><th scope="col">U of WebUI (mean over instances)</th><th scope="col">U of Persistence</th><th scope="col">U of Image Provider</th></tr></thead><tbody>
     <tr><td class="num">1</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td class="num">2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td class="num">3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td class="num">4</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="num">4</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr></tbody>
   </table>
   <p>How far apart are your two runs at the same size? Keep that number in mind for everything that follows.</p>
 
   <h2>Part 3: fit (10 minutes)</h2>
 <pre>python3 usl.py out/usl.csv</pre>
+  <p>The program warns when the fitted &sigma; is negative, and when &kappa; is not positive it refits with
+  contention only. Report what it prints, warnings included. <strong>With three sizes</strong> the law's two
+  parameters are fitted to two sizes above one, so the curve passes through your points whatever they are: the
+  fit has nothing left over to check itself against. Report it, say so, and base your conclusions on the
+  utilization table of Part 2.</p>
   <table>
-    <tr><th style="width:60%">From the fit</th><th>Your value</th></tr>
+    <thead><tr><th scope="col" style="width:60%">From the fit</th><th scope="col">Your value</th></tr></thead><tbody>
     <tr><td>Throughput of one instance (λ)</td><td class="fill"></td></tr>
     <tr><td>Contention (σ)</td><td class="fill"></td></tr>
     <tr><td>Coherency (κ)</td><td class="fill"></td></tr>
     <tr><td>Where the fitted curve peaks, and at what capacity</td><td class="fill"></td></tr>
-    <tr><td>The largest difference between a fitted and a measured value, as a percentage</td><td class="fill"></td></tr>
+    <tr><td>The largest difference between a fitted and a measured value, as a percentage</td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 4: explain (in the report)</h2>
@@ -83,22 +91,22 @@
 
   <h2>Grading (20 points)</h2>
   <table>
-    <tr><th>Criterion</th><th class="num" style="width:12%">Points</th></tr>
+    <thead><tr><th scope="col">Criterion</th><th scope="col" class="num" style="width:12%">Points</th></tr></thead><tbody>
     <tr><td>Predictions written first, including the bound from the second-largest demand</td><td class="num">3</td></tr>
     <tr><td>Series measured twice; table complete, with the run-to-run difference stated</td><td class="num">5</td></tr>
     <tr><td>Fit reported with its largest error</td><td class="num">2</td></tr>
     <tr><td>The moving bottleneck identified from the utilizations</td><td class="num">4</td></tr>
     <tr><td>σ and κ interpreted with evidence, including an impossible value if one appears</td><td class="num">3</td></tr>
-    <tr><td>Extrapolation judged; next step predicted; one validity threat</td><td class="num">3</td></tr>
+    <tr><td>Extrapolation judged; next step predicted; one validity threat</td><td class="num">3</td></tr></tbody>
   </table>
   <p>A prediction that turns out wrong loses nothing. A fitted number reported without saying what it stands for does.</p>
 
   <h2>If a run fails</h2>
   <table>
-    <tr><th style="width:38%">Symptom</th><th>Cause and remedy</th></tr>
+    <thead><tr><th scope="col" style="width:38%">Symptom</th><th scope="col">Cause and remedy</th></tr></thead><tbody>
     <tr><td>"container ... is not running", or <code>docker ps -a</code> shows a container "Exited (137)"</td><td>Docker ran out of memory and killed a container. Give Docker more memory, or stop at three instances. Then restart the store: <code>docker compose -f ../teastore/docker-compose.yaml -f scale.yaml down</code>, bring it up again, and wait two minutes.</td></tr>
     <tr><td>"did not become ready"</td><td>A new instance was slow to start. Run the same command again.</td></tr>
-    <tr><td>Two runs at one size differ by more than a fifth</td><td>Something else was using the laptop, or the store was not warm. Run the size a third time and report all three.</td></tr>
+    <tr><td>Two runs at one size differ by more than a fifth</td><td>Something else was using the laptop, or the store was not warm. Run the size a third time and report all three.</td></tr></tbody>
   </table>
   <p>When you finish, return to one instance: <code>python3 run-capacity.py --instances 1 --no-warmup --duration 10 --discard</code>.</p>
 

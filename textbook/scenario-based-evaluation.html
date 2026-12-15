@@ -14,7 +14,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 4 of 17 &middot; <a href="service-levels.html">&#8592; Service Levels: Indicators, Objectives, Error Budgets</a> &middot; <a href="measurement-as-evidence.html">Measurement as Evidence &#8594;</a></p>
   <h1>Scenario-Based Evaluation: ATAM, ARID, TARA and Lightweight Reviews</h1>
   <blockquote class="epigraph fact">
     The Architecture Tradeoff Analysis Method was published by the Software Engineering Institute in
@@ -75,7 +75,7 @@
   <h2 id="findings">3. Four kinds of finding, and risk themes</h2>
   <div class="def"><span class="tag">Definition (ATAM findings)</span>
     <ul>
-      <li>A <strong>risk</strong> is a design decision that may cause a scenario to fail.</li>
+      <li>A <strong>risk</strong> is a design decision that may cause a scenario to fail. A decision that was never made counts: &ldquo;nothing states what happens when the database is slow&rdquo; is a risk.</li>
       <li>A <strong>non-risk</strong> is a decision that is sound, given assumptions that are now written down.</li>
       <li>A <strong>sensitivity point</strong> is a property of the design that one quality's response depends on strongly.</li>
       <li>A <strong>tradeoff point</strong> is a property that is a sensitivity point for more than one quality, pulling them in different directions.</li>
@@ -102,8 +102,12 @@
   <p>
     Phase 1 brings the evaluation team together with the project's decision makers for about a day.
     Phase 2, a week or two later and about two days long, adds the wider stakeholders: users,
-    operators, maintainers, testers. Step 7 is a check on step 5. The stakeholders brainstorm and vote
-    on scenarios, and the result is compared with the utility tree the architects built; a highly
+    operators, maintainers, testers. The method counts four phases in all: a Phase 0 of preparation
+    before these two (agreeing the scope, forming the team) and a Phase 3 of follow-up after them
+    (writing and delivering the report). Step 7 is a check on step 5. The stakeholders brainstorm
+    scenarios of three kinds (<strong>use-case</strong> scenarios, what users do today;
+    <strong>growth</strong> scenarios, changes that are expected; <strong>exploratory</strong>
+    scenarios, extremes meant to stress the design) and vote on them, and the result is compared with the utility tree the architects built; a highly
     ranked scenario that is missing from the tree is itself a finding, about what the architects did
     not know mattered.
   </p>
@@ -126,11 +130,11 @@
   </figure>
   <p>The analysis follows a request as shoppers multiply, and records what the decision does to it.</p>
   <table>
-    <tr><th>Finding</th><th>Kind</th></tr>
+    <thead><tr><th scope="col">Finding</th><th scope="col">Kind</th></tr></thead><tbody>
     <tr><td>Any WebUI instance can serve any request, so instances can be added freely.</td><td><strong>Non-risk</strong>, assuming the cookie stays small enough to send with every request.</td></tr>
     <tr><td>Every page calls Auth to check the cookie; Auth's capacity bounds the store's.</td><td><strong>Sensitivity point</strong> for scalability.</td></tr>
     <tr><td>Every page also reads through Persistence and one database; adding WebUI instances does not relieve them.</td><td><strong>Risk</strong> to the scenario as written.</td></tr>
-    <tr><td>The cookie's signature: a stronger check costs time on every page.</td><td><strong>Tradeoff point</strong>, security against performance.</td></tr>
+    <tr><td>The cookie's signature: a stronger check costs time on every page.</td><td><strong>Tradeoff point</strong>, security against performance.</td></tr></tbody>
   </table>
   <p>
     The third finding fails the scenario as written: &ldquo;adding WebUI instances only&rdquo; will not be
@@ -143,11 +147,11 @@
   <h2 id="predict">6. Findings are predictions</h2>
   <p>None of the findings above was measured. Each is a prediction, and each has a test.</p>
   <table>
-    <tr><th>Finding</th><th>The measurement that would test it</th></tr>
+    <thead><tr><th scope="col">Finding</th><th scope="col">The measurement that would test it</th></tr></thead><tbody>
     <tr><td>WebUI instances add freely</td><td>Double the instances; throughput should nearly double until something else saturates.</td></tr>
     <tr><td>Auth bounds capacity</td><td>Under rising load, find which service's processor saturates first.</td></tr>
     <tr><td>The database is not relieved</td><td>In the same test, database time per page as shoppers grow.</td></tr>
-    <tr><td>A stronger signature costs time</td><td>Time the check with each algorithm, per page.</td></tr>
+    <tr><td>A stronger signature costs time</td><td>Time the check with each algorithm, per page.</td></tr></tbody>
   </table>
   <p>
     This is <a href="evaluation-as-evidence.html#method">predict, then measure</a> at the scale of a
@@ -199,12 +203,12 @@
     and which does it hurt?</em>
   </p>
   <table>
-    <tr><th>Method</th><th>Reviews</th><th>Who</th><th>Effort</th><th>Blind spot</th></tr>
+    <thead><tr><th scope="col">Method</th><th scope="col">Reviews</th><th scope="col">Who</th><th scope="col">Effort</th><th scope="col">Blind spot</th></tr></thead><tbody>
     <tr><td>ATAM</td><td>a whole architecture</td><td>evaluation team and all stakeholders</td><td>tens of person-days</td><td>the built system</td></tr>
     <tr><td>ARID</td><td>one interface, unfinished</td><td>its future users</td><td>one or two days</td><td>every quality except usability for developers</td></tr>
     <tr><td>TARA</td><td>a built system</td><td>one or two assessors</td><td>days</td><td>viewpoints the assessor lacks</td></tr>
     <tr><td>Decision record, pull request</td><td>one decision</td><td>one or two colleagues</td><td>an hour</td><td>the whole: decisions that conflict</td></tr>
-    <tr><td>Checklist</td><td>any design</td><td>anyone</td><td>an hour</td><td>what the list omits</td></tr>
+    <tr><td>Checklist</td><td>any design</td><td>anyone</td><td>an hour</td><td>what the list omits</td></tr></tbody>
   </table>
   <p>
     The blind spots are the reason to combine methods. A project that reviews every pull request and
@@ -213,12 +217,12 @@
 
   <h2 id="validity">8. How far to trust a review</h2>
   <table>
-    <tr><th>Threat</th><th>What happens</th></tr>
+    <thead><tr><th scope="col">Threat</th><th scope="col">What happens</th></tr></thead><tbody>
     <tr><td>The document is not the system</td><td>The review approves a design that was never built that way.</td></tr>
     <tr><td>Who was in the room</td><td>No operator present, no deployment findings.</td></tr>
     <tr><td>The presenter frames the design</td><td>Reviewers examine what they were shown.</td></tr>
     <tr><td>Severity is a vote</td><td>The loudest concern becomes the top risk.</td></tr>
-    <tr><td>Absence of findings</td><td>Read as approval, when it may be absence of expertise.</td></tr>
+    <tr><td>Absence of findings</td><td>Read as approval, when it may be absence of expertise.</td></tr></tbody>
   </table>
   <p>
     There is also evidence about what reviews tend to raise. Bellomo, Gorton and Kazman (2015)
@@ -231,14 +235,14 @@
 
   <h2 id="report">9. The review report</h2>
   <table>
-    <tr><th>Section</th><th>Contains</th></tr>
+    <thead><tr><th scope="col">Section</th><th scope="col">Contains</th></tr></thead><tbody>
     <tr><td>Scope</td><td>what was examined, in which version; who took part</td></tr>
     <tr><td>Goals and scenarios</td><td>the utility tree, with ratings</td></tr>
     <tr><td>Approaches</td><td>the design decisions that bear on the top scenarios</td></tr>
     <tr><td>Findings</td><td>risks, non-risks, sensitivity points and tradeoff points, each tied to a scenario and a decision</td></tr>
     <tr><td>Evidence</td><td>for each finding: prediction, method, data, and the main threat to validity</td></tr>
     <tr><td>Risk themes</td><td>grouped risks and the goal each threatens</td></tr>
-    <tr><td>Recommendations</td><td>what to change or measure next, in priority order</td></tr>
+    <tr><td>Recommendations</td><td>what to change or measure next, in priority order</td></tr></tbody>
   </table>
   <p>
     The Evidence section is this course's addition to the standard ATAM outputs; the chapters on
@@ -307,7 +311,7 @@ Consequences  + WebUI holds no session state; any instance can serve any request
       (a) &ldquo;Product images are resized on every request.&rdquo;
       (b) &ldquo;Response time depends heavily on the image cache's size.&rdquo;
       (c) &ldquo;The number of items per page sets both the page's response time and how many pages a shopper must click through.&rdquo;
-      (d) &ldquo;Order data is replicated to a second database; we assume the two are in one data centre.&rdquo;
+      (d) &ldquo;Order data is replicated to a second database; we assume the two are in one data center.&rdquo;
       <details><summary>solution</summary>
         (a) Risk. (b) Sensitivity point: one property, one quality. (c) Tradeoff point: one property,
         performance against usability. (d) Non-risk, with its assumption stated.
@@ -387,6 +391,8 @@ Consequences  + WebUI holds no session state; any instance can serve any request
     <li>D. L. Parnas and D. M. Weiss, &ldquo;Active Design Reviews: Principles and Practices&rdquo;, ICSE 1985.</li>
     <li>E. Woods, &ldquo;Industrial Architectural Assessment Using TARA&rdquo;, WICSA 2011.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="service-levels.html">&#8592; Service Levels: Indicators, Objectives, Error Budgets</a> <a href="index.html">Contents</a> <a href="measurement-as-evidence.html">Measurement as Evidence &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Scenario-Based Evaluation v1.0 &middot; prepared by Dr. Marcel Gavriliu.

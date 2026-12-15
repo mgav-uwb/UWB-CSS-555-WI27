@@ -68,6 +68,9 @@ def predict(d, rate):
 
 def bound(d):
     worst = max(SERVICES, key=lambda s: d[s])
+    if d[worst] <= 0:
+        raise SystemExit("every measured demand is zero: the light run served no pages, or ran before "
+                         "the store was up. Repeat it.")
     return worst, 1000.0 / d[worst]
 
 
@@ -90,7 +93,7 @@ def main():
     print(f"  sum          {sum(d.values()):6.2f} ms   (measured mean response time at that load: {float(base['mean']):.1f} ms)")
     print(f"Bottleneck: {worst}; throughput bound 1000 / {d[worst]:.2f} = {limit:.0f} pages per second")
     print()
-    print("  rate   predicted mean   measured mean (lowest to highest run)   measured p99   U of bottleneck (predicted, measured)")
+    print("  rate   predicted mean   measured mean (lowest to highest run)   measured p99   U of bottleneck (predicted, measured)   dropped")
     for rate in args.rates:
         p = predict(d, rate)
         m = typical(rows, rate)
@@ -98,7 +101,10 @@ def main():
         mtxt = (f"{m['mean']:10.1f} ms ({m['mean_low']:7.1f} to {m['mean_high']:7.1f})   {m['p99']:9.1f} ms"
                 if m else "          -                                  -   ")
         utxt = f"{rate * d[worst] / 1000.0:.2f}" + (f", {float(m['U_' + worst]):.2f}" if m else "")
-        print(f"  {rate:4d}   {ptxt}   {mtxt}   {utxt}")
+        dtxt = f"{float(m.get('dropped', 0)):8.0f}" if m else "       -"
+        low_high = m and m["runs"] >= 2 and m["mean_high"] > 1.2 * m["mean_low"]
+        print(f"  {rate:4d}   {ptxt}   {mtxt}   {utxt:38s} {dtxt}"
+              + ("   <- runs differ by more than a fifth: run this load a third time" if low_high and m["runs"] < 3 else ""))
 
 
 if __name__ == "__main__":

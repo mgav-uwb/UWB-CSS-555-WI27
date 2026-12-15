@@ -37,7 +37,7 @@ The current standard is ISO/IEC 25010, from the International Organization for S
 | Characteristic | Sub-characteristics |
 | --- | --- |
 | Functional suitability | completeness, correctness, appropriateness |
-| **Performance efficiency** | time behaviour, resource utilization, capacity |
+| **Performance efficiency** | time behavior, resource utilization, capacity |
 | Compatibility | co-existence, interoperability |
 | **Usability** | recognizability, learnability, operability, error protection, aesthetics, accessibility |
 | **Reliability** | maturity, availability, fault tolerance, recoverability |
@@ -51,7 +51,7 @@ The current standard is ISO/IEC 25010, from the International Organization for S
 
 | Catalog dimension | In ISO/IEC 25010:2011 |
 | --- | --- |
-| Performance | performance efficiency: time behaviour, resource utilization |
+| Performance | performance efficiency: time behavior, resource utilization |
 | Scalability | performance efficiency: capacity |
 | Maintainability | maintainability, all five sub-characteristics |
 | Usability | usability; quality in use |

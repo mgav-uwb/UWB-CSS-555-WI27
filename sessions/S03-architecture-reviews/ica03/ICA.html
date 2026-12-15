@@ -8,9 +8,10 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../../../index.html">&#8592; CSS 555</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · In-Class Activity 3</p>
   <h1>A Small ARID: Review an Interface by Using It</h1>
-  <p class="meta">Teams of 3 or 4 · 40 minutes · one submission per team on Canvas before you leave · graded on completion and good-faith effort</p>
+  <p class="meta">Teams of 3 or 4 · 40 minutes · one submission per team on Canvas by 11:59 PM today · graded on completion and good-faith effort</p>
 
   <p>In an Active Review for Intermediate Designs, the reviewers are the design's future users. They do not
   comment on the document; they try to <strong>use</strong> the design for what they need, and every place they
@@ -21,12 +22,12 @@
     <p><strong>Purpose.</strong> Produce resized copies of product images so that pages need not resize them.</p>
     <p><strong>Interface</strong> (HTTP, JSON bodies):</p>
     <table>
-      <tr><th style="width:36%">Operation</th><th>Request</th><th>Answer</th></tr>
+      <thead><tr><th scope="col" style="width:36%">Operation</th><th scope="col">Request</th><th scope="col">Answer</th></tr></thead><tbody>
       <tr><td><code>POST /thumbnails</code></td><td><code>{ "sourceUrl", "width", "height" }</code>; width and height from 16 to 2000 pixels</td><td><code>202 { "jobId" }</code></td></tr>
       <tr><td><code>GET /thumbnails/{jobId}</code></td><td>none</td><td><code>200 { "status", "url" }</code>; status is <code>pending</code>, <code>done</code> or <code>failed</code>; <code>url</code> is present when done</td></tr>
-      <tr><td><code>DELETE /thumbnails/{jobId}</code></td><td>none</td><td><code>204</code></td></tr>
+      <tr><td><code>DELETE /thumbnails/{jobId}</code></td><td>none</td><td><code>204</code></td></tr></tbody>
     </table>
-    <p><strong>Behaviour.</strong> Jobs are queued and processed by a pool of workers. A typical job completes
+    <p><strong>Behavior.</strong> Jobs are queued and processed by a pool of workers. A typical job completes
     in under 2 seconds. Thumbnails are stored in object storage and served from the returned URL.</p>
     <p><strong>Not yet decided.</strong> Authentication; limits on request rate.</p>
   </div>
@@ -34,14 +35,14 @@
   <h2>Part 1: rank the scenarios (5 minutes)</h2>
   <p>These are things your team will need to do. Add one of your own, then mark the three your team most needs to work.</p>
   <table>
-    <tr><th style="width:6%"></th><th>Scenario of use</th><th style="width:14%">Top three?</th></tr>
+    <thead><tr><th scope="col" style="width:6%"></th><th scope="col">Scenario of use</th><th scope="col" style="width:14%">Top three?</th></tr></thead><tbody>
     <tr><td>A</td><td>A seller uploads a new product image; the product page needs it in three sizes (list, detail, zoom).</td><td class="fill"></td></tr>
     <tr><td>B</td><td>The product page is requested before the thumbnails are ready; it must show a placeholder and then the real image.</td><td class="fill"></td></tr>
-    <tr><td>C</td><td>An overnight import adds 10 000 products, each with one image.</td><td class="fill"></td></tr>
+    <tr><td>C</td><td>An overnight import adds 10,000 products, each with one image.</td><td class="fill"></td></tr>
     <tr><td>D</td><td>A seller replaces the image of an existing product.</td><td class="fill"></td></tr>
     <tr><td>E</td><td>A source image is corrupt; the seller must be told what is wrong.</td><td class="fill"></td></tr>
     <tr><td>F</td><td>A product is removed; everything stored for it must be deleted.</td><td class="fill"></td></tr>
-    <tr><td>G</td><td class="fill"></td><td></td></tr>
+    <tr><td>G</td><td class="fill"></td><td></td></tr></tbody>
   </table>
 
   <h2>Part 2: write against the interface (20 minutes)</h2>
@@ -49,21 +50,21 @@
   <strong>only</strong> the three operations above. Do not invent operations or fields. Wherever you have to guess
   what the service does, stop and record the guess as a finding.</p>
   <table>
-    <tr><th style="width:8%">Scenario</th><th>Pseudo-code using the interface</th><th style="width:34%">Where you had to guess, or could not do it</th></tr>
+    <thead><tr><th scope="col" style="width:8%">Scenario</th><th scope="col">Pseudo-code using the interface</th><th scope="col" style="width:34%">Where you had to guess, or could not do it</th></tr></thead><tbody>
     <tr><td class="fill" style="height:9em"></td><td></td><td></td></tr>
     <tr><td class="fill" style="height:9em"></td><td></td><td></td></tr>
-    <tr><td class="fill" style="height:9em"></td><td></td><td></td></tr>
+    <tr><td class="fill" style="height:9em"></td><td></td><td></td></tr></tbody>
   </table>
 
   <h2>Part 3: findings (10 minutes)</h2>
   <p>List your four most serious findings. Classify each as a risk, a non-risk (with its assumption), a sensitivity
   point or a tradeoff point, and say which scenario it affects.</p>
   <table>
-    <tr><th>Finding</th><th style="width:20%">Kind</th><th style="width:14%">Scenario</th></tr>
+    <thead><tr><th scope="col">Finding</th><th scope="col" style="width:20%">Kind</th><th scope="col" style="width:14%">Scenario</th></tr></thead><tbody>
     <tr><td class="fill"></td><td></td><td></td></tr>
     <tr><td class="fill"></td><td></td><td></td></tr>
     <tr><td class="fill"></td><td></td><td></td></tr>
-    <tr><td class="fill"></td><td></td><td></td></tr>
+    <tr><td class="fill"></td><td></td><td></td></tr></tbody>
   </table>
   <p>For one finding, name the measurement that would test it once the service exists:</p>
   <table><tr><td class="fill" style="height:4.5em"></td></tr></table>

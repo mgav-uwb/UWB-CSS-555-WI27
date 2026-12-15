@@ -8,6 +8,7 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../index.html">&#8592; CSS 555</a> &middot; <a href="index.html">Labs</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Setup</p>
   <h1>Setup: Running the Reference Application</h1>
   <p class="meta">Do this before Lecture 5 · about 30 minutes, most of it downloading · submit the setup check on Canvas</p>
@@ -18,16 +19,26 @@
 
   <h2>1. What you need</h2>
   <table>
-    <tr><th>Item</th><th>Minimum</th></tr>
+    <thead><tr><th scope="col">Item</th><th scope="col">Minimum</th></tr></thead><tbody>
     <tr><td>Memory</td><td>6 GB given to Docker for Labs 1, 3 and 5; 8 GB for Lab 2. The store alone grows to about 4 GB under load. On a laptop with 8 GB in all, close everything else, and do Lab 2 on a teammate's larger machine.</td></tr>
     <tr><td>Disk</td><td>6 GB free</td></tr>
     <tr><td>Docker</td><td>Docker Desktop (macOS, Windows) or Docker Engine with the Compose plugin (Linux)</td></tr>
+    <tr><td>Docker Compose</td><td>2.24 or newer (<code>docker compose version</code>); any Docker Desktop from 2024 on has it</td></tr>
     <tr><td>Python</td><td>3.9 or newer, standard library only</td></tr>
+    <tr><td>A POSIX shell with <code>curl</code></td><td>for the three short shell scripts of Labs 2 and 5. macOS and Linux have both. On Windows, see below.</td></tr></tbody>
   </table>
-  <p>Nothing else is installed. The load generator (k6) also runs from a container.</p>
+  <p>Nothing else is installed. The load generator (k6) and the two scanners of Lab 5 run from containers.</p>
+  <div class="aside"><span class="tag">Windows</span>
+    Do the labs inside WSL 2 (Windows Subsystem for Linux), not in PowerShell or Git Bash: install Ubuntu from the
+    Microsoft Store, turn on Docker Desktop's WSL integration for it (Settings, Resources, WSL integration), and
+    keep the lab files inside the Linux home folder. Run every command of the labs in the Ubuntu terminal. Python 3
+    and <code>curl</code> are already there.
+  </div>
   <div class="aside"><span class="tag">Apple silicon and ARM laptops</span>
     The TeaStore images are built for Intel processors. Docker Desktop runs them under emulation, which works and
-    is slower. Your numbers will differ from the ones in the handouts; the method does not change.
+    is slower. In Docker Desktop turn on <em>Use Rosetta for x86_64/amd64 emulation on Apple Silicon</em>
+    (Settings, General); without it the seven containers start very slowly and may hang. Your numbers will differ
+    from the ones in the handouts; the method does not change.
   </div>
 
   <h2>2. Start the store</h2>
@@ -70,14 +81,25 @@ docker compose down      # stop and remove them; the next "up" regenerates the d
 
   <h2>6. When something goes wrong</h2>
   <table>
-    <tr><th>Symptom</th><th>Cause and remedy</th></tr>
+    <thead><tr><th scope="col">Symptom</th><th scope="col">Cause and remedy</th></tr></thead><tbody>
     <tr><td>The home page does not load</td><td>The services are still registering. Wait a minute and reload. Check <code>docker compose ps</code>: all seven should be running.</td></tr>
     <tr><td>Port 8080 is already in use</td><td>Another program has it. Stop that program, or change the left side of <code>"8080:8080"</code> in the compose file, for example to <code>"8081:8080"</code>, and use that port in the browser.</td></tr>
     <tr><td>A category page shows an error just after starting</td><td>The database is still being filled. Wait until the Status page reports it finished.</td></tr>
     <tr><td>Containers exit, or the laptop becomes very slow</td><td>Docker has too little memory. Give it at least 6 GB in Docker Desktop's settings (Resources). <code>docker ps -a</code> showing a container &ldquo;Exited (137)&rdquo; confirms it.</td></tr>
-    <tr><td><code>run-test.py</code> reports "no usage_usec in cpu.stat"</td><td>Your Docker uses the older control-group layout. Tell the instructor; there is a variant of the script.</td></tr>
-    <tr><td><code>run-test.py</code> cannot find the network</td><td>The compose project must be named <code>teastore</code> (it is, in the file provided). Check with <code>docker network ls</code> for <code>teastore_default</code>.</td></tr>
+    <tr><td><code>run-test.py</code> reports "no processor counters found"</td><td>The script reads each container's processor time from <code>/sys/fs/cgroup</code> and handles both the current layout and the older one. If neither is there, send the instructor the output of <code>docker exec teastore-webui-1 ls /sys/fs/cgroup</code>.</td></tr>
+    <tr><td>Files in a lab's <code>out</code> folder cannot be deleted (Linux)</td><td>An earlier version of a script wrote them as root. Remove the folder once with <code>sudo rm -r out</code>.</td></tr>
+    <tr><td><code>run-test.py</code> cannot find the network</td><td>The compose project must be named <code>teastore</code> (it is, in the file provided). Check with <code>docker network ls</code> for <code>teastore_default</code>.</td></tr></tbody>
   </table>
+
+  <h2 id="lab5">7. Before Lab 5: two more images</h2>
+  <p>Lab 5 (Wednesday, February 24) uses two scanners that are large downloads. Fetch them at home, the week before:</p>
+<pre>docker pull ghcr.io/zaproxy/zaproxy:2.17.1
+docker pull aquasec/trivy:0.77.0
+docker pull curlimages/curl:8.11.1</pre>
+  <p>The first is about 3.5 GB on disk; make room for it. Then, with the store running, fetch the component
+  scanner's vulnerability database by running the lab's component scan once, from the <code>lab5</code> folder:</p>
+<pre>sh scan.sh components</pre>
+  <p>It ends with a count of findings. The database is kept in a Docker volume, so the run in class starts at once.</p>
 
   <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
 </div>

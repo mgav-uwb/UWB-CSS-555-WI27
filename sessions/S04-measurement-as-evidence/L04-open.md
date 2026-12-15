@@ -1,5 +1,5 @@
 <!--
-  CSS 555 · Winter 2027 · Lecture 4, opening: title, paper critique, reading.
+  CSS 555 · Winter 2027 · Lecture 4, opening: title, paper critiques, reading.
   Session logistics only.
 -->
 
@@ -9,25 +9,26 @@
 
 **Lecture 4: Measurement as Evidence**
 
-> “The first principle is that you must not fool yourself, and you are the easiest person to fool.”
+> Changing the size of the UNIX environment, a setting no one thinks of as part of an experiment, was enough to change whether one compiler optimization level measured faster than another.
 
-<small>R. P. Feynman, "Cargo Cult Science", Caltech commencement address, 1974</small>
+<small>T. Mytkowicz, A. Diwan, M. Hauswirth and P. F. Sweeney, "Producing Wrong Data Without Doing Anything Obviously Wrong!", ASPLOS, 2009</small>
 
 <small>Winter 2027 · Dr. Marcel Gavriliu</small>
 
 ---
 
-### Paper critique and reading
+### Paper critiques and reading
 
-<small>(~10 min)</small>
+<small>(~20 min)</small>
 
 --
 
-## Paper critique
+## Paper critiques
 
 - Kitchenham, Pfleeger and Fenton, "Towards a Framework for Software Measurement Validation", *IEEE Transactions on Software Engineering*, 1995
+- Mytkowicz, Diwan, Hauswirth and Sweeney, "Producing Wrong Data Without Doing Anything Obviously Wrong!", ASPLOS, 2009
 
-8 minutes, then questions. The room listens for
+Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - the paper's **claim**
 - its **evidence**
@@ -39,5 +40,5 @@
 
 - course text: <a href="../../textbook/measurement-as-evidence.html">Measurement as Evidence</a>
 - Fenton and Bieman, *Software Metrics*: the basics of measurement, empirical investigation, and analyzing measurement data
-- the critique paper, on Canvas
+- the two critique papers, on Canvas
 

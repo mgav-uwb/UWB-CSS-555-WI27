@@ -1,4 +1,4 @@
-Part 1: error budget of an availability objective, 30-day window (43 200 minutes)
+Part 1: error budget of an availability objective, 30-day window (43,200 minutes)
  objective  allowed bad   minutes   as time
     99.00%        1.00%     432.0   7.2 hours
     99.50%        0.50%     216.0   3.6 hours

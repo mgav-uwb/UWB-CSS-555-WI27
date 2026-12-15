@@ -19,6 +19,7 @@ import argparse
 import csv
 import json
 import subprocess
+import os
 import sys
 import time
 from pathlib import Path
@@ -27,6 +28,8 @@ HERE = Path(__file__).resolve().parent
 COMPOSE = ["docker", "compose", "-f", str(HERE.parent / "teastore" / "docker-compose.yaml"),
            "-f", str(HERE / "scale.yaml")]
 NETWORK = "teastore_default"
+K6_IMAGE = "grafana/k6:2.4.0"
+CURL_IMAGE = "curlimages/curl:8.11.1"
 SINGLE = ["auth", "persistence", "db", "image", "recommender", "registry"]
 
 
@@ -43,19 +46,42 @@ def containers(service):
 
 
 def cpu_seconds(name):
-    for line in sh(["docker", "exec", name, "cat", "/sys/fs/cgroup/cpu.stat"]).splitlines():
+    """Processor seconds a container has used. cgroup v2 keeps it in cpu.stat (microseconds),
+    the older v1 layout in cpuacct.usage (nanoseconds)."""
+    text = sh(["docker", "exec", name, "sh", "-c",
+               "cat /sys/fs/cgroup/cpu.stat 2>/dev/null; echo ---; "
+               "cat /sys/fs/cgroup/cpuacct/cpuacct.usage 2>/dev/null; true"])
+    v2, v1 = (text.split("---") + [""])[:2]
+    for line in v2.splitlines():
         if line.startswith("usage_usec"):
             return int(line.split()[1]) / 1e6
-    sys.exit(f"{name}: no usage_usec in cpu.stat")
+    if v1.strip().isdigit():
+        return int(v1.strip()) / 1e9
+    sys.exit(f"{name}: no processor counters found under /sys/fs/cgroup")
+
+
+def check_compose():
+    """scale.yaml replaces the store's port list with '!override', which Compose reads from 2.24 on."""
+    text = sh(["docker", "compose", "version", "--short"]).strip().lstrip("v")
+    try:
+        major, minor = (int(x) for x in text.split(".")[:2])
+    except ValueError:
+        return
+    if (major, minor) < (2, 24):
+        sys.exit(f"Docker Compose {text} is too old for scale.yaml: update Docker (Compose 2.24 or newer).")
+
+
+def user_flag():
+    return f"{os.getuid()}:{os.getgid()}" if hasattr(os, "getuid") else "0"
 
 
 def k6(vus, seconds):
     summary = HERE / "out" / "summary.json"
     if summary.exists():
         summary.unlink()
-    sh(["docker", "run", "--rm", "--network", NETWORK, "--user", "0",
+    sh(["docker", "run", "--rm", "--network", NETWORK, "--user", user_flag(),
         "-e", f"VUS={vus}", "-e", f"DURATION={seconds}s",
-        "-v", f"{HERE}:/lab", "grafana/k6", "run", "--quiet", "/lab/capacity.js"], check=False)
+        "-v", f"{HERE}:/lab", K6_IMAGE, "run", "--quiet", "/lab/capacity.js"], check=False)
     if not summary.exists():
         sys.exit("k6 did not produce a summary")
     return json.loads(summary.read_text())["metrics"]
@@ -66,7 +92,7 @@ def wait_ready(names):
     deadline = time.time() + 240
     for name in names:
         while True:
-            out = subprocess.run(["docker", "run", "--rm", "--network", NETWORK, "curlimages/curl", "-s", "-o",
+            out = subprocess.run(["docker", "run", "--rm", "--network", NETWORK, CURL_IMAGE, "-s", "-o",
                                   "/dev/null", "-w", "%{http_code}", "-m", "10",
                                   f"http://{name}:8080/tools.descartes.teastore.webui/product?id=7"],
                                  capture_output=True, text=True)
@@ -89,6 +115,7 @@ def main():
     vus = args.vus or 24 * n
     (HERE / "out").mkdir(exist_ok=True)
 
+    check_compose()
     sh(COMPOSE + ["up", "-d", "--scale", f"webui={n}"])
     web = containers("webui")
     if len(web) != n:
@@ -108,9 +135,12 @@ def main():
     pages = m["http_reqs"]["values"]["count"]
     failed = m["http_req_failed"]["values"]["rate"]
     dur = m["http_req_duration"]["values"]
-    capacity = pages / args.duration
+    capacity = pages * (1.0 - failed) / args.duration        # correct answers only
     print(f"{n} WebUI instance(s), {vus} virtual users, {args.duration} s: "
           f"capacity {capacity:.1f} pages per second; failed {100 * failed:.1f}%")
+    if failed > 0.01:
+        print("note: more than 1% of pages failed; this size is overloaded or a container was killed "
+              "(docker ps -a). Do not use the run.", file=sys.stderr)
     print(f"response time at saturation (ms): mean {dur['avg']:.1f}  median {dur['med']:.1f}  p99 {dur['p(99)']:.1f}")
     print("container                      U")
     for c in names:

@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 8 of 17 &middot; <a href="measuring-performance.html">&#8592; Measuring Performance</a> &middot; <a href="resilience-experiments.html">Resilience Experiments &#8594;</a></p>
   <h1>Scalability Models: Amdahl, the Universal Scalability Law, the Scale Cube</h1>
   <blockquote class="epigraph fact">
     Amdahl's 1967 paper contains no formula. The law that carries his name was written down by others
@@ -62,11 +62,11 @@
     response time triple is a different claim.
   </p>
   <table>
-    <tr><th></th><th>Scale up (vertical)</th><th>Scale out (horizontal)</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Scale up (vertical)</th><th scope="col">Scale out (horizontal)</th></tr></thead><tbody>
     <tr><td>How</td><td>a bigger machine</td><td>more machines</td></tr>
     <tr><td>Design needs</td><td>nothing</td><td>work that can be divided; no state tied to one machine</td></tr>
     <tr><td>Limit</td><td>the largest machine sold</td><td>coordination among the machines</td></tr>
-    <tr><td>Failure</td><td>one machine, all or nothing</td><td>one of many</td></tr>
+    <tr><td>Failure</td><td>one machine, all or nothing</td><td>one of many</td></tr></tbody>
   </table>
   <p>
     A scalability claim that can be tested states what is added (processors, instances, partitions),
@@ -96,11 +96,11 @@
     processors there are; the parallel part takes \(p / N\). Speedup is the old time over the new.
   </p>
   <table>
-    <tr><th class="num">Parallel part</th><th class="num">\(N = 2\)</th><th class="num">\(N = 8\)</th><th class="num">\(N = 64\)</th><th class="num">\(N = 1024\)</th><th class="num">Limit</th></tr>
+    <thead><tr><th scope="col" class="num">Parallel part</th><th scope="col" class="num">\(N = 2\)</th><th scope="col" class="num">\(N = 8\)</th><th scope="col" class="num">\(N = 64\)</th><th scope="col" class="num">\(N = 1024\)</th><th scope="col" class="num">Limit</th></tr></thead><tbody>
     <tr><td class="num">50%</td><td class="num">1.33</td><td class="num">1.78</td><td class="num">1.97</td><td class="num">2.00</td><td class="num">2</td></tr>
     <tr><td class="num">90%</td><td class="num">1.82</td><td class="num">4.71</td><td class="num">8.77</td><td class="num">9.91</td><td class="num">10</td></tr>
     <tr><td class="num">95%</td><td class="num">1.90</td><td class="num">5.93</td><td class="num">15.42</td><td class="num">19.64</td><td class="num">20</td></tr>
-    <tr><td class="num">99%</td><td class="num">1.98</td><td class="num">7.48</td><td class="num">39.26</td><td class="num">91.18</td><td class="num">100</td></tr>
+    <tr><td class="num">99%</td><td class="num">1.98</td><td class="num">7.48</td><td class="num">39.26</td><td class="num">91.18</td><td class="num">100</td></tr></tbody>
   </table>
   <figure>
     <img src="../topics/figures/scalability/sc-amdahl.svg" alt="Amdahl's law: speedup against the number of processors on a doubling axis, for parallel fractions of 50, 90, 95 and 99 percent. Each curve flattens toward its limit: 2, 10, 20 and 100.">
@@ -140,10 +140,10 @@
     \[ \text{scaled speedup}(N) = N - s \times (N - 1) \]
   </div>
   <table>
-    <tr><th class="num">\(N\)</th><th class="num">Amdahl, 95% parallel, fixed problem</th><th class="num">Gustafson, 5% serial, scaled problem</th></tr>
+    <thead><tr><th scope="col" class="num">\(N\)</th><th scope="col" class="num">Amdahl, 95% parallel, fixed problem</th><th scope="col" class="num">Gustafson, 5% serial, scaled problem</th></tr></thead><tbody>
     <tr><td class="num">8</td><td class="num">5.93</td><td class="num">7.7</td></tr>
     <tr><td class="num">64</td><td class="num">15.42</td><td class="num">60.9</td></tr>
-    <tr><td class="num">1024</td><td class="num">19.64</td><td class="num">972.9</td></tr>
+    <tr><td class="num">1024</td><td class="num">19.64</td><td class="num">972.9</td></tr></tbody>
   </table>
   <p>
     The laws do not conflict; they answer different questions, and the &ldquo;5%&rdquo; in the two columns
@@ -158,12 +158,12 @@
     real systems do. Gunther's Universal Scalability Law adds a second cost.
   </p>
   <table>
-    <tr><th></th><th>Contention</th><th>Coherency</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Contention</th><th scope="col">Coherency</th></tr></thead><tbody>
     <tr><td>Symbol</td><td>&sigma; (sigma)</td><td>&kappa; (kappa)</td></tr>
     <tr><td>What happens</td><td>workers queue for something shared</td><td>workers must agree with each other</td></tr>
     <tr><td>Grows with</td><td>\(N\)</td><td>\(N^2\): every pair of workers</td></tr>
     <tr><td>Examples</td><td>one database, a lock, a single-threaded stage</td><td>cache invalidation across instances, replicas confirming a write, cluster membership messages</td></tr>
-    <tr><td>Effect alone</td><td>a ceiling</td><td>a peak, then decline</td></tr>
+    <tr><td>Effect alone</td><td>a ceiling</td><td>a peak, then decline</td></tr></tbody>
   </table>
   <div class="thm"><span class="tag">Law (Universal Scalability Law)</span>
     \[ X(N) = \frac{\lambda N}{1 + \sigma (N - 1) + \kappa N (N - 1)} \qquad\qquad N^* = \sqrt{\frac{1 - \sigma}{\kappa}} \]
@@ -179,15 +179,15 @@
     <figcaption>Three systems under the law, one worker serving 100 per second (computed by <code>usl.py</code>).</figcaption>
   </figure>
   <table>
-    <tr><th>System</th><th class="num">\(N = 4\)</th><th class="num">\(N = 8\)</th><th class="num">\(N = 16\)</th><th class="num">\(N = 32\)</th><th class="num">\(N = 64\)</th><th></th></tr>
+    <thead><tr><th scope="col">System</th><th scope="col" class="num">\(N = 4\)</th><th scope="col" class="num">\(N = 8\)</th><th scope="col" class="num">\(N = 16\)</th><th scope="col" class="num">\(N = 32\)</th><th scope="col" class="num">\(N = 64\)</th><th scope="col"></th></tr></thead><tbody>
     <tr><td>no shared cost</td><td class="num">400</td><td class="num">800</td><td class="num">1600</td><td class="num">3200</td><td class="num">6400</td><td>linear</td></tr>
     <tr><td>&sigma; = 0.05</td><td class="num">348</td><td class="num">593</td><td class="num">914</td><td class="num">1255</td><td class="num">1542</td><td>ceiling 2000</td></tr>
-    <tr><td>&sigma; = 0.05, &kappa; = 0.002</td><td class="num">341</td><td class="num">547</td><td class="num">717</td><td class="num">706</td><td class="num">524</td><td>peak at \(N = 21.8\)</td></tr>
+    <tr><td>&sigma; = 0.05, &kappa; = 0.002</td><td class="num">341</td><td class="num">547</td><td class="num">717</td><td class="num">706</td><td class="num">524</td><td>peak at \(N = 21.8\)</td></tr></tbody>
   </table>
   <p>
     At 8 workers the second and third systems are nearly indistinguishable (593 against 547); at 64
     they differ by a factor of three. A coherency cost of 0.2% per pair is enough to make 64 workers
-    slower than 12, and doubling from 32 to 64 loses a quarter of the throughput. The parameter that
+    slower than 8 (524 against 547), and doubling from 32 to 64 loses a quarter of the throughput. The parameter that
     decides the system's fate is the one that is invisible at small \(N\).
   </p>
 
@@ -203,7 +203,7 @@
     system, with 3% noise:
   </p>
   <table>
-    <tr><th class="num">\(N\)</th><th class="num">Measured</th><th class="num">Fitted</th></tr>
+    <thead><tr><th scope="col" class="num">\(N\)</th><th scope="col" class="num">Measured</th><th scope="col" class="num">Fitted</th></tr></thead><tbody>
     <tr><td class="num">1</td><td class="num">100.6</td><td class="num">100.6</td></tr>
     <tr><td class="num">2</td><td class="num">192.9</td><td class="num">190.6</td></tr>
     <tr><td class="num">4</td><td class="num">319.4</td><td class="num">341.2</td></tr>
@@ -211,13 +211,23 @@
     <tr><td class="num">12</td><td class="num">673.2</td><td class="num">655.7</td></tr>
     <tr><td class="num">16</td><td class="num">735.7</td><td class="num">708.4</td></tr>
     <tr><td class="num">24</td><td class="num">702.3</td><td class="num">724.0</td></tr>
-    <tr><td class="num">32</td><td class="num">695.2</td><td class="num">690.2</td></tr>
+    <tr><td class="num">32</td><td class="num">695.2</td><td class="num">690.2</td></tr></tbody>
   </table>
   <p>
     The fit returns &sigma; = 0.0515 and &kappa; = 0.00209 (true values 0.05 and 0.002), and a peak at
     \(N = 21.3\) with 727 per second (true peak 21.8). A fit summarizes; it does not say what is
     contended or what is being kept coherent. That is found with the resource view of
-    <em>Measuring Performance</em>: which resource has a queue as \(N\) grows.
+    <a href="measuring-performance.html"><em>Measuring Performance</em></a>: which resource has a queue as \(N\) grows.
+  </p>
+  <p>
+    This fit is the simplest that works, and it has three weaknesses. It takes &lambda; from the
+    measurements at \(N = 1\) alone, so an error there enters every other point. The transformed
+    quantity \(N / C(N) - 1\) grows with \(N\), so the largest \(N\) dominates the sum of squares. And
+    nothing keeps &sigma; and &kappa; from coming out negative. Tools built for the purpose fit the law
+    directly to the throughputs by nonlinear least squares, with &lambda; as a third unknown and
+    \(\sigma \ge 0\), \(\kappa \ge 0\) imposed. <code>usl.py</code> reports a negative &sigma; as
+    a warning, and when &kappa; is not positive it refits with &kappa; fixed at 0. Gunther's own
+    writing uses &alpha; (alpha) and &beta; (beta) for the two parameters.
   </p>
 
   <h2 id="trust">8. How far to trust a fit</h2>
@@ -226,14 +236,15 @@
     fresh 3% noise:
   </p>
   <table>
-    <tr><th></th><th>Result</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Result</th></tr></thead><tbody>
     <tr><td>true peak</td><td>\(N = 21.8\)</td></tr>
     <tr><td>fits that find no peak at all (&kappa; not positive)</td><td>92 of 200</td></tr>
-    <tr><td>predicted peak, where there is one</td><td>median 9.9; middle 80% from 6.7 to 22.1</td></tr>
-    <tr><td>measured up to \(N = 32\) instead</td><td>median 22.0; middle 80% from 20.2 to 24.3</td></tr>
+    <tr><td>fits with a negative &sigma;, which the law does not allow</td><td>36 of 200</td></tr>
+    <tr><td>predicted peak in the remaining 72</td><td>median 11.9; middle 80% from 8.3 to 23.5</td></tr>
+    <tr><td>measured up to \(N = 32\) instead</td><td>median 22.0; middle 80% from 20.2 to 24.3</td></tr></tbody>
   </table>
   <p>
-    Almost half of the small-range fits report a system with no peak. &kappa; is estimated from
+    Almost half of the small-range fits report a system with no peak, and another 36 return a negative &sigma;: only 72 of 200 give parameters the law allows. &kappa; is estimated from
     curvature that barely exists at small \(N\), so noise decides its sign. A model fitted on one to
     four workers is a statement about one to four workers; to predict a peak, measure near it, or
     have a physical reason to believe the parameters. This is the external-validity question of
@@ -246,23 +257,23 @@
     <figcaption>The scale cube of Abbott and Fisher (schematic).</figcaption>
   </figure>
   <table>
-    <tr><th>Axis</th><th>Needs</th><th>Costs</th><th>Leaves shared</th></tr>
+    <thead><tr><th scope="col">Axis</th><th scope="col">Needs</th><th scope="col">Costs</th><th scope="col">Leaves shared</th></tr></thead><tbody>
     <tr><td><strong>X: clone</strong></td><td>no state tied to one instance</td><td>a load balancer; state moved elsewhere</td><td>the data store behind the clones</td></tr>
     <tr><td><strong>Y: split by function</strong></td><td>functions that can be separated</td><td>calls over the network; a failure mode per call</td><td>data that two functions both need</td></tr>
-    <tr><td><strong>Z: split by data</strong></td><td>a key that divides the data</td><td>routing by key; queries that span partitions</td><td>whatever cannot be divided by that key</td></tr>
+    <tr><td><strong>Z: split by data</strong></td><td>a key that divides the data</td><td>routing by key; queries that span partitions</td><td>whatever cannot be divided by that key</td></tr></tbody>
   </table>
   <p>
     What an axis leaves shared is the contention term. The X axis is the cheapest and stops at the
     first thing the clones share. The Z axis is the only one that divides the data, and the hardest
-    to add later. TeaStore is split by function into six services and can be cloned along X; it has
+    to add later. TeaStore is split by function into six services (five that serve requests and a registry) and can be cloned along X; it has
     one database, so nothing along Z.
   </p>
   <table>
-    <tr><th>Decision</th><th>Effect in the scalability law</th></tr>
+    <thead><tr><th scope="col">Decision</th><th scope="col">Effect in the scalability law</th></tr></thead><tbody>
     <tr><td>clone a stateless service</td><td>raises \(N\); &sigma; is set by what the clones share</td></tr>
     <tr><td>partition the shared store</td><td>lowers &sigma;</td></tr>
     <tr><td>replicate, with every write confirmed by all replicas</td><td>raises &kappa;</td></tr>
-    <tr><td>cache per instance, invalidated by broadcast</td><td>raises &kappa;</td></tr>
+    <tr><td>cache per instance, invalidated by broadcast</td><td>raises &kappa;</td></tr></tbody>
   </table>
 
   <h2 id="partition">10. Partitioning data</h2>
@@ -272,10 +283,10 @@
     read together in one partition, and does not need to change as the system grows.
   </p>
   <table>
-    <tr><th>Key for an order table</th><th>Problem</th></tr>
+    <thead><tr><th scope="col">Key for an order table</th><th scope="col">Problem</th></tr></thead><tbody>
     <tr><td>customer identifier</td><td>one very large customer makes a hot partition</td></tr>
     <tr><td>order date</td><td>all of today's writes go to one partition</td></tr>
-    <tr><td>hash of the order identifier</td><td>even load; &ldquo;all orders of a customer&rdquo; now asks every partition</td></tr>
+    <tr><td>hash of the order identifier</td><td>even load; &ldquo;all orders of a customer&rdquo; now asks every partition</td></tr></tbody>
   </table>
   <p>
     No key is free of cost: the choice decides which queries stay cheap, and it is expensive to
@@ -285,6 +296,26 @@
     moves about \(1/N\) of them. And a query that touches every partition is a fan-out, to which the
     tail arithmetic of <a href="predicting-performance.html#tail"><em>Predicting Performance</em></a> applies.
   </p>
+
+  <div class="ex"><span class="tag">Sidebar: cost as a quality</span>
+    On rented machines the response measure of a scalability scenario can be money. If each worker
+    costs the same per hour, the cost of one request is proportional to \(N / X(N)\). For the third
+    system of Section 6 (&sigma; = 0.05, &kappa; = 0.002), relative to one worker:
+    <table>
+      <thead><tr><th scope="col" class="num">Workers</th><th scope="col" class="num">Throughput</th><th scope="col" class="num">Cost per request</th></tr></thead><tbody>
+      <tr><td class="num">1</td><td class="num">100</td><td class="num">1.00</td></tr>
+      <tr><td class="num">4</td><td class="num">341</td><td class="num">1.17</td></tr>
+      <tr><td class="num">8</td><td class="num">547</td><td class="num">1.46</td></tr>
+      <tr><td class="num">16</td><td class="num">717</td><td class="num">2.23</td></tr>
+      <tr><td class="num">32</td><td class="num">706</td><td class="num">4.53</td></tr></tbody>
+    </table>
+    Every request served at 16 workers costs more than twice what it costs at one, long before the
+    peak. A scenario can state it directly: &ldquo;at 500 requests per second, 99% within 300 ms, for
+    no more than a stated cost per thousand requests&rdquo;. The measure is taken as any other: the
+    bill for the period divided by the requests served in it. Cost then enters the tradeoff analysis
+    of <a href="tradeoffs-and-reporting.html"><em>Tradeoffs and Reporting</em></a> as a scenario of its
+    own, not only as the price of a strategy.
+  </div>
 
   <h2 id="hands">11. Hands-on: fit your own</h2>
   <div class="demo"><span class="tag">Run it</span>
@@ -299,8 +330,9 @@
 Part 5: the same system measured only up to N = 4, 200 times over (noise 3%)
   true peak: N = 21.8
   fits with no peak at all (kappa not positive): 92 of 200
-  predicted peak, where there is one: median N = 9.9, middle 80% from 6.7 to 22.1
-  measured up to N = 32 instead: median N = 22.0, middle 80% from 20.2 to 24.3</pre>
+  fits with a negative sigma, which the law does not allow: 36 of 200
+  predicted peak in the remaining 72: median N = 11.9, middle 80% from 8.3 to 23.5
+  measured up to N = 32 instead (200 of 200 fits usable): median N = 22.0, middle 80% from 20.2 to 24.3</pre>
     To fit measurements of your own, put them in a file with two columns, \(N\) and throughput, and
     run <code>python3 usl.py data.csv</code>. Predict, then run:
     <ul>
@@ -411,6 +443,8 @@ Part 5: the same system measured only up to N = 4, 200 times over (noise 3%)
     <li>N. J. Gunther, <em>Guerrilla Capacity Planning</em>, Springer, 2007.</li>
     <li>J. L. Gustafson, &ldquo;Reevaluating Amdahl's Law&rdquo;, <em>Communications of the ACM</em> 31(5), 1988.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="measuring-performance.html">&#8592; Measuring Performance</a> <a href="index.html">Contents</a> <a href="resilience-experiments.html">Resilience Experiments &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Scalability Models v1.0 &middot; prepared by Dr. Marcel Gavriliu.

@@ -97,3 +97,21 @@ Errors are counted against a definition fixed in advance:
 | time, successes only | geometric mean 74.9 s (50 to 112 s), measured while thinking aloud |
 | problems | ranked, each with how many met it and what they did |
 
+--
+
+## Quick check: six of eight
+
+Eight participants attempt the task; six complete it without help. The requirement says 80% of users complete it.
+
+Is the requirement met?
+
+<details class="answer"><summary>Answer:</summary>
+
+Adjusted Wald: the 95% interval for the completion rate is **40% to 94%**.
+
+- the interval contains 80%, so the test does not show the requirement failed
+- it also contains 50%, so the test does not show it met
+- the honest report: 6 of 8, interval 40% to 94%, requirement undecided at this sample size
+
+</details>
+

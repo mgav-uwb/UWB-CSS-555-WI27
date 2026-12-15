@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 10 of 17 &middot; <a href="resilience-experiments.html">&#8592; Resilience Experiments</a> &middot; <a href="maintainability-from-history.html">Maintainability from History &#8594;</a></p>
   <h1>Maintainability from Structure: Modules, Coupling, Dependencies</h1>
   <blockquote class="epigraph">
     We propose instead that one begins with a list of difficult design decisions or design decisions
@@ -122,11 +122,11 @@
     coupling: a class depends on another when it names it.
   </p>
   <table>
-    <tr><th>Count</th><th>Meaning</th><th>Reading</th></tr>
+    <thead><tr><th scope="col">Count</th><th scope="col">Meaning</th><th scope="col">Reading</th></tr></thead><tbody>
     <tr><td>fan-out</td><td>classes this one depends on</td><td>how much it must know; how many changes can reach it</td></tr>
     <tr><td>fan-in</td><td>classes that depend on this one</td><td>how many a change to it can reach</td></tr>
     <tr><td>lines of code</td><td>size</td><td>effort to understand</td></tr>
-    <tr><td>decision points</td><td>branches and loops</td><td>paths to test</td></tr>
+    <tr><td>decision points</td><td>branches and loops</td><td>paths to test</td></tr></tbody>
   </table>
   <p>
     High fan-in is good in something that does not change and dangerous in something that does. High
@@ -136,13 +136,13 @@
   <h2 id="class">5. Class metrics</h2>
   <p>The suite of Chidamber and Kemerer (1994) is the origin of most class-level metrics in tools:</p>
   <table>
-    <tr><th>Metric</th><th>Counts</th><th>Attribute intended</th></tr>
-    <tr><td>WMC, weighted methods per class</td><td>methods, weighted by complexity</td><td>effort to understand the class</td></tr>
-    <tr><td>DIT, depth of inheritance tree</td><td>ancestors</td><td>how much is inherited</td></tr>
+    <thead><tr><th scope="col">Metric</th><th scope="col">Counts</th><th scope="col">Attribute intended</th></tr></thead><tbody>
+    <tr><td>WMC, weighted methods per class</td><td>methods, each weighted by a complexity \(c_i\); with every weight 1 it is the number of methods</td><td>effort to understand the class</td></tr>
+    <tr><td>DIT, depth of inheritance tree</td><td>the length of the longest path from the class to the root of the inheritance tree</td><td>how much is inherited</td></tr>
     <tr><td>NOC, number of children</td><td>direct subclasses</td><td>reach of a change to the class</td></tr>
     <tr><td>CBO, coupling between objects</td><td>other classes used or using</td><td>coupling</td></tr>
-    <tr><td>RFC, response for a class</td><td>methods that can run in response to a message</td><td>testing effort</td></tr>
-    <tr><td>LCOM, lack of cohesion in methods</td><td>pairs of methods sharing no field</td><td>cohesion</td></tr>
+    <tr><td>RFC, response for a class</td><td>the class's own methods plus the methods they call directly (one step, not the whole call tree)</td><td>testing effort</td></tr>
+    <tr><td>LCOM, lack of cohesion in methods</td><td>pairs of methods sharing no field, less the pairs that share one, and never below 0</td><td>cohesion</td></tr></tbody>
   </table>
   <p>
     Each is a count, on a ratio scale as a count and an indirect measure of the attribute named in
@@ -154,10 +154,10 @@
     <figcaption>Lines of code per class in TeaStore 1.4.2: 160 classes outside tests, 9,685 lines without comments.</figcaption>
   </figure>
   <table>
-    <tr><th>Class</th><th>Module</th><th class="num">Lines</th><th class="num">Methods</th><th class="num">Decisions</th><th class="num">Fan-in</th><th class="num">Fan-out</th></tr>
+    <thead><tr><th scope="col">Class</th><th scope="col">Module</th><th scope="col" class="num">Lines</th><th scope="col" class="num">Methods</th><th scope="col" class="num">Decisions</th><th scope="col" class="num">Fan-in</th><th scope="col" class="num">Fan-out</th></tr></thead><tbody>
     <tr><td>SetupController</td><td>image</td><td class="num">548</td><td class="num">27</td><td class="num">84</td><td class="num">3</td><td class="num">33</td></tr>
     <tr><td>DataGenerator</td><td>persistence</td><td class="num">304</td><td class="num">15</td><td class="num">20</td><td class="num">7</td><td class="num">16</td></tr>
-    <tr><td>Service</td><td>registryclient</td><td class="num">15</td><td class="num">1</td><td class="num">0</td><td class="num">32</td><td class="num">0</td></tr>
+    <tr><td>Service</td><td>registryclient</td><td class="num">15</td><td class="num">1</td><td class="num">0</td><td class="num">32</td><td class="num">0</td></tr></tbody>
   </table>
   <p>
     The distribution is skewed, like response times: report the median and the tail. The eight
@@ -172,11 +172,11 @@
     faults.
   </p>
   <table>
-    <tr><th>Claim</th><th>Supported?</th></tr>
+    <thead><tr><th scope="col">Claim</th><th scope="col">Supported?</th></tr></thead><tbody>
     <tr><td>classes with high coupling have more faults</td><td>yes, as an association</td></tr>
     <tr><td>coupling causes faults, beyond what size explains</td><td>weakly</td></tr>
     <tr><td>a class above a threshold is defective</td><td>no</td></tr>
-    <tr><td>the largest, most coupled classes deserve a look first</td><td>yes</td></tr>
+    <tr><td>the largest, most coupled classes deserve a look first</td><td>yes</td></tr></tbody>
   </table>
   <p>
     So a class metric is used to <strong>rank</strong>, within one system, where to look. An outlier
@@ -202,19 +202,23 @@
     depend only on packages more stable than itself. A stable package should also be abstract, so
     that it can be extended without being modified; the line \(A + I = 1\) is the <strong>main
     sequence</strong>, and \(D\) is the distance from it. The corner \(I = 0, A = 0\) is Martin's
-    <strong>zone of pain</strong>: concrete, with many dependents.
+    <strong>zone of pain</strong>: concrete, with many dependents. The opposite corner, \(I = 1, A = 1\), is
+    the <strong>zone of uselessness</strong>: abstract, with nothing depending on it. A package with
+    \(C_a + C_e = 0\) has no instability, since the formula divides by zero; seven of TeaStore's 41
+    packages are in that state (entry points and configuration classes that nothing imports), and they
+    are left out of the chart and of \(D\).
   </p>
   <figure>
     <img src="../topics/figures/structure/st-mainseq.svg" alt="TeaStore's packages plotted with instability on the horizontal axis and abstractness on the vertical, with the main sequence as a diagonal. Most packages are concrete, along the bottom. The entities package sits at instability 0 and abstractness 0 with 56 classes depending on it, in the zone of pain, near registryclient and its loadbalancers package. The webui.servlet and persistence.rest packages sit at instability 1, on the main sequence.">
     <figcaption>TeaStore's packages. Dot area shows the number of classes that depend on the package.</figcaption>
   </figure>
   <table>
-    <tr><th>Package</th><th class="num">Types</th><th class="num">\(C_a\)</th><th class="num">\(C_e\)</th><th class="num">\(I\)</th><th class="num">\(A\)</th><th class="num">\(D\)</th></tr>
+    <thead><tr><th scope="col">Package</th><th scope="col" class="num">Types</th><th scope="col" class="num">\(C_a\)</th><th scope="col" class="num">\(C_e\)</th><th scope="col" class="num">\(I\)</th><th scope="col" class="num">\(A\)</th><th scope="col" class="num">\(D\)</th></tr></thead><tbody>
     <tr><td>entities</td><td class="num">7</td><td class="num">56</td><td class="num">0</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">1.00</td></tr>
     <tr><td>registryclient</td><td class="num">5</td><td class="num">30</td><td class="num">1</td><td class="num">0.03</td><td class="num">0.20</td><td class="num">0.77</td></tr>
     <tr><td>persistence.repository</td><td class="num">5</td><td class="num">18</td><td class="num">2</td><td class="num">0.10</td><td class="num">0.20</td><td class="num">0.70</td></tr>
     <tr><td>webui.servlet</td><td class="num">15</td><td class="num">0</td><td class="num">15</td><td class="num">1.00</td><td class="num">0.07</td><td class="num">0.07</td></tr>
-    <tr><td>persistence.rest</td><td class="num">7</td><td class="num">0</td><td class="num">7</td><td class="num">1.00</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+    <tr><td>persistence.rest</td><td class="num">7</td><td class="num">0</td><td class="num">7</td><td class="num">1.00</td><td class="num">0.00</td><td class="num">0.00</td></tr></tbody>
   </table>
   <p>
     The servlet and REST packages are at the edge of the system, concrete and unstable, on the main
@@ -254,9 +258,9 @@
     41 packages are in a cycle. Two of the four cycles:
   </p>
   <table>
-    <tr><th>Cycle</th><th>Cause, found by reading</th><th>Fix</th></tr>
+    <thead><tr><th scope="col">Cycle</th><th scope="col">Cause, found by reading</th><th scope="col">Fix</th></tr></thead><tbody>
     <tr><td><code>persistence.domain</code> and <code>persistence.repository</code> (10 uses one way, 8 the other)</td><td>the concrete repositories sit in <code>domain</code> and extend a base class in <code>repository</code>, which in turn uses the domain classes</td><td>move five classes</td></tr>
-    <tr><td><code>recommender.algorithm</code> and its <code>impl</code> packages</td><td>a selector class in the interface package names every implementation</td><td>move one class, or have implementations register themselves</td></tr>
+    <tr><td><code>recommender.algorithm</code> and its <code>impl</code> packages</td><td>a selector class in the interface package names every implementation</td><td>move one class, or have implementations register themselves</td></tr></tbody>
   </table>
   <p>
     A tool finds a cycle; its cause is found by reading. The edge of the cycle with the fewest uses
@@ -269,16 +273,19 @@
     classes (MacCormack, Rusnak and Baldwin, 2006).
   </div>
   <table>
-    <tr><th>TeaStore 1.4.2</th><th class="num">Share of pairs</th></tr>
-    <tr><td>direct dependencies only</td><td class="num">2.5%</td></tr>
-    <tr><td>with indirect dependencies (propagation cost)</td><td class="num">7.4%</td></tr>
-    <tr><td>inside <code>webui</code> alone</td><td class="num">6.2%</td></tr>
-    <tr><td>inside <code>image</code> alone</td><td class="num">15.0%</td></tr>
-    <tr><td>inside <code>persistence</code> alone</td><td class="num">39.8%</td></tr>
+    <thead><tr><th scope="col">TeaStore 1.4.2</th><th scope="col" class="num">Share of pairs</th></tr></thead><tbody>
+    <tr><td>direct dependencies only</td><td class="num">2.7%</td></tr>
+    <tr><td>with indirect dependencies (propagation cost)</td><td class="num">7.9%</td></tr>
+    <tr><td>inside <code>webui</code> alone</td><td class="num">10.5%</td></tr>
+    <tr><td>inside <code>image</code> alone</td><td class="num">20.8%</td></tr>
+    <tr><td>inside <code>persistence</code> alone</td><td class="num">39.8%</td></tr></tbody>
   </table>
   <p>
-    A change to an average class can reach 7.4% of the system. Within <code>persistence</code> 40% of
-    pairs are connected, which is the cycle of Section 9 seen as a number. Propagation cost is most
+    A change to an average class can reach 7.9% of the system. Within <code>persistence</code> 40% of
+    pairs are connected, which is the cycle of Section 9 seen as a number. Each class is counted as
+    depending on itself, so a module of \(k\) classes with no dependencies at all scores \(1/k\):
+    the figure for a module is computed on that module's own classes and dependencies, and a small
+    module has a high floor (<code>webui</code>, 18 classes: 5.6%). Propagation cost is most
     useful compared between releases of one system: a rising value says the structure is tightening.
   </p>
 
@@ -299,15 +306,15 @@
 
   <h2 id="smells">12. Design smells and findings</h2>
   <div class="def"><span class="tag">Definition (design smell)</span>
-    A structure that suggests some changes will be costly. It is evidence to follow up.
+    A structure that suggests some changes will be costly. It is evidence to follow up. The term comes from Fowler's &ldquo;code smells&rdquo; (2018), applied one level up.
   </div>
   <table>
-    <tr><th>Smell</th><th>Detected by</th><th>Predicts</th></tr>
+    <thead><tr><th scope="col">Smell</th><th scope="col">Detected by</th><th scope="col">Predicts</th></tr></thead><tbody>
     <tr><td>god class</td><td>size, decisions and fan-out all among the highest</td><td>many unrelated changes meet in one file</td></tr>
     <tr><td>cyclic dependency</td><td>a strongly connected component</td><td>parts cannot change or be tested separately</td></tr>
     <tr><td>hub</td><td>very high fan-in and fan-out</td><td>everything passes through it</td></tr>
     <tr><td>unstable dependency</td><td>a package depends on one less stable than itself</td><td>changes to volatile code force changes to stable code</td></tr>
-    <tr><td>shallow module</td><td>an interface as large as the implementation</td><td>users pay for an abstraction that hides nothing</td></tr>
+    <tr><td>shallow module</td><td>an interface as large as the implementation</td><td>users pay for an abstraction that hides nothing</td></tr></tbody>
   </table>
   <p>
     Thresholds (&ldquo;over 500 lines&rdquo;) are conventions. Prefer position within the system (the top
@@ -322,11 +329,11 @@
     changes, and with which others.&rdquo;
   </div>
   <table>
-    <tr><th>Question</th><th>Structure answers it?</th></tr>
+    <thead><tr><th scope="col">Question</th><th scope="col">Structure answers it?</th></tr></thead><tbody>
     <tr><td>Where would a change be costly?</td><td>yes</td></tr>
     <tr><td>Where do changes happen?</td><td>no: history</td></tr>
     <tr><td>Which costly places are changed often?</td><td>no: both</td></tr>
-    <tr><td>Are two services coupled through data or timing?</td><td>no: run-time evidence</td></tr>
+    <tr><td>Are two services coupled through data or timing?</td><td>no: run-time evidence</td></tr></tbody>
   </table>
 
   <h2 id="hands">13. Hands-on: analyze the store</h2>
@@ -352,16 +359,19 @@ python3 structure.py TeaStore</pre>
   registryclient: its 30 dependents are in 5 other modules
   most outgoing, nothing incoming: webui.servlet (Ce 15, D 0.07), persistence.rest (Ce 7, D 0.00), recommender.rest (Ce 3, D 0.00)
   stable and concrete (I &lt;= 0.3, A &lt;= 0.3, Ca >= 5): entities (D 1.00), registryclient.tracing (D 1.00), entities.message (D 0.93), registryclient.loadbalancers (D 0.88), image.cache.rules (D 0.88), registryclient (D 0.77), registryclient.util (D 0.75), persistence.repository (D 0.70)
+  packages with Ca + Ce = 0 (I and D undefined, left out): 7: dockermemoryconfigurator, kieker.rabbitmq, persistence.domain.converters, persistence.servlet, registry.rest, registry.servlet, webui.rest
 
 Part 6: propagation cost (share of all classes that depend, directly or through others, on a class; averaged)
-  direct dependencies only: 2.5% of all pairs of classes
-  with indirect dependencies (propagation cost): 7.4%
-  the class that depends on the most others: ImageProviderEndpoint, on 49 of 159
-  the class the most others depend on: Service, 59 of 159
-  inside webui alone: 6.2%
-  inside image alone: 15.0%
+  direct dependencies only: 2.7% of all pairs of classes
+  with indirect dependencies (propagation cost): 7.9%
+  the class that depends on the most others: ImageProviderEndpoint, on 56 of 159
+  the class the most others depend on: Order, 60 of 159
+  inside webui alone: 10.5%
+  inside image alone: 20.8%
   inside persistence alone: 39.8%</pre>
-    The program reads <code>package</code> and <code>import</code> lines and compiles nothing, so
+    The program reads <code>package</code> and <code>import</code> lines, and for classes of the same
+    package the names used in the class, its <code>extends</code> and <code>implements</code> clauses
+    included. It compiles nothing, so
     it misses dependencies written with a fully qualified name and those made by reflection.
     Predict, then run:
     <ul>
@@ -476,12 +486,14 @@ Part 6: propagation cost (share of all classes that depend, directly or through 
     <li>V. R. Basili, L. C. Briand and W. L. Melo, &ldquo;A Validation of Object-Oriented Design Metrics as Quality Indicators&rdquo;, <em>IEEE Transactions on Software Engineering</em> 22(10), 1996.</li>
     <li>S. R. Chidamber and C. F. Kemerer, &ldquo;A Metrics Suite for Object Oriented Design&rdquo;, <em>IEEE Transactions on Software Engineering</em> 20(6), 1994.</li>
     <li>K. El Emam, S. Benlarbi, N. Goel and S. N. Rai, &ldquo;The Confounding Effect of Class Size on the Validity of Object-Oriented Metrics&rdquo;, <em>IEEE Transactions on Software Engineering</em> 27(7), 2001.</li>
-    <li>M. Fowler, <em>Refactoring: Improving the Design of Existing Code</em>, Addison-Wesley, 1999.</li>
+    <li>M. Fowler, <em>Refactoring: Improving the Design of Existing Code</em>, 2nd ed., Addison-Wesley, 2018.</li>
     <li>A. MacCormack, J. Rusnak and C. Y. Baldwin, &ldquo;Exploring the Structure of Complex Software Designs: An Empirical Study of Open Source and Proprietary Code&rdquo;, <em>Management Science</em> 52(7), 2006.</li>
     <li>R. C. Martin, <em>Agile Software Development: Principles, Patterns, and Practices</em>, Prentice Hall, 2002.</li>
     <li>J. Ousterhout, <em>A Philosophy of Software Design</em>, 2nd ed., Yaknyam Press, 2021.</li>
     <li>D. L. Parnas, &ldquo;On the Criteria To Be Used in Decomposing Systems into Modules&rdquo;, <em>Communications of the ACM</em> 15(12), 1972.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="resilience-experiments.html">&#8592; Resilience Experiments</a> <a href="index.html">Contents</a> <a href="maintainability-from-history.html">Maintainability from History &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Maintainability from Structure v1.0 &middot; prepared by Dr. Marcel Gavriliu.

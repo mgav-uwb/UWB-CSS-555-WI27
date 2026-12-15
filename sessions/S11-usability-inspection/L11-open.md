@@ -1,5 +1,5 @@
 <!--
-  CSS 555 · Winter 2027 · Lecture 11, opening: title, paper critique, reading.
+  CSS 555 · Winter 2027 · Lecture 11, opening: title, paper critiques, reading.
   Session logistics only.
 -->
 
@@ -17,17 +17,18 @@
 
 ---
 
-### Paper critique and reading
+### Paper critiques and reading
 
-<small>(~10 min)</small>
+<small>(~20 min)</small>
 
 --
 
-## Paper critique
+## Paper critiques
 
 - Nielsen and Molich, "Heuristic Evaluation of User Interfaces", ACM Conference on Human Factors in Computing Systems (CHI), 1990
+- Myers and Stylos, "Improving API Usability", *Communications of the ACM*, 2016
 
-8 minutes, then questions. The room listens for
+Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - the paper's **claim**
 - its **evidence**
@@ -37,7 +38,7 @@
 
 ## Reading
 
-- course text: *Inspection Methods and Predictive Models*
+- course text: <a href="../../textbook/inspection-and-predictive-models.html">Inspection Methods and Predictive Models</a>
 - Myers and Stylos, "Improving API Usability", *Communications of the ACM*, 2016
 - reading quiz 10 was due at the start of class
 

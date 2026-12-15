@@ -112,7 +112,7 @@ Three risks from one review:
 
 ## Your turn: classify
 
-1. "Order data is replicated to a second database; we assume the two are in one data centre."
+1. "Order data is replicated to a second database; we assume the two are in one data center."
 2. "The number of items per page sets both the page's response time and how many pages a shopper must click through."
 3. "Product images are resized on every request."
 4. "Response time depends heavily on the image cache's size."

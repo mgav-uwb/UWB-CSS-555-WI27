@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 1 of 17 &middot; <a href="quality-attribute-scenarios.html">Quality-Attribute Scenarios and Utility Trees &#8594;</a></p>
   <h1>Evaluation as Evidence</h1>
   <blockquote class="epigraph">
     &ldquo;It is wrong always, everywhere, and for anyone, to believe anything upon insufficient evidence.&rdquo;
@@ -72,10 +72,10 @@
   </p>
   <p>Design decisions are made at three levels.</p>
   <table>
-    <tr><th>Level</th><th>What is decided</th><th>A decision in TeaStore</th><th>Who meets its consequences</th></tr>
+    <thead><tr><th scope="col">Level</th><th scope="col">What is decided</th><th scope="col">A decision in TeaStore</th><th scope="col">Who meets its consequences</th></tr></thead><tbody>
     <tr><td><strong>Architecture</strong></td><td>the major parts, how they communicate, where data lives</td><td>five services that call each other over HTTP</td><td>operators, every team</td></tr>
     <tr><td><strong>Module and interface</strong></td><td>what each part hides and what it exposes</td><td>all data access goes through Persistence's interface</td><td>developers of the calling services</td></tr>
-    <tr><td><strong>Code structure</strong></td><td>classes and functions inside a part, and their dependencies</td><td>how the Recommender's classes depend on each other</td><td>developers inside that service</td></tr>
+    <tr><td><strong>Code structure</strong></td><td>classes and functions inside a part, and their dependencies</td><td>how the Recommender's classes depend on each other</td><td>developers inside that service</td></tr></tbody>
   </table>
   <p>
     A decision at one level limits the choices below it. The levels are a convenience: an interface
@@ -91,15 +91,15 @@
   <h2 id="need">2. Good against a stated need</h2>
   <p>The same decision earns opposite verdicts under different needs.</p>
   <table>
-    <tr><th>The need</th><th>Verdict on &ldquo;five services over HTTP&rdquo;</th></tr>
+    <thead><tr><th scope="col">The need</th><th scope="col">Verdict on &ldquo;five services over HTTP&rdquo;</th></tr></thead><tbody>
     <tr><td>Scale image serving without scaling login</td><td>Good: each service is deployed and scaled alone.</td></tr>
-    <tr><td>Show a product page in under 100 ms</td><td>Costly: one page needs several network calls.</td></tr>
+    <tr><td>Show a product page in under 100 ms</td><td>Costly: one page needs several network calls.</td></tr></tbody>
   </table>
   <p>
     A design has no quality in isolation. It has a quality against a stated need, and an evaluation
     that names no need cannot be checked. The first task in any evaluation is therefore to find out
     what the system is supposed to be good at; the chapter
-    <em>Quality-Attribute Scenarios and Utility Trees</em> gives the standard form for writing that down.
+    <a href="quality-attribute-scenarios.html"><em>Quality-Attribute Scenarios and Utility Trees</em></a> gives the standard form for writing that down.
   </p>
 
   <h2 id="claim">3. One claim, taken apart</h2>
@@ -118,20 +118,20 @@
     skip the database) or &ldquo;twenty&rdquo; (20 ms against 1 ms).
   </p>
   <p>
-    The table is a simulation of 100 000 requests per design
+    The table is a simulation of 100,000 requests per design
     (<a href="../topics/code/evaluation-as-evidence/cache_claim.py"><code>cache_claim.py</code></a>).
     Read times are log-normal: most are near the median and a few are several times slower, which is
     how real read times behave. <strong>p99</strong> is the 99th percentile, the time that 99% of
     requests finish at or under; p99.9 is exceeded by one request in a thousand.
   </p>
   <table>
-    <tr><th>Design</th><th class="num">mean (ms)</th><th class="num">median</th><th class="num">p99</th><th class="num">p99.9</th></tr>
+    <thead><tr><th scope="col">Design</th><th scope="col" class="num">mean (ms)</th><th scope="col" class="num">median</th><th scope="col" class="num">p99</th><th scope="col" class="num">p99.9</th></tr></thead><tbody>
     <tr><td>A: database only</td><td class="num">22.7</td><td class="num">20.0</td><td class="num">63.7</td><td class="num">92.7</td></tr>
     <tr><td>B: cache, 90% hits</td><td class="num">3.3</td><td class="num">1.0</td><td class="num">38.6</td><td class="num">64.4</td></tr>
-    <tr><td><strong>A &divide; B</strong></td><td class="num"><strong>6.9&times;</strong></td><td class="num"><strong>19&times;</strong></td><td class="num"><strong>1.7&times;</strong></td><td class="num"><strong>1.4&times;</strong></td></tr>
+    <tr><td><strong>A &divide; B</strong></td><td class="num"><strong>6.9&times;</strong></td><td class="num"><strong>19.2&times;</strong></td><td class="num"><strong>1.7&times;</strong></td><td class="num"><strong>1.4&times;</strong></td></tr></tbody>
   </table>
   <p>
-    One system and one run give four answers, from 1.4 to 19. None is wrong. Each answers a
+    One system and one run give four answers, from 1.4 to 19.2. None is wrong. (The ratios are of the unrounded values: B's median is 1.04 ms, the 56th percentile of the hits, since half of all requests is five ninths of the 90% that hit.) Each answers a
     different question, and the claim did not say which question it was asking.
   </p>
   <figure>
@@ -142,17 +142,17 @@
     The histogram shows why. Design B's requests are two populations: the hits, under 2 ms, and the
     misses, which still pay for the database. The median sits among the hits, the upper percentiles
     sit among the misses, and the mean is pulled between them. A shopper who loads ten product pages
-    meets at least one miss with probability \(1 - 0.9^{10} = 0.65\), so the slow population is what
+    meets at least one miss with probability \(1 - 0.9^{10} = 0.65\) if the pages hit or miss independently of one another, so the slow population is what
     most shoppers experience at least once per visit.
   </p>
   <h3>The assumption under the claim</h3>
   <table>
-    <tr><th>Design B with</th><th class="num">mean (ms)</th><th class="num">p99</th></tr>
+    <thead><tr><th scope="col">Design B with</th><th scope="col" class="num">mean (ms)</th><th scope="col" class="num">p99</th></tr></thead><tbody>
     <tr><td>99% hits</td><td class="num">1.3</td><td class="num">2.8</td></tr>
     <tr><td>90% hits</td><td class="num">3.3</td><td class="num">38.6</td></tr>
     <tr><td>50% hits</td><td class="num">12.4</td><td class="num">57.0</td></tr>
     <tr><td>0% hits</td><td class="num">23.8</td><td class="num">65.6</td></tr>
-    <tr><td><em>Design A, for comparison</em></td><td class="num">22.7</td><td class="num">63.7</td></tr>
+    <tr><td><em>Design A, for comparison</em></td><td class="num">22.7</td><td class="num">63.7</td></tr></tbody>
   </table>
   <p>
     The result belongs to the <strong>hit ratio</strong> as much as to the design. At 0% hits design B
@@ -180,21 +180,21 @@
     A claim is supported by evidence when its author can name the observation that would refute it.
   </p>
   <table>
-    <tr><th>Claim</th><th>Refuted by</th></tr>
+    <thead><tr><th scope="col">Claim</th><th scope="col">Refuted by</th></tr></thead><tbody>
     <tr><td>&ldquo;B's mean is under 5 ms&rdquo;</td><td>a production hit ratio under about 83% (Section 7 derives the figure)</td></tr>
     <tr><td>&ldquo;B never does worse than A&rdquo;</td><td>the first minute after any restart</td></tr>
-    <tr><td>&ldquo;Users will find B faster&rdquo;</td><td>most page loads touching a product that is not cached</td></tr>
+    <tr><td>&ldquo;Users will find B faster&rdquo;</td><td>most page loads touching a product that is not cached</td></tr></tbody>
   </table>
   <p>A claim that no observation could refute carries no information about the design.</p>
 
   <h2 id="kinds">5. Kinds of evidence</h2>
   <table>
-    <tr><th>Kind</th><th>Example</th><th>What can go wrong</th></tr>
+    <thead><tr><th scope="col">Kind</th><th scope="col">Example</th><th scope="col">What can go wrong</th></tr></thead><tbody>
     <tr><td><strong>Argument</strong> from a principle</td><td>&ldquo;A cache avoids repeated work.&rdquo;</td><td>The principle does not apply to this workload.</td></tr>
     <tr><td><strong>Model</strong></td><td>mean = lookup + miss ratio &times; read</td><td>An input is wrong, or the model omits something.</td></tr>
     <tr><td><strong>Inspection</strong></td><td>Reviewers read the design.</td><td>The reviewers share a blind spot.</td></tr>
-    <tr><td><strong>Measurement</strong></td><td>Time 100 000 requests.</td><td>The test is not the real workload.</td></tr>
-    <tr><td><strong>History</strong></td><td>Last year's incidents and changes.</td><td>The past system is not this one.</td></tr>
+    <tr><td><strong>Measurement</strong></td><td>Time 100,000 requests.</td><td>The test is not the real workload.</td></tr>
+    <tr><td><strong>History</strong></td><td>Last year's incidents and changes.</td><td>The past system is not this one.</td></tr></tbody>
   </table>
   <p>
     The rows are roughly in order of cost and of how late in a project each becomes available. No
@@ -228,23 +228,24 @@
     characteristics of product quality with 31 sub-characteristics.
   </p>
   <table>
-    <tr><th>Characteristic</th><th>Sub-characteristics (ISO/IEC 25010:2011)</th></tr>
+    <thead><tr><th scope="col">Characteristic</th><th scope="col">Sub-characteristics (ISO/IEC 25010:2011)</th></tr></thead><tbody>
     <tr><td>Functional suitability</td><td>functional completeness, correctness, appropriateness</td></tr>
-    <tr><td><strong>Performance efficiency</strong></td><td>time behaviour, resource utilization, capacity</td></tr>
+    <tr><td><strong>Performance efficiency</strong></td><td>time behavior, resource utilization, capacity</td></tr>
     <tr><td>Compatibility</td><td>co-existence, interoperability</td></tr>
     <tr><td><strong>Usability</strong></td><td>appropriateness recognizability, learnability, operability, user error protection, user interface aesthetics, accessibility</td></tr>
     <tr><td><strong>Reliability</strong></td><td>maturity, availability, fault tolerance, recoverability</td></tr>
     <tr><td><strong>Security</strong></td><td>confidentiality, integrity, non-repudiation, accountability, authenticity</td></tr>
     <tr><td><strong>Maintainability</strong></td><td>modularity, reusability, analysability, modifiability, testability</td></tr>
-    <tr><td>Portability</td><td>adaptability, installability, replaceability</td></tr>
+    <tr><td>Portability</td><td>adaptability, installability, replaceability</td></tr></tbody>
   </table>
   <p>
     The standard has a second model, <em>quality in use</em>, for the outcome when real users work
     with the product: effectiveness, efficiency, satisfaction, freedom from risk and context coverage.
+    In the 2023 revision this model has a standard of its own, ISO/IEC 25019.
   </p>
   <p>
     The five dimensions this course evaluates sit in the model as follows. Performance is performance
-    efficiency (time behaviour, resource utilization); scalability is its capacity sub-characteristic;
+    efficiency (time behavior, resource utilization); scalability is its capacity sub-characteristic;
     maintainability, usability and security are characteristics of their own; resilience, treated with
     performance, is reliability (availability, fault tolerance, recoverability).
   </p>
@@ -282,21 +283,21 @@
     reasoning about the design or from observing the system.
   </p>
   <table>
-    <tr><th>Dimension</th><th>Analytical</th><th>Empirical</th></tr>
+    <thead><tr><th scope="col">Dimension</th><th scope="col">Analytical</th><th scope="col">Empirical</th></tr></thead><tbody>
     <tr><td>Performance</td><td>queueing model</td><td>load test</td></tr>
     <tr><td>Scalability</td><td>scalability law, predicted</td><td>the same law, fitted to measurements</td></tr>
     <tr><td>Resilience</td><td>failure-mode analysis</td><td>fault injection</td></tr>
     <tr><td>Maintainability</td><td>coupling and dependency structure</td><td>change and defect history</td></tr>
     <tr><td>Usability</td><td>heuristic evaluation</td><td>user test</td></tr>
-    <tr><td>Security</td><td>threat model</td><td>scans and verification</td></tr>
+    <tr><td>Security</td><td>threat model</td><td>scans and verification</td></tr></tbody>
   </table>
   <table>
-    <tr><th></th><th>Analytical</th><th>Empirical</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Analytical</th><th scope="col">Empirical</th></tr></thead><tbody>
     <tr><td>Available</td><td>before anything runs</td><td>once something runs</td></tr>
     <tr><td>Cost</td><td>hours</td><td>days, plus the test environment</td></tr>
     <tr><td>Covers</td><td>cases nobody has built or dares to run</td><td>only the cases that were run</td></tr>
     <tr><td>Fails when</td><td>an assumption is wrong</td><td>the test differs from real use</td></tr>
-    <tr><td>Surprises</td><td>none: it returns what was assumed</td><td>whatever the system does</td></tr>
+    <tr><td>Surprises</td><td>none: it returns what was assumed</td><td>whatever the system does</td></tr></tbody>
   </table>
   <p>Each covers the other's weak row, so the course pairs them.</p>
   <div class="def"><span class="tag">Method (predict, then measure)</span>
@@ -318,16 +319,16 @@
   </div>
   <p>
     The inputs are means, which lie above the medians because a few slow requests pull a mean up: the
-    mean lookup is 1.05 ms and the mean read 22.66 ms. At 90% hits,
+    mean lookup is 1.046 ms and the mean read 22.663 ms (1.05 and 22.66 in the program's output). At 90% hits,
   </p>
-  \[ \text{mean}_B = 1.05 + 0.10 \times 22.66 = 3.31 \text{ ms}. \]
+  \[ \text{mean}_B = 1.046 + 0.10 \times 22.663 = 3.31 \text{ ms}. \]
   <table>
-    <tr><th>Quantity</th><th class="num">predicted (ms)</th><th class="num">simulated (ms)</th></tr>
+    <thead><tr><th scope="col">Quantity</th><th scope="col" class="num">predicted (ms)</th><th scope="col" class="num">simulated (ms)</th></tr></thead><tbody>
     <tr><td>mean of B, 99% hits</td><td class="num">1.27</td><td class="num">1.3</td></tr>
     <tr><td>mean of B, 90% hits</td><td class="num">3.31</td><td class="num">3.3</td></tr>
     <tr><td>mean of B, 50% hits</td><td class="num">12.38</td><td class="num">12.4</td></tr>
     <tr><td>mean of B, 0% hits</td><td class="num">23.71</td><td class="num">23.8</td></tr>
-    <tr><td>p99 of B, 90% hits</td><td class="num">no prediction</td><td class="num">38.6</td></tr>
+    <tr><td>p99 of B, 90% hits</td><td class="num">no prediction</td><td class="num">38.6</td></tr></tbody>
   </table>
   <p>
     The model matches every mean and is silent about the 99th percentile, which is the number a
@@ -371,18 +372,18 @@ A / B at 90% hits (how many times faster B is, by each statistic)
     <ul>
       <li>set <code>DB_SIGMA</code> to 1.0 (a database with a heavier tail);</li>
       <li>set <code>CACHE_MEDIAN_MS</code> to 5.0 (a cache on another machine);</li>
-      <li>change <code>SEED</code> and see which digits move.</li>
+      <li>change <code>SEED</code> and see which digits move. Watch the p99 of the row with 99% hits: it is near 3 ms with some seeds and near 9 ms with others (exercise 4 says why).</li>
     </ul>
   </div>
 
   <h2 id="pitfalls">9. Pitfalls</h2>
   <div class="aside"><span class="tag">Pitfall: a claim with no statistic</span>
     &ldquo;Faster&rdquo; by the median and &ldquo;faster&rdquo; by the 99th percentile differed by a
-    factor of eleven in one run (19 against 1.7). A report that gives one number for a distribution
+    factor of eleven in one run (19.2 against 1.7). A report that gives one number for a distribution
     has chosen a statistic; it should say which, and why that one matters to the user.
   </div>
   <div class="aside"><span class="tag">Pitfall: the conditions are the result</span>
-    The cache's benefit ranged from 17 times (99% hits, by the mean) to a small loss (0% hits). A
+    The cache's benefit ranged from 18 times (99% hits, by the mean) to a small loss (0% hits). A
     measurement taken with a warm cache and a narrow set of products reports the best case as if it
     were the design.
   </div>
@@ -398,7 +399,7 @@ A / B at 90% hits (how many times faster B is, by each statistic)
   <h2 id="reading">10. Reading in the assigned books</h2>
   <ul>
     <li>Fenton and Bieman, <em>Software Metrics</em>, 3rd edition, Chapter 1, &ldquo;Measurement: What Is It and Why Do It?&rdquo;: what measurement is, and what it is for in software engineering. Read it for the distinction between an attribute and a measure of it, which Section 4 relies on.</li>
-    <li>Optional: Bass, Clements and Kazman, <em>Software Architecture in Practice</em>, 4th edition, Chapter 3, on quality attributes and why their names alone are not requirements.</li>
+    <li>Optional: Bass, Clements and Kazman, <em>Software Architecture in Practice</em>, 4th edition (2022), Chapter 3, on quality attributes and why their names alone are not requirements.</li>
   </ul>
 
   <h2 id="ex">11. Exercises (with solutions)</h2>
@@ -433,10 +434,16 @@ A / B at 90% hits (how many times faster B is, by each statistic)
     <li>
       At 99% hits the simulated p99 is 2.8 ms and the p99.9 is 39.9 ms. Explain the jump.
       <details><summary>solution</summary>
-        Exactly 1% of requests are misses, so the 99th percentile sits at the boundary: it is about the
-        slowest hit. The 99.9th percentile lies inside the misses, at the point exceeded by one miss in
-        ten, a database read of about 38 ms plus the lookup. A percentile reports one population or the
-        other, depending on where the miss ratio falls relative to it.
+About 1% of requests are misses, so the 99th percentile sits at the boundary between the two
+        populations. In this run 985 of the 100,000 requests missed, fewer than 1,000, so the 99th
+        percentile is one of the slowest hits. The 99.9th percentile lies inside the misses, at the
+        point exceeded by one miss in ten, a database read of about 38 ms plus the lookup. A
+        percentile reports one population or the other, depending on where the miss ratio falls
+        relative to it. The number of misses varies from run to run (its standard deviation is about
+        31), and it exceeds 1,000 in about half of all runs. In those runs the 99th percentile is the
+        fastest of the misses, 7 to 9 ms: of eight further seeds, four gave about 2.9 ms and four gave
+        7.9 to 9.4 ms. A statistic that sits on such a boundary is not reproducible, and a report
+        should say so.
       </details>
     </li>
     <li>
@@ -505,6 +512,8 @@ A / B at 90% hits (how many times faster B is, by each statistic)
     <li>J. von Kistowski, S. Eismann, N. Schmitt, A. Bauer, J. Grohmann and S. Kounev, &ldquo;TeaStore: A Micro-Service Reference Application for Benchmarking, Modeling and Resource Management Research&rdquo;, MASCOTS 2018.</li>
     <li>J. A. McCall, P. K. Richards and G. F. Walters, <em>Factors in Software Quality</em>, Rome Air Development Center, 1977.</li>
   </ul>
+
+  <p class="upnav chapnav"><span></span> <a href="index.html">Contents</a> <a href="quality-attribute-scenarios.html">Quality-Attribute Scenarios and Utility Trees &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Evaluation as Evidence v1.0 &middot; prepared by Dr. Marcel Gavriliu.

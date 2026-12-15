@@ -5,7 +5,7 @@
 
 ### Lab 1 and wrap
 
-<small>(~50 min)</small>
+<small>(~69 min)</small>
 
 --
 
@@ -18,7 +18,7 @@
 - from the demands: the bottleneck, the bound, and a predicted response time at three loads
 - run those loads; put measured beside predicted
 - explain the gap in one paragraph
-- due **before Lecture 7** (Wed Jan 27, start of class) on Canvas, one submission per team
+- due **Thu Jan 28, 11:59 PM** on Canvas, one submission per team
 
 --
 
@@ -35,6 +35,6 @@
 
 ## This week
 
-- **Lab 1 report**: due **Wed Jan 27**, start of class
+- **Lab 1 report**: due **Thu Jan 28**, 11:59 PM
 - **Reading quiz 6**: due at the start of Lecture 7
 - keep the store installed: Lab 2 uses it on Wednesday

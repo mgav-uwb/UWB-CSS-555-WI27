@@ -1,5 +1,5 @@
 <!--
-  CSS 555 · Winter 2027 · Lecture 13, opening: title, paper critique, reading.
+  CSS 555 · Winter 2027 · Lecture 13, opening: title, paper critiques, reading.
   Session logistics only.
 -->
 
@@ -17,17 +17,18 @@
 
 ---
 
-### Paper critique and reading
+### Paper critiques and reading
 
-<small>(~10 min)</small>
+<small>(~20 min)</small>
 
 --
 
-## Paper critique
+## Paper critiques
 
 - Saltzer and Schroeder, "The Protection of Information in Computer Systems", *Proceedings of the IEEE*, 1975 (Section I: basic principles)
+- Shostack, "Experiences Threat Modeling at Microsoft", Workshop on Modeling Security, 2008
 
-8 minutes, then questions. The room listens for
+Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - the paper's **claim**
 - its **evidence**
@@ -37,7 +38,7 @@
 
 ## Reading
 
-- course text: *Threat Modeling*
+- course text: <a href="../../textbook/threat-modeling.html">Threat Modeling</a>
 - reading quiz 12 was due at the start of class
 - keep today's threat model: Lab 5 on Wednesday uses it
 

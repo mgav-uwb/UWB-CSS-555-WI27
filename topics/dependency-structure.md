@@ -84,13 +84,13 @@ The share of all pairs of classes (A, B) such that A depends on B, **directly or
 
 | The store | |
 | --- | --- |
-| direct dependencies | 2.5% of pairs |
-| with indirect dependencies | **7.4%** |
-| inside `webui` alone | 6.2% |
-| inside `image` alone | 15.0% |
+| direct dependencies | 2.7% of pairs |
+| with indirect dependencies | **7.9%** |
+| inside `webui` alone | 10.5% |
+| inside `image` alone | 20.8% |
 | inside `persistence` alone | 39.8% |
 
-- a change to an average class can reach 7.4% of the system
+- a change to an average class can reach 7.9% of the system
 - within `persistence`, 40% of pairs are connected: its cycle ties the module together
 
 --
@@ -101,5 +101,21 @@ The share of all pairs of classes (A, B) such that A depends on B, **directly or
 
 - at run time the services **call each other** over the network, through the shared client library
 - the code-level matrix shows none of it
-- a service-level matrix is built from **calls**: client code, configuration, or traces (Lecture 6)
+- a service-level matrix is built from **calls**: client code, configuration, or traces
+
+--
+
+## Quick check: find the cycle
+
+Four modules. A uses B and C. B uses C. C uses D. D uses B.
+
+1. Which modules form a cycle?
+2. Which one dependency would you remove, and what does removing it buy?
+
+<details class="answer"><summary>Answer:</summary>
+
+1. **B, C and D**: B uses C, C uses D, D uses B. No two of them use each other, so no pair of marks in the matrix is symmetric.
+2. **D uses B.** What remains is layered: A over B over C over D. D can then be built, tested and released alone, and a change to B no longer reaches D.
+
+</details>
 

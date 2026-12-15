@@ -1,7 +1,7 @@
 """
 queueing.py: the laws used to predict performance, each checked against a simulation.
 
-A service is modelled as a queue: requests arrive, wait if every server is busy, are served,
+A service is modeled as a queue: requests arrive, wait if every server is busy, are served,
 and leave. Arrivals are random (exponential gaps between them) unless stated otherwise.
 
 Part 1  Little's Law, N = X * R, checked by counting requests in the system at random instants
@@ -49,7 +49,7 @@ def summary(arrivals, departures):
     """Throughput (per s), mean response time and percentiles (ms)."""
     rs = sorted(d - a for a, d in zip(arrivals, departures))
     n = len(rs)
-    return {"X": 1000.0 * n / arrivals[-1], "R": sum(rs) / n,
+    return {"X": 1000.0 * n / max(departures), "R": sum(rs) / n,     # completions over elapsed time
             "p50": rs[n // 2], "p90": rs[int(0.90 * n)], "p99": rs[int(0.99 * n)]}
 
 

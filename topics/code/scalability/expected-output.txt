@@ -32,5 +32,6 @@ Part 4: fit to noisy measurements of the third system (true sigma 0.05, kappa 0.
 Part 5: the same system measured only up to N = 4, 200 times over (noise 3%)
   true peak: N = 21.8
   fits with no peak at all (kappa not positive): 92 of 200
-  predicted peak, where there is one: median N = 9.9, middle 80% from 6.7 to 22.1
-  measured up to N = 32 instead: median N = 22.0, middle 80% from 20.2 to 24.3
+  fits with a negative sigma, which the law does not allow: 36 of 200
+  predicted peak in the remaining 72: median N = 11.9, middle 80% from 8.3 to 23.5
+  measured up to N = 32 instead (200 of 200 fits usable): median N = 22.0, middle 80% from 20.2 to 24.3

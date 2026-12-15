@@ -1,7 +1,7 @@
 """
 resilience.py: the arithmetic of availability, and a retry storm.
 
-Part 1  availability of one service from its time between failures and its time to repair
+Part 1  availability of one service from its time to failure and its time to repair
 Part 2  a request that needs several services: availabilities multiply
 Part 3  replicas: what redundancy buys, and what a shared cause of failure takes back
 Part 4  retries: the chance of success after n attempts, and the extra load they send
@@ -11,6 +11,7 @@ Part 5  a retry storm: a server slows for five seconds; three client policies co
 """
 import heapq
 import random
+from collections import deque
 
 SEED = 555                    # fixed, so the output is reproducible
 MONTH_MIN = 30 * 24 * 60      # minutes in a 30-day month
@@ -22,11 +23,15 @@ TIMEOUT_MS = 100.0            # a client gives up on an attempt after this long
 SLOW_FROM, SLOW_TO = 20.0, 25.0   # seconds: service times are tripled in this window
 SLOW_FACTOR = 3.0
 END_S = 60.0
+BUDGET_WINDOW_S = 10.0        # a retry budget looks this far back
+BUDGET = 0.10                 # retries allowed, as a share of the attempts in the window
 
 
-def availability(mtbf_h, mttr_h):
-    """Fraction of time up, from mean time between failures and mean time to repair (hours)."""
-    return mtbf_h / (mtbf_h + mttr_h)
+def availability(mttf_h, mttr_h):
+    """Fraction of time up, from mean time to failure (the length of an up period) and mean
+    time to repair (the length of a down period), in hours. One cycle, failure to failure,
+    lasts MTTF + MTTR: that sum is the mean time between failures."""
+    return mttf_h / (mttf_h + mttr_h)
 
 
 def down_minutes(a):
@@ -42,10 +47,12 @@ def series(avails):
 
 
 def replicas(a, n, shared=0.0):
-    """n replicas, any one suffices. A fraction `shared` of each replica's downtime has a
-    cause common to all of them (the same bad deployment, the same network, the same bug)."""
+    """n replicas, any one suffices. A fraction `shared` (the beta factor) of each replica's
+    downtime has a cause common to all of them (the same bad deployment, the same network, the
+    same bug); the rest strikes each replica independently."""
     u = 1.0 - a
-    return 1.0 - (shared * u + (1.0 - shared) * u ** n)
+    common, own = shared * u, (1.0 - shared) * u
+    return 1.0 - (common + own ** n)        # both are rare, so their overlap is left out
 
 
 def after_attempts(p_fail, n):
@@ -63,7 +70,9 @@ def storm(policy):
 
     policy "none"    one attempt, no retry
     policy "retry"   up to 3 attempts, each retry sent the moment the previous attempt times out
-    policy "budget"  the same, but retries are allowed only while they are under 10% of all attempts
+    policy "budget"  the same, but a retry is sent only if, over the last BUDGET_WINDOW_S seconds,
+                     retries have been under 10% of all attempts; the test is made when the
+                     attempt times out, which is when the client learns that it failed
 
     Returns per-second lists: attempts arriving, and requests answered in time.
     """
@@ -74,12 +83,20 @@ def storm(policy):
         heapq.heappush(events, (t, 1))               # (send time in s, attempt number)
     seconds = int(END_S)
     arrived, good = [0] * seconds, [0] * seconds
-    free_at, sent, retried = 0.0, 0, 0
+    free_at = 0.0
+    sent, retried = deque(), deque()        # send times of all attempts, and of retries, in the window
     while events:
         t, attempt = heapq.heappop(events)
         if t >= END_S:
             continue
-        sent += 1
+        for window in (sent, retried):
+            while window and window[0] < t - BUDGET_WINDOW_S:
+                window.popleft()
+        if attempt > 1:                     # a timeout has just happened: may this client retry?
+            if policy == "budget" and len(retried) >= BUDGET * len(sent):
+                continue
+            retried.append(t)
+        sent.append(t)
         arrived[int(t)] += 1
         start = max(t, free_at)
         service = rng.expovariate(1.0 / SERVICE_MS) / 1000.0
@@ -90,20 +107,16 @@ def storm(policy):
             if free_at < END_S:
                 good[int(free_at)] += 1
             continue
-        again = policy != "none" and attempt < 3
-        if again and policy == "budget" and retried >= 0.10 * sent:
-            again = False
-        if again:
-            retried += 1
+        if policy != "none" and attempt < 3:
             heapq.heappush(events, (t + TIMEOUT_MS / 1000.0, attempt + 1))
     return arrived, good
 
 
 def main():
     print("Part 1: one service")
-    for mtbf, mttr in ((720, 0.5), (720, 4), (168, 0.5)):
-        a = availability(mtbf, mttr)
-        print(f"  fails every {mtbf:4d} h, repaired in {mttr:3.1f} h: availability {100 * a:.3f}%, "
+    for mttf, mttr in ((720, 0.5), (720, 4), (168, 0.5)):
+        a = availability(mttf, mttr)
+        print(f"  runs {mttf:4d} h before failing, repaired in {mttr:3.1f} h: availability {100 * a:.3f}%, "
               f"down {down_minutes(a):.0f} minutes a month")
     print()
 
@@ -128,7 +141,7 @@ def main():
     print("      q   success with 1, 2, 3 attempts       mean attempts sent (up to 3)")
     for q in (0.01, 0.10, 0.50, 0.90, 1.00):
         s = [after_attempts(q, n)[0] for n in (1, 2, 3)]
-        print(f"  {q:5.2f}   {100 * s[0]:6.2f}%  {100 * s[1]:6.2f}%  {100 * s[2]:7.3f}%     {after_attempts(q, 3)[1]:5.2f}")
+        print(f"  {q:5.2f}   {100 * s[0]:6.2f}%  {100 * s[1]:6.2f}%  {100 * s[2]:8.4f}%    {after_attempts(q, 3)[1]:5.2f}")
     print()
 
     print(f"Part 5: capacity {1000 / SERVICE_MS:.0f}/s, users send {RATE:.0f}/s, timeout {TIMEOUT_MS:.0f} ms; "

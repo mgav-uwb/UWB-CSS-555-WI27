@@ -60,6 +60,6 @@
 <circle cx="740.0" cy="77.6" r="4.5" fill="#2a62a8" fill-opacity="0.8"/>
 <circle cx="790.0" cy="75.0" r="4.5" fill="#2a62a8" fill-opacity="0.8"/>
 <circle cx="840.0" cy="73.6" r="4.5" fill="#2a62a8" fill-opacity="0.8"/>
-<text x="832.0" y="242.0" font-size="16.2" fill="#5c6270" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">grey: the formula, every problem met by 31% of users</text>
+<text x="832.0" y="242.0" font-size="16.2" fill="#5c6270" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">gray: the formula, every problem met by 31% of users</text>
 <text x="832.0" y="264.0" font-size="16.2" fill="#2a62a8" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">blue: 20 problems, common to rare; bars hold 90% of random groups</text>
 </svg>

@@ -20,7 +20,7 @@
 
 Two sources:
 
-- an **issue tracker**: commits linked to issues labelled as defects
+- an **issue tracker**: commits linked to issues labeled as defects
 - the **commit message**: words such as fix, bug, defect, broken, crash
 
 For the store (messages only): **62 of 459** commits are fixes, 14%.

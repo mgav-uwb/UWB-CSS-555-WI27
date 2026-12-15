@@ -27,7 +27,7 @@
   body.embed label { font-size: 19px; }
   body.embed th { font-size: 17px; }
   body.embed .note { font-size: 16px; }
-  body.embed canvas { height: 170px; }
+  body.embed canvas { max-height: 170px; }
   body.embed button { padding: 6px 10px; }
   .controls { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px 18px; align-items: end; }
   label { display: block; font-size: 13.5px; color: var(--dim); }
@@ -35,7 +35,7 @@
   input[type=range] { width: 100%; }
   button { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: #f4f5f8; cursor: pointer; }
   button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  canvas { width: 100%; height: 150px; border: 1px solid var(--line); border-radius: 8px; margin: 10px 0 8px; display: block; }
+  canvas { width: 100%; height: auto; aspect-ratio: 1900 / 300; border: 1px solid var(--line); border-radius: 8px; margin: 10px 0 8px; display: block; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   th, td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: right; }
   th:first-child, td:first-child { text-align: left; }
@@ -68,7 +68,7 @@
       <tr><td>Measured</td><td id="mU"></td><td id="mN"></td><td id="mR"></td><td id="mP"></td><td id="mC"></td></tr>
     </tbody>
   </table>
-  <p class="note" id="note"></p>
+  <p class="note" id="note" aria-live="polite"></p>
 </div>
 
 <script>
@@ -110,11 +110,14 @@ class QueueSim {
     this.rate = ratePerS; this.service = serviceMs; this.servers = servers;
     this.random = makeRandom(seed === undefined ? 555 : seed);
     this.now = 0;                       // ms
-    this.waiting = [];                  // arrival times of waiting requests
+    this.waiting = [];                  // arrival times of waiting requests; the line starts at index head
+    this.head = 0;
     this.busy = [];                     // {arrived, done} for requests in service
     this.nextArrival = this.gap();
     this.done = 0; this.sumR = 0; this.busyArea = 0; this.nArea = 0;
-    this.recent = [];                   // last response times, for the percentile
+    this.recent = new Float64Array(20000);   // last response times, for the percentile: a ring
+    this.recentN = 0; this.recentAt = 0;
+    this.p99 = 0; this.p99At = -1;      // cached percentile, and the count of requests it was computed at
   }
   exp(mean) { return -mean * Math.log(1 - this.random()); }
   gap() { return this.exp(1000 / this.rate); }
@@ -127,7 +130,7 @@ class QueueSim {
       for (let i = 0; i < this.busy.length; i++) if (this.busy[i].done < nextDone) { nextDone = this.busy[i].done; idx = i; }
       const t = Math.min(this.nextArrival, nextDone, end);
       this.busyArea += this.busy.length * (t - this.now);
-      this.nArea += (this.busy.length + this.waiting.length) * (t - this.now);
+      this.nArea += (this.busy.length + this.inLine()) * (t - this.now);
       this.now = t;
       if (t === end) break;
       if (t === this.nextArrival) {
@@ -137,19 +140,36 @@ class QueueSim {
         const job = this.busy.splice(idx, 1)[0];
         const r = this.now - job.arrived;
         this.done++; this.sumR += r;
-        this.recent.push(r); if (this.recent.length > 20000) this.recent.shift();
-        if (this.waiting.length) this.startService(this.waiting.shift());
+        this.recent[this.recentAt] = r; this.recentAt = (this.recentAt + 1) % this.recent.length;
+        if (this.recentN < this.recent.length) this.recentN++;
+        if (this.inLine()) {
+          this.startService(this.waiting[this.head++]);
+          // drop the served part of the array now and then, so it does not grow for ever
+          if (this.head > 4096 && this.head * 2 > this.waiting.length) { this.waiting = this.waiting.slice(this.head); this.head = 0; }
+        }
       }
     }
   }
-  measured() {
-    const sorted = this.recent.slice().sort(function (a, b) { return a - b; });
+  inLine() { return this.waiting.length - this.head; }
+  // The 99th percentile of the recent response times. Sorting 20,000 values is the
+  // costly step, so it is redone only when requests have completed since the last time.
+  percentile99() {
+    if (this.p99At !== this.done) {
+      const sorted = this.recent.slice(0, this.recentN).sort();
+      this.p99 = sorted.length ? sorted[Math.floor(0.99 * sorted.length)] : 0;
+      this.p99At = this.done;
+    }
+    return this.p99;
+  }
+  // fresh = false reuses the last percentile; the page asks for a fresh one five times a second.
+  measured(fresh) {
+    if (fresh !== false) this.percentile99();
     return {
       U: this.now ? this.busyArea / (this.now * this.servers) : 0,
       N: this.now ? this.nArea / this.now : 0,
       R: this.done ? this.sumR / this.done : 0,
-      p99: sorted.length ? sorted[Math.floor(0.99 * sorted.length)] : 0,
-      done: this.done, inLine: this.waiting.length, inService: this.busy.length
+      p99: this.p99,
+      done: this.done, inLine: this.inLine(), inService: this.busy.length
     };
   }
 }
@@ -165,6 +185,7 @@ const SPEED = 0.1;   // simulated seconds per real second: slow enough to see si
 function settings() { return { rate: +$("rate").value, svc: +$("svc").value, srv: +$("srv").value }; }
 
 function restart() {
+  dirty = true;
   const s = settings();
   $("rateOut").textContent = s.rate; $("svcOut").textContent = s.svc; $("srvOut").textContent = s.srv;
   sim = new QueueSim(s.rate, s.svc, s.srv, 555);
@@ -214,16 +235,23 @@ function show(m) {
   $("mC").textContent = m.done.toLocaleString("en-US");
 }
 
+let dirty = true, lastSort = 0;   // dirty: something changed while paused (a slider, Skip, Reset)
+
 function frame(ts) {
   if (last !== null && !paused) sim.advance(Math.min(100, ts - last) * SPEED);
   last = ts;
-  const m = sim.measured(); draw(m); show(m);
+  if (!paused || dirty) {                       // a paused page does no work
+    const fresh = dirty || ts - lastSort > 200; // the percentile at most five times a second
+    if (fresh) lastSort = ts;
+    const m = sim.measured(fresh); draw(m); show(m);
+    dirty = false;
+  }
   requestAnimationFrame(frame);
 }
 
 ["rate", "svc", "srv"].forEach(function (id) { $(id).addEventListener("input", restart); });
 $("reset").addEventListener("click", restart);
-$("skip").addEventListener("click", function () { sim.advance(60000); });
+$("skip").addEventListener("click", function () { sim.advance(60000); dirty = true; });
 $("pause").addEventListener("click", function () { paused = !paused; $("pause").textContent = paused ? "Resume" : "Pause"; });
 restart();
 requestAnimationFrame(frame);

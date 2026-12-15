@@ -23,7 +23,7 @@ Part 2: STRIDE per element
 Part 3: threats ranked by likelihood x impact (each rated 1 to 3)
   6  (L2 I3)  Information disclosure  Rides store      rider positions read from the rides store
   6  (L3 I2)  Tampering               F4               replay of a captured unlock command
-  6  (L3 I2)  Spoofing                F1               sign-in with passwords leaked from another site
+  6  (L3 I2)  Spoofing                Rider (phone app) sign-in with passwords leaked from another site
   4  (L2 I2)  Denial of service       Ride service     flood of unlock requests exhausts the ride service
   3  (L1 I3)  Elevation of privilege  Admin console    a rider's token accepted for the admin console's override
   3  (L1 I3)  Information disclosure  Billing service  card details exposed in the billing service's logs

@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 9 of 17 &middot; <a href="scalability-models.html">&#8592; Scalability Models</a> &middot; <a href="maintainability-from-structure.html">Maintainability from Structure &#8594;</a></p>
   <h1>Resilience Experiments: Availability, Failure Modes, Fault Injection</h1>
   <blockquote class="epigraph fact">
     Jim Gray's 1985 study of failures reported by customers of Tandem's fault-tolerant systems
@@ -72,14 +72,15 @@
 
   <h2 id="one">2. Availability of one service</h2>
   <div class="thm"><span class="tag">Formula</span>
-    With MTBF the mean time between failures and MTTR the mean time to repair:
-    \[ A = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}} \]
+    With MTTF the mean time to failure (the length of a period of working) and MTTR the mean time to repair (the length of an outage):
+    \[ A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}} \]
+    The mean time between failures, MTBF, is one whole cycle: \(\text{MTBF} = \text{MTTF} + \text{MTTR}\). When repairs are short the two are nearly equal, and many sources write MTBF where MTTF is meant.
   </div>
   <table>
-    <tr><th class="num">Fails every</th><th class="num">Repaired in</th><th class="num">Availability</th><th class="num">Down per 30 days</th></tr>
+    <thead><tr><th scope="col" class="num">Runs before failing</th><th scope="col" class="num">Repaired in</th><th scope="col" class="num">Availability</th><th scope="col" class="num">Down per 30 days</th></tr></thead><tbody>
     <tr><td class="num">720 h</td><td class="num">0.5 h</td><td class="num">99.931%</td><td class="num">30 min</td></tr>
     <tr><td class="num">720 h</td><td class="num">4 h</td><td class="num">99.448%</td><td class="num">239 min</td></tr>
-    <tr><td class="num">168 h</td><td class="num">0.5 h</td><td class="num">99.703%</td><td class="num">128 min</td></tr>
+    <tr><td class="num">168 h</td><td class="num">0.5 h</td><td class="num">99.703%</td><td class="num">128 min</td></tr></tbody>
   </table>
   <p>
     A service that fails weekly and is repaired in half an hour is more available than one that fails
@@ -110,15 +111,18 @@
     \[ A = 1 - (1 - A_1)^n \]
   </div>
   <table>
-    <tr><th class="num">Replicas of a 99% service</th><th class="num">Independent</th><th class="num">10% of downtime has a shared cause</th></tr>
+    <thead><tr><th scope="col" class="num">Replicas of a 99% service</th><th scope="col" class="num">Independent</th><th scope="col" class="num">10% of downtime has a shared cause</th></tr></thead><tbody>
     <tr><td class="num">1</td><td class="num">99.0000%</td><td class="num">99.0000%</td></tr>
-    <tr><td class="num">2</td><td class="num">99.9900%</td><td class="num">99.8910%</td></tr>
-    <tr><td class="num">3</td><td class="num">99.9999%</td><td class="num">99.8999%</td></tr>
+    <tr><td class="num">2</td><td class="num">99.9900%</td><td class="num">99.8919%</td></tr>
+    <tr><td class="num">3</td><td class="num">99.9999%</td><td class="num">99.8999%</td></tr></tbody>
   </table>
   <p>
     The rule assumes the replicas fail independently. A <strong>shared cause</strong> takes all of
     them at once: the same deployment, the same configuration change, the same bug met by the same
-    input, the same network or power. If a tenth of each replica's downtime has such a cause, a
+    input, the same network or power. With a share \(\beta\) (beta) of each replica's unavailability
+    \(u = 1 - A_1\) due to such causes, and the rest independent:
+    \[ A \approx 1 - \bigl(\beta u + ((1 - \beta)\, u)^n\bigr) \]
+    The shared part \(\beta u\) is not reduced by any number of replicas. If a tenth of each replica's downtime has such a cause, a
     second replica still removes most of the rest, and a third buys almost nothing. Gray's finding at
     the head of this chapter is the reason to doubt independence: administration and software are
     common to every replica. In a review, ask of any redundant pair what the two have in common.
@@ -130,9 +134,9 @@
     assumed availabilities of 99.95% for each service and 99.9% for the database:
   </p>
   <table>
-    <tr><th>Design</th><th class="num">Availability of the page</th></tr>
+    <thead><tr><th scope="col">Design</th><th scope="col" class="num">Availability of the page</th></tr></thead><tbody>
     <tr><td>every service required</td><td class="num">99.70%</td></tr>
-    <tr><td>page served without images when the Image Provider is down</td><td class="num">99.75%</td></tr>
+    <tr><td>page served without images when the Image Provider is down</td><td class="num">99.75%</td></tr></tbody>
   </table>
   <p>
     A dependency the request can do without should not be in the series. For each dependency the
@@ -143,12 +147,12 @@
 
   <h2 id="modes">6. Failure modes</h2>
   <table>
-    <tr><th>Mode</th><th>What the caller sees</th><th>Example</th></tr>
+    <thead><tr><th scope="col">Mode</th><th scope="col">What the caller sees</th><th scope="col">Example</th></tr></thead><tbody>
     <tr><td><strong>stopped</strong></td><td>an immediate error</td><td>the process crashed</td></tr>
     <tr><td><strong>slow</strong></td><td>no answer for a long time</td><td>a lock, a full disk, an overloaded database</td></tr>
     <tr><td><strong>wrong</strong></td><td>an incorrect answer</td><td>a stale cache, a bad deployment</td></tr>
     <tr><td><strong>overloaded</strong></td><td>some requests answered, others refused or slow</td><td>traffic above capacity</td></tr>
-    <tr><td><strong>unreachable</strong></td><td>nothing</td><td>the network between the two is cut</td></tr>
+    <tr><td><strong>unreachable</strong></td><td>nothing</td><td>the network between the two is cut</td></tr></tbody>
   </table>
   <figure>
     <img src="../topics/figures/resilience/rs-slow.svg" alt="Two cases of a caller with a pool of four threads. When the dependency is stopped, each call fails at once, the thread is free again, and the caller serves other requests. When the dependency is slow, each thread waits on its call; all four threads are held, and the caller can serve nothing.">
@@ -170,12 +174,12 @@
     effect on the whole. For a system of services, one row per dependency and mode:
   </p>
   <table>
-    <tr><th>Column</th><th>Question</th></tr>
+    <thead><tr><th scope="col">Column</th><th scope="col">Question</th></tr></thead><tbody>
     <tr><td>Effect</td><td>What does the user see? What else stops working?</td></tr>
     <tr><td>Detection</td><td>How would the team know, and how soon?</td></tr>
     <tr><td>Mitigation</td><td>What in the design limits the effect: a timeout, a fallback, a replica?</td></tr>
     <tr><td>Severity and likelihood</td><td>Each on an ordinal scale, used to rank the rows</td></tr>
-    <tr><td>Scenario</td><td>Which resilience scenario does the failure threaten?</td></tr>
+    <tr><td>Scenario</td><td>Which resilience scenario does the failure threaten?</td></tr></tbody>
   </table>
   <div class="def"><span class="tag">Definition (blast radius)</span>
     Everything that stops working when one component fails.
@@ -189,10 +193,10 @@
   </p>
   <div class="ex"><span class="tag">Example: three rows for the store</span>
     <table>
-      <tr><th>Dependency, mode</th><th>Predicted effect</th><th>Mitigation in the design</th><th>How to check</th></tr>
+      <thead><tr><th scope="col">Dependency, mode</th><th scope="col">Predicted effect</th><th scope="col">Mitigation in the design</th><th scope="col">How to check</th></tr></thead><tbody>
       <tr><td>Recommender stopped</td><td>product page shows no recommendations</td><td>a fallback that omits the list?</td><td>read the WebUI code; experiment</td></tr>
       <tr><td>Image Provider slow</td><td>every page with images waits; WebUI threads held</td><td>a timeout? of what length?</td><td>find the timeout; experiment</td></tr>
-      <tr><td>Database stopped</td><td>no page with data can be served</td><td>none: one database</td><td>accept, or add a replica</td></tr>
+      <tr><td>Database stopped</td><td>no page with data can be served</td><td>none: one database</td><td>accept, or add a replica</td></tr></tbody>
     </table>
     Each row is a prediction written before any experiment. Rows with a severe effect and nothing in
     the mitigation column are the risks, in the sense of
@@ -209,14 +213,15 @@
     starting value is a little above the dependency's 99th-percentile response time under normal
     load. A remote call with no timeout, or with a library default of tens of seconds, is a finding.
   </p>
-  <p>If each attempt fails independently with probability \(q\), up to \(n\) attempts succeed with probability \(1 - q^n\):</p>
+  <p>If each attempt fails independently with probability \(q\), up to \(n\) attempts succeed with probability \(1 - q^n\). A further attempt is sent only when all earlier ones failed, so the mean number sent is</p>
+  \[ 1 + q + q^2 + \dots + q^{n-1} = \frac{1 - q^n}{1 - q} \]
   <table>
-    <tr><th class="num">\(q\)</th><th class="num">1 attempt</th><th class="num">up to 2</th><th class="num">up to 3</th><th class="num">Attempts sent per request (up to 3)</th></tr>
-    <tr><td class="num">0.01</td><td class="num">99.00%</td><td class="num">99.99%</td><td class="num">100.000%</td><td class="num">1.01</td></tr>
-    <tr><td class="num">0.10</td><td class="num">90.00%</td><td class="num">99.00%</td><td class="num">99.900%</td><td class="num">1.11</td></tr>
-    <tr><td class="num">0.50</td><td class="num">50.00%</td><td class="num">75.00%</td><td class="num">87.500%</td><td class="num">1.75</td></tr>
-    <tr><td class="num">0.90</td><td class="num">10.00%</td><td class="num">19.00%</td><td class="num">27.100%</td><td class="num">2.71</td></tr>
-    <tr><td class="num">1.00</td><td class="num">0.00%</td><td class="num">0.00%</td><td class="num">0.000%</td><td class="num">3.00</td></tr>
+    <thead><tr><th scope="col" class="num">\(q\)</th><th scope="col" class="num">1 attempt</th><th scope="col" class="num">up to 2</th><th scope="col" class="num">up to 3</th><th scope="col" class="num">Attempts sent per request (up to 3)</th></tr></thead><tbody>
+    <tr><td class="num">0.01</td><td class="num">99.00%</td><td class="num">99.99%</td><td class="num">99.9999%</td><td class="num">1.01</td></tr>
+    <tr><td class="num">0.10</td><td class="num">90.00%</td><td class="num">99.00%</td><td class="num">99.9000%</td><td class="num">1.11</td></tr>
+    <tr><td class="num">0.50</td><td class="num">50.00%</td><td class="num">75.00%</td><td class="num">87.5000%</td><td class="num">1.75</td></tr>
+    <tr><td class="num">0.90</td><td class="num">10.00%</td><td class="num">19.00%</td><td class="num">27.1000%</td><td class="num">2.71</td></tr>
+    <tr><td class="num">1.00</td><td class="num">0.00%</td><td class="num">0.00%</td><td class="num">0.0000%</td><td class="num">3.00</td></tr></tbody>
   </table>
   <p>
     Against rare, independent failures a retry is nearly free and very effective. When the dependency
@@ -231,14 +236,14 @@
     slower. Three client policies are compared.
   </p>
   <figure>
-    <img src="../topics/figures/resilience/rs-storm.svg" alt="Requests answered in time per second over 60 seconds for three client policies. All three run near 50 per second until second 20, when the server slows for five seconds and all fall to near zero. With no retries the system is back to normal at second 27. With retries inside a 10 percent budget it is back at second 30. With up to three immediate retries it never recovers.">
+    <img src="../topics/figures/resilience/rs-storm.svg" alt="Requests answered in time per second over 60 seconds for three client policies. All three run near 50 per second until second 20, when the server slows for five seconds and all fall to near zero. With no retries the system is back to normal at second 27. With retries inside a 10 percent budget it is back at second 28. With up to three immediate retries it never recovers.">
     <figcaption>Requests answered in time, per second, under three client policies (computed by <code>resilience.py</code>).</figcaption>
   </figure>
   <table>
-    <tr><th>Policy</th><th class="num">Arrivals after the fault</th><th class="num">Answered in time, seconds 20 to 60</th><th>Back to normal</th></tr>
+    <thead><tr><th scope="col">Policy</th><th scope="col" class="num">Arrivals after the fault</th><th scope="col" class="num">Answered in time, seconds 20 to 60</th><th scope="col">Back to normal</th></tr></thead><tbody>
     <tr><td>no retry</td><td class="num">about 50/s</td><td class="num">1594</td><td>second 27</td></tr>
     <tr><td>up to 3 attempts, retried at once</td><td class="num">about 145/s</td><td class="num">8</td><td>never, in this run</td></tr>
-    <tr><td>the same, with retries capped at 10% of attempts</td><td class="num">about 50/s</td><td class="num">1478</td><td>second 30</td></tr>
+    <tr><td>the same, with retries capped at 10% of attempts</td><td class="num">about 50/s</td><td class="num">1559</td><td>second 28</td></tr></tbody>
   </table>
   <p>
     The fault ends at second 25. Under the second policy the system stays failed: the queue built
@@ -258,7 +263,7 @@
 
   <h2 id="guards">10. Budgets, breakers, shedding</h2>
   <ul>
-    <li>A <strong>retry budget</strong> caps retries at a share of all requests; the third policy above uses 10%.</li>
+    <li>A <strong>retry budget</strong> caps retries at a share of recent requests; the third policy above allows 10% of the attempts of the last 10 seconds. The window matters: a budget counted from the start of the day has saved up hours of allowance by the time the fault comes.</li>
     <li><strong>Backoff</strong> lengthens the wait before each further attempt (100 ms, 200 ms, 400 ms); <strong>jitter</strong> randomizes it so that clients do not retry in step.</li>
     <li>Retry at one layer only: three layers of three attempts each are 27 attempts at the bottom.</li>
     <li>Retry only an <strong>idempotent</strong> operation, one whose repetition has the same effect as doing it once.</li>
@@ -282,19 +287,19 @@
     <figcaption>Four shapes of load (schematic).</figcaption>
   </figure>
   <table>
-    <tr><th>Test</th><th>Question</th></tr>
+    <thead><tr><th scope="col">Test</th><th scope="col">Question</th></tr></thead><tbody>
     <tr><td>load</td><td>Does the system meet its scenario at the expected load?</td></tr>
     <tr><td>stress</td><td>How does it fail above capacity, and does it recover?</td></tr>
     <tr><td>spike</td><td>What happens when load jumps faster than the system can adapt?</td></tr>
-    <tr><td>soak</td><td>What changes after hours at a normal load?</td></tr>
+    <tr><td>soak</td><td>What changes after hours at a normal load?</td></tr></tbody>
   </table>
   <p>Above capacity, the behavior of throughput is the reading:</p>
   <table>
-    <tr><th>Behavior above capacity</th><th>Reading</th></tr>
+    <thead><tr><th scope="col">Behavior above capacity</th><th scope="col">Reading</th></tr></thead><tbody>
     <tr><td>throughput holds at capacity; the excess is refused quickly</td><td>the system sheds load</td></tr>
     <tr><td>throughput holds; response time grows without limit</td><td>an unbounded queue</td></tr>
     <tr><td>throughput falls as load rises</td><td>work is wasted on requests that time out</td></tr>
-    <tr><td>the system stays failed after load returns to normal</td><td>metastable</td></tr>
+    <tr><td>the system stays failed after load returns to normal</td><td>metastable</td></tr></tbody>
   </table>
   <p>
     A stress test always brings the load back down: recovery is half the result. A soak test looks
@@ -319,6 +324,8 @@
   <p>
     Basiri and colleagues give four principles: build the hypothesis around steady-state behavior;
     vary real-world events; run experiments in production; automate them to run continuously. The
+    community's later statement of the principles (principlesofchaos.org) adds a fifth: minimize the
+    blast radius of the experiment. The
     argument for production is external validity, since a test environment differs in load, data and
     configuration. In this course experiments run only on your own local deployment.
   </p>
@@ -352,17 +359,17 @@
   seconds     arrive  in time      arrive  in time      arrive  in time    (per second)
   10 to 15        58       58         59       59         59       59
   15 to 20        57       57         57       56         57       56
-  20 to 25        50        0        144        2         78        2
-  25 to 30        48       30        143        0         52        6
-  30 to 35        48       48        143        0         48       47
-  35 to 40        52       53        160        0         52       53
+  20 to 25        50        0        144        2         62        2
+  25 to 30        48       30        143        0         48       22
+  30 to 35        48       48        143        0         48       48
+  35 to 40        52       53        160        0         53       52
   40 to 45        48       48        143        0         48       48
   45 to 50        45       45        135        0         45       45
-  50 to 55        45       45        136        0         45       46
+  50 to 55        45       45        136        0         46       45
   55 to 60        49       49        148        0         49       49
   no retry               answered in time from second 20 on:  1594; back to normal in second 27
   retry at once          answered in time from second 20 on:     8; never back to normal in this run
-  retry within a budget  answered in time from second 20 on:  1478; back to normal in second 30</pre>
+  retry within a budget  answered in time from second 20 on:  1559; back to normal in second 28</pre>
     Predict, then change the constants at the top of the file and run:
     <ul>
       <li>Raise <code>TIMEOUT_MS</code> from 100 to 2000. Does the retry-at-once policy now recover? Why?</li>
@@ -401,7 +408,7 @@
   <h2 id="ex">16. Exercises (with solutions)</h2>
   <ol>
     <li>
-      A service fails on average every 1,000 hours and takes 1 hour to repair. Compute its availability and its downtime per 30 days. Better alerting cuts the repair time to 15 minutes; recompute.
+      A service runs on average 1,000 hours before failing and takes 1 hour to repair. Compute its availability and its downtime per 30 days. Better alerting cuts the repair time to 15 minutes; recompute.
       <details><summary>solution</summary>
         \(1000 / 1001 = 99.900\%\), 43 minutes per 30 days. With 0.25 h: \(1000 / 1000.25 = 99.975\%\), 11 minutes.
       </details>
@@ -416,7 +423,7 @@
       A service that is 98% available is run as two replicas. Compute the availability if the replicas are independent, and if 20% of each replica's downtime has a cause shared by both.
       <details><summary>solution</summary>
         Independent: \(1 - 0.02^2 = 99.96\%\). With the shared cause:
-        \(1 - (0.2 \times 0.02 + 0.8 \times 0.02^2) = 99.568\%\). The shared fifth of the downtime accounts for nearly all that remains.
+        \(1 - (0.2 \times 0.02 + (0.8 \times 0.02)^2) = 1 - (0.004 + 0.000256) = 99.574\%\). The shared fifth of the downtime accounts for nearly all that remains.
       </details>
     </li>
     <li>
@@ -470,6 +477,8 @@
     <li>J. Gray, &ldquo;Why Do Computers Stop and What Can Be Done About It?&rdquo;, Tandem Technical Report 85.7, 1985.</li>
     <li>M. T. Nygard, <em>Release It!</em>, Pragmatic Bookshelf, 2007.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="scalability-models.html">&#8592; Scalability Models</a> <a href="index.html">Contents</a> <a href="maintainability-from-structure.html">Maintainability from Structure &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Resilience Experiments v1.0 &middot; prepared by Dr. Marcel Gavriliu.

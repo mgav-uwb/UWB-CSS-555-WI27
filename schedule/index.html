@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root{ --paper:#fbf7ee; --ink:#26252e; --dim:#6a6975; --line:#e3ded4; --card:#ffffff;
-    --lemon:#fbe9a6; --lemon-d:#9a6f00; --mint:#cbebd9; --mint-d:#217a4e; --peach:#fbd9c4; --peach-d:#b8521c;
+    --lemon:#fbe9a6; --lemon-d:#7a5600; --mint:#cbebd9; --mint-d:#217a4e; --peach:#fbd9c4; --peach-d:#b8521c;
     --sky:#cfe2f8; --sky-d:#2a62a8; --lilac:#e2d7fb; --lilac-d:#6446b9; --rose:#f9d3e2; --rose-d:#b33366;
     --aqua:#cbeeea; --aqua-d:#1e7d76; --exam:#e9e8ee; --exam-d:#5a5a6e; --accent:#2a62a8; --accent2:#1e7d76; }
   *{box-sizing:border-box}
@@ -24,6 +24,7 @@
   h1{font:700 clamp(30px,4.5vw,44px)/1.1 "Outfit",sans-serif;margin:0;background:linear-gradient(95deg,var(--accent),var(--lilac-d) 55%,var(--accent2));
      -webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
   .sub{color:var(--dim);font-size:15px;margin:6px 0 20px}
+  @media print{ h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)} }
   .draft{display:inline-block;font:600 12px "Outfit",sans-serif;border-radius:8px;padding:1px 9px;margin-left:6px;background:var(--lemon);color:var(--lemon-d);border:1px solid #e6d8a8}
   section{background:#ffffffe6;border:1px solid var(--line);border-left:6px solid var(--sec,var(--sky-d));border-radius:12px;padding:14px 20px;margin:14px 0;
           box-shadow:0 1px 3px rgba(38,37,46,.06)}
@@ -53,8 +54,8 @@
   <h1>Schedule</h1>
   <div class="sub">CSS 555 · Evaluating Software Design · Winter 2027<span class="draft">draft</span></div>
 <section class="lead">
-<p><strong>Winter 2027 · Days, time, and room: TBD</strong> (planned as
-Monday/Wednesday, 2-hour sessions)</p>
+<p><strong>Winter 2027 · Monday and Wednesday, 8:00–10:00 PM · UW1 021 ·
+Section A, SLN 13276</strong></p>
 <p>The course spine is <strong>predict, then measure</strong>. Each
 quality dimension from the catalog (performance, scalability,
 maintainability, usability, security) gets an
@@ -103,8 +104,9 @@ version history; chapters cited by topic</td>
 </tr>
 <tr>
 <td><strong>CT</strong></td>
-<td>Course text, on the course web site under Course text: this course's
-own text, one chapter per topic</td>
+<td>Course text, on the course web site under <a
+href="../textbook/index.html">Course text</a>: this course's own text,
+one chapter per topic</td>
 <td><strong>Required</strong>; chapter titles below</td>
 </tr>
 <tr>
@@ -161,8 +163,9 @@ Architectures</em> (Springer, 2016)</td>
 </section>
 <section id="course-schedule" class="level2">
 <h2>Course Schedule</h2>
-<p>Milestones are due <strong>Sunday 11:59 PM PT</strong>. Paper
-critiques (8 minutes, one per student) open sessions S3–S16.</p>
+<p>Milestones are due <strong>Sunday 11:59 PM PT</strong>. Two paper
+critiques (8 minutes each, one per student) open every session from S4
+to S16 except S6.</p>
 <div class="tw"><table class="sched dated">
 <thead>
 <tr>
@@ -214,11 +217,11 @@ requirements as scenarios and SLOs</td>
 <td>Architecture reviews: ATAM (utility trees; risks, non-risks,
 sensitivity points, tradeoff points), lighter variants (ARID, TARA,
 checklists, ADR and pull-request design reviews); what 15 years of ATAM
-data show. ICA: mini-ARID on a real design document</td>
+data show. ICA: mini-ARID on a design document</td>
 <td><strong>CT</strong> <em>Scenario-Based Evaluation</em>; Bellomo,
 Gorton &amp; Kazman (2015); Woods (2011); <strong>B</strong> Ch. 21
 (optional)</td>
-<td></td>
+<td>System proposal</td>
 </tr>
 <tr>
 <td>S4</td>
@@ -231,9 +234,9 @@ variance and repetition, comparing two measurements (confidence
 intervals, effect size). ICA: write the measurement plan for one E0
 scenario</td>
 <td><strong>M</strong> basics of measurement, empirical investigation,
-and analyzing measurement data; <strong>CT</strong> <em>Evaluation as
-Evidence</em> (measurement sections); Kitchenham, Pfleeger &amp; Fenton
-(1995)</td>
+and analyzing measurement data; <strong>CT</strong> <em>Measurement as
+Evidence</em>; Kitchenham, Pfleeger &amp; Fenton (1995); Mytkowicz et
+al. (2009)</td>
 <td><strong>E0</strong> (Sun Jan 17)</td>
 </tr>
 <tr class="off">
@@ -256,7 +259,7 @@ latency, Little's Law, utilization law, queueing intuition,
 back-of-envelope estimation. ICA: predict the reference app's latency at
 twice the load</td>
 <td><strong>CT</strong> <em>Predicting Performance</em>; Dean &amp;
-Barroso (2013)</td>
+Barroso (2013); Schroeder, Wierman &amp; Harchol-Balter (2006)</td>
 <td></td>
 </tr>
 <tr>
@@ -265,9 +268,9 @@ Barroso (2013)</td>
 <td>Jan 25</td>
 <td>M</td>
 <td><strong>Performance, measure:</strong> benchmarking method, load
-generation (k6 or Locust), profiling, USE and RED methods, OpenTelemetry
-tracing. <strong>Lab 1:</strong> load-test the reference app; compare
-with the S5 prediction</td>
+generation (k6 or Locust), profiling, USE and RED methods, distributed
+tracing. <strong>Lab 1:</strong> predict, then load-test the reference
+app's product page; explain the gap</td>
 <td><strong>CT</strong> <em>Measuring Performance</em>;
 <strong>SRE</strong> Ch. 6 (Monitoring Distributed Systems)</td>
 <td></td>
@@ -280,7 +283,8 @@ with the S5 prediction</td>
 <td><strong>Scalability:</strong> Amdahl's law, Universal Scalability
 Law, scale cube, data partitioning. <strong>Lab 2:</strong> fit the USL
 to measured throughput</td>
-<td><strong>CT</strong> <em>Scalability Models</em>; Amdahl (1967)</td>
+<td><strong>CT</strong> <em>Scalability Models</em>; Amdahl (1967);
+McSherry, Isard &amp; Murray (2015)</td>
 <td></td>
 </tr>
 <tr>
@@ -292,7 +296,7 @@ to measured throughput</td>
 analysis, chaos experiments, SLO-based evaluation. <strong>Lab
 3:</strong> fault injection on the reference app</td>
 <td><strong>CT</strong> <em>Resilience Experiments</em>; Basiri et al.
-(2016)</td>
+(2016); Yuan et al. (2014)</td>
 <td></td>
 </tr>
 <tr class="part"><td colspan="7"><strong>Part III: Maintainability and Usability</strong></td></tr>
@@ -304,10 +308,12 @@ analysis, chaos experiments, SLO-based evaluation. <strong>Lab
 <td><strong>Maintainability, predict:</strong> module and class design
 (deep vs. shallow modules, information hiding, design smells); coupling
 and cohesion, CK metrics, instability and abstractness; dependency
-structure matrices and cycles at module and service level</td>
+structure matrices and cycles at module and service level. ICA: read a
+dependency structure</td>
 <td><strong>M</strong> structure metrics; <strong>CT</strong>
-<em>Maintainability from Structure</em>; Parnas (1972);
-<strong>O</strong>, <strong>KH</strong> (optional)</td>
+<em>Maintainability from Structure</em>; Parnas (1972); MacCormack,
+Rusnak &amp; Baldwin (2006); <strong>O</strong>, <strong>KH</strong>
+(optional)</td>
 <td><strong>E1</strong> (Sun Feb 7)</td>
 </tr>
 <tr>
@@ -321,7 +327,8 @@ debt, debt prioritization; why single-number quality scores mislead.
 <strong>Lab 4:</strong> mine the project system's git history</td>
 <td><strong>T</strong> hotspots and change-coupling chapters;
 <strong>CT</strong> <em>Maintainability from History</em>; Xiao et al.
-(2016); <strong>B</strong> Ch. 23 (optional)</td>
+(2016); Herzig, Just &amp; Zeller (2013); <strong>B</strong> Ch. 23
+(optional)</td>
 <td></td>
 </tr>
 <tr>
@@ -331,7 +338,7 @@ debt, debt prioritization; why single-number quality scores mislead.
 <td>W</td>
 <td><strong>Usability, predict:</strong> heuristic evaluation, cognitive
 walkthrough, keystroke-level model; API and developer-experience
-usability</td>
+usability. ICA: inspect a form and predict a task time</td>
 <td><strong>CT</strong> <em>Inspection Methods and Predictive
 Models</em>; Nielsen &amp; Molich (1990); Myers &amp; Stylos (2016)</td>
 <td></td>
@@ -352,9 +359,9 @@ Models</em>; Nielsen &amp; Molich (1990); Myers &amp; Stylos (2016)</td>
 <td>W</td>
 <td><strong>Usability, measure:</strong> think-aloud testing, task
 success and time, System Usability Scale (SUS); how many users are
-enough. ICA: run a 3-user pilot in class</td>
+enough. ICA: pilot your test script on another team</td>
 <td><strong>CT</strong> <em>Usability Testing</em>; Nielsen &amp;
-Landauer (1993)</td>
+Landauer (1993); Faulkner (2003)</td>
 <td><strong>E2</strong> (Sun Feb 21)</td>
 </tr>
 <tr class="part"><td colspan="7"><strong>Part IV: Security and Continuous Evaluation</strong></td></tr>
@@ -366,7 +373,7 @@ Landauer (1993)</td>
 <td><strong>Security, predict:</strong> design principles, data-flow
 diagrams, STRIDE, attack trees. ICA: threat-model the reference app</td>
 <td><strong>CT</strong> <em>Threat Modeling</em>; Saltzer &amp;
-Schroeder (1975)</td>
+Schroeder (1975); Shostack (2008)</td>
 <td></td>
 </tr>
 <tr>
@@ -379,7 +386,7 @@ attack-surface measurement, dependency scanning and SBOMs, dynamic
 scanning (OWASP ZAP). <strong>Lab 5:</strong> scan the reference app;
 reconcile findings with the S13 threat model</td>
 <td><strong>CT</strong> <em>Security Verification</em>; Manadhata &amp;
-Wing (2011); OWASP ASVS</td>
+Wing (2011); Doupé, Cova &amp; Vigna (2010); OWASP ASVS</td>
 <td></td>
 </tr>
 <tr>
@@ -393,7 +400,8 @@ tests) in CI; choosing an evaluation cadence. ICA: an LLM reviews the
 project system's design; grade its review against your own evidence</td>
 <td><strong>CT</strong> <em>Fitness Functions, Conformance, and
 Continuous Evaluation</em>; Murphy, Notkin &amp; Sullivan (1995);
-<strong>F</strong> fitness-function chapters (optional)</td>
+Sadowski et al. (2018); <strong>F</strong> fitness-function chapters
+(optional)</td>
 <td></td>
 </tr>
 <tr>
@@ -403,9 +411,10 @@ Continuous Evaluation</em>; Murphy, Notkin &amp; Sullivan (1995);
 <td>W</td>
 <td><strong>Tradeoffs and reporting:</strong> CBAM, risk themes, writing
 findings for decision makers; validity threats in reported evidence and
-Goodhart's law</td>
+Goodhart's law. ICA: write your top finding for a decision maker</td>
 <td><strong>M</strong> metrics for decision support; <strong>CT</strong>
-<em>Tradeoffs and Reporting</em>; Kazman, Asundi &amp; Klein (2001)</td>
+<em>Tradeoffs and Reporting</em>; Kazman, Asundi &amp; Klein (2001);
+Bouwers, Visser &amp; van Deursen (2012)</td>
 <td><strong>E3</strong> (Sun Mar 7)</td>
 </tr>
 <tr class="part"><td colspan="7"><strong>Part V: Synthesis</strong></td></tr>
@@ -414,7 +423,7 @@ Goodhart's law</td>
 <td>10</td>
 <td>Mar 8</td>
 <td>M</td>
-<td>Final presentations, day 1</td>
+<td>Final presentations, day 1. ICA: listening form</td>
 <td></td>
 <td></td>
 </tr>
@@ -423,7 +432,7 @@ Goodhart's law</td>
 <td>10</td>
 <td>Mar 10</td>
 <td>W</td>
-<td>Final presentations, day 2; course wrap-up</td>
+<td>Final presentations, day 2; course wrap-up. ICA: listening form</td>
 <td></td>
 <td><strong>E4</strong> (Sun Mar 14)</td>
 </tr>
@@ -442,12 +451,14 @@ schedule)</td>
 </section>
 <section id="project-milestones" class="level2">
 <h2>Project Milestones</h2>
-<p>Teams of 3–4 evaluate one open-source system all quarter. Labs run on
-a shared reference app (TeaStore) so lab grading is comparable;
-milestones apply the same methods to the team's system. The CSS 553
-Spring 2026 system (the UWB social network) is a pre-approved house
-system; with the team's permission, a house-system E4 report becomes the
-evaluation CSS 553 teams inherit in Spring 2027.</p>
+<p>Teams of 3–4 evaluate one open-source system all quarter. Four labs
+run on a shared reference app (TeaStore) so lab grading is comparable,
+and Lab 4 runs on the team's project repository; milestones apply the
+same methods to the team's system. Each team proposes its system on
+Canvas by Mon Jan 11. The CSS 553 Spring 2026 system (the UWB social
+network) is a pre-approved house system; with the team's permission, a
+house-system E4 report becomes the evaluation CSS 553 teams inherit in
+Spring 2027.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -461,8 +472,8 @@ evaluation CSS 553 teams inherit in Spring 2027.</p>
 <tr>
 <td>E0</td>
 <td>Evaluation plan: system choice and approval, utility tree with 10–15
-measurable scenarios across all five dimensions, method and measurement
-plan (Goal-Question-Metric) per scenario</td>
+measurable scenarios across all five dimensions, a method per scenario
+and one full measurement plan (Goal-Question-Metric)</td>
 <td>Sun Jan 17</td>
 <td>15</td>
 </tr>
@@ -520,12 +531,12 @@ committed to the system's CI, presentation</td>
 <td>Bellomo, Gorton &amp; Kazman (2015)</td>
 <td>"Toward Agile Architecture: Insights from 15 Years of ATAM Data,"
 <em>IEEE Software</em></td>
-<td>S3</td>
+<td>S3 (reading only)</td>
 </tr>
 <tr>
 <td>Woods (2011)</td>
 <td>"Industrial Architectural Assessment Using TARA," WICSA</td>
-<td>S3</td>
+<td>S3 (reading only)</td>
 </tr>
 <tr>
 <td>Kitchenham, Pfleeger &amp; Fenton (1995)</td>
@@ -534,8 +545,19 @@ Transactions on Software Engineering</em></td>
 <td>S4</td>
 </tr>
 <tr>
+<td>Mytkowicz et al. (2009)</td>
+<td>"Producing Wrong Data Without Doing Anything Obviously Wrong!,"
+ASPLOS</td>
+<td>S4</td>
+</tr>
+<tr>
 <td>Dean &amp; Barroso (2013)</td>
 <td>"The Tail at Scale," <em>Communications of the ACM</em></td>
+<td>S5</td>
+</tr>
+<tr>
+<td>Schroeder, Wierman &amp; Harchol-Balter (2006)</td>
+<td>"Open Versus Closed: A Cautionary Tale," NSDI</td>
 <td>S5</td>
 </tr>
 <tr>
@@ -545,8 +567,19 @@ Computing Capabilities," AFIPS</td>
 <td>S7</td>
 </tr>
 <tr>
+<td>McSherry, Isard &amp; Murray (2015)</td>
+<td>"Scalability! But at what COST?," HotOS</td>
+<td>S7</td>
+</tr>
+<tr>
 <td>Basiri et al. (2016)</td>
 <td>"Chaos Engineering," <em>IEEE Software</em></td>
+<td>S8</td>
+</tr>
+<tr>
+<td>Yuan et al. (2014)</td>
+<td>"Simple Testing Can Prevent Most Critical Failures: An Analysis of
+Production Failures in Distributed Data-Intensive Systems," OSDI</td>
 <td>S8</td>
 </tr>
 <tr>
@@ -556,8 +589,21 @@ Computing Capabilities," AFIPS</td>
 <td>S9</td>
 </tr>
 <tr>
+<td>MacCormack, Rusnak &amp; Baldwin (2006)</td>
+<td>"Exploring the Structure of Complex Software Designs: An Empirical
+Study of Open Source and Proprietary Code," <em>Management
+Science</em></td>
+<td>S9</td>
+</tr>
+<tr>
 <td>Xiao et al. (2016)</td>
 <td>"Identifying and Quantifying Architectural Debt," ICSE</td>
+<td>S10</td>
+</tr>
+<tr>
+<td>Herzig, Just &amp; Zeller (2013)</td>
+<td>"It's Not a Bug, It's a Feature: How Misclassification Impacts Bug
+Prediction," ICSE</td>
 <td>S10</td>
 </tr>
 <tr>
@@ -577,9 +623,22 @@ INTERCHI</td>
 <td>S12</td>
 </tr>
 <tr>
+<td>Faulkner (2003)</td>
+<td>"Beyond the Five-User Assumption: Benefits of Increased Sample Sizes
+in Usability Testing," <em>Behavior Research Methods, Instruments, &amp;
+Computers</em></td>
+<td>S12</td>
+</tr>
+<tr>
 <td>Saltzer &amp; Schroeder (1975)</td>
 <td>"The Protection of Information in Computer Systems," <em>Proceedings
 of the IEEE</em></td>
+<td>S13</td>
+</tr>
+<tr>
+<td>Shostack (2008)</td>
+<td>"Experiences Threat Modeling at Microsoft," Workshop on Modeling
+Security (MODSEC)</td>
 <td>S13</td>
 </tr>
 <tr>
@@ -589,15 +648,32 @@ Engineering</em></td>
 <td>S14</td>
 </tr>
 <tr>
+<td>Doupé, Cova &amp; Vigna (2010)</td>
+<td>"Why Johnny Can't Pentest: An Analysis of Black-Box Web
+Vulnerability Scanners," DIMVA</td>
+<td>S14</td>
+</tr>
+<tr>
 <td>Murphy, Notkin &amp; Sullivan (1995)</td>
 <td>"Software Reflexion Models: Bridging the Gap Between Source and
 High-Level Models," FSE</td>
 <td>S15</td>
 </tr>
 <tr>
+<td>Sadowski et al. (2018)</td>
+<td>"Lessons from Building Static Analysis Tools at Google,"
+<em>Communications of the ACM</em></td>
+<td>S15</td>
+</tr>
+<tr>
 <td>Kazman, Asundi &amp; Klein (2001)</td>
 <td>"Quantifying the Costs and Benefits of Architectural Decisions,"
 ICSE</td>
+<td>S16</td>
+</tr>
+<tr>
+<td>Bouwers, Visser &amp; van Deursen (2012)</td>
+<td>"Getting What You Measure," <em>Communications of the ACM</em></td>
 <td>S16</td>
 </tr>
 </tbody>
@@ -622,8 +698,16 @@ ICSE</td>
 <td>25%</td>
 </tr>
 <tr>
-<td>Labs and ICAs</td>
-<td>20%</td>
+<td>Labs (5)</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Reading Quizzes</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>In-Class Activities</td>
+<td>5%</td>
 </tr>
 <tr>
 <td>Paper Critique</td>

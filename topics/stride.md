@@ -100,3 +100,21 @@ A threat model is a list of **predictions**:
 
 Both kinds can be checked against the running system.
 
+--
+
+## Quick check: one flow
+
+A password-reset link travels from the mail service to the user's mailbox, across a trust boundary.
+
+1. Which STRIDE categories apply to a data flow?
+2. Write the threat you would rank first, in the strong form.
+
+<details class="answer"><summary>Answer:</summary>
+
+1. **Tampering, Information disclosure, Denial of service.**
+2. Information disclosure: *anyone who can read the message in transit or in the mailbox obtains the reset link and sets a new password for the account; the account's owner loses it.*
+
+The strong form names who, what they do, to which element, and the effect.
+
+</details>
+

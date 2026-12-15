@@ -18,7 +18,7 @@
 
 ## An experiment, with a hypothesis
 
-<div><img src="../../topics/figures/resilience/rs-experiment.svg" style="height:240px" alt="A timeline of requests answered in time per second. A steady state near 50 per second; a fault injected at second 20 and removed at second 25, during which the measure falls to near zero; then recovery to the steady state by second 27. The parts are labelled steady state, fault, and time to recover, and a band marks the range the hypothesis allows."></div>
+<div><img src="../../topics/figures/resilience/rs-experiment.svg" style="height:240px" alt="A timeline of requests answered in time per second. A steady state near 50 per second; a fault injected at second 20 and removed at second 25, during which the measure falls to near zero; then recovery to the steady state by second 27. The parts are labeled steady state, fault, and time to recover, and a band marks the range the hypothesis allows."></div>
 
 1. define the **steady state**: a measure of normal service, with its normal range
 2. state the **hypothesis**: "with this fault, the measure stays within this range"
@@ -81,4 +81,24 @@ Report, for each experiment:
 | **Observed** | the measure during and after; time to recover |
 | **Verdict** | hypothesis held or refuted; scenario met or not |
 | **Cost** | share of the error budget the experiment would have spent |
+
+--
+
+## Quick check: a verdict
+
+A team stops one of a service's three replicas for five minutes at midday. Hypothesis: no visible effect.
+
+- before the fault: 99.95% of requests answered within 300 ms
+- during it: 99.2%
+
+What is the verdict, and what is the first thing to find out?
+
+<details class="answer"><summary>Answer:</summary>
+
+**Refuted**: slow or failed requests went from 0.05% to 0.8%, sixteen times the usual share. First find out **when** in the five minutes they fell.
+
+- all in the first seconds: detection and failover are slow (a timeout, a health-check interval)
+- spread over the five minutes: two replicas cannot carry the midday load (capacity)
+
+</details>
 

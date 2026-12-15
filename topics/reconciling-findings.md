@@ -61,3 +61,22 @@ What the evaluation supports:
 - "these controls held against these tests" (moderate: as strong as the tests)
 - "the system is secure" (**not supported** by any amount of testing)
 
+--
+
+## Quick check: four groups
+
+A threat model predicted 12 threats. Verification confirmed 5, found no evidence for 4, and could not test 3. It also found 2 problems the model had not predicted.
+
+What does the report say about each group?
+
+<details class="answer"><summary>Answer:</summary>
+
+| Group | In the report |
+| --- | --- |
+| 5 confirmed | findings, each with its evidence |
+| 4 without evidence | which test ran and what it could have seen; "not found", never "absent" |
+| 3 untested | open risks, listed by name |
+| 2 unpredicted | findings, and a question for the model: which element or boundary was missing from the diagram? |
+
+</details>
+

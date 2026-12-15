@@ -5,7 +5,7 @@
 
 ### Lab 4 and wrap
 
-<small>(~35 min)</small>
+<small>(~43 min)</small>
 
 --
 
@@ -19,7 +19,7 @@
 - report the hotspots, the change coupling across modules, and where the fixes land
 - read ten commits of the top hotspot and say **why** it is hot
 - write one debt item in the reporting form
-- due **before Lecture 11** (Wed Feb 10, start of class) on Canvas, one submission per team
+- due **Thu Feb 11, 11:59 PM** on Canvas, one submission per team
 
 --
 
@@ -37,6 +37,6 @@
 
 ## This week
 
-- **Lab 4 report**: due **Wed Feb 10**, start of class
+- **Lab 4 report**: due **Thu Feb 11**, 11:59 PM
 - **Reading quiz 10**: due at the start of Lecture 11
 - **E2** (maintainability of your project system): due **Sun Feb 21, 11:59 PM**

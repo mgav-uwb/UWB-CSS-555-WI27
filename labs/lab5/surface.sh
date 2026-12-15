@@ -68,9 +68,25 @@ fi
 
 echo
 echo "== 7. From inside the service network: does a service ask who is calling? =="
-docker run --rm --network teastore_default curlimages/curl:latest -s -o /dev/null \
-  -w "   persistence, list of users, no credentials: %{http_code}, %{size_download} bytes\n" \
-  "http://persistence:8080/tools.descartes.teastore.persistence/rest/users?start=0&max=3"
+docker run --rm --network teastore_default curlimages/curl:8.11.1 -s \
+  -w "\n%{http_code} %{size_download}" \
+  "http://persistence:8080/tools.descartes.teastore.persistence/rest/users?start=0&max=3" | python3 -c '
+import json, sys
+body, _, tail = sys.stdin.read().rpartition("\n")
+code, size = tail.split()
+print(f"   persistence, list of users, no credentials: {code}, {size} bytes")
+try:
+    users = json.loads(body)
+except ValueError:
+    users = []
+if isinstance(users, list) and users:
+    first = users[0]
+    print(f"   records returned: {len(users)}; fields of a record: " + ", ".join(sorted(first)))
+    for key, value in sorted(first.items()):
+        if "pass" in key.lower() and isinstance(value, str):
+            # enough of the value to tell how passwords are stored, and no more
+            print(f"   the field {key}: begins {value[:7]} and has {len(value)} characters (the rest is not shown)")
+'
 published=$(docker port teastore-persistence-1 8080 2>/dev/null)
 if [ -z "$published" ]; then
   echo "   the same request from the host: not possible, Persistence publishes no port to the host"

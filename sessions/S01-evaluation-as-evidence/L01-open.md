@@ -40,9 +40,9 @@
 
 ## How a session runs
 
-- **paper critique**, about 15 minutes, from Lecture 3 on: one student, one paper, 8 minutes, then questions
-- **lecture**, about 60 minutes
-- **in-class activity or lab**, about 45 minutes, in teams, submitted on Canvas by the end of class
+- **two paper critiques**, about 20 minutes, from Lecture 4 on: one student and one paper each, 8 minutes, then questions
+- **lecture**, about 50 minutes
+- **in-class activity or lab**, about 40 minutes, in teams, submitted on Canvas the same night (labs: a few days later)
 
 Before each session: the reading in the schedule, and a short Canvas reading quiz due at the start of class.
 
@@ -51,11 +51,11 @@ Before each session: the reading in the schedule, and a short Canvas reading qui
 ## What you will produce
 
 - **Evaluation project** (40%): a team of 3 or 4 evaluates one open-source system all quarter, in five milestones, E0 to E4
-- **Five labs** on the reference app: load test, scalability fit, fault injection, history mining, security scan
+- **Five labs** (10%): load test, scalability fit, fault injection and security scan on the reference app; history mining on your project system
 - **Paper critique** (10%): 8 minutes, slides with figures only
 - **Final exam** (25%): an unseen design document with measurement data; you evaluate it
 
-Labs, in-class activities and reading quizzes together are 20%; participation is 5%.
+Reading quizzes are 5%, in-class activities 5%, participation 5%.
 
 --
 

@@ -39,13 +39,13 @@ How the system behaves **when something goes wrong**: how far the fault spreads,
 
 <div class="thm"><span class="tag">Formula</span>
 
-$$A = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}}$$
+$$A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}$$
 
-MTBF is the mean time between failures; MTTR is the mean time to repair.
+MTTF is the mean time to failure (a period of working); MTTR is the mean time to repair. One whole cycle is the mean time between failures: MTBF = MTTF + MTTR.
 
 </div>
 
-| Fails every | Repaired in | Availability | Down per 30 days |
+| Runs before failing | Repaired in | Availability | Down per 30 days |
 | --- | --- | --- | --- |
 | 720 h | 0.5 h | 99.931% | 30 min |
 | 720 h | 4 h | 99.448% | 239 min |
@@ -83,7 +83,7 @@ If any one of $n$ independent replicas suffices: $A = 1 - (1 - A\_1)^n$
 | Replicas of a 99% service | Independent | 10% of downtime has a shared cause |
 | --- | --- | --- |
 | 1 | 99.0000% | 99.0000% |
-| 2 | 99.9900% | 99.8910% |
+| 2 | 99.9900% | 99.8919% |
 | 3 | 99.9999% | 99.8999% |
 
 - a **shared cause** takes all replicas at once: the same deployment, the same configuration, the same bug, the same network

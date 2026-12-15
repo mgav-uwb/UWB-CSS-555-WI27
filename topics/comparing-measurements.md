@@ -20,15 +20,15 @@
 
 <div class="def"><span class="tag">Formula (difference of two means, n runs of each)</span>
 
-$$d = \bar{x}\_Q - \bar{x}\_P \qquad\qquad \text{95\\% interval} = d \pm t \times s\_p \sqrt{\frac{2}{n}}$$
+$$\Delta = \bar{x}\_Q - \bar{x}\_P \qquad\qquad \text{95\\% interval} = \Delta \pm t \times s\_p \sqrt{\frac{2}{n}}$$
 
-$s\_p$ is the pooled standard deviation, $\sqrt{(s\_P^2 + s\_Q^2)/2}$; $t$ has $2n - 2$ degrees of freedom.
+Δ (capital delta) is the difference of the means; $s\_p$ is the pooled standard deviation, $\sqrt{(s\_P^2 + s\_Q^2)/2}$; $t$ has $2n - 2$ degrees of freedom.
 
 </div>
 
 With ten runs of each:
 
-$$d = 38.47 - 39.38 = -0.91 \text{ ms} \qquad\qquad \text{interval: } -2.60 \text{ to } +0.78 \text{ ms}$$
+$$\Delta = 38.47 - 39.38 = -0.91 \text{ ms} \qquad\qquad \text{interval: } -2.60 \text{ to } +0.78 \text{ ms}$$
 
 The interval contains 0. Ten runs cannot say whether Q is faster.
 

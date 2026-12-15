@@ -40,8 +40,20 @@ def usl(n, lam, sigma, kappa):
 
 
 def peak(sigma, kappa):
-    """The number of workers at which throughput is largest (no peak if kappa is 0)."""
-    return math.sqrt((1.0 - sigma) / kappa) if kappa > 0 else float("inf")
+    """The number of workers at which throughput is largest. There is a peak only when the
+    coherency cost kappa is positive and sigma is below 1; otherwise the result is infinity."""
+    return math.sqrt((1.0 - sigma) / kappa) if kappa > 0 and sigma < 1 else float("inf")
+
+
+def fit_contention_only(points, lam):
+    """The same least-squares fit with kappa fixed at 0: Amdahl's law, one unknown."""
+    saa = say = 0.0
+    for n, x in points:
+        if n > 1:
+            a = n - 1.0
+            saa += a * a
+            say += a * (n / (x / lam) - 1.0)
+    return say / saa if saa else 0.0
 
 
 def fit(points):
@@ -80,12 +92,18 @@ def measurements(ns, lam, sigma, kappa, noise, rng):
 def report_fit(points):
     lam, sigma, kappa = fit(points)
     print(f"  one worker: {lam:.1f} per second;  sigma = {sigma:.4f};  kappa = {kappa:.5f}")
-    if kappa > 0:
+    if sigma < 0:
+        print("  sigma is negative: somewhere the measurements rise faster than in proportion to N, which the")
+        print("  law does not allow. The fit describes this range of N and is no basis for extrapolation.")
+    if kappa > 0 and sigma < 1:
         n_star = peak(sigma, kappa)
         print(f"  throughput peaks at N = {n_star:.1f}, at {usl(n_star, lam, sigma, kappa):.0f} per second")
     else:
-        print(f"  no peak (kappa is not positive); the ceiling is {lam / sigma:.0f} per second" if sigma > 0
-              else "  no contention or coherency cost detected")
+        # a kappa that is not positive is noise: with it the fitted curve has no ceiling at all.
+        # Refit with kappa = 0 (contention only) and report that curve's ceiling.
+        sigma0 = fit_contention_only(points, lam)
+        print(f"  no peak: kappa is not positive. Refitted with kappa = 0: sigma = {sigma0:.4f}; "
+              + (f"the ceiling is {lam / sigma0:.0f} per second" if sigma0 > 0 else "no contention detected either"))
     print("     N   measured     fitted")
     for n, x in sorted(points):
         print(f"  {n:4.0f}   {x:8.1f}   {usl(n, lam, sigma, kappa):8.1f}")
@@ -129,26 +147,29 @@ def main():
 
     print("Part 5: the same system measured only up to N = 4, 200 times over (noise 3%)")
     rng = random.Random(SEED)
-    peaks, failed = [], 0
+    peaks, failed, negative = [], 0, 0
     for _ in range(200):
         lam, sigma, kappa = fit(measurements((1, 2, 3, 4), 100.0, 0.05, 0.002, 0.03, rng))
-        if kappa > 0 and sigma < 1:
-            peaks.append(peak(sigma, kappa))
-        else:
+        if kappa <= 0:
             failed += 1
+        elif not 0 <= sigma < 1:
+            negative += 1                  # a peak could be computed, from a sigma the law does not allow
+        else:
+            peaks.append(peak(sigma, kappa))
     peaks.sort()
     print(f"  true peak: N = {peak(0.05, 0.002):.1f}")
     print(f"  fits with no peak at all (kappa not positive): {failed} of 200")
-    print(f"  predicted peak, where there is one: median N = {peaks[len(peaks) // 2]:.1f}, "
+    print(f"  fits with a negative sigma, which the law does not allow: {negative} of 200")
+    print(f"  predicted peak in the remaining {len(peaks)}: median N = {peaks[len(peaks) // 2]:.1f}, "
           f"middle 80% from {peaks[len(peaks) // 10]:.1f} to {peaks[9 * len(peaks) // 10]:.1f}")
     rng = random.Random(SEED)
     peaks = []
     for _ in range(200):
         lam, sigma, kappa = fit(measurements((1, 2, 4, 8, 12, 16, 24, 32), 100.0, 0.05, 0.002, 0.03, rng))
-        if kappa > 0:
+        if kappa > 0 and 0 <= sigma < 1:
             peaks.append(peak(sigma, kappa))
     peaks.sort()
-    print(f"  measured up to N = 32 instead: median N = {peaks[len(peaks) // 2]:.1f}, "
+    print(f"  measured up to N = 32 instead ({len(peaks)} of 200 fits usable): median N = {peaks[len(peaks) // 2]:.1f}, "
           f"middle 80% from {peaks[len(peaks) // 10]:.1f} to {peaks[9 * len(peaks) // 10]:.1f}")
 
 

@@ -85,3 +85,25 @@ It does not show:
 
 Follow-up for the top hotspot: what do its commits have in common, and what changes **with** it?
 
+--
+
+## Quick check: three files
+
+| File | Lines | Commits in the last year |
+| --- | --: | --: |
+| X | 4,000 | 3 |
+| Y | 600 | 70 |
+| Z | 2,500 | 40 |
+
+Rank them as hotspots. Which do you read first, and what do X and Y each tell you?
+
+<details class="answer"><summary>Answer:</summary>
+
+Commits × lines: **Z 100,000**, Y 42,000, X 12,000.
+
+- **Z first**: large and changed often
+- **Y**: small, and changed more than once a week. Ask why: configuration kept in code, or a file many features must touch
+- **X**: the largest file and nearly untouched. Its complexity costs nothing while nobody changes it
+
+</details>
+

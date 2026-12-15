@@ -92,3 +92,21 @@ $$\text{found}(n) = 1 - (1 - p)^n$$
 - assumes every problem is equally easy to find, and evaluators are independent
 - neither holds: some problems are found by nobody who inspects, only by users
 
+--
+
+## Quick check: three lists
+
+Three evaluators inspect the same screens alone and report 9, 7 and 8 problems. With duplicates merged, the list has 15.
+
+What do the numbers say about relying on one evaluator?
+
+<details class="answer"><summary>Answer:</summary>
+
+- with no overlap the merged list would have 24; with complete overlap, about 9
+- 15 means the lists overlap only partly: each evaluator found **between 47% and 60%** of what the three found together
+- and the 15 are not all the problems there are: a fourth evaluator would add more
+
+One evaluator misses about half of what three find.
+
+</details>
+

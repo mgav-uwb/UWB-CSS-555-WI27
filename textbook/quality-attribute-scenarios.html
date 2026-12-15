@@ -11,7 +11,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 2 of 17 &middot; <a href="evaluation-as-evidence.html">&#8592; Evaluation as Evidence</a> &middot; <a href="service-levels.html">Service Levels: Indicators, Objectives, Error Budgets &#8594;</a></p>
   <h1>Quality-Attribute Scenarios and Utility Trees</h1>
   <blockquote class="epigraph">
     &ldquo;The hardest single part of building a software system is deciding precisely what to build.&rdquo;
@@ -58,13 +58,13 @@
     A <strong>quality-attribute scenario</strong> states one quality requirement as one event and its
     judged outcome, in six parts:
     <table>
-      <tr><th>Part</th><th>Question it answers</th><th>Product-page example</th></tr>
+      <thead><tr><th scope="col">Part</th><th scope="col">Question it answers</th><th scope="col">Product-page example</th></tr></thead><tbody>
       <tr><td><strong>Source</strong></td><td>Who or what acts?</td><td>100 shoppers</td></tr>
       <tr><td><strong>Stimulus</strong></td><td>What do they do?</td><td>each requests a product page</td></tr>
       <tr><td><strong>Artifact</strong></td><td>What receives the stimulus?</td><td>the WebUI service</td></tr>
       <tr><td><strong>Environment</strong></td><td>Under what conditions?</td><td>normal operation, cache warm</td></tr>
       <tr><td><strong>Response</strong></td><td>What does the system do?</td><td>returns the page</td></tr>
-      <tr><td><strong>Response measure</strong></td><td>How is the response judged?</td><td>99% within 50 ms</td></tr>
+      <tr><td><strong>Response measure</strong></td><td>How is the response judged?</td><td>99% within 50 ms</td></tr></tbody>
     </table>
   </div>
   <figure>
@@ -81,22 +81,22 @@
 
   <h2 id="test">3. A scenario is a test specification</h2>
   <table>
-    <tr><th>Scenario part</th><th>Becomes, in a test</th></tr>
+    <thead><tr><th scope="col">Scenario part</th><th scope="col">Becomes, in a test</th></tr></thead><tbody>
     <tr><td>Source and stimulus</td><td>the load script: how many clients, doing what</td></tr>
     <tr><td>Artifact and environment</td><td>what is deployed, and in what state</td></tr>
-    <tr><td>Response and response measure</td><td>what is recorded, and the pass or fail rule</td></tr>
+    <tr><td>Response and response measure</td><td>what is recorded, and the pass or fail rule</td></tr></tbody>
   </table>
   <p>
     The product-page scenario can be decided against the two designs of
-    <em>Evaluation as Evidence</em> (design A reads the database on every request; design B puts a cache
+    <a href="evaluation-as-evidence.html"><em>Evaluation as Evidence</em></a> (design A reads the database on every request; design B puts a cache
     in front). The pass rule is &ldquo;at least 99% of requests within 50 ms&rdquo;.
   </p>
   <table>
-    <tr><th>Design and environment</th><th class="num">requests within 50 ms</th><th>Verdict</th></tr>
+    <thead><tr><th scope="col">Design and environment</th><th scope="col" class="num">requests within 50 ms</th><th scope="col">Verdict</th></tr></thead><tbody>
     <tr><td>A: database only</td><td class="num">96.69%</td><td>fails</td></tr>
     <tr><td>B: cache, 90% hits (cache warm)</td><td class="num">99.64%</td><td>passes</td></tr>
     <tr><td>B: cache, 50% hits</td><td class="num">98.15%</td><td>fails</td></tr>
-    <tr><td>B: cache, 0% hits (just restarted)</td><td class="num">96.26%</td><td>fails</td></tr>
+    <tr><td>B: cache, 0% hits (just restarted)</td><td class="num">96.26%</td><td>fails</td></tr></tbody>
   </table>
   <p>
     The last three rows are one design in three environments, with three verdicts. A scenario that
@@ -105,13 +105,13 @@
 
   <h2 id="each">4. One scenario per quality</h2>
   <table>
-    <tr><th>Quality</th><th>Source and stimulus</th><th>Artifact, environment</th><th>Response measure</th></tr>
+    <thead><tr><th scope="col">Quality</th><th scope="col">Source and stimulus</th><th scope="col">Artifact, environment</th><th scope="col">Response measure</th></tr></thead><tbody>
     <tr><td>Performance</td><td>100 shoppers request product pages</td><td>WebUI; normal operation</td><td>99% within 50 ms</td></tr>
     <tr><td>Scalability</td><td>shoppers grow from 100 to 400</td><td>the deployed system; normal operation</td><td>the performance scenario still holds after adding WebUI instances only</td></tr>
     <tr><td>Resilience</td><td>the Recommender process stops</td><td>WebUI; 100 shoppers active</td><td>pages still load within 1 s, without suggestions</td></tr>
     <tr><td>Maintainability</td><td>a developer adds a payment provider</td><td>the code base; design time</td><td>done in 3 person-days, with 1 service changed</td></tr>
     <tr><td>Usability</td><td>a new shopper places a first order</td><td>the web pages; a laptop browser</td><td>completed in 3 minutes, unaided</td></tr>
-    <tr><td>Security</td><td>a logged-in shopper requests another shopper's order</td><td>the order interface; normal operation</td><td>the request is refused and the attempt is logged</td></tr>
+    <tr><td>Security</td><td>a logged-in shopper requests another shopper's order</td><td>the order interface; normal operation</td><td>the request is refused and the attempt is logged</td></tr></tbody>
   </table>
   <p>
     The source need not be a user and the artifact need not be running code. In the maintainability
@@ -122,10 +122,10 @@
   <h2 id="env">5. The environment</h2>
   <p>One stimulus yields a different scenario in each environment that matters.</p>
   <table>
-    <tr><th>Environment</th><th>Response measure for the product page</th></tr>
+    <thead><tr><th scope="col">Environment</th><th scope="col">Response measure for the product page</th></tr></thead><tbody>
     <tr><td>Normal operation</td><td>99% within 50 ms</td></tr>
     <tr><td>The first minute after a deployment</td><td>99% within 100 ms</td></tr>
-    <tr><td>The Recommender is down</td><td>99% within 50 ms, without suggestions</td></tr>
+    <tr><td>The Recommender is down</td><td>99% within 50 ms, without suggestions</td></tr></tbody>
   </table>
   <p>
     A system is not required to behave equally well in every state. Writing the states down is how a
@@ -136,11 +136,11 @@
 
   <h2 id="faults">6. Four common faults</h2>
   <table>
-    <tr><th>As written</th><th>Fault</th></tr>
+    <thead><tr><th scope="col">As written</th><th scope="col">Fault</th></tr></thead><tbody>
     <tr><td>&ldquo;Under peak load the checkout responds quickly.&rdquo;</td><td><strong>No response measure.</strong> &ldquo;Quickly&rdquo; cannot be tested, and &ldquo;peak load&rdquo; is not a number.</td></tr>
     <tr><td>&ldquo;The store shall cache product data in Redis.&rdquo;</td><td><strong>A solution, not a requirement.</strong> It names a design decision and no quality. Ask what need the cache serves and write that.</td></tr>
     <tr><td>&ldquo;A shopper requests a product page and receives it within 50 ms.&rdquo;</td><td><strong>No environment and no load.</strong> One shopper on an idle system, or a thousand?</td></tr>
-    <tr><td>&ldquo;Developers find the code easy to change.&rdquo;</td><td><strong>No stimulus and no measure.</strong> Which change, judged how?</td></tr>
+    <tr><td>&ldquo;Developers find the code easy to change.&rdquo;</td><td><strong>No stimulus and no measure.</strong> Which change, judged how?</td></tr></tbody>
   </table>
 
   <h2 id="tree">7. Utility trees</h2>
@@ -199,23 +199,23 @@
     <strong>Goal:</strong> analyze the <em>checkout code</em> to <em>evaluate</em> its
     <em>modifiability</em> from the viewpoint of <em>its developers</em>, for <em>adding a payment provider</em>.
     <table>
-      <tr><th>Question</th><th>Metric</th></tr>
+      <thead><tr><th scope="col">Question</th><th scope="col">Metric</th></tr></thead><tbody>
       <tr><td>How many services does a checkout change touch?</td><td>services changed per commit that touches checkout, last 12 months</td></tr>
       <tr><td>How long does a checkout change take?</td><td>days from first commit to merge, median</td></tr>
-      <tr><td>Where do checkout changes go wrong?</td><td>bug-fix commits per module, last 12 months</td></tr>
+      <tr><td>Where do checkout changes go wrong?</td><td>bug-fix commits per module, last 12 months</td></tr></tbody>
     </table>
     All three metrics come from version history. The evaluation is empirical, of a change nobody has
     made yet: past changes stand in for the future one.
   </div>
   <p>A metric is defined when every row of this table is filled.</p>
   <table>
-    <tr><th></th><th>Services changed per checkout commit</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Services changed per checkout commit</th></tr></thead><tbody>
     <tr><td><strong>Counts</strong></td><td>distinct top-level service directories with a changed file</td></tr>
     <tr><td><strong>Unit</strong></td><td>services</td></tr>
     <tr><td><strong>Source</strong></td><td>the version history, main branch</td></tr>
     <tr><td><strong>Population</strong></td><td>commits in the last 12 months that touch checkout</td></tr>
     <tr><td><strong>Statistic</strong></td><td>median and 90th percentile</td></tr>
-    <tr><td><strong>Decision</strong></td><td>a median above 1 says the scenario's &ldquo;1 service&rdquo; is unlikely to hold</td></tr>
+    <tr><td><strong>Decision</strong></td><td>a median above 1 says the scenario's &ldquo;1 service&rdquo; is unlikely to hold</td></tr></tbody>
   </table>
   <p>
     The last row is the test of a metric: name the value that would change what you do. A metric with
@@ -233,17 +233,19 @@
   B: cache, 90% hits     99.64%   meets the objective of 99%
   B: cache, 50% hits     98.15%   misses the objective of 99%
   B: cache,  0% hits     96.26%   misses the objective of 99%</pre>
-    Before changing <code>THRESHOLD_MS</code>, predict which rows pass at 40 ms and at 100 ms. Then run it:
+    Before changing <code>THRESHOLD_MS</code>, predict which rows pass at 40 ms and at 100 ms. Then run it.
+    <details><summary>results</summary>
     <table>
-      <tr><th>Threshold</th><th class="num">A</th><th class="num">B, 90% hits</th><th class="num">B, 50% hits</th><th class="num">B, 0% hits</th></tr>
+      <thead><tr><th scope="col">Threshold</th><th scope="col" class="num">A</th><th scope="col" class="num">B, 90% hits</th><th scope="col" class="num">B, 50% hits</th><th scope="col" class="num">B, 0% hits</th></tr></thead><tbody>
       <tr><td>25 ms</td><td class="num">67.26%</td><td class="num">96.44%</td><td class="num">82.02%</td><td class="num">64.00%</td></tr>
       <tr><td>40 ms</td><td class="num">91.80%</td><td class="num">99.14%</td><td class="num">95.49%</td><td class="num">90.77%</td></tr>
       <tr><td>50 ms</td><td class="num">96.69%</td><td class="num">99.64%</td><td class="num">98.15%</td><td class="num">96.26%</td></tr>
-      <tr><td>100 ms</td><td class="num">99.94%</td><td class="num">99.99%</td><td class="num">99.97%</td><td class="num">99.91%</td></tr>
+      <tr><td>100 ms</td><td class="num">99.94%</td><td class="num">99.99%</td><td class="num">99.97%</td><td class="num">99.91%</td></tr></tbody>
     </table>
     At 100 ms every row passes, including the design without a cache. The threshold decides whether the
     cache is needed at all, which is why it has to come from what shoppers need and not from what the
     design happens to achieve.
+    </details>
   </div>
 
   <h2 id="pitfalls">10. Pitfalls and limits</h2>
@@ -252,7 +254,7 @@
     then passes by construction and says nothing about need.
   </div>
   <div class="aside"><span class="tag">Pitfall: the missing stakeholder</span>
-    Utility-tree ratings are votes, and they reflect who was in the room. A tree built by developers
+    Utility-tree ratings are estimates agreed by the people present (in the Architecture Tradeoff Analysis Method the vote comes later, when stakeholders prioritize scenarios), and they reflect who was in the room. A tree built by developers
     alone rates maintainability High and usability Low.
   </div>
   <div class="aside"><span class="tag">Limit: scenarios are a sample</span>
@@ -263,7 +265,7 @@
     A scenario judges one quality, and a utility tree puts each on its own branch. A design decision
     that serves the speed scenario and hurts the security scenario is visible only when the two are
     evaluated together, which is the business of
-    <em>Scenario-Based Evaluation</em>.
+    <a href="scenario-based-evaluation.html"><em>Scenario-Based Evaluation</em></a>.
   </div>
   <div class="aside"><span class="tag">Limit: availability drives the questions</span>
     Under GQM the metrics that are already available still win: version history is there, so the
@@ -281,17 +283,17 @@
   <ol>
     <li>
       Label the six parts: &ldquo;While the nightly backup runs, an operator restarts the Auth service;
-      logged-in shoppers stay logged in and no request fails for longer than 5 seconds.&rdquo;
+      logged-in shoppers stay logged in and requests fail for no longer than 5 seconds.&rdquo;
       <details><summary>solution</summary>
         Source: an operator. Stimulus: restarts the Auth service. Artifact: the Auth service (and the
         sessions it holds). Environment: while the nightly backup runs. Response: shoppers stay logged
-        in and requests are served. Response measure: no request fails for longer than 5 seconds.
+        in and requests are served. Response measure: the period in which requests fail lasts no longer than 5 seconds.
       </details>
     </li>
     <li>
       Rewrite as a concrete scenario: &ldquo;The store must handle Black Friday.&rdquo; Mark every number you had to assume.
       <details><summary>solution</summary>
-        One answer: source, 2 000* concurrent shoppers; stimulus, the browse-and-buy mix at 10* times
+        One answer: source, 2,000* concurrent shoppers; stimulus, the browse-and-buy mix at 10* times
         the ordinary request rate, sustained for 4* hours; artifact, the deployed system; environment,
         all services healthy, the catalog cache warm; response, pages are served and orders accepted;
         response measure, 99%* of page requests within 500* ms and no order lost. Every starred number
@@ -343,7 +345,7 @@
       <details><summary>solution</summary>
         Possible goal: analyze each service to evaluate its testability from the developers'
         viewpoint. Question: can a change to this service be checked without deploying the whole
-        store? Coverage answers it only weakly (it says lines were executed, not that behaviour was
+        store? Coverage answers it only weakly (it says lines were executed, not that behavior was
         checked). A decision value might be: a service under 50% is not changed without a manual
         test plan. If no goal, question or decision value can be named, the metric is being collected
         because it is available, and should be dropped or replaced.
@@ -367,6 +369,8 @@
     <li>V. R. Basili, G. Caldiera and H. D. Rombach, &ldquo;The Goal Question Metric Approach&rdquo;, in <em>Encyclopedia of Software Engineering</em>, Wiley, 1994.</li>
     <li>R. Kazman, M. Klein and P. Clements, <em>ATAM: Method for Architecture Evaluation</em>, Software Engineering Institute, CMU/SEI-2000-TR-004, 2000.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="evaluation-as-evidence.html">&#8592; Evaluation as Evidence</a> <a href="index.html">Contents</a> <a href="service-levels.html">Service Levels: Indicators, Objectives, Error Budgets &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Quality-Attribute Scenarios and Utility Trees v1.0 &middot; prepared by Dr. Marcel Gavriliu.

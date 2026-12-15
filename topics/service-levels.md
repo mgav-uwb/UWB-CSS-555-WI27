@@ -31,7 +31,7 @@ A **service-level agreement (SLA)** is a contract that attaches a consequence to
 </div>
 
 - an event is usually one request; "good" needs a rule, such as *answered correctly within 50 ms*
-- "valid" excludes what should not count, such as requests the client cancelled
+- "valid" excludes what should not count, such as requests the client canceled
 
 --
 
@@ -76,7 +76,7 @@ The number of bad events the objective allows.
 
 </div>
 
-For availability, with events counted as minutes of a 30-day window (43 200 minutes):
+For availability, with events counted as minutes of a 30-day window (43,200 minutes):
 
 | Objective | Allowed bad | Budget per 30 days |
 | --- | --: | --: |
@@ -91,7 +91,7 @@ For availability, with events counted as minutes of a 30-day window (43 200 minu
 
 <div><img src="../../topics/figures/requirements/rq-budget-burn.svg" style="height:320px" alt="Error budget remaining over 30 days for an objective of 99.9% of requests good. The budget falls slowly from 100% to 85% by day 11, drops to 19% on day 12 when 2% of requests fail, then falls slowly again and crosses zero on day 27. A dashed line shows even spending from 100% to 0% over the 30 days."></div>
 
-One million requests a day; objective 99.9%; budget 30 000 bad requests.
+One million requests a day; objective 99.9%; budget 30,000 bad requests.
 
 Ordinary days fail 0.04% of requests. Without day 12 the month spends 39.9% of its budget; with it, 105.3%.
 
@@ -136,7 +136,7 @@ Choose the target from what users need and what the design can reach, then check
 - **averaged over users**: one customer is down all month and the ratio still reads 99.95%
 - **measured at the server**: requests that never arrived are not valid events, so an outage of the network in front looks like a quiet day
 - **a lenient rule for "good"**: an error page returned in 5 ms with status 200 counts as good
-- **the window**: a rolling 30 days forgets the incident on day 31
+- **the window**: a calendar month resets on the first, so two incidents either side of the reset both pass; a rolling window recovers after 30 days whether or not anything was fixed
 
 Each is a choice made when the indicator was defined. Read the definition before trusting the number.
 

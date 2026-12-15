@@ -55,7 +55,7 @@ A **partition** (or shard) holds the rows for some values of the key. A good key
 
 - adding a partition means moving data; with a plain `hash(key) mod N`, changing $N$ moves almost every row
 - **consistent hashing** moves only about $1/N$ of the rows when a partition is added
-- a query that touches every partition is a fan-out: the tail-latency arithmetic of Lecture 5 applies
+- a query that touches every partition is a fan-out: the tail-latency arithmetic applies
 
 | Decision | Effect in the scalability law |
 | --- | --- |

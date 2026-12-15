@@ -8,6 +8,7 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../index.html">&#8592; CSS 555</a> &middot; <a href="index.html">Project</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Evaluation Project</p>
   <h1>E3: Usability and Security</h1>
   <p class="meta">Teams of 3 or 4 · due Sun Mar 7, 11:59 PM · 45 of the project's 200 points · one PDF per team on Canvas, plus your data, materials and scripts as a zip</p>
@@ -17,7 +18,7 @@
 
   <h2>1. What to do</h2>
   <table>
-    <tr><th style="width:18%">Part</th><th>Predict</th><th>Measure</th><th style="width:9%" class="num">Points</th></tr>
+    <thead><tr><th scope="col" style="width:18%">Part</th><th scope="col">Predict</th><th scope="col">Measure</th><th scope="col" style="width:9%" class="num">Points</th></tr></thead><tbody>
     <tr><td><strong>A. Usability, inspected</strong></td>
       <td colspan="2">A heuristic evaluation of the two most important user tasks: each team member inspects alone, then the findings are merged. Report the merged list with heuristic, location and severity, how many evaluators found each problem, and the share found by one evaluator only. A keystroke-level estimate of the expert time for one task.</td>
       <td class="num">10</td></tr>
@@ -33,13 +34,13 @@
       <td class="num">8</td></tr>
     <tr><td><strong>E. Reconciliation</strong></td>
       <td colspan="2">Usability: inspection findings against test findings (found by both, by inspection only, by users only), and predicted against measured task time. Security: the four-box table of predicted threats against measured findings. For each surprise, what the predictive method missed and why.</td>
-      <td class="num">5</td></tr>
+      <td class="num">5</td></tr></tbody>
   </table>
 
   <h2>2. Rules for work with people and with running systems</h2>
   <ul>
-    <li>Participants are classmates from other teams or volunteers, told they may stop at any time. You test the system, not the participant. Record no names; report participants as P1 to P5. Do not record audio or video without consent, and do not submit recordings.</li>
-    <li>This is coursework, not research: results stay in the course and are not published.</li>
+    <li>Participants are classmates from other teams or volunteers (a sign-up sheet for swapping participants between teams is on Canvas from Feb 17), told they may stop at any time. You test the system, not the participant. Record no names; report participants as P1 to P5. Do not record audio or video without consent, and do not submit recordings.</li>
+    <li>This is coursework, not research: session notes and anything that could identify a participant stay with the team and are not published. Reports carry only counts and anonymous observations (P1 to P5), which is also all that a house-system report handed on in E4 may contain.</li>
     <li>Scans and probes go only to your own local deployment. No active scan without the instructor's agreement. Never a production system, a university system, or a third party's.</li>
     <li>If you find a weakness that also affects the public project, report it to its maintainers through their stated security contact and to nobody else; tell the instructor that you have done so. Do not include working exploit steps in the report beyond what is needed to reproduce the observation locally.</li>
   </ul>
@@ -51,17 +52,18 @@
     <li>With five participants every proportion carries a wide interval: report it, and claim only what it supports.</li>
     <li>Threats to validity specific to what you did, including who your participants were.</li>
     <li>A statement of who contributed what.</li>
+    <li>The AI disclosure: the tools used, what for, and at least one place where a tool was wrong and how you found out.</li>
   </ul>
 
   <h2>4. Rubric notes</h2>
   <table>
-    <tr><th style="width:32%">Loses points</th><th>Because</th></tr>
+    <thead><tr><th scope="col" style="width:32%">Loses points</th><th scope="col">Because</th></tr></thead><tbody>
     <tr><td>A heuristic evaluation done together in one sitting</td><td>independent inspection is what gives coverage (Inspection Methods)</td></tr>
     <tr><td>Team members as test participants</td><td>they know the system</td></tr>
     <tr><td>&ldquo;80% of users succeeded&rdquo; with no interval</td><td>four of five is compatible with far less (Usability Testing)</td></tr>
     <tr><td>Threats as bare categories (&ldquo;spoofing: yes&rdquo;)</td><td>they cannot be tested (Threat Modeling)</td></tr>
     <tr><td>A checklist with rows silently skipped</td><td>&ldquo;not checked&rdquo; is a verdict (Security Verification)</td></tr>
-    <tr><td>&ldquo;The scan was clean, so the system is secure&rdquo;</td><td>the scan reports what it knows about what it reached</td></tr>
+    <tr><td>&ldquo;The scan was clean, so the system is secure&rdquo;</td><td>the scan reports what it knows about what it reached</td></tr></tbody>
   </table>
 
   <h2>5. Where the material is</h2>

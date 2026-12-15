@@ -34,21 +34,21 @@ Part 4: change coupling (commits touching at most 30 files)
     entities         image               5 commits together,  45%   (11 and 106 commits)
     auth             registryclient      8 commits together,  36%   (22 and 152 commits)
   pairs of files in different modules that changed together at least 5 times:
-    AuthStartup (auth)  +  WebuiStartup (webui): 10 times, 59% of the less-changed file's commits
-    AuthStartup (auth)  +  RecommenderStartup (recommender): 10 times, 59% of the less-changed file's commits
-    RegistryStartup (registry)  +  WebuiStartup (webui): 5 times, 45% of the less-changed file's commits
-    RecommenderStartup (recommender)  +  RegistryStartup (registry): 5 times, 45% of the less-changed file's commits
-    InitialDataGenerationDaemon (persistence)  +  RegistryStartup (registry): 5 times, 45% of the less-changed file's commits
-    AuthStartup (auth)  +  RegistryStartup (registry): 5 times, 45% of the less-changed file's commits
-    RecommenderStartup (recommender)  +  WebuiStartup (webui): 8 times, 44% of the less-changed file's commits
-    InitialDataGenerationDaemon (persistence)  +  WebuiStartup (webui): 7 times, 44% of the less-changed file's commits
+    RegistryStartup (registry)  +  WebuiStartup (webui): 5 times, 71% of the less-changed file's commits
+    RecommenderStartup (recommender)  +  RegistryStartup (registry): 5 times, 71% of the less-changed file's commits
+    InitialDataGenerationDaemon (persistence)  +  RegistryStartup (registry): 5 times, 71% of the less-changed file's commits
+    AuthStartup (auth)  +  RegistryStartup (registry): 5 times, 71% of the less-changed file's commits
+    AuthStartup (auth)  +  WebuiStartup (webui): 10 times, 67% of the less-changed file's commits
+    AuthStartup (auth)  +  RecommenderStartup (recommender): 10 times, 67% of the less-changed file's commits
+    InitialDataGenerationDaemon (persistence)  +  WebuiStartup (webui): 7 times, 58% of the less-changed file's commits
+    InitialDataGenerationDaemon (persistence)  +  RecommenderStartup (recommender): 7 times, 58% of the less-changed file's commits
   pairs with at least 5 shared commits: 146 inside one module, 16 across modules
-  what changes with the top hotspot, SetupController (68 commits):
-    ImageProvider                image           12 times (18% of its commits)
-    ImageProviderEndpoint        image           11 times (16% of its commits)
-    ImageProviderStartup         image            7 times (10% of its commits)
-    CreatorRunner                image            7 times (10% of its commits)
-    StatusServlet                webui            6 times (9% of its commits)
+  what changes with the top hotspot, SetupController (61 of the commits used):
+    ImageProvider                image           12 times (20% of its commits)
+    ImageProviderEndpoint        image           11 times (18% of its commits)
+    ImageProviderStartup         image            7 times (11% of its commits)
+    CreatorRunner                image            7 times (11% of its commits)
+    StatusServlet                webui            6 times (10% of its commits)
 
 Part 5: fixes (commits whose message matches fix, bug, defect, fault, broken, crash, repair)
   fix commits: 62 of 459 (14%)
@@ -68,13 +68,13 @@ Part 5: fixes (commits whose message matches fix, bug, defect, fault, broken, cr
   most fixed: SetupController (9), Tracing (9), RegistryClient (6), AbstractCache (6), LoadBalancedStoreOperations (5)
 
 Part 6: packages that many depend on: do they stay still?
-  commits per file, median over all packages: 5.5
-    entities                         7 files,   14 commits,   2.0 per file,  3 fix commits, last changed 2018
-    registryclient                   5 files,   32 commits,   6.4 per file,  9 fix commits, last changed 2021
-    registryclient.loadbalancers     5 files,   27 commits,   5.4 per file,  3 fix commits, last changed 2021
-    persistence.repository           5 files,   30 commits,   6.0 per file,  4 fix commits, last changed 2021
-    webui.servlet                   15 files,   76 commits,   5.1 per file,  7 fix commits, last changed 2021
-    image.setup                     10 files,   87 commits,   8.7 per file, 11 fix commits, last changed 2021
+  commits per file (mean over the package's files), median over all packages: 8.0
+    entities                         7 files,   14 commits,   5.9 per file,  3 fix commits, last changed 2018
+    registryclient                   5 files,   32 commits,   9.4 per file,  9 fix commits, last changed 2021
+    registryclient.loadbalancers     5 files,   27 commits,   7.8 per file,  3 fix commits, last changed 2021
+    persistence.repository           5 files,   30 commits,  10.0 per file,  4 fix commits, last changed 2021
+    webui.servlet                   15 files,   76 commits,  18.9 per file,  7 fix commits, last changed 2021
+    image.setup                     10 files,   87 commits,  16.2 per file, 11 fix commits, last changed 2021
 
 Part 7: what an average hides (lines per file, by module)
   module             files   mean  largest   share of the module's commits that touch its largest file

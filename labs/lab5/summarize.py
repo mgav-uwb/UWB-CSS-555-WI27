@@ -3,8 +3,9 @@ summarize.py: a short reading of the component scanner's report. Lab 5, CSS 555.
 
     python3 summarize.py out/components.json
 
-Counts the findings by severity and by kind of component, and lists the findings in Java
-libraries with the version that fixes each.
+Counts the findings by severity and by kind of component (operating-system packages, Java
+libraries, anything else), and lists the findings in Java libraries with the version that
+fixes each.
 """
 import json
 import sys
@@ -16,7 +17,12 @@ def main():
     java = {}                       # (library, version) -> list of (severity, id, fixed version)
     files = {}                      # library file -> findings
     for result in report.get("Results", []):
-        kind = "operating-system packages" if result.get("Class") == "os-pkgs" else "Java libraries"
+        if result.get("Class") == "os-pkgs":
+            kind = "operating-system packages"
+        elif result.get("Type") in ("jar", "pom", "gradle"):
+            kind = "Java libraries"
+        else:
+            kind = f"other packages ({result.get('Type', 'unknown')})"
         for v in result.get("Vulnerabilities") or []:
             by = kinds.setdefault(kind, {})
             by[v["Severity"]] = by.get(v["Severity"], 0) + 1

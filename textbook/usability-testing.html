@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 13 of 17 &middot; <a href="inspection-and-predictive-models.html">&#8592; Inspection Methods and Predictive Models</a> &middot; <a href="threat-modeling.html">Threat Modeling &#8594;</a></p>
   <h1>Usability Testing</h1>
   <blockquote class="epigraph">
     To design an easy-to-use interface, pay attention to what users do, not what they say.
@@ -55,13 +55,13 @@
 
   <h2 id="experiment">1. A test is an experiment</h2>
   <table>
-    <tr><th>Part of the plan</th><th>Question it answers</th></tr>
+    <thead><tr><th scope="col">Part of the plan</th><th scope="col">Question it answers</th></tr></thead><tbody>
     <tr><td>Question</td><td>which scenario, or which predicted problems, are being checked?</td></tr>
     <tr><td>Participants</td><td>who, how many, and how are they like the scenario's users?</td></tr>
     <tr><td>Tasks</td><td>which goals are they given?</td></tr>
     <tr><td>Measures</td><td>success, time, errors, a questionnaire: defined how?</td></tr>
     <tr><td>Protocol</td><td>what the facilitator says and does, identically each time</td></tr>
-    <tr><td>Pass rule</td><td>what result would mean the scenario is not met?</td></tr>
+    <tr><td>Pass rule</td><td>what result would mean the scenario is not met?</td></tr></tbody>
   </table>
   <p>
     The rows are those of a load test
@@ -73,12 +73,12 @@
 
   <h2 id="purposes">2. Formative and summative</h2>
   <table>
-    <tr><th></th><th>Formative</th><th>Summative</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Formative</th><th scope="col">Summative</th></tr></thead><tbody>
     <tr><td>Question</td><td>what are the problems, and why?</td><td>does it meet the requirement?</td></tr>
     <tr><td>When</td><td>during design, repeatedly</td><td>before release, or to compare two designs</td></tr>
     <tr><td>Data</td><td>observations, mostly qualitative</td><td>success rate, time, scores</td></tr>
     <tr><td>Participants</td><td>few per round, several rounds</td><td>enough for the interval the decision needs</td></tr>
-    <tr><td>Result</td><td>a ranked list of problems</td><td>a number with its interval</td></tr>
+    <tr><td>Result</td><td>a ranked list of problems</td><td>a number with its interval</td></tr></tbody>
   </table>
   <p>
     Most confusion about sample size comes from mixing the two. A formative test stops being useful
@@ -88,10 +88,10 @@
 
   <h2 id="tasks">3. Tasks</h2>
   <table>
-    <tr><th>Weak</th><th>Strong</th></tr>
+    <thead><tr><th scope="col">Weak</th><th scope="col">Strong</th></tr></thead><tbody>
     <tr><td>&ldquo;Click the cart icon and press Proceed to Checkout.&rdquo;</td><td>&ldquo;You have two teas in your cart. Order them, to be delivered to your home.&rdquo;</td></tr>
     <tr><td>&ldquo;Use the search filter.&rdquo;</td><td>&ldquo;Find a green tea under 10 dollars.&rdquo;</td></tr>
-    <tr><td>&ldquo;What do you think of this page?&rdquo;</td><td>&ldquo;Your card expired last month. Update it.&rdquo;</td></tr>
+    <tr><td>&ldquo;What do you think of this page?&rdquo;</td><td>&ldquo;Your card expired last month. Update it.&rdquo;</td></tr></tbody>
   </table>
   <p>
     A task states a goal in the user's words, without the interface's labels; a task that names the
@@ -108,10 +108,10 @@
     states who the participants were, since that bounds every conclusion.
   </p>
   <table>
-    <tr><th>Role</th><th>Does</th></tr>
+    <thead><tr><th scope="col">Role</th><th scope="col">Does</th></tr></thead><tbody>
     <tr><td>facilitator</td><td>reads the script, keeps the participant talking, does not help</td></tr>
     <tr><td>observer</td><td>records what happens, with times; says nothing</td></tr>
-    <tr><td>participant</td><td>attempts the tasks</td></tr>
+    <tr><td>participant</td><td>attempts the tasks</td></tr></tbody>
   </table>
   <p>
     The interface's developer is the worst facilitator, since every instinct says to explain. A
@@ -129,10 +129,10 @@
     reliable. The facilitator's wording follows from that.
   </p>
   <table>
-    <tr><th>Says</th><th>Does not say</th></tr>
+    <thead><tr><th scope="col">Says</th><th scope="col">Does not say</th></tr></thead><tbody>
     <tr><td>&ldquo;Please keep talking.&rdquo;</td><td>&ldquo;Try the icon on the right.&rdquo;</td></tr>
     <tr><td>&ldquo;What are you looking for?&rdquo;</td><td>&ldquo;Why did you click that?&rdquo;</td></tr>
-    <tr><td>&ldquo;What did you expect to happen?&rdquo;</td><td>&ldquo;Most people find that easy.&rdquo;</td></tr>
+    <tr><td>&ldquo;What did you expect to happen?&rdquo;</td><td>&ldquo;Most people find that easy.&rdquo;</td></tr></tbody>
   </table>
   <p>
     Help is given only at a limit fixed in advance, and the task is then recorded as success with
@@ -144,11 +144,11 @@
 
   <h2 id="log">6. From observations to problems</h2>
   <table>
-    <tr><th>Time</th><th>Event</th><th>Participant said</th></tr>
+    <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Participant said</th></tr></thead><tbody>
     <tr><td>0:12</td><td>opens the profile icon, closes it</td><td>&ldquo;Is that the cart? No.&rdquo;</td></tr>
     <tr><td>0:31</td><td>opens the cart</td><td></td></tr>
     <tr><td>0:48</td><td>on the order page, scrolls up and down</td><td>&ldquo;Where is the total?&rdquo;</td></tr>
-    <tr><td>1:10</td><td>presses Confirm with the sample address</td><td>&ldquo;Oh. Did that just order?&rdquo;</td></tr>
+    <tr><td>1:10</td><td>presses Confirm with the sample address</td><td>&ldquo;Oh. Did that just order?&rdquo;</td></tr></tbody>
   </table>
   <p>
     The observer writes events with times and the participant's words, and no interpretations.
@@ -160,10 +160,10 @@
 
   <h2 id="success">7. Task success</h2>
   <table>
-    <tr><th>Outcome</th><th>Definition</th></tr>
+    <thead><tr><th scope="col">Outcome</th><th scope="col">Definition</th></tr></thead><tbody>
     <tr><td>success</td><td>reached the checkable end, unaided</td></tr>
     <tr><td>success with help</td><td>reached it after the facilitator intervened</td></tr>
-    <tr><td>failure</td><td>gave up, ran out of time, or believed they had finished and had not</td></tr>
+    <tr><td>failure</td><td>gave up, ran out of time, or believed they had finished and had not</td></tr></tbody>
   </table>
   <p>
     The last kind of failure is the dangerous one: the user leaves satisfied and wrong. The success
@@ -175,7 +175,7 @@
   </figure>
   <div class="thm"><span class="tag">Formula (adjusted Wald interval, 95%)</span>
     \[ \hat p = \frac{x + 2}{n + 4}, \qquad \hat p \pm 1.96 \sqrt{\frac{\hat p\,(1 - \hat p)}{n + 4}} \]
-    \(x\) successes among \(n\) participants (Agresti and Coull, 1998). The program uses \(1.96^2 / 2 = 1.92\) and \(1.96^2 = 3.84\) in place of 2 and 4.
+    \(x\) successes among \(n\) participants (Agresti and Coull, 1998; Sauro and Lewis, 2005, recommend it for the small samples of usability tests). The program uses \(1.96^2 / 2 = 1.92\) and \(1.96^2 = 3.84\) in place of 2 and 4.
   </div>
   <p>
     The textbook formula fails for small samples: for 6 of 8 it gives 45% to 105%, and for 5 of 5 an
@@ -206,10 +206,10 @@
 
   <h2 id="gap">9. Against the prediction</h2>
   <table>
-    <tr><th></th><th class="num">Time</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col" class="num">Time</th></tr></thead><tbody>
     <tr><td>keystroke-level model, practiced user</td><td class="num">42.6 s</td></tr>
     <tr><td>measured, geometric mean of six first-time users</td><td class="num">74.9 s (50 to 112 s)</td></tr>
-    <tr><td>ratio</td><td class="num">1.8</td></tr>
+    <tr><td>ratio</td><td class="num">1.8</td></tr></tbody>
   </table>
   <p>
     The gap is explained by the model's assumptions, each with an observation: the participants were
@@ -250,7 +250,9 @@
     <figcaption>Eight participants' scores, their mean and its interval.</figcaption>
   </figure>
   <p>
-    Across several hundred published studies the average score is about 68 (Sauro, 2011). The eight
+    Across several hundred published studies the average score is about 68 (Sauro, 2011). Bangor, Kortum
+    and Miller (2009) asked participants for an adjective as well: systems called &ldquo;OK&rdquo; averaged
+    about 51, &ldquo;good&rdquo; about 71 and &ldquo;excellent&rdquo; about 86. The eight
     scores here have a mean of 60.9 with an interval from 41.5 to 80.4, which contains 68: the sample
     cannot place the system below or above average. The scale does not say what is wrong, it records
     an impression that follows the last task more than the first, and participants who failed a task
@@ -261,7 +263,7 @@
 
   <h2 id="many">11. How many users</h2>
   <p>
-    Nielsen and Landauer (1993) modelled the problems found by \(n\) users as
+    Nielsen and Landauer (1993) modeled the problems found by \(n\) users as
     \(1 - (1 - \lambda)^n\), where \(\lambda\) (lambda) is the share of problems one user reveals. In
     their data the average was 0.31, which gives 84% for five users: the source of the advice to
     test with five. Their argument was economic, that several small rounds with fixes in between
@@ -273,10 +275,17 @@
   </figure>
   <p>
     The formula assumes every problem is equally likely to be met. In the simulation, 20 problems
-    have the same average frequency but differ: six are met by 60% of users, eight by 31% and six by
+    have nearly the same average frequency (0.32) but differ: six are met by 60% of users, eight by 31% and six by
     5%. Five users then see 70% of the problems on average, and one random group in the 2,000 saw
     only 40%. Faulkner (2003) drew random groups of five from sixty real participants and observed
     the same spread, from 55% to nearly all of the known problems.
+  </p>
+  <p>
+    The shortfall is not an accident of these numbers. The curve \(1 - (1 - p)^n\) bends downward
+    (it is concave in \(p\)), so its average over problems of differing \(p\) always lies below its
+    value at the average \(p\) (Jensen's inequality): the rare problems lose more than the common
+    ones gain. The \(\lambda\) estimated from a small test is also too high, because the problems
+    that no participant met are missing from the count of problems.
   </p>
   <p>
     A problem that 5% of users meet is missed by all of five users with probability
@@ -285,10 +294,10 @@
     find what is rare.
   </p>
   <table>
-    <tr><th>Question</th><th>Kind</th><th>Participants</th></tr>
+    <thead><tr><th scope="col">Question</th><th scope="col">Kind</th><th scope="col">Participants</th></tr></thead><tbody>
     <tr><td>what are the main problems?</td><td>formative</td><td>3 to 5 per round, several rounds</td></tr>
     <tr><td>is the success rate at least 90%?</td><td>summative</td><td>by the interval needed</td></tr>
-    <tr><td>is design B faster than design A?</td><td>comparative</td><td>by the size of the difference and the spread</td></tr>
+    <tr><td>is design B faster than design A?</td><td>comparative</td><td>by the size of the difference and the spread</td></tr></tbody>
   </table>
   <p>
     To estimate a success rate within 20 points at 95% confidence takes 25 participants in the worst
@@ -299,14 +308,14 @@
 
   <h2 id="report">12. Reporting</h2>
   <table>
-    <tr><th>Element</th><th>Example</th></tr>
+    <thead><tr><th scope="col">Element</th><th scope="col">Example</th></tr></thead><tbody>
     <tr><td>who</td><td>8 classmates, first use, desktop browser</td></tr>
     <tr><td>task and success rule</td><td>as given to participants</td></tr>
     <tr><td>success</td><td>6 of 8 (95% interval 40% to 94%)</td></tr>
     <tr><td>time, successes only</td><td>geometric mean 74.9 s (50 to 112 s), measured while thinking aloud</td></tr>
     <tr><td>satisfaction</td><td>SUS mean 60.9 (41.5 to 80.4), n = 8</td></tr>
     <tr><td>problems</td><td>ranked, each with how many participants met it and what they did</td></tr>
-    <tr><td>against the predictions</td><td>which inspection findings were confirmed, which were not seen, what was new</td></tr>
+    <tr><td>against the predictions</td><td>which inspection findings were confirmed, which were not seen, what was new</td></tr></tbody>
   </table>
 
   <h2 id="hands">13. Hands-on</h2>
@@ -451,6 +460,7 @@ Part 5: participants needed to estimate a success rate within a margin (95%, wor
   <h2>References</h2>
   <ul class="note">
     <li>A. Agresti and B. A. Coull, &ldquo;Approximate Is Better than &lsquo;Exact&rsquo; for Interval Estimation of Binomial Proportions&rdquo;, <em>The American Statistician</em>, 52(2), 1998.</li>
+    <li>A. Bangor, P. Kortum and J. Miller, &ldquo;Determining What Individual SUS Scores Mean: Adding an Adjective Rating Scale&rdquo;, <em>Journal of Usability Studies</em>, 4(3), 2009.</li>
     <li>J. Brooke, &ldquo;SUS: A &lsquo;Quick and Dirty&rsquo; Usability Scale&rdquo;, in P. W. Jordan et al. (eds.), <em>Usability Evaluation in Industry</em>, Taylor and Francis, 1996.</li>
     <li>K. A. Ericsson and H. A. Simon, &ldquo;Verbal Reports as Data&rdquo;, <em>Psychological Review</em>, 87(3), 1980.</li>
     <li>L. Faulkner, &ldquo;Beyond the Five-User Assumption: Benefits of Increased Sample Sizes in Usability Testing&rdquo;, <em>Behavior Research Methods, Instruments, and Computers</em>, 35(3), 2003.</li>
@@ -459,6 +469,8 @@ Part 5: participants needed to estimate a success rate within a margin (95%, wor
     <li>J. Sauro and J. R. Lewis, &ldquo;Estimating Completion Rates from Small Samples Using Binomial Confidence Intervals&rdquo;, Human Factors and Ergonomics Society Annual Meeting, 2005.</li>
     <li>J. Sauro and J. R. Lewis, &ldquo;Average Task Times in Usability Tests: What to Report?&rdquo;, ACM CHI, 2010.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="inspection-and-predictive-models.html">&#8592; Inspection Methods and Predictive Models</a> <a href="index.html">Contents</a> <a href="threat-modeling.html">Threat Modeling &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Usability Testing v1.0 &middot; prepared by Dr. Marcel Gavriliu.

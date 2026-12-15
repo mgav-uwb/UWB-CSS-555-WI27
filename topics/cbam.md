@@ -100,3 +100,24 @@ Budget $250k: taking strategies in order of return gives **A, E, C, D** for $215
 
 A CBAM result is reported with its inputs. A ranking without them is an opinion with a decimal point.
 
+--
+
+## Quick check: return and budget
+
+| Strategy | Benefit | Cost |
+| --- | --: | --: |
+| P | 900 | 60 |
+| Q | 400 | 16 |
+
+The budget is 70. Which strategy does the ranking by return put first, and which do you fund?
+
+<details class="answer"><summary>Answer:</summary>
+
+- return: P = 900 / 60 = **15**; Q = 400 / 16 = **25**. By return, Q is first
+- both cost 76, over the budget, so the choice is one or the other
+- P alone gives 900; Q alone gives 400. **Fund P**
+
+Return ranks strategies one at a time. A budget is spent on a set, and the best set is not always the top of the ranking.
+
+</details>
+

@@ -33,7 +33,7 @@ A gate fails the build when the measured value crosses a threshold. Two ways to 
 
 ## Threshold against spread
 
-<div><img src="../../topics/figures/continuous/ce-gate.svg" style="height:250px" alt="Two bell-shaped distributions of the p95 measured by one run. With no change the values centre on 200 milliseconds; with the true p95 up ten percent they centre on 220. The two overlap heavily. Three gate thresholds are marked at plus 5, plus 10 and plus 15 percent: 210, 220 and 230 milliseconds."></div>
+<div><img src="../../topics/figures/continuous/ce-gate.svg" style="height:250px" alt="Two bell-shaped distributions of the p95 measured by one run. With no change the values center on 200 milliseconds; with the true p95 up ten percent they center on 220. The two overlap heavily. Three gate thresholds are marked at plus 5, plus 10 and plus 15 percent: 210, 220 and 230 milliseconds."></div>
 
 A p95 with baseline 200 ms and a run-to-run standard deviation of 12 ms (6%):
 
@@ -70,4 +70,22 @@ A p95 with baseline 200 ms and a run-to-run standard deviation of 12 ms (6%):
 - **compare distributions**, not single numbers, when the budget allows
 
 A gate that cries wolf is removed: measure its false-alarm rate.
+
+--
+
+## Quick check: how often it cries wolf
+
+A benchmark's run-to-run standard deviation is 4% of its mean. The gate fails any build that measures more than 6% slower than a fixed baseline, on one run. The team merges 30 changes a day.
+
+How many builds that changed nothing does the gate fail in a day?
+
+<details class="answer"><summary>Answer:</summary>
+
+- 6% is 1.5 standard deviations above the mean
+- an unchanged build lands above that **6.7%** of the time
+- 30 × 0.067 = **2 false alarms a day**
+
+Two reruns a day, every day, is how a gate comes to be ignored. Decide on the median of several runs, or reduce the noise.
+
+</details>
 

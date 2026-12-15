@@ -44,7 +44,7 @@ The average number of requests in a system is its throughput times the average t
 
 </div>
 
-- it holds for any system in steady state: one queue, a whole service, a data centre
+- it holds for any system in steady state: one queue, a whole service, a data center
 - it needs no assumption about arrival or service times
 - it lets you compute whichever of the three is hardest to measure
 

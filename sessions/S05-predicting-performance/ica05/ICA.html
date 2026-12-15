@@ -8,56 +8,57 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../../../index.html">&#8592; CSS 555</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · In-Class Activity 5</p>
   <h1>Predict the Sign-In Request at Twice the Load</h1>
-  <p class="meta">Teams of 3 or 4 · 40 minutes · one submission per team on Canvas before you leave · graded on completion and good-faith effort · keep a copy for Lab 1</p>
+  <p class="meta">Teams of 3 or 4 · 40 minutes · one submission per team on Canvas by 11:59 PM today · graded on completion and good-faith effort</p>
 
   <p>The lecture predicted the store's product page. Here you predict a different request: a shopper <strong>signs
   in</strong>. The request passes through four services one after another. The demands below are estimates made
   before measuring; Auth's is large because it checks a password hash.</p>
 
   <table>
-    <tr><th>Service</th><th class="num">Estimated demand per sign-in</th></tr>
+    <thead><tr><th scope="col">Service</th><th scope="col" class="num">Estimated demand per sign-in</th></tr></thead><tbody>
     <tr><td>WebUI</td><td class="num">5 ms</td></tr>
     <tr><td>Auth</td><td class="num">8 ms</td></tr>
     <tr><td>Persistence</td><td class="num">2 ms</td></tr>
-    <tr><td>Database</td><td class="num">4 ms</td></tr>
+    <tr><td>Database</td><td class="num">4 ms</td></tr></tbody>
   </table>
   <p>Today the store handles <strong>40 sign-ins per second</strong>. Marketing expects <strong>80 per second</strong> during a sale.
   Treat each service as one server with random arrivals.</p>
 
   <h2>Part 1: the bound (5 minutes)</h2>
   <table>
-    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <thead><tr><th scope="col" style="width:55%">Question</th><th scope="col">Your answer</th></tr></thead><tbody>
     <tr><td>Which service is the bottleneck?</td><td class="fill"></td></tr>
     <tr><td>What is the largest throughput the design can carry?</td><td class="fill"></td></tr>
-    <tr><td>What is the response time with no waiting at all?</td><td class="fill"></td></tr>
+    <tr><td>What is the response time with no waiting at all?</td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 2: the prediction (15 minutes)</h2>
   <p>Use \(U = X \times D\) and \(R = D / (1 - U)\) for each service, then add.</p>
   <table>
-    <tr><th rowspan="2">Service</th><th colspan="2">At 40 per second</th><th colspan="2">At 80 per second</th></tr>
+    <thead><tr><th scope="col" rowspan="2">Service</th><th scope="col" colspan="2">At 40 per second</th><th scope="col" colspan="2">At 80 per second</th></tr></thead><tbody>
     <tr><th class="num">U</th><th class="num">R (ms)</th><th class="num">U</th><th class="num">R (ms)</th></tr>
     <tr><td>WebUI</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>Auth</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>Persistence</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>Database</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td><strong>Whole request</strong></td><td></td><td class="fill"></td><td></td><td class="fill"></td></tr>
+    <tr><td><strong>Whole request</strong></td><td></td><td class="fill"></td><td></td><td class="fill"></td></tr></tbody>
   </table>
   <table>
-    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <thead><tr><th scope="col" style="width:55%">Question</th><th scope="col">Your answer</th></tr></thead><tbody>
     <tr><td>The load doubles. By what factor does the predicted response time grow?</td><td class="fill"></td></tr>
     <tr><td>How many sign-ins are in progress, on average, at 80 per second? (Little's Law)</td><td class="fill"></td></tr>
-    <tr><td>The scenario says: mean sign-in time at most 40 ms during the sale. Does the prediction pass?</td><td class="fill"></td></tr>
+    <tr><td>The scenario says: mean sign-in time at most 40 ms during the sale. Does the prediction pass?</td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 3: trust (10 minutes)</h2>
   <table>
-    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <thead><tr><th scope="col" style="width:55%">Question</th><th scope="col">Your answer</th></tr></thead><tbody>
     <tr><td>Which of the model's assumptions do you trust least for this request, and why?</td><td class="fill" style="height:4.5em"></td></tr>
     <tr><td>In which direction would that push the measured value?</td><td class="fill"></td></tr>
-    <tr><td>What one measurement would test the prediction? State the load, the quantity, and the number of runs.</td><td class="fill" style="height:4.5em"></td></tr>
+    <tr><td>What one measurement would test the prediction? State the load, the quantity, and the number of runs.</td><td class="fill" style="height:4.5em"></td></tr></tbody>
   </table>
 
   <h2>Part 4: one change (10 minutes)</h2>

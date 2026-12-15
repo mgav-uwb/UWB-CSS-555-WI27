@@ -62,7 +62,7 @@ One worker serves 100 per second.
 | σ = 0.05 | 593 | 914 | 1255 | 1542 | ceiling 2000 |
 | σ = 0.05, κ = 0.002 | 547 | 717 | 706 | 524 | peak at $N = 21.8$ |
 
-- a coherency cost of 0.2% per pair is enough to make 64 workers slower than 12
+- a coherency cost of 0.2% per pair is enough to make 64 workers slower than 8
 - doubling from 32 to 64 workers **loses** a quarter of the throughput
 
 --
@@ -90,10 +90,10 @@ The same system, fitted from measurements at $N = 1, 2, 3, 4$ only, repeated 200
 | --- | --- |
 | true peak | $N = 21.8$ |
 | fits that find **no peak at all** | 92 of 200 |
-| predicted peak, where there is one | median 9.9; middle 80% from 6.7 to 22.1 |
+| fits with a negative σ (not allowed by the law) | 36 of 200 |
+| predicted peak in the remaining 72 | median 11.9; middle 80% from 8.3 to 23.5 |
 | measured up to $N = 32$ instead | median 22.0; middle 80% from 20.2 to 24.3 |
 
 - κ is estimated from curvature that barely exists at small $N$
-- a model fitted on 1 to 4 workers is a statement about 1 to 4 workers
 - to predict a peak, measure near it
 

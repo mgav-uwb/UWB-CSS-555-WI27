@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 16 of 17 &middot; <a href="security-verification.html">&#8592; Security Verification</a> &middot; <a href="tradeoffs-and-reporting.html">Tradeoffs and Reporting &#8594;</a></p>
   <h1>Fitness Functions, Conformance, and Continuous Evaluation</h1>
   <blockquote class="epigraph">
     A Microsoft engineer used reflexion models to study the structure of Excel, a program of over a
@@ -75,7 +75,7 @@
     an <strong>action</strong>, which says what happens when it fails.
   </div>
   <p>
-    The term is from Ford, Parsons and Kua (2017). The scenario &ldquo;95% of page loads within 300
+    The term is from Ford, Parsons and Kua (2017; second edition with Sadalage, 2022). The scenario &ldquo;95% of page loads within 300
     ms at 50 requests per second&rdquo; becomes a load test on every merge that fails the build when
     the 95th percentile exceeds 300 ms. A team with good scenarios has most of its fitness functions
     already written in prose.
@@ -83,10 +83,10 @@
 
   <h2 id="kinds">3. Kinds of fitness function</h2>
   <table>
-    <tr><th>Distinction</th><th>One</th><th>The other</th></tr>
+    <thead><tr><th scope="col">Distinction</th><th scope="col">One</th><th scope="col">The other</th></tr></thead><tbody>
     <tr><td>what it examines</td><td>static: the code and its structure</td><td>dynamic: the running system</td></tr>
     <tr><td>scope</td><td>atomic: one characteristic in isolation</td><td>holistic: several together, as in a load test with a failure injected</td></tr>
-    <tr><td>when it runs</td><td>triggered: by a commit, a merge, a schedule</td><td>continual: always, in production, as a monitor with an alert</td></tr>
+    <tr><td>when it runs</td><td>triggered: by a commit, a merge, a schedule</td><td>continual: always, in production, as a monitor with an alert</td></tr></tbody>
   </table>
   <p>
     An alert on the error budget of a service-level objective
@@ -96,13 +96,13 @@
 
   <h2 id="each">4. One for each quality</h2>
   <table>
-    <tr><th>Quality</th><th>Measure and threshold</th><th>Trigger</th></tr>
+    <thead><tr><th scope="col">Quality</th><th scope="col">Measure and threshold</th><th scope="col">Trigger</th></tr></thead><tbody>
     <tr><td>performance</td><td>p95 of the browse scenario at most 300 ms at 50 requests per second</td><td>every merge</td></tr>
     <tr><td>scalability</td><td>capacity with 2 instances at least 1.7 times capacity with 1</td><td>nightly</td></tr>
     <tr><td>availability</td><td>with one instance stopped, error rate at most 1%</td><td>nightly</td></tr>
     <tr><td>maintainability</td><td>no dependency cycles among packages; no class over 300 lines</td><td>every commit</td></tr>
     <tr><td>security</td><td>no component with a critical known vulnerability and an available fix</td><td>every commit</td></tr>
-    <tr><td>usability</td><td>checkout time by the keystroke-level model at most 15 s</td><td>on a change to the form</td></tr>
+    <tr><td>usability</td><td>checkout time by the keystroke-level model at most 15 s</td><td>on a change to the form</td></tr></tbody>
   </table>
   <p>
     A good fitness function is tied to a scenario, so that someone can say which requirement fails
@@ -117,10 +117,10 @@
     method for testing the claim, from three inputs:
   </p>
   <table>
-    <tr><th>Input</th><th>Is</th><th>Made by</th></tr>
+    <thead><tr><th scope="col">Input</th><th scope="col">Is</th><th scope="col">Made by</th></tr></thead><tbody>
     <tr><td>high-level model</td><td>boxes and the dependencies expected between them</td><td>the architect, from memory or documents</td></tr>
     <tr><td>source model</td><td>the dependencies actually in the code</td><td>a tool: imports, calls, references</td></tr>
-    <tr><td>mapping</td><td>which source entities belong to which box</td><td>the architect, usually by name patterns</td></tr>
+    <tr><td>mapping</td><td>which source entities belong to which box</td><td>the architect, usually by name patterns</td></tr></tbody>
   </table>
   <div class="def"><span class="tag">Definition (reflexion model)</span>
     The high-level model, with each dependency classified as a <strong>convergence</strong>
@@ -198,12 +198,12 @@ static final ArchRule domain_ignores_repository =
         .should().dependOnClassesThat()
         .resideInAPackage("..persistence.repository..");</code></pre>
   <table>
-    <tr><th>Kind of rule</th><th>Example</th><th>Quality it serves</th></tr>
+    <thead><tr><th scope="col">Kind of rule</th><th scope="col">Example</th><th scope="col">Quality it serves</th></tr></thead><tbody>
     <tr><td>dependency direction, layering</td><td>the domain does not depend on the web layer</td><td>modifiability</td></tr>
     <tr><td>cycles</td><td>no cycle among packages</td><td>modifiability, testability</td></tr>
     <tr><td>isolation</td><td>service modules share no code except through the common library</td><td>independent deployment</td></tr>
     <tr><td>naming and placement</td><td>classes named <code>*Repository</code> live in a <code>repository</code> package</td><td>the cost of finding things</td></tr>
-    <tr><td>size and complexity limits</td><td>no class over 300 lines</td><td>the cost of understanding</td></tr>
+    <tr><td>size and complexity limits</td><td>no class over 300 lines</td><td>the cost of understanding</td></tr></tbody>
   </table>
   <p>
     A rule that cannot be traced to a quality is disabled the first time it blocks a release.
@@ -245,12 +245,12 @@ static final ArchRule domain_ignores_repository =
     with run-to-run spread, and a gate on it can be wrong in two ways:
   </p>
   <table>
-    <tr><th></th><th>The system did not change</th><th>The system got worse</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">The system did not change</th><th scope="col">The system got worse</th></tr></thead><tbody>
     <tr><td>gate fails the build</td><td>false alarm</td><td>correct</td></tr>
-    <tr><td>gate passes the build</td><td>correct</td><td>miss</td></tr>
+    <tr><td>gate passes the build</td><td>correct</td><td>miss</td></tr></tbody>
   </table>
   <figure>
-    <img src="../topics/figures/continuous/ce-gate.svg" alt="Two bell-shaped distributions of the p95 measured by one run. With no change the values centre on 200 milliseconds; with the true p95 up ten percent they centre on 220. The two overlap heavily. Three gate thresholds are marked at plus 5, plus 10 and plus 15 percent: 210, 220 and 230 milliseconds.">
+    <img src="../topics/figures/continuous/ce-gate.svg" alt="Two bell-shaped distributions of the p95 measured by one run. With no change the values center on 200 milliseconds; with the true p95 up ten percent they center on 220. The two overlap heavily. Three gate thresholds are marked at plus 5, plus 10 and plus 15 percent: 210, 220 and 230 milliseconds.">
     <figcaption>A p95 with baseline 200 ms and a run-to-run standard deviation of 12 ms (6%), unchanged and with a 10% regression.</figcaption>
   </figure>
   <p>
@@ -289,6 +289,13 @@ static final ArchRule domain_ignores_repository =
     A gate with frequent false alarms is removed. Its false-alarm rate is part of its design and is
     measured, by running it repeatedly on an unchanged build.
   </p>
+  <p>Four statistical points decide whether such a gate can be trusted:</p>
+  <ul>
+    <li><strong>Many gates multiply false alarms.</strong> Twenty independent gates, each with a 5% false-alarm rate, fail an unchanged build with probability \(1 - 0.95^{20} = 64\%\). The rate is set for the pipeline as a whole, and each gate gets a share of it.</li>
+    <li><strong>Running again until it passes is a different gate.</strong> A gate that fails an unchanged build 5% of the time and is rerun once on failure fails it 0.25% of the time, and passes a real regression more often by the same mechanism. If reruns are allowed, the rule (two of three, say) is written down and its two error rates are measured.</li>
+    <li><strong>A percentile is not normally distributed.</strong> For a comparison of two builds on a p95, use the bootstrap or a rank-based test (<a href="measurement-as-evidence.html#diff"><em>Measurement as Evidence</em></a>), not an interval that assumes a normal distribution.</li>
+    <li><strong>A threshold on each build misses drift.</strong> Eight builds that each add 1% pass a 5% gate and together cost 8%. A fixed limit catches it late; <strong>change-point detection</strong>, which looks for a shift in the level of the whole series of results, catches it at the commit where it began (Daly et al., 2020).</li>
+  </ul>
 
   <h2 id="cadence">13. Cadence</h2>
   <figure>
@@ -308,13 +315,13 @@ static final ArchRule domain_ignores_repository =
     fits:
   </p>
   <table>
-    <tr><th>Stage</th><th>Budget</th><th>Belongs here</th></tr>
+    <thead><tr><th scope="col">Stage</th><th scope="col">Budget</th><th scope="col">Belongs here</th></tr></thead><tbody>
     <tr><td>every commit</td><td>seconds to a few minutes</td><td>architecture rules, size limits, dependency scan, unit tests</td></tr>
     <tr><td>every merge</td><td>about ten minutes</td><td>a short load test on the key scenario; a passive security scan</td></tr>
     <tr><td>nightly</td><td>an hour or more</td><td>the full load test, the capacity series, failure injection</td></tr>
     <tr><td>each release</td><td>a day</td><td>soak tests; the manual rows of the verification checklist</td></tr>
     <tr><td>each quarter, or on a major change</td><td>days, with people</td><td>architecture review, threat model, usability test</td></tr>
-    <tr><td>production, continually</td><td>always on</td><td>service-level objectives and error-budget alerts</td></tr>
+    <tr><td>production, continually</td><td>always on</td><td>service-level objectives and error-budget alerts</td></tr></tbody>
   </table>
 
   <h2 id="people">14. What stays with people</h2>
@@ -337,10 +344,10 @@ static final ArchRule domain_ignores_repository =
     system. Its output is a list of hypotheses.
   </p>
   <table>
-    <tr><th>Grade</th><th>Meaning</th></tr>
+    <thead><tr><th scope="col">Grade</th><th scope="col">Meaning</th></tr></thead><tbody>
     <tr><td>supported</td><td>measurements or the code confirm it</td></tr>
     <tr><td>refuted</td><td>the evidence contradicts it</td></tr>
-    <tr><td>unverifiable</td><td>too vague to test, or no evidence either way</td></tr>
+    <tr><td>unverifiable</td><td>too vague to test, or no evidence either way</td></tr></tbody>
   </table>
   <p>
     Against a team's own evaluation as reference, two rates describe a review: precision, the share
@@ -349,6 +356,32 @@ static final ArchRule domain_ignores_repository =
     wrong. Source code and design documents may be confidential; only what the owner permits is
     given to such a tool.
   </p>
+  <p>Five properties of the instrument belong in the report beside the two rates:</p>
+  <table>
+    <thead><tr><th scope="col">Property</th><th scope="col">What to do about it</th></tr></thead><tbody>
+    <tr><td>the same request gives different findings on different runs</td><td>run it several times; report how many findings recur</td></tr>
+    <tr><td>the wording of the request steers the answer, and a model tends to agree with what it is told</td><td>do not state your own findings in the request; record the request used</td></tr>
+    <tr><td>with no tools it reads only the text it is given; with access to the code and a way to run it, it can check some of its claims</td><td>state which of the two was used</td></tr>
+    <tr><td>a public system such as TeaStore may be in its training data</td><td>findings on it may be recalled, and say little about how it will do on a private system</td></tr>
+    <tr><td>a model used to grade another model's review has biases of its own (Zheng et al., 2023)</td><td>grade against evidence, by a person</td></tr></tbody>
+  </table>
+
+  <div class="ex"><span class="tag">Sidebar: evaluating a system that contains a language model</span>
+    When a component of the system under evaluation is a language model, the methods of this course
+    apply with three adjustments. First, the same input gives different outputs, so one trial is one
+    run in the sense of <a href="measurement-as-evidence.html"><em>Measurement as Evidence</em></a>:
+    a scenario's response measure becomes a rate over repeated trials on a fixed set of inputs
+    (&ldquo;at least 95% of 200 reference questions answered correctly&rdquo;), reported with its
+    interval. Second, &ldquo;correct&rdquo; needs a rule. A check that a program can apply (the answer
+    parses, cites a document that exists, matches a reference) is reliable; a human grader, or a
+    second model as grader, is a measuring instrument whose agreement with people must itself be
+    measured. Third, the component changes without a commit: a new model version or an edited
+    prompt is a change to the system, so the evaluation set is a fitness function that runs on every
+    such change, and its results are compared as two builds are in Section 10. Cost and latency per
+    request are response measures as for any service, and text that reaches the model from users or
+    documents is an input crossing a trust boundary
+    (<a href="threat-modeling.html#dfd"><em>Threat Modeling</em></a>).
+  </div>
 
   <h2 id="hands">16. Hands-on</h2>
   <div class="demo"><span class="tag">Run it</span>
@@ -378,12 +411,14 @@ static final ArchRule domain_ignores_repository =
   </div>
   <div class="aside"><span class="tag">Pitfall: the flaky gate</span>
     A threshold inside the measurement's noise trains the team to press &ldquo;run again&rdquo;.
+    Tests that pass and fail on the same code are common at scale (Micco, 2016), and each one teaches
+    the team to disbelieve a failure.
   </div>
 
   <h2 id="reading">18. Reading</h2>
   <ul>
     <li>G. C. Murphy, D. Notkin and K. Sullivan, &ldquo;Software Reflexion Models: Bridging the Gap between Source and High-Level Models&rdquo;, <em>ACM SIGSOFT Symposium on the Foundations of Software Engineering</em>, 1995 (critique paper).</li>
-    <li>Optional: N. Ford, R. Parsons and P. Kua, <em>Building Evolutionary Architectures</em>, O'Reilly, 2017, the chapters on fitness functions.</li>
+    <li>Optional: N. Ford, R. Parsons, P. Kua and P. Sadalage, <em>Building Evolutionary Architectures</em>, 2nd edition, O'Reilly, 2022, the chapters on fitness functions.</li>
   </ul>
 
   <h2 id="ex">19. Exercises (with solutions)</h2>
@@ -447,20 +482,29 @@ static final ArchRule domain_ignores_repository =
     <li>
       A language model's review lists 12 findings: 5 supported by the team's evidence, 2 refuted, 5 unverifiable. Of the team's 8 established findings it raised 3. Compute precision and recall, and say what the 5 unverifiable findings call for.
       <details><summary>solution</summary>
-        Precision \(5/12 = 42\%\); recall \(3/8 = 38\%\). The unverifiable ones are either too vague to
-        be findings (discard, or ask for a mechanism and a test) or point at something the team has
-        not measured (a candidate for the next evaluation).
+Of the 7 findings that could be checked, 5 are supported: precision \(5/7 = 71\%\). Counting
+        the 5 unverifiable ones as wrong gives \(5/12 = 42\%\), a lower bound; &ldquo;not checked&rdquo;
+        is not &ldquo;fail&rdquo; (<a href="security-verification.html#checklist"><em>Security Verification</em></a>),
+        so report both. Recall against the team's own list is \(3/8 = 38\%\). Two of the five supported
+        findings were not on that list: the model found two things the team had missed, the set of
+        known findings is now 10, and of those the model raised \(5/10 = 50\%\) and the team
+        \(8/10 = 80\%\). The unverifiable ones are either too vague to be findings (discard, or ask
+        for a mechanism and a test) or point at something the team has not measured (a candidate for
+        the next evaluation).
       </details>
     </li>
   </ol>
 
   <h2>References</h2>
   <ul class="note">
-    <li>N. Ford, R. Parsons and P. Kua, <em>Building Evolutionary Architectures</em>, O'Reilly, 2017.</li>
-    <li>N. Forsgren, J. Humble and G. Kim, <em>Accelerate: The Science of Lean Software and DevOps</em>, IT Revolution, 2018.</li>
+    <li>N. Ford, R. Parsons, P. Kua and P. Sadalage, <em>Building Evolutionary Architectures</em>, 2nd edition, O'Reilly, 2022 (first edition, Ford, Parsons and Kua, 2017).</li>
+    <li>D. Daly, W. Brown, H. Ingo, J. O'Leary and D. Bradford, &ldquo;The Use of Change Point Detection to Identify Software Performance Regressions in a Continuous Integration System&rdquo;, ACM/SPEC International Conference on Performance Engineering, 2020.</li>
     <li>J. Micco, &ldquo;Flaky Tests at Google and How We Mitigate Them&rdquo;, Google Testing Blog, 2016.</li>
     <li>G. C. Murphy, D. Notkin and K. Sullivan, &ldquo;Software Reflexion Models: Bridging the Gap between Source and High-Level Models&rdquo;, <em>ACM SIGSOFT Symposium on the Foundations of Software Engineering</em>, 1995.</li>
+    <li>L. Zheng et al., &ldquo;Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena&rdquo;, Advances in Neural Information Processing Systems, 2023.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="security-verification.html">&#8592; Security Verification</a> <a href="index.html">Contents</a> <a href="tradeoffs-and-reporting.html">Tradeoffs and Reporting &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Fitness Functions, Conformance, and Continuous Evaluation v1.0 &middot; prepared by Dr. Marcel Gavriliu.

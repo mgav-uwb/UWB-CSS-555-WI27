@@ -18,7 +18,7 @@
 - four become six-part scenarios
 - one becomes a service-level objective with its error budget
 - one gets a goal, two questions and a fully defined metric
-- one submission per team on Canvas before you leave
+- one submission per team on Canvas by 11:59 PM tonight
 
 --
 
@@ -37,4 +37,4 @@
 - **Paper sign-up** closes tonight
 - **E0, the evaluation plan**: system choice, a utility tree with 10 to 15 measurable scenarios across the five dimensions, and a measurement-plan row for each; due **Sun Jan 17, 11:59 PM**
 - **Reading quiz 2**: due at the start of Lecture 3
-- **Paper critiques** begin with Lecture 3
+- **Paper critiques** begin with Lecture 4; **system proposal** on Canvas by **Mon Jan 11**

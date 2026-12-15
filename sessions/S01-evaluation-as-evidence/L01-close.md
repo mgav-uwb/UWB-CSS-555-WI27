@@ -17,7 +17,7 @@
 - two designs for sending an order-confirmation email
 - rank them on each of the five qualities, with a confidence
 - for each ranking: the observation that would reverse it, and how you would get it
-- one submission per team on Canvas before you leave
+- one submission per team on Canvas by 11:59 PM tonight
 
 --
 
@@ -35,5 +35,5 @@
 
 - **Paper sign-up**: choose your critique paper on Canvas by **Wed Jan 6**
 - **Reading quiz 1**: due at the start of Lecture 2
-- **Setup**: install Docker and start the reference app, following the setup guide on Canvas
-- **Teams**: form a project team of 3 or 4; the evaluation plan, **E0**, is due **Sun Jan 17, 11:59 PM**
+- **Setup**: install Docker and start the reference app, following the Setup page of the course site, before Lecture 5 (Wed Jan 20)
+- **Teams**: form a project team of 3 or 4 and propose your system on Canvas by **Mon Jan 11**; the evaluation plan, **E0**, is due **Sun Jan 17, 11:59 PM**

@@ -5,21 +5,21 @@
 
 ### Pilot test and wrap
 
-<small>(~45 min)</small>
+<small>(~50 min)</small>
 
 --
 
 ## In-Class Activity 12
 
-**Run a three-participant pilot test.**
+**Run a two-participant pilot test.**
 
 - project teams, paired; the handout is <a href="ica12/ICA.html">In-Class Activity 12</a>
 - write the task, the success rule and your **prediction** first
-- three members of your partner team are your participants, one at a time, thinking aloud
-- record success, time and the event log; collect the ten-item questionnaire
+- two members of your partner team are your participants, one at a time, thinking aloud
+- record success, time and the event log; ask each for the hardest part
 - compute the success rate with its interval; compare with the prediction
 - then swap: your team supplies the participants
-- submit on Canvas before you leave, one per team
+- submit on Canvas by 11:59 PM tonight, one per team
 
 --
 

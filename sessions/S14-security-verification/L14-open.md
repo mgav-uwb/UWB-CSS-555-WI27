@@ -1,5 +1,5 @@
 <!--
-  CSS 555 · Winter 2027 · Lecture 14, opening: title, paper critique, reading.
+  CSS 555 · Winter 2027 · Lecture 14, opening: title, paper critiques, reading.
   Session logistics only.
 -->
 
@@ -9,25 +9,26 @@
 
 **Lecture 14: Security, Measured**
 
-> "Program testing can be used to show the presence of bugs, but never to show their absence!"
+> "Security is a process, not a product."
 
-<small>E. W. Dijkstra, "Notes on Structured Programming", in *Structured Programming*, Academic Press, 1972</small>
+<small>Bruce Schneier, "The Process of Security", *Information Security*, April 2000</small>
 
 <small>Winter 2027 · Dr. Marcel Gavriliu</small>
 
 ---
 
-### Paper critique and reading
+### Paper critiques and reading
 
-<small>(~10 min)</small>
+<small>(~20 min)</small>
 
 --
 
-## Paper critique
+## Paper critiques
 
 - Manadhata and Wing, "An Attack Surface Metric", *IEEE Transactions on Software Engineering*, 2011
+- Doupé, Cova and Vigna, "Why Johnny Can't Pentest: An Analysis of Black-Box Web Vulnerability Scanners", DIMVA, 2010
 
-8 minutes, then questions. The room listens for
+Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - the paper's **claim**
 - its **evidence**
@@ -37,7 +38,7 @@
 
 ## Reading
 
-- course text: *Security Verification*
+- course text: <a href="../../textbook/security-verification.html">Security Verification</a>
 - OWASP Application Security Verification Standard: the Level 1 requirements for authentication and session management
 - reading quiz 13 was due at the start of class
 

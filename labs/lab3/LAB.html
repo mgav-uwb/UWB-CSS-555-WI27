@@ -8,9 +8,10 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../../index.html">&#8592; CSS 555</a> &middot; <a href="../index.html">Labs</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Lab 3</p>
   <h1>Inject Faults into the Store; Test Your Predictions</h1>
-  <p class="meta">Pairs or project teams · starts in Lecture 8 · report due before Lecture 9 (Wed Feb 3, start of class) · one PDF per team on Canvas · 20 points</p>
+  <p class="meta">Pairs or project teams · starts in Lecture 8 · report due Thu Feb 4, 11:59 PM · one PDF per team on Canvas · 20 points</p>
 
   <p class="lead">You write a failure-mode table for the product page, then run experiments in the form of
   Lecture 8: a steady state, a hypothesis, a fault, an observation, a verdict. Each experiment takes two and a
@@ -29,13 +30,13 @@
   Image Provider and Recommender. For each dependency and each mode, predict what a user requesting a product
   page sees. Hand this table in as first written.</p>
   <table>
-    <tr><th style="width:15%">Dependency</th><th style="width:15%">Mode</th><th>What the user sees (page as normal, page with something missing, error page, long wait then error)</th><th style="width:14%">Share of pages failed</th><th style="width:14%">Does it spread to pages that do not need this dependency?</th></tr>
+    <thead><tr><th scope="col" style="width:15%">Dependency</th><th scope="col" style="width:15%">Mode</th><th scope="col">What the user sees (page as normal, page with something missing, error page, long wait then error)</th><th scope="col" style="width:14%">Share of pages failed</th><th scope="col" style="width:14%">Does it spread to pages that do not need this dependency?</th></tr></thead><tbody>
     <tr><td rowspan="2">Recommender</td><td>stopped</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>hung (accepts connections, never answers)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td rowspan="2">Image Provider</td><td>stopped</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>hung</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td rowspan="2">Persistence</td><td>stopped</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td>hung</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>hung</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr></tbody>
   </table>
   <p>Also predict, for one row of your choice: how long after the fault is removed until the store is back to
   its steady state.</p>
@@ -45,11 +46,11 @@
   <p>A control run: 20 pages per second for 150 seconds, no fault. It prints, for each 10 seconds, the pages
   answered, failed and dropped, and the median and 95th percentile of the response time.</p>
   <table>
-    <tr><th style="width:55%">Steady state</th><th>Your measurement</th></tr>
+    <thead><tr><th scope="col" style="width:55%">Steady state</th><th scope="col">Your measurement</th></tr></thead><tbody>
     <tr><td>Failures in the whole run</td><td class="fill"></td></tr>
     <tr><td>Median and 95th percentile</td><td class="fill"></td></tr>
     <tr><td>The lowest and highest 95th percentile among the 10-second windows</td><td class="fill"></td></tr>
-    <tr><td>Your definition of "normal" for the experiments that follow, as two numbers</td><td class="fill"></td></tr>
+    <tr><td>Your definition of "normal" for the experiments that follow, as two numbers</td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 3: a dependency stopped, and the same dependency hung (15 minutes)</h2>
@@ -58,23 +59,27 @@ python3 fault.py --service recommender --fault pause</pre>
   <ul>
     <li><code>stop</code> ends the container's process: connections to it are refused at once.</li>
     <li><code>pause</code> freezes it: connections open and nothing answers.</li>
+    <li>The script always removes the fault, also when you interrupt it. To print a run's tables again without repeating it, add <code>--reanalyze</code> to the same command.</li>
     <li>In both, the fault starts 30 seconds into the run and is removed 60 seconds later. Each run writes
       <code>out/&lt;label&gt;.csv</code> (one row per second) and a chart, <code>out/&lt;label&gt;.svg</code>.</li>
     <li>Wait a minute between runs. Open the store in a browser during a fault and look at a product page.</li>
   </ul>
   <table>
-    <tr><th style="width:22%"></th><th>Stopped</th><th>Hung</th></tr>
+    <thead><tr><th scope="col" style="width:22%"></th><th scope="col">Stopped</th><th scope="col">Hung</th></tr></thead><tbody>
     <tr><td>Hypothesis (from Part 1)</td><td class="fill" style="height:3.5em"></td><td class="fill"></td></tr>
     <tr><td>Pages failed during the fault</td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>Median and 95th percentile during the fault</td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>What the page looked like</td><td class="fill" style="height:3em"></td><td class="fill"></td></tr>
     <tr><td>Time to recover</td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td>Verdict: hypothesis held, or refuted</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>Verdict: hypothesis held, or refuted</td><td class="fill"></td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 4: a second dependency (15 minutes)</h2>
   <p>Choose Image Provider or Persistence and run both modes:</p>
-<pre>python3 fault.py --service persistence --fault stop
+<pre>python3 fault.py --service image --fault stop          # Image Provider
+python3 fault.py --service image --fault pause
+
+python3 fault.py --service persistence --fault stop     # or Persistence
 python3 fault.py --service persistence --fault pause</pre>
   <p>Fill in the same table. The script calls the store recovered from the first second after which nothing fails and every second's median stays under three times the median before the fault. If the store does not return to normal by the end of a run, repeat the run with <code>--duration 300</code> and find out what it
   takes (wait; request a page; restart a service) and report it: that is the time to repair.</p>
@@ -88,19 +93,21 @@ python3 fault.py --service persistence --fault pause</pre>
       the store's source.</li>
     <li>Was the hung dependency worse than the stopped one? In what measure, and why?</li>
     <li>One of the E0-style scenarios below, judged pass or fail from your data:
-      "When the Recommender is unavailable, 99% of product pages are still answered within 1 second."</li>
+      "When the Recommender is unavailable, 99% of product pages are still answered within 1 second."
+      The last column of the script's phase table gives the share of all pages (answered, failed and dropped)
+      that were answered within 1 second.</li>
     <li>One change to the store that would improve the worst result, and the experiment that would show it worked.</li>
   </ol>
 
   <h2>Grading (20 points)</h2>
   <table>
-    <tr><th>Criterion</th><th class="num" style="width:12%">Points</th></tr>
+    <thead><tr><th scope="col">Criterion</th><th scope="col" class="num" style="width:12%">Points</th></tr></thead><tbody>
     <tr><td>Failure-mode table written first, complete</td><td class="num">4</td></tr>
     <tr><td>Steady state measured and defined as numbers</td><td class="num">2</td></tr>
     <tr><td>Four experiments, each with hypothesis, observation, time to recover and verdict</td><td class="num">6</td></tr>
     <tr><td>Mechanism explained with evidence for each refuted prediction</td><td class="num">4</td></tr>
     <tr><td>Stopped against hung compared; the scenario judged</td><td class="num">2</td></tr>
-    <tr><td>Proposed change and its test; one validity threat</td><td class="num">2</td></tr>
+    <tr><td>Proposed change and its test; one validity threat</td><td class="num">2</td></tr></tbody>
   </table>
   <p>A prediction that turns out wrong loses nothing. A refuted prediction left unexplained does.</p>
 

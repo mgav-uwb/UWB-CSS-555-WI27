@@ -5,7 +5,7 @@
 
 ### In-class activity and wrap
 
-<small>(~45 min)</small>
+<small>(~43 min)</small>
 
 --
 
@@ -18,7 +18,8 @@
 - find the bottleneck and the throughput bound
 - predict the response time at today's load and at twice the load
 - say which assumption you trust least
-- one submission per team on Canvas before you leave; **keep a copy**: the lab compares it with measurement
+- one submission per team on Canvas by 11:59 PM tonight
+- the activity predicts the sign-in request; Lab 1 applies the same method to the product page
 
 --
 

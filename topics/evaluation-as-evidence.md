@@ -28,13 +28,13 @@ How many times faster? Write down a number before the next slide.
 
 ## The run
 
-<div class="problem-card"><b>Workload</b>100 000 requests per design<br>database read: median 20 ms<br>cache lookup: median 1 ms<br>hits: 90%</div>
+<div class="problem-card"><b>Workload</b>100,000 requests per design<br>database read: median 20 ms<br>cache lookup: median 1 ms<br>hits: 90%</div>
 
 | Design | mean | median | p99 | p99.9 |
 | --- | --: | --: | --: | --: |
 | A: database only | 22.7 | 20.0 | 63.7 | 92.7 |
 | B: cache, 90% hits | 3.3 | 1.0 | 38.6 | 64.4 |
-| **A ÷ B** | **6.9×** | **19×** | **1.7×** | **1.4×** |
+| **A ÷ B** | **6.9×** | **19.2×** | **1.7×** | **1.4×** |
 
 Times in milliseconds. **p99** is the 99th percentile: 99% of requests finish at or under it.
 
@@ -91,7 +91,7 @@ A statement about a design that names
 | **Argument** from a principle | "a cache avoids repeated work" | the principle does not apply here |
 | **Model** | mean = lookup + miss ratio × read | an input is wrong, or the model omits something |
 | **Inspection** | reviewers read the design | reviewers share a blind spot |
-| **Measurement** | time 100 000 requests | the test is not the real workload |
+| **Measurement** | time 100,000 requests | the test is not the real workload |
 | **History** | last year's incidents and changes | the past system is not this one |
 
 No kind is free of error; they fail in different ways, so they check each other.

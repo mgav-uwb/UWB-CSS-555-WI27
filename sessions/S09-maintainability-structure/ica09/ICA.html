@@ -8,15 +8,16 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../../../index.html">&#8592; CSS 555</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · In-Class Activity 9</p>
   <h1>Read a Dependency Structure</h1>
-  <p class="meta">Teams of 3 or 4 · 30 minutes in class; Part 4 may be finished afterwards · one submission per team on Canvas by 11:59 PM today · graded on completion and good-faith effort</p>
+  <p class="meta">Teams of 3 or 4 · 40 minutes in class; Part 4 may be finished afterwards · one submission per team on Canvas by 11:59 PM today · graded on completion and good-faith effort</p>
 
   <p>A clinic's appointment-booking system has 18 types in six packages. The table lists, for each type, the
   other types it names in its source. Types marked <em>(interface)</em> are abstract; the rest are concrete classes.</p>
 
   <table>
-    <tr><th style="width:12%">Package</th><th style="width:28%">Type</th><th>Depends on</th></tr>
+    <thead><tr><th scope="col" style="width:12%">Package</th><th scope="col" style="width:28%">Type</th><th scope="col">Depends on</th></tr></thead><tbody>
     <tr><td rowspan="3">model</td><td>Appointment</td><td>nothing</td></tr>
     <tr><td>Patient</td><td>nothing</td></tr>
     <tr><td>Slot</td><td>nothing</td></tr>
@@ -34,57 +35,57 @@
     <tr><td>PatientController</td><td>store.PatientStore, model.Patient</td></tr>
     <tr><td>CalendarView</td><td>booking.SlotFinder, model.Slot</td></tr>
     <tr><td rowspan="2">reports</td><td>UsageReport</td><td>store.SqlAppointmentStore, model.Appointment</td></tr>
-    <tr><td>NoShowReport</td><td>store.SqlAppointmentStore, web.CalendarView, model.Patient</td></tr>
+    <tr><td>NoShowReport</td><td>store.SqlAppointmentStore, web.CalendarView, model.Patient</td></tr></tbody>
   </table>
 
   <h2>Part 1: the matrix (10 minutes)</h2>
   <p>Fill in the dependency structure matrix. In row <em>r</em>, column <em>c</em>, write the number of
   class-to-class uses from package <em>r</em> to package <em>c</em>. Leave a cell empty for none. Ignore uses inside a package.</p>
   <table>
-    <tr><th></th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col" class="num">1</th><th scope="col" class="num">2</th><th scope="col" class="num">3</th><th scope="col" class="num">4</th><th scope="col" class="num">5</th><th scope="col" class="num">6</th></tr></thead><tbody>
     <tr><td><strong>1</strong> model</td><td>·</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td><strong>2</strong> store</td><td class="fill"></td><td>·</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td><strong>3</strong> notify</td><td class="fill"></td><td class="fill"></td><td>·</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td><strong>4</strong> booking</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td>·</td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td><strong>5</strong> web</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td>·</td><td class="fill"></td></tr>
-    <tr><td><strong>6</strong> reports</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td>·</td></tr>
+    <tr><td><strong>6</strong> reports</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td>·</td></tr></tbody>
   </table>
   <table>
-    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <thead><tr><th scope="col" style="width:55%">Question</th><th scope="col">Your answer</th></tr></thead><tbody>
     <tr><td>Which cells above the diagonal are filled?</td><td class="fill"></td></tr>
     <tr><td>Which packages form a cycle?</td><td class="fill"></td></tr>
-    <tr><td>Which single dependency would you remove to break it, and how?</td><td class="fill" style="height:4em"></td></tr>
+    <tr><td>Which single dependency would you remove to break it, and how?</td><td class="fill" style="height:4em"></td></tr></tbody>
   </table>
 
   <h2>Part 2: package metrics (10 minutes)</h2>
   <p>\(C_a\): classes outside the package that depend on it. \(C_e\): classes inside that depend on other packages.
   \(I = C_e / (C_a + C_e)\). \(A\) = abstract types / types. \(D = |A + I - 1|\).</p>
   <table>
-    <tr><th>Package</th><th class="num">Types</th><th class="num">\(C_a\)</th><th class="num">\(C_e\)</th><th class="num">\(I\)</th><th class="num">\(A\)</th><th class="num">\(D\)</th></tr>
+    <thead><tr><th scope="col">Package</th><th scope="col" class="num">Types</th><th scope="col" class="num">\(C_a\)</th><th scope="col" class="num">\(C_e\)</th><th scope="col" class="num">\(I\)</th><th scope="col" class="num">\(A\)</th><th scope="col" class="num">\(D\)</th></tr></thead><tbody>
     <tr><td>model</td><td class="num">3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>store</td><td class="num">4</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>notify</td><td class="num">3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>booking</td><td class="num">3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>web</td><td class="num">3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td>reports</td><td class="num">2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>reports</td><td class="num">2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr></tbody>
   </table>
   <table>
-    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <thead><tr><th scope="col" style="width:55%">Question</th><th scope="col">Your answer</th></tr></thead><tbody>
     <tr><td>Which package is farthest from the main sequence? Is that a defect here? What would you need to know?</td><td class="fill" style="height:5em"></td></tr>
-    <tr><td>Find one dependency that runs from a more stable package to a less stable one.</td><td class="fill"></td></tr>
+    <tr><td>Find one dependency that runs from a more stable package to a less stable one.</td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 3: two changes (15 minutes)</h2>
   <p>Walk each change through the design. List the types that must be edited, then those that use an edited type directly and so must at least be checked and retested.</p>
   <table>
-    <tr><th style="width:34%">Change</th><th>Edited</th><th>Use an edited type</th><th style="width:16%">Packages touched</th></tr>
+    <thead><tr><th scope="col" style="width:34%">Change</th><th scope="col">Edited</th><th scope="col">Use an edited type</th><th scope="col" style="width:16%">Packages touched</th></tr></thead><tbody>
     <tr><td>A. Replace the SQL database with a document store</td><td class="fill" style="height:5em"></td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td>B. Change the fields of <code>Slot</code> (slots get a room as well as a time)</td><td class="fill" style="height:5em"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>B. Change the fields of <code>Slot</code> (slots get a room as well as a time)</td><td class="fill" style="height:5em"></td><td class="fill"></td><td class="fill"></td></tr></tbody>
   </table>
   <table>
-    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <thead><tr><th scope="col" style="width:55%">Question</th><th scope="col">Your answer</th></tr></thead><tbody>
     <tr><td>For change A, one package is touched that a reader of the package names would not expect. Which, and what in the design causes it?</td><td class="fill" style="height:4.5em"></td></tr>
-    <tr><td>What would you change so that A touches one package?</td><td class="fill" style="height:4em"></td></tr>
+    <tr><td>What would you change so that A touches one package?</td><td class="fill" style="height:4em"></td></tr></tbody>
   </table>
 
   <h2>Part 4: one finding (10 minutes)</h2>

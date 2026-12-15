@@ -5,7 +5,7 @@
 
 ### Lab 3 and wrap
 
-<small>(~35 min)</small>
+<small>(~45 min)</small>
 
 --
 
@@ -17,7 +17,7 @@
 - first, on paper: the failure-mode table for the product page, one row per dependency and mode
 - then two experiments under steady load: a dependency **stopped**, and a dependency **slow**
 - for each: steady state, hypothesis, what you observed, time to recover, verdict
-- due **before Lecture 9** (Wed Feb 3, start of class) on Canvas, one submission per team
+- due **Thu Feb 4, 11:59 PM** on Canvas, one submission per team
 
 --
 
@@ -35,6 +35,6 @@
 
 ## This week
 
-- **Lab 3 report**: due **Wed Feb 3**, start of class
+- **Lab 3 report**: due **Thu Feb 4**, 11:59 PM
 - **Reading quiz 8**: due at the start of Lecture 9
 - **E1** (performance, scalability, resilience on your project system): due **Sun Feb 7, 11:59 PM**

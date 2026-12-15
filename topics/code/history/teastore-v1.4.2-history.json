@@ -1295,6 +1295,7 @@
    "name": "auth.rest",
    "files": 3,
    "commits": 6,
+   "changes": 9,
    "fixes": 1,
    "last": 2021
   },
@@ -1302,6 +1303,7 @@
    "name": "auth.security",
    "files": 7,
    "commits": 9,
+   "changes": 31,
    "fixes": 1,
    "last": 2018
   },
@@ -1309,6 +1311,7 @@
    "name": "auth.startup",
    "files": 1,
    "commits": 17,
+   "changes": 17,
    "fixes": 2,
    "last": 2021
   },
@@ -1316,6 +1319,7 @@
    "name": "dockermemoryconfigurator",
    "files": 1,
    "commits": 10,
+   "changes": 10,
    "fixes": 1,
    "last": 2022
   },
@@ -1323,6 +1327,7 @@
    "name": "entities",
    "files": 7,
    "commits": 14,
+   "changes": 41,
    "fixes": 3,
    "last": 2018
   },
@@ -1330,6 +1335,7 @@
    "name": "entities.message",
    "files": 1,
    "commits": 3,
+   "changes": 3,
    "fixes": 0,
    "last": 2018
   },
@@ -1337,6 +1343,7 @@
    "name": "image",
    "files": 5,
    "commits": 39,
+   "changes": 72,
    "fixes": 3,
    "last": 2018
   },
@@ -1344,6 +1351,7 @@
    "name": "image.cache",
    "files": 10,
    "commits": 19,
+   "changes": 83,
    "fixes": 6,
    "last": 2018
   },
@@ -1351,6 +1359,7 @@
    "name": "image.cache.entry",
    "files": 6,
    "commits": 11,
+   "changes": 41,
    "fixes": 2,
    "last": 2018
   },
@@ -1358,6 +1367,7 @@
    "name": "image.cache.rules",
    "files": 1,
    "commits": 6,
+   "changes": 6,
    "fixes": 1,
    "last": 2018
   },
@@ -1365,6 +1375,7 @@
    "name": "image.rest",
    "files": 1,
    "commits": 25,
+   "changes": 25,
    "fixes": 4,
    "last": 2021
   },
@@ -1372,6 +1383,7 @@
    "name": "image.setup",
    "files": 10,
    "commits": 87,
+   "changes": 162,
    "fixes": 11,
    "last": 2021
   },
@@ -1379,6 +1391,7 @@
    "name": "image.storage",
    "files": 3,
    "commits": 13,
+   "changes": 24,
    "fixes": 4,
    "last": 2018
   },
@@ -1386,6 +1399,7 @@
    "name": "image.storage.rules",
    "files": 2,
    "commits": 9,
+   "changes": 14,
    "fixes": 1,
    "last": 2018
   },
@@ -1393,6 +1407,7 @@
    "name": "kieker.probes",
    "files": 1,
    "commits": 20,
+   "changes": 20,
    "fixes": 2,
    "last": 2019
   },
@@ -1400,6 +1415,7 @@
    "name": "kieker.probes.records",
    "files": 2,
    "commits": 11,
+   "changes": 16,
    "fixes": 1,
    "last": 2021
   },
@@ -1407,6 +1423,7 @@
    "name": "kieker.rabbitmq",
    "files": 8,
    "commits": 53,
+   "changes": 86,
    "fixes": 5,
    "last": 2022
   },
@@ -1414,6 +1431,7 @@
    "name": "persistence.daemons",
    "files": 1,
    "commits": 16,
+   "changes": 16,
    "fixes": 1,
    "last": 2022
   },
@@ -1421,6 +1439,7 @@
    "name": "persistence.domain",
    "files": 10,
    "commits": 8,
+   "changes": 53,
    "fixes": 0,
    "last": 2021
   },
@@ -1428,6 +1447,7 @@
    "name": "persistence.domain.converters",
    "files": 2,
    "commits": 4,
+   "changes": 8,
    "fixes": 0,
    "last": 2021
   },
@@ -1435,6 +1455,7 @@
    "name": "persistence.repository",
    "files": 5,
    "commits": 30,
+   "changes": 50,
    "fixes": 4,
    "last": 2021
   },
@@ -1442,6 +1463,7 @@
    "name": "persistence.rest",
    "files": 7,
    "commits": 21,
+   "changes": 58,
    "fixes": 3,
    "last": 2021
   },
@@ -1449,6 +1471,7 @@
    "name": "persistence.servlet",
    "files": 1,
    "commits": 7,
+   "changes": 7,
    "fixes": 0,
    "last": 2021
   },
@@ -1456,6 +1479,7 @@
    "name": "recommender.algorithm",
    "files": 4,
    "commits": 28,
+   "changes": 59,
    "fixes": 2,
    "last": 2022
   },
@@ -1463,6 +1487,7 @@
    "name": "recommender.algorithm.impl",
    "files": 2,
    "commits": 9,
+   "changes": 10,
    "fixes": 0,
    "last": 2018
   },
@@ -1470,6 +1495,7 @@
    "name": "recommender.algorithm.impl.cf",
    "files": 2,
    "commits": 7,
+   "changes": 9,
    "fixes": 0,
    "last": 2018
   },
@@ -1477,6 +1503,7 @@
    "name": "recommender.algorithm.impl.orderbased",
    "files": 1,
    "commits": 2,
+   "changes": 2,
    "fixes": 0,
    "last": 2018
   },
@@ -1484,6 +1511,7 @@
    "name": "recommender.algorithm.impl.pop",
    "files": 1,
    "commits": 7,
+   "changes": 7,
    "fixes": 1,
    "last": 2018
   },
@@ -1491,6 +1519,7 @@
    "name": "recommender.rest",
    "files": 3,
    "commits": 30,
+   "changes": 50,
    "fixes": 2,
    "last": 2021
   },
@@ -1498,6 +1527,7 @@
    "name": "recommender.servlet",
    "files": 4,
    "commits": 46,
+   "changes": 63,
    "fixes": 7,
    "last": 2021
   },
@@ -1505,6 +1535,7 @@
    "name": "registry.rest",
    "files": 4,
    "commits": 18,
+   "changes": 30,
    "fixes": 3,
    "last": 2021
   },
@@ -1512,6 +1543,7 @@
    "name": "registry.servlet",
    "files": 1,
    "commits": 4,
+   "changes": 4,
    "fixes": 0,
    "last": 2021
   },
@@ -1519,6 +1551,7 @@
    "name": "registryclient",
    "files": 5,
    "commits": 32,
+   "changes": 47,
    "fixes": 9,
    "last": 2021
   },
@@ -1526,6 +1559,7 @@
    "name": "registryclient.loadbalancers",
    "files": 5,
    "commits": 27,
+   "changes": 39,
    "fixes": 3,
    "last": 2021
   },
@@ -1533,6 +1567,7 @@
    "name": "registryclient.rest",
    "files": 10,
    "commits": 91,
+   "changes": 170,
    "fixes": 13,
    "last": 2021
   },
@@ -1540,6 +1575,7 @@
    "name": "registryclient.tracing",
    "files": 1,
    "commits": 18,
+   "changes": 18,
    "fixes": 9,
    "last": 2021
   },
@@ -1547,6 +1583,7 @@
    "name": "registryclient.util",
    "files": 4,
    "commits": 27,
+   "changes": 37,
    "fixes": 2,
    "last": 2021
   },
@@ -1554,6 +1591,7 @@
    "name": "webui.rest",
    "files": 1,
    "commits": 4,
+   "changes": 4,
    "fixes": 0,
    "last": 2021
   },
@@ -1561,6 +1599,7 @@
    "name": "webui.servlet",
    "files": 15,
    "commits": 76,
+   "changes": 284,
    "fixes": 7,
    "last": 2021
   },
@@ -1568,6 +1607,7 @@
    "name": "webui.servlet.elhelper",
    "files": 1,
    "commits": 3,
+   "changes": 3,
    "fixes": 0,
    "last": 2018
   },
@@ -1575,6 +1615,7 @@
    "name": "webui.startup",
    "files": 1,
    "commits": 18,
+   "changes": 18,
    "fixes": 2,
    "last": 2021
   }

@@ -10,9 +10,9 @@
 
 ### Prediction Against Measurement
 
-> "The first principle is that you must not fool yourself, and you are the easiest person to fool."
+> "The great tragedy of Science: the slaying of a beautiful hypothesis by an ugly fact."
 
-<small>R. P. Feynman, "Cargo Cult Science", Caltech commencement address, 1974</small>
+<small>T. H. Huxley, "Biogenesis and Abiogenesis", presidential address to the British Association, 1870</small>
 
 --
 

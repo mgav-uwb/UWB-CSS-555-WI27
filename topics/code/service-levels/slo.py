@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "evaluation-as-e
 import cache_claim as cc   # the two designs and their simulated response times
 
 WINDOW_DAYS = 30                 # the objective is judged over a rolling 30 days
-MINUTES = WINDOW_DAYS * 24 * 60  # 43 200 minutes in the window
+MINUTES = WINDOW_DAYS * 24 * 60  # 43,200 minutes in the window
 SEED = 555                       # fixed, so the output is reproducible
 THRESHOLD_MS = 50.0              # a product page is "good" if answered within this
 REQUESTS_PER_DAY = 1_000_000     # traffic in part 3
@@ -67,7 +67,7 @@ def thirty_days():
 
 
 if __name__ == "__main__":
-    print("Part 1: error budget of an availability objective, 30-day window (43 200 minutes)")
+    print("Part 1: error budget of an availability objective, 30-day window (43,200 minutes)")
     print(f"{'objective':>10} {'allowed bad':>12} {'minutes':>9}   as time")
     for objective in (0.99, 0.995, 0.999, 0.9995, 0.9999):
         m = budget_minutes(objective)

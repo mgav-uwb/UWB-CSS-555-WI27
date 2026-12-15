@@ -8,9 +8,10 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../../../index.html">&#8592; CSS 555</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · In-Class Activity 13</p>
   <h1>Threat-Model the Reference App</h1>
-  <p class="meta">Project teams · 40 minutes · one submission per team on Canvas before you leave · graded on completion and good-faith effort · keep a copy for Lab 5</p>
+  <p class="meta">Project teams · 40 minutes · one submission per team on Canvas by 11:59 PM today · graded on completion and good-faith effort · keep a copy for Lab 5</p>
 
   <p>The reference store, as you run it: a browser talks to the WebUI service on port 8080. WebUI calls the
   Auth, Persistence, Image Provider and Recommender services; every service finds the others through the
@@ -26,49 +27,49 @@
     <li>trust boundaries, as dashed lines.</li>
   </ul>
   <table>
-    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <thead><tr><th scope="col" style="width:55%">Question</th><th scope="col">Your answer</th></tr></thead><tbody>
     <tr><td>How many elements of each kind, and how many flows?</td><td class="fill"></td></tr>
     <tr><td>Which flows cross a trust boundary?</td><td class="fill" style="height:3.5em"></td></tr>
-    <tr><td>One thing about the store your team was unsure of while drawing</td><td class="fill" style="height:3.5em"></td></tr>
+    <tr><td>One thing about the store your team was unsure of while drawing</td><td class="fill" style="height:3.5em"></td></tr></tbody>
   </table>
 
   <h2>Part 2: enumerate (10 minutes)</h2>
   <p>Apply STRIDE per element to the boundary-crossing flows and the elements at their ends.</p>
   <table>
-    <tr><th>Element type</th><th>S</th><th>T</th><th>R</th><th>I</th><th>D</th><th>E</th></tr>
+    <thead><tr><th scope="col">Element type</th><th scope="col">S</th><th scope="col">T</th><th scope="col">R</th><th scope="col">I</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody>
     <tr><td>external entity</td><td>✓</td><td></td><td>✓</td><td></td><td></td><td></td></tr>
     <tr><td>process</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
     <tr><td>data store</td><td></td><td>✓</td><td>if a log</td><td>✓</td><td>✓</td><td></td></tr>
-    <tr><td>data flow</td><td></td><td>✓</td><td></td><td>✓</td><td>✓</td><td></td></tr>
+    <tr><td>data flow</td><td></td><td>✓</td><td></td><td>✓</td><td>✓</td><td></td></tr></tbody>
   </table>
   <table>
-    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <thead><tr><th scope="col" style="width:55%">Question</th><th scope="col">Your answer</th></tr></thead><tbody>
     <tr><td>Candidate threats for the whole diagram (count them from the table)</td><td class="fill"></td></tr>
-    <tr><td>Candidates at the boundary crossings and their end elements</td><td class="fill"></td></tr>
+    <tr><td>Candidates at the boundary crossings and their end elements</td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 3: five threats, ranked (12 minutes)</h2>
   <p>Write the five you judge most important in the strong form: who, with what access, does what, to which
   element, with what effect. Use at least four different STRIDE categories. Rate likelihood and impact from 1 to 3.</p>
   <table>
-    <tr><th style="width:4%"></th><th>Threat</th><th style="width:10%">Element</th><th style="width:8%">STRIDE</th><th style="width:6%">L</th><th style="width:6%">I</th></tr>
+    <thead><tr><th scope="col" style="width:4%"></th><th scope="col">Threat</th><th scope="col" style="width:10%">Element</th><th scope="col" style="width:8%">STRIDE</th><th scope="col" style="width:6%">L</th><th scope="col" style="width:6%">I</th></tr></thead><tbody>
     <tr><td>1</td><td class="fill" style="height:4.5em"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>2</td><td class="fill" style="height:4.5em"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>3</td><td class="fill" style="height:4.5em"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>4</td><td class="fill" style="height:4.5em"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td>5</td><td class="fill" style="height:4.5em"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>5</td><td class="fill" style="height:4.5em"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 4: predictions for Lab 5 (8 minutes)</h2>
   <p>For each threat: does the store, as shipped, have a control against it? Predict, and say what observation
   of the running store or its source would settle the question. Do not look yet.</p>
   <table>
-    <tr><th style="width:4%"></th><th style="width:24%">Control present? (yes / no / unsure)</th><th>What you expect to find</th><th>What observation would settle it</th></tr>
+    <thead><tr><th scope="col" style="width:4%"></th><th scope="col" style="width:24%">Control present? (yes / no / unsure)</th><th scope="col">What you expect to find</th><th scope="col">What observation would settle it</th></tr></thead><tbody>
     <tr><td>1</td><td class="fill"></td><td class="fill" style="height:3.5em"></td><td class="fill"></td></tr>
     <tr><td>2</td><td class="fill"></td><td class="fill" style="height:3.5em"></td><td class="fill"></td></tr>
     <tr><td>3</td><td class="fill"></td><td class="fill" style="height:3.5em"></td><td class="fill"></td></tr>
     <tr><td>4</td><td class="fill"></td><td class="fill" style="height:3.5em"></td><td class="fill"></td></tr>
-    <tr><td>5</td><td class="fill"></td><td class="fill" style="height:3.5em"></td><td class="fill"></td></tr>
+    <tr><td>5</td><td class="fill"></td><td class="fill" style="height:3.5em"></td><td class="fill"></td></tr></tbody>
   </table>
   <p>One of Saltzer and Schroeder's principles that you expect the store to break, and where:</p>
   <table><tr><td class="fill" style="height:4em"></td></tr></table>

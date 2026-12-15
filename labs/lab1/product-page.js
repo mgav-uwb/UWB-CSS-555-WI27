@@ -21,6 +21,7 @@ export const options = {
       rate: RATE,
       timeUnit: '1s',
       duration: DURATION,
+      gracefulStop: '5s',      // at the end, wait at most this long for answers still outstanding
       preAllocatedVUs: 50,     // k6 needs a worker for every request in flight
       maxVUs: 1000,            // if it runs out, requests are DROPPED and counted
     },
@@ -28,10 +29,15 @@ export const options = {
   summaryTrendStats: ['avg', 'med', 'p(90)', 'p(99)', 'max'],
 };
 
+// What counts as a correct answer. Anything else is counted as a failed check.
+function statusIs200(response) {
+  return response.status === 200;
+}
+
 export default function () {
   const id = FIRST_ID + Math.floor(Math.random() * PRODUCTS);
   const res = http.get(`${BASE}/product?id=${id}`, { timeout: '30s' });
-  check(res, { 'status is 200': (r) => r.status === 200 });
+  check(res, { 'status is 200': statusIs200 });
 }
 
 // Write the whole summary as JSON for run-test.py; print nothing else.

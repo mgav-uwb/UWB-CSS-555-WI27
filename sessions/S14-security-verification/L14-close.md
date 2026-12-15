@@ -19,7 +19,7 @@
 - scan the WebUI image for known-vulnerable components
 - run the passive baseline scan
 - reconcile: your five predicted threats against what you found
-- due **before Lecture 15** (Mon Mar 1, start of class) on Canvas, one submission per team
+- due **Mon Mar 1, 11:59 PM** on Canvas, one submission per team
 
 --
 
@@ -38,7 +38,7 @@
 
 ## This week
 
-- **Lab 5 report**: due **Mon Mar 1**, start of class
+- **Lab 5 report**: due **Mon Mar 1**, 11:59 PM
 - **Reading quiz 14**: due at the start of Lecture 15
 - **Milestone E3**: due **Sun Mar 7**
 - for Lecture 15: bring one finding from E1 or E2 that you would want checked on every commit

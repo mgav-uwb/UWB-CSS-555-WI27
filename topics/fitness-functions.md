@@ -10,9 +10,9 @@
 
 ### Fitness functions
 
-> Ford, Parsons and Kua define an architectural fitness function as an objective assessment of the integrity of some architectural characteristic.
+> Ford, Parsons, Kua and Sadalage define an architectural fitness function as an objective assessment of the integrity of some architectural characteristic.
 
-<small>N. Ford, R. Parsons and P. Kua, *Building Evolutionary Architectures*, O'Reilly, 2017</small>
+<small>N. Ford, R. Parsons, P. Kua and P. Sadalage, *Building Evolutionary Architectures*, 2nd edition, O'Reilly, 2022</small>
 
 --
 

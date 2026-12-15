@@ -16,6 +16,7 @@ Part 3: the difference Q - P
          10        -0.91    -2.60 to  +0.78       -0.51   yes
          30        -1.78    -2.74 to  -0.81       -0.95   no
   bootstrap, 10 runs each: -2.37 to +0.59
+  Welch (variances not assumed equal), 10 runs each: -2.61 to +0.78, 17 degrees of freedom
   relative change at 10 runs: -2.3%
 
 Part 4: runs per configuration for a 95% interval of the difference within +/- w
@@ -30,6 +31,7 @@ Part 6: P and Q identical at 40.0 ms; each later run is 0.4 ms faster
   all P, then all Q    difference -3.40 ms, 95% interval -5.31 to -1.49
   alternating P Q P Q  difference +0.29 ms, 95% interval -2.26 to +2.83
   random order         difference +1.38 ms, 95% interval -1.08 to +3.83
+  alternating, in pairs  difference +0.29 ms, 95% interval -1.00 to +1.58   (each Q minus the P just before it; expect -0.4)
   random order used: QQQQPPQPPQQQQQPPPPPP
 
 Part 7: severity of the open defects in two modules (1 = cosmetic ... 5 = data loss)

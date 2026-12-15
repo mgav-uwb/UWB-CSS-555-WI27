@@ -1,5 +1,5 @@
 <!--
-  CSS 555 · Winter 2027 · Lecture 15, opening: title, paper critique, reading.
+  CSS 555 · Winter 2027 · Lecture 15, opening: title, paper critiques, reading.
   Session logistics only.
 -->
 
@@ -9,25 +9,26 @@
 
 **Lecture 15: Continuous Evaluation**
 
-> A Microsoft engineer used reflexion models to study the structure of Excel, a program of over a million lines of C, before an experimental restructuring.
+> "If it hurts, do it more frequently, and bring the pain forward."
 
-<small>G. C. Murphy, D. Notkin and K. Sullivan, "Software Reflexion Models: Bridging the Gap between Source and High-Level Models", 1995</small>
+<small>Jez Humble and David Farley, *Continuous Delivery*, Addison-Wesley, 2010</small>
 
 <small>Winter 2027 · Dr. Marcel Gavriliu</small>
 
 ---
 
-### Paper critique and reading
+### Paper critiques and reading
 
-<small>(~10 min)</small>
+<small>(~20 min)</small>
 
 --
 
-## Paper critique
+## Paper critiques
 
 - Murphy, Notkin and Sullivan, "Software Reflexion Models: Bridging the Gap between Source and High-Level Models", *Foundations of Software Engineering*, 1995
+- Sadowski et al., "Lessons from Building Static Analysis Tools at Google", *Communications of the ACM*, 2018
 
-8 minutes, then questions. The room listens for
+Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - the paper's **claim**
 - its **evidence**
@@ -37,8 +38,8 @@
 
 ## Reading
 
-- course text: *Fitness Functions, Conformance, and Continuous Evaluation*
-- optional: Ford, Parsons and Kua, *Building Evolutionary Architectures*, the chapters on fitness functions
+- course text: <a href="../../textbook/continuous-evaluation.html">Fitness Functions, Conformance, and Continuous Evaluation</a>
+- optional: Ford, Parsons, Kua and Sadalage, *Building Evolutionary Architectures*, 2nd edition, the chapters on fitness functions
 - reading quiz 14 was due at the start of class
-- Lab 5 report was due at the start of class
+- Lab 5 report is due tonight, 11:59 PM
 

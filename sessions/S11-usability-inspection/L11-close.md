@@ -5,7 +5,7 @@
 
 ### Activity and wrap
 
-<small>(~35 min)</small>
+<small>(~48 min)</small>
 
 --
 
@@ -18,7 +18,7 @@
 - compute what share of the merged list each of you found
 - rate severity alone, then compare
 - predict the task time for two designs with the keystroke-level model
-- submit on Canvas before you leave, one per team
+- submit on Canvas by 11:59 PM tonight, one per team
 
 --
 

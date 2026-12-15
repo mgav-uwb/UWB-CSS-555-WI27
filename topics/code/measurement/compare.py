@@ -27,7 +27,9 @@ RUN_SD = 2.0          # run-to-run standard deviation, ms
 DRIFT_PER_RUN = 0.4   # part 6: each later run is this much faster, ms
 
 # Two-sided 95% critical values of Student's t distribution, by degrees of freedom.
-T95 = {4: 2.776, 8: 2.306, 9: 2.262, 18: 2.101, 58: 2.002}
+T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228,
+       11: 2.201, 12: 2.179, 13: 2.160, 14: 2.145, 15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093,
+       20: 2.086, 58: 2.002}
 
 
 def one_run(rng, true_value):
@@ -55,6 +57,21 @@ def diff_ci(p, q):
     pooled = math.sqrt((statistics.variance(p) + statistics.variance(q)) / 2)
     half = T95[2 * n - 2] * pooled * math.sqrt(2 / n)
     return d, half, d / pooled
+
+
+def welch_ci(p, q):
+    """Difference of means q - p and its 95% half-width WITHOUT assuming equal variances (Welch).
+    The degrees of freedom come from the Welch-Satterthwaite formula, rounded down."""
+    vp, vq = statistics.variance(p) / len(p), statistics.variance(q) / len(q)
+    df = (vp + vq) ** 2 / (vp ** 2 / (len(p) - 1) + vq ** 2 / (len(q) - 1))
+    return statistics.mean(q) - statistics.mean(p), T95[int(df)] * math.sqrt(vp + vq), int(df)
+
+
+def paired_ci(p, q):
+    """Mean and 95% half-width of the differences q[i] - p[i] of runs made in pairs."""
+    d = [b - a for a, b in zip(p, q)]
+    m, _, _, half = mean_ci(d)
+    return m, half
 
 
 def wrong_way(trials=100_000):
@@ -138,6 +155,8 @@ def main():
     lo, hi = bootstrap(p, q)
     d10 = statistics.mean(q) - statistics.mean(p)
     print(f"  bootstrap, 10 runs each: {lo:+.2f} to {hi:+.2f}")
+    dw, halfw, df = welch_ci(p, q)
+    print(f"  Welch (variances not assumed equal), 10 runs each: {dw - halfw:+.2f} to {dw + halfw:+.2f}, {df} degrees of freedom")
     print(f"  relative change at 10 runs: {100 * d10 / statistics.mean(p):+.1f}%")
     print()
 
@@ -161,6 +180,10 @@ def main():
         dp, dq, _ = drift_session(order)
         d, half, _ = diff_ci(dp, dq)
         print(f"  {name:20s} difference {d:+.2f} ms, 95% interval {d - half:+.2f} to {d + half:+.2f}")
+    dp, dq, _ = drift_session(orders["alternating P Q P Q"])
+    d, half = paired_ci(dp, dq)
+    print(f"  alternating, in pairs  difference {d:+.2f} ms, 95% interval {d - half:+.2f} to {d + half:+.2f}"
+          f"   (each Q minus the P just before it; expect {-DRIFT_PER_RUN:+.1f})")
     print("  random order used: " + "".join(shuffled))
     print()
 

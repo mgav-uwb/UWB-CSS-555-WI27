@@ -65,5 +65,5 @@ $$\text{cost}(\text{OR}) = \min\_{\text{children}}, \qquad \text{cost}(\text{AND
 | cut the lock | $40 | one bike, in person | visibly |
 
 - use the tree to **compare** designs and to find the path a mitigation leaves open
-- STRIDE asks "what can go wrong at this element?"; a tree asks "how would someone get this?"; a threat on neither list is still possible
+- STRIDE (the six threat categories, asked of each element) asks "what can go wrong at this element?"; a tree asks "how would someone get this?"; a threat on neither list is still possible
 

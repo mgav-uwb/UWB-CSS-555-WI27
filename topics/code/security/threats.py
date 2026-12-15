@@ -54,7 +54,7 @@ APPLIES = {"E": "SR", "P": "STRIDE", "S": "TID", "F": "TID"}   # STRIDE per elem
 # (threat, element, STRIDE letter, likelihood 1-3, impact 1-3)
 THREATS = [
     ("replay of a captured unlock command", "F4", "T", 3, 2),
-    ("sign-in with passwords leaked from another site", "F1", "S", 3, 2),
+    ("sign-in with passwords leaked from another site", "Rider (phone app)", "S", 3, 2),
     ("operator issues refunds to an accomplice and denies it", "Operator", "R", 1, 3),
     ("rider positions read from the rides store", "Rides store", "I", 2, 3),
     ("flood of unlock requests exhausts the ride service", "Ride service", "D", 2, 2),
@@ -134,7 +134,17 @@ def show(node, changed=None, depth=0):
             show(c, changed, depth + 1)
 
 
+def check_threats():
+    """Every ranked threat must name a category that STRIDE per element allows for its element."""
+    kinds = {name: kind for name, (kind, _) in ELEMENTS.items()}
+    kinds.update({f[0]: "F" for f in FLOWS})
+    for text, element, letter, _, _ in THREATS:
+        allowed = APPLIES[kinds[element]] + ("R" if element in LOGS else "")
+        assert letter in allowed, f"{letter} does not apply to {element}: {text}"
+
+
 def main():
+    check_threats()
     kinds = {"E": "external entities", "P": "processes", "S": "data stores"}
     print("Part 1: the data-flow diagram")
     for k, label in kinds.items():

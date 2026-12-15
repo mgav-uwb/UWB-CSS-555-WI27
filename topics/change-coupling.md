@@ -51,12 +51,12 @@ The store: 146 file pairs with 5 or more shared commits inside one module, **16 
 
 | Files (in different services) | Changed together | Degree |
 | --- | --- | --- |
-| AuthStartup + WebuiStartup | 10 times | 59% |
-| AuthStartup + RecommenderStartup | 10 times | 59% |
-| RecommenderStartup + WebuiStartup | 8 times | 44% |
-| RegistryStartup + WebuiStartup | 5 times | 45% |
+| AuthStartup + WebuiStartup | 10 times | 67% |
+| AuthStartup + RecommenderStartup | 10 times | 67% |
+| InitialDataGenerationDaemon + WebuiStartup | 7 times | 58% |
+| RegistryStartup + WebuiStartup | 5 times | 71% |
 
-- no service imports another: last lecture's matrix showed them **independent**
+- no service imports another: the dependency matrix showed them **independent**
 - each service has its own start-up class, and they are **edited together**
 - the same start-up logic exists in several copies: one decision, written five times
 
@@ -79,15 +79,15 @@ The store: 146 file pairs with 5 or more shared commits inside one module, **16 
 
 ## The partners of a hotspot
 
-What changes with SetupController (68 commits)?
+What changes with SetupController (61 commits of at most 30 files)?
 
 | File | Module | Together | Share of its commits |
 | --- | --- | --- | --- |
-| ImageProvider | image | 12 | 18% |
-| ImageProviderEndpoint | image | 11 | 16% |
-| ImageProviderStartup | image | 7 | 10% |
-| CreatorRunner | image | 7 | 10% |
-| StatusServlet | **webui** | 6 | 9% |
+| ImageProvider | image | 12 | 20% |
+| ImageProviderEndpoint | image | 11 | 18% |
+| ImageProviderStartup | image | 7 | 11% |
+| CreatorRunner | image | 7 | 11% |
+| StatusServlet | **webui** | 6 | 10% |
 
 - most of its changes are **alone**: the class is changed for its own many reasons
 - one partner is in **another service**: the status page knows about image set-up

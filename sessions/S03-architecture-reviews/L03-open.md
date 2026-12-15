@@ -9,9 +9,9 @@
 
 **Lecture 3: Architecture Reviews**
 
-> “Program testing can be used to show the presence of bugs, but never to show their absence!”
+> "Given enough eyeballs, all bugs are shallow."
 
-<small>E. W. Dijkstra, "Notes on Structured Programming", in *Structured Programming*, Academic Press, 1972</small>
+<small>Eric S. Raymond, *The Cathedral and the Bazaar*, 1999, where it is named Linus's Law</small>
 
 <small>Winter 2027 · Dr. Marcel Gavriliu</small>
 

@@ -13,18 +13,25 @@
 # quota, not one core: a service still runs many threads, and its work may move between cores.
 # It puts saturation within reach of a laptop and makes utilization = processor seconds used
 # per second. Memory is not limited: each Java service grows to between 0.5 and 0.9 GB.
+#
+# The images are pinned to version 1.4.2 and exist for Intel (amd64) processors only; the
+# platform line says so, and on an Apple silicon or other ARM machine Docker emulates it.
+# depends_on sets the order in which containers start; a service still needs its minute.
 name: teastore
 services:
   registry:
-    image: descartesresearch/teastore-registry
+    image: descartesresearch/teastore-registry:1.4.2
+    platform: linux/amd64
     cpus: 1.0
     expose: ["8080"]
   db:
-    image: descartesresearch/teastore-db
+    image: descartesresearch/teastore-db:1.4.2
+    platform: linux/amd64
     cpus: 1.0
     expose: ["3306"]
   persistence:
-    image: descartesresearch/teastore-persistence
+    image: descartesresearch/teastore-persistence:1.4.2
+    platform: linux/amd64
     cpus: 1.0
     expose: ["8080"]
     environment:
@@ -32,33 +39,42 @@ services:
       REGISTRY_HOST: "registry"
       DB_HOST: "db"
       DB_PORT: "3306"
+    depends_on: [registry, db]
   auth:
-    image: descartesresearch/teastore-auth
+    image: descartesresearch/teastore-auth:1.4.2
+    platform: linux/amd64
     cpus: 1.0
     expose: ["8080"]
     environment:
       HOST_NAME: "auth"
       REGISTRY_HOST: "registry"
+    depends_on: [registry]
   image:
-    image: descartesresearch/teastore-image
+    image: descartesresearch/teastore-image:1.4.2
+    platform: linux/amd64
     cpus: 1.0
     expose: ["8080"]
     environment:
       HOST_NAME: "image"
       REGISTRY_HOST: "registry"
+    depends_on: [registry, persistence]
   recommender:
-    image: descartesresearch/teastore-recommender
+    image: descartesresearch/teastore-recommender:1.4.2
+    platform: linux/amd64
     cpus: 1.0
     expose: ["8080"]
     environment:
       HOST_NAME: "recommender"
       REGISTRY_HOST: "registry"
+    depends_on: [registry, persistence]
   webui:
-    image: descartesresearch/teastore-webui
+    image: descartesresearch/teastore-webui:1.4.2
+    platform: linux/amd64
     cpus: 1.0
     expose: ["8080"]
     environment:
       HOST_NAME: "webui"
       REGISTRY_HOST: "registry"
+    depends_on: [registry, persistence]
     ports:
       - "8080:8080"

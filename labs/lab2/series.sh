@@ -1,10 +1,15 @@
 #!/bin/sh
 # CSS 555 Lab 2: the capacity series. One to four WebUI instances, the whole series twice.
-#   sh series.sh
-# Four instances need about 8 GB of memory given to Docker. With less, change "1 2 3 4" to "1 2 3".
+#   sh series.sh              sizes 1 2 3 4
+#   sh series.sh "1 2 3"      with less than 8 GB of memory given to Docker
+#   sh series.sh "1 2 3 4 5"  with 10 GB or more
+# Stops at the first run that fails (a container killed for lack of memory, for example):
+# fix the cause, delete the bad line from out/usl.csv if there is one, and run it again.
+set -e
+SIZES=${1:-"1 2 3 4"}
 for round in 1 2; do
-  for n in 1 2 3 4; do
-    python3 run-capacity.py --instances $n
+  for n in $SIZES; do
+    python3 run-capacity.py --instances "$n"
     sleep 15
   done
 done

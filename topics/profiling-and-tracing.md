@@ -47,7 +47,7 @@
 - every span is work: created, timed, sent over the network
 - logging each request can cost more than serving it
 
-Defences:
+Defenses:
 
 - **sample**: trace 1 request in 100, profile at a modest rate
 - measure the overhead: run the test with and without the instrument

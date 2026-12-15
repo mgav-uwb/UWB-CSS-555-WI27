@@ -27,11 +27,11 @@ In words:
 As a test, in the style of ArchUnit:
 
 ```java
-@ArchTest
+@ArchTest                                           // run with the unit tests
 static final ArchRule domain_ignores_repository =
-    noClasses().that().resideInAPackage("..persistence.domain..")
-        .should().dependOnClassesThat()
-        .resideInAPackage("..persistence.repository..");
+    noClasses().that().resideInAPackage("..persistence.domain..")    // no class of the domain
+        .should().dependOnClassesThat()                              // may depend on a class
+        .resideInAPackage("..persistence.repository..");             // of the repository
 ```
 
 - it runs with the unit tests; a violation fails the build and names the classes

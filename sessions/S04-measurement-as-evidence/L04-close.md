@@ -5,7 +5,7 @@
 
 ### In-class activity and wrap
 
-<small>(~45 min)</small>
+<small>(~43 min)</small>
 
 --
 
@@ -17,8 +17,8 @@
 - take one scenario from your evaluation plan (E0)
 - define the measure, its scale and its unit
 - plan the runs: how many, in what order, what is held fixed
-- name one threat under each kind of validity and your defence
-- one submission per team on Canvas before you leave; the plan goes into E0
+- name one threat under each kind of validity and your defense
+- one submission per team on Canvas by 11:59 PM tonight; the plan goes into E0
 
 --
 
@@ -26,7 +26,7 @@
 
 - a measure has a **scale**; the scale decides which summaries mean anything
 - **reliable** is repeatable; **valid** is about the right attribute
-- three questions: **construct**, **internal**, **external** validity
+- four questions: **construct**, **internal**, **external**, **conclusion** validity
 - every run differs: report a **mean with its interval**, never one run
 - compare with the **interval on the difference**, read against the smallest difference that matters
 - randomize or interleave the order; an interval does not see a confound

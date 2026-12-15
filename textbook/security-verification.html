@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 15 of 17 &middot; <a href="threat-modeling.html">&#8592; Threat Modeling</a> &middot; <a href="continuous-evaluation.html">Fitness Functions, Conformance, and Continuous Evaluation &#8594;</a></p>
   <h1>Security Verification</h1>
   <blockquote class="epigraph">
     Program testing can be used to show the presence of bugs, but never to show their absence!
@@ -68,16 +68,20 @@
     A principle such as complete mediation guides an inspector. A requirement can be failed by an
     observation. A threat model asks what can go wrong in this system; a standard asks whether this
     system does what careful systems are known to need. A report states which version of the
-    standard it used, since versions differ in numbering and content.
+    standard it used, since versions differ in numbering and content. Version 5.0 (2025) is current.
+    Version 4.0.3 (2021), still cited by many tools and reports, has fourteen chapters; version 5.0
+    reorganized them and renumbered every requirement, so a requirement number means nothing
+    without the version beside it. The requirements in this chapter and in Lab 5 are paraphrased and
+    carry no numbers; a report that quotes the standard gives the version and the number.
   </p>
 
   <h2 id="review">2. A review is a measurement</h2>
   <table>
-    <tr><th>Verdict</th><th>Means</th></tr>
+    <thead><tr><th scope="col">Verdict</th><th scope="col">Means</th></tr></thead><tbody>
     <tr><td>pass</td><td>checked, with evidence that the system does it</td></tr>
     <tr><td>fail</td><td>checked, with evidence that it does not</td></tr>
     <tr><td>not applicable</td><td>the system has no such feature</td></tr>
-    <tr><td>not checked</td><td>applicable, and the review did not get to it</td></tr>
+    <tr><td>not checked</td><td>applicable, and the review did not get to it</td></tr></tbody>
   </table>
   <p>
     Evidence is an observation another person can repeat: a request and its response, a line of
@@ -96,10 +100,10 @@
     FAIL  sessions end on sign-out, at the server: old token still accepted after sign-out
     FAIL  every request for a ride record checks that the rider owns it: rider A read rider B's ride by changing the number</pre>
   <table>
-    <tr><th>Quantity</th><th>Value</th></tr>
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody>
     <tr><td>applicable</td><td>9 of 10</td></tr>
     <tr><td>checked (coverage)</td><td>8 of 9, 89%</td></tr>
-    <tr><td>passed</td><td>4 of the 8 checked</td></tr>
+    <tr><td>passed</td><td>4 of the 8 checked</td></tr></tbody>
   </table>
   <p>
     Each failure's evidence is a small experiment. The fourth failure, one rider reading another's
@@ -116,10 +120,10 @@
     against it:
   </p>
   <table>
-    <tr><th>Resource</th><th>Is</th><th>In the bike-share service</th></tr>
+    <thead><tr><th scope="col">Resource</th><th scope="col">Is</th><th scope="col">In the bike-share service</th></tr></thead><tbody>
     <tr><td>entry and exit points</td><td>methods through which data enters or leaves</td><td>every endpoint of the gateway and the admin console; the lock's status report</td></tr>
     <tr><td>channels</td><td>the means of connecting</td><td>open ports; the radio link to the locks</td></tr>
-    <tr><td>untrusted data</td><td>persistent data an attacker can write and the system reads</td><td>profile fields; an uploaded import file</td></tr>
+    <tr><td>untrusted data</td><td>persistent data an attacker can write and the system reads</td><td>profile fields; an uploaded import file</td></tr></tbody>
   </table>
   <p>
     A resource is on the surface if someone outside can reach it. Exit points count: an endpoint
@@ -135,10 +139,10 @@
     of resource.
   </div>
   <table>
-    <tr><th>Entry point</th><th>Privilege (damage)</th><th>Access needed (effort)</th><th class="num">Contribution</th></tr>
+    <thead><tr><th scope="col">Entry point</th><th scope="col">Privilege (damage)</th><th scope="col">Access needed (effort)</th><th scope="col" class="num">Contribution</th></tr></thead><tbody>
     <tr><td><code>GET /debug/config</code></td><td>admin: 5</td><td>anonymous: 1</td><td class="num">5.0</td></tr>
     <tr><td><code>POST /signin</code></td><td>service: 3</td><td>anonymous: 1</td><td class="num">3.0</td></tr>
-    <tr><td><code>POST /admin/refund</code></td><td>admin: 5</td><td>operator: 4</td><td class="num">1.25</td></tr>
+    <tr><td><code>POST /admin/refund</code></td><td>admin: 5</td><td>operator: 4</td><td class="num">1.25</td></tr></tbody>
   </table>
   <p>
     The numbers given to privilege and access levels are ordinal judgments turned into numbers so
@@ -166,11 +170,11 @@
   </p>
   <p>Counts that need no weights and can be taken from a running system:</p>
   <table>
-    <tr><th>Count</th><th>How</th></tr>
+    <thead><tr><th scope="col">Count</th><th scope="col">How</th></tr></thead><tbody>
     <tr><td>ports published to the outside</td><td>the deployment's configuration; a port scan of your own host</td></tr>
     <tr><td>endpoints that answer without sign-in</td><td>request each one in a fresh session</td></tr>
     <tr><td>endpoints that change state without sign-in</td><td>the subset that accepts a state-changing request</td></tr>
-    <tr><td>administrative functions reachable from outside</td><td>as above, for administrative paths</td></tr>
+    <tr><td>administrative functions reachable from outside</td><td>as above, for administrative paths</td></tr></tbody>
   </table>
 
   <h2 id="deps">7. What the system is made of</h2>
@@ -197,7 +201,7 @@
   </div>
   <p>
     A bill of materials is produced by a tool from the build or from the built artifact, such as a
-    container image. Known vulnerabilities are catalogued publicly: a CVE (Common Vulnerabilities
+    container image. Known vulnerabilities are cataloged publicly: a CVE (Common Vulnerabilities
     and Exposures) identifier names one vulnerability in one product, and a CVSS (Common
     Vulnerability Scoring System) score from 0 to 10 rates its severity, with 9.0 and above called
     critical. A scanner lists the components, looks each one up, and reports the matches:
@@ -217,11 +221,20 @@
 
   <h2 id="scan">9. Reading a dependency scan</h2>
   <table>
-    <tr><th>Question</th><th>Why it matters</th></tr>
+    <thead><tr><th scope="col">Question</th><th scope="col">Why it matters</th></tr></thead><tbody>
     <tr><td>is the vulnerable code reachable in this system?</td><td>many matches are in functions never called</td></tr>
     <tr><td>is there a fixed version, and does upgrading break anything?</td><td>a finding with no fix needs a different response</td></tr>
     <tr><td>is the match right?</td><td>name collisions give false positives</td></tr>
     <tr><td>how old are the components overall?</td><td>age predicts both findings and the cost of upgrading</td></tr>
+    <tr><td>is anyone exploiting it?</td><td>most published vulnerabilities are never used in an attack</td></tr></tbody>
+  </table>
+  <p>Four public sources help answer these questions:</p>
+  <table>
+    <thead><tr><th scope="col">Source</th><th scope="col">Says</th></tr></thead><tbody>
+    <tr><td>CVSS version 4.0 (2023)</td><td>severity in general (the base score), with separate groups of metrics for the threat at present and for the system's own environment</td></tr>
+    <tr><td>EPSS, the Exploit Prediction Scoring System</td><td>an estimated probability that the vulnerability will be exploited in the next 30 days</td></tr>
+    <tr><td>KEV, the Known Exploited Vulnerabilities catalog of the United States Cybersecurity and Infrastructure Security Agency</td><td>that exploitation has been observed</td></tr>
+    <tr><td>VEX, a Vulnerability Exploitability eXchange statement</td><td>the supplier's declaration that a product is or is not affected by a vulnerability in one of its components</td></tr></tbody>
   </table>
   <p>
     The severity score rates the vulnerability in general. A critical flaw in a code path the system
@@ -233,32 +246,39 @@
 
   <h2 id="dynamic">10. Static and dynamic analysis</h2>
   <table>
-    <tr><th></th><th>Static analysis</th><th>Dynamic analysis</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Static analysis</th><th scope="col">Dynamic analysis</th></tr></thead><tbody>
     <tr><td>Examines</td><td>the source or the built artifact</td><td>the running system, from outside</td></tr>
     <tr><td>Sees</td><td>all code paths, including unreachable ones</td><td>only what it manages to reach</td></tr>
     <tr><td>Typical findings</td><td>dangerous calls, hard-coded secrets, vulnerable components</td><td>missing protections in responses, inputs that are reflected or executed</td></tr>
-    <tr><td>Typical error</td><td>reports problems that cannot happen</td><td>misses pages it never found</td></tr>
+    <tr><td>Typical error</td><td>reports problems that cannot happen</td><td>misses pages it never found</td></tr></tbody>
   </table>
+  <p>
+    Two techniques carry most of the weight in practice and are outside this chapter's lab. Static
+    <strong>taint analysis</strong> follows data from where an outsider supplies it (a request
+    parameter) to where it would do harm (a database query, a shell command) and reports each path
+    on which nothing cleans it. <strong>Fuzzing</strong> is dynamic: it runs the program on very
+    many generated inputs and watches for crashes and violated assertions.
+  </p>
   <p>
     A dynamic scanner works in three steps. It crawls, following links and forms to discover pages.
     It scans passively, reading every response for problems visible without attacking. It may then
     scan actively, sending crafted inputs and watching for a reaction.
   </p>
   <table>
-    <tr><th></th><th>Passive</th><th>Active</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Passive</th><th scope="col">Active</th></tr></thead><tbody>
     <tr><td>Sends</td><td>ordinary requests</td><td>attack patterns</td></tr>
     <tr><td>Finds</td><td>missing security headers, cookies without flags, version banners</td><td>injection, cross-site scripting, path traversal</td></tr>
     <tr><td>Risk to the target</td><td>that of a visitor</td><td>may change or destroy data</td></tr>
-    <tr><td>Time</td><td>minutes</td><td>hours</td></tr>
+    <tr><td>Time</td><td>minutes</td><td>hours</td></tr></tbody>
   </table>
 
   <h2 id="dast">11. What a dynamic scanner finds</h2>
   <table>
-    <tr><th>Finds well</th><th>Finds poorly or not at all</th></tr>
+    <thead><tr><th scope="col">Finds well</th><th scope="col">Finds poorly or not at all</th></tr></thead><tbody>
     <tr><td>a cookie without the Secure or HttpOnly flag</td><td>one rider reading another rider's rides</td></tr>
     <tr><td>missing headers that restrict framing and scripts</td><td>a refund without a second approval</td></tr>
     <tr><td>a directory listing or a backup file</td><td>a session that survives sign-out</td></tr>
-    <tr><td>input reflected into a page unescaped</td><td>anything behind a sign-in it could not perform</td></tr>
+    <tr><td>input reflected into a page unescaped</td><td>anything behind a sign-in it could not perform</td></tr></tbody>
   </table>
   <p>
     A scanner does not know what a user should be allowed to do, so authorization and business rules
@@ -282,11 +302,11 @@
     <figcaption>The eight threats of the threat model against six findings from the review and the scans.</figcaption>
   </figure>
   <table>
-    <tr><th>Outcome</th><th>What it says</th><th>What to do</th></tr>
+    <thead><tr><th scope="col">Outcome</th><th scope="col">What it says</th><th scope="col">What to do</th></tr></thead><tbody>
     <tr><td>predicted and found</td><td>the model was right</td><td>fix by rank</td></tr>
     <tr><td>found, not predicted</td><td>the model has a gap</td><td>fix, then ask why the model missed it</td></tr>
     <tr><td>predicted, tested, not found</td><td>a control works, or the test was too weak to show otherwise</td><td>state which test, and how hard it tried</td></tr>
-    <tr><td>predicted, not tested</td><td>unknown</td><td>report as unknown</td></tr>
+    <tr><td>predicted, not tested</td><td>unknown</td><td>report as unknown</td></tr></tbody>
   </table>
   <p>
     Each surprise says something about the method. The debug endpoint was not on the diagram: the
@@ -298,18 +318,18 @@
 
   <h2 id="report">14. Reporting a finding</h2>
   <table>
-    <tr><th>Field</th><th>Content</th></tr>
+    <thead><tr><th scope="col">Field</th><th scope="col">Content</th></tr></thead><tbody>
     <tr><td>asset and effect</td><td>what is exposed or changed, for whom</td></tr>
     <tr><td>evidence</td><td>the request and response, or the line of source</td></tr>
     <tr><td>reproduction</td><td>steps another person can follow</td></tr>
     <tr><td>severity</td><td>likelihood and impact, with the argument</td></tr>
-    <tr><td>response</td><td>mitigate, eliminate, transfer or accept, and who decides</td></tr>
+    <tr><td>response</td><td>mitigate, eliminate, transfer or accept, and who decides</td></tr></tbody>
   </table>
   <table>
-    <tr><th>Claim</th><th>Support</th></tr>
+    <thead><tr><th scope="col">Claim</th><th scope="col">Support</th></tr></thead><tbody>
     <tr><td>&ldquo;these weaknesses exist&rdquo;</td><td>strong: each has evidence</td></tr>
     <tr><td>&ldquo;these controls held against these tests&rdquo;</td><td>as strong as the tests</td></tr>
-    <tr><td>&ldquo;the system is secure&rdquo;</td><td>not supported by any amount of testing</td></tr>
+    <tr><td>&ldquo;the system is secure&rdquo;</td><td>not supported by any amount of testing</td></tr></tbody>
   </table>
   <p>
     A security evaluation concludes with a list of findings, a list of controls that held, a
@@ -348,7 +368,7 @@
   <h2 id="reading">17. Reading</h2>
   <ul>
     <li>P. K. Manadhata and J. M. Wing, &ldquo;An Attack Surface Metric&rdquo;, <em>IEEE Transactions on Software Engineering</em>, 37(3), 2011 (critique paper).</li>
-    <li>OWASP Foundation, <em>Application Security Verification Standard</em>: the Level 1 requirements for authentication and session management.</li>
+    <li>OWASP Foundation, <em>Application Security Verification Standard</em>, version 5.0: the Level 1 requirements for authentication and session management.</li>
   </ul>
 
   <h2 id="ex">18. Exercises (with solutions)</h2>
@@ -422,8 +442,11 @@
     <li>E. W. Dijkstra, &ldquo;Notes on Structured Programming&rdquo;, in O.-J. Dahl, E. W. Dijkstra and C. A. R. Hoare, <em>Structured Programming</em>, Academic Press, 1972.</li>
     <li>P. K. Manadhata and J. M. Wing, &ldquo;An Attack Surface Metric&rdquo;, <em>IEEE Transactions on Software Engineering</em>, 37(3), 2011.</li>
     <li>National Vulnerability Database, CVE-2021-44228.</li>
-    <li>OWASP Foundation, <em>Application Security Verification Standard</em>.</li>
+    <li>OWASP Foundation, <em>Application Security Verification Standard</em>, version 5.0, 2025.</li>
+    <li>Forum of Incident Response and Security Teams (FIRST), <em>Common Vulnerability Scoring System version 4.0: Specification Document</em>, 2023, and the <em>Exploit Prediction Scoring System</em>.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="threat-modeling.html">&#8592; Threat Modeling</a> <a href="index.html">Contents</a> <a href="continuous-evaluation.html">Fitness Functions, Conformance, and Continuous Evaluation &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Security Verification v1.0 &middot; prepared by Dr. Marcel Gavriliu.

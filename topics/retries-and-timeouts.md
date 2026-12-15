@@ -39,11 +39,11 @@ If each attempt fails independently with probability $q$:
 
 | $q$ | Success in 1 attempt | In up to 3 | Attempts sent per request |
 | --- | --- | --- | --- |
-| 0.01 | 99.00% | 100.000% | 1.01 |
-| 0.10 | 90.00% | 99.900% | 1.11 |
-| 0.50 | 50.00% | 87.500% | 1.75 |
-| 0.90 | 10.00% | 27.100% | 2.71 |
-| 1.00 | 0.00% | 0.000% | 3.00 |
+| 0.01 | 99.00% | 99.9999% | 1.01 |
+| 0.10 | 90.00% | 99.9000% | 1.11 |
+| 0.50 | 50.00% | 87.5000% | 1.75 |
+| 0.90 | 10.00% | 27.1000% | 2.71 |
+| 1.00 | 0.00% | 0.0000% | 3.00 |
 
 - against **rare, independent** failures, retries are nearly free and very effective
 - against a dependency that is **overloaded**, failures are not independent, and retries **triple its load**
@@ -54,7 +54,7 @@ If each attempt fails independently with probability $q$:
 
 One server, capacity 100 per second; users send 50 per second; timeout 100 ms. For five seconds the server is three times slower.
 
-<div><img src="../../topics/figures/resilience/rs-storm.svg" style="height:330px" alt="Requests answered in time per second over 60 seconds for three client policies. All three run at about 50 per second until second 20, when the server slows for five seconds and all three fall to near zero. With no retries the system is back to normal at second 27. With retries inside a 10 percent budget it is back at second 30. With up to three immediate retries it never recovers: arrivals stay near 145 per second, above the capacity of 100, and nothing is answered in time."></div>
+<div><img src="../../topics/figures/resilience/rs-storm.svg" style="height:330px" alt="Requests answered in time per second over 60 seconds for three client policies. All three run at about 50 per second until second 20, when the server slows for five seconds and all three fall to near zero. With no retries the system is back to normal at second 27. With retries inside a 10 percent budget it is back at second 28. With up to three immediate retries it never recovers: arrivals stay near 145 per second, above the capacity of 100, and nothing is answered in time."></div>
 
 --
 
@@ -64,7 +64,7 @@ One server, capacity 100 per second; users send 50 per second; timeout 100 ms. F
 | --- | --- | --- | --- |
 | no retry | 50/s | 1594 | second 27 |
 | up to 3 attempts, at once | about 145/s | 8 | never |
-| the same, retries capped at 10% | 50/s | 1478 | second 30 |
+| the same, retries capped at 10% of the last 10 s | 50/s | 1559 | second 28 |
 
 - the server still does the work for requests whose clients have **given up**
 - so it stays busy producing answers nobody is waiting for
@@ -104,5 +104,5 @@ A guard in the **callee**: when overloaded, it refuses the excess quickly instea
 
 - both turn **slow** into **stopped**, on purpose
 - both need a decision about what the user sees instead: a fallback, or an honest error
-- the queue-length limit from Lecture 5 is load shedding in its simplest form
+- a limit on queue length is load shedding in its simplest form
 

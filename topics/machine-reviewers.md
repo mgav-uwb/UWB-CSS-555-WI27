@@ -42,11 +42,9 @@ Treat each finding as a claim and check it against your evidence:
 | **refuted** | your evidence contradicts it |
 | **unverifiable** | too vague to test, or no evidence either way |
 
-And separately: **specific** (names a component, a scenario, a mechanism) or **generic** (true of any system: "consider adding caching").
+And separately: **specific** (names a component, a scenario, a mechanism) or **generic** ("consider adding caching").
 
-Two rates, against your own evaluation as the reference:
-
-- **precision**: of its findings, the share that are supported
+- **precision**: of its findings that could be checked, the share that are supported
 - **recall**: of the findings you established by measurement, the share it raised
 
 --

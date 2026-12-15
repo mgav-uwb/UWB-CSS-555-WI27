@@ -56,6 +56,7 @@ Part 3: packages (Ca = classes outside that depend on the package; Ce = classes 
   registryclient: its 30 dependents are in 5 other modules
   most outgoing, nothing incoming: webui.servlet (Ce 15, D 0.07), persistence.rest (Ce 7, D 0.00), recommender.rest (Ce 3, D 0.00)
   stable and concrete (I <= 0.3, A <= 0.3, Ca >= 5): entities (D 1.00), registryclient.tracing (D 1.00), entities.message (D 0.93), registryclient.loadbalancers (D 0.88), image.cache.rules (D 0.88), registryclient (D 0.77), registryclient.util (D 0.75), persistence.repository (D 0.70)
+  packages with Ca + Ce = 0 (I and D undefined, left out): 7: dockermemoryconfigurator, kieker.rabbitmq, persistence.domain.converters, persistence.servlet, registry.rest, registry.servlet, webui.rest
 
 Part 4: cycles among packages
   5 packages: image, image.cache, image.setup, image.storage, image.storage.rules
@@ -93,30 +94,30 @@ Part 5: classes
   class                              module            lines  methods  decisions  fan-in  fan-out
   SetupController                    image               548       27         84       3       33
   DataGenerator                      persistence         304       15         20       7       16
-  AbstractCache                      image               236       23         19       0        4
+  AbstractCache                      image               236       23         19       2        5
   RegistryClient                     registryclient      202       17         19      12        5
   ServiceLoadBalancer                registryclient      202       13         32      16        7
-  AbstractUIServlet                  webui               175       12         23       0        5
+  AbstractUIServlet                  webui               175       12         23      14        5
   NonBalancedCRUDOperations          registryclient      174        7         58       1        5
   TrainingSynchronizer               recommender         173       11         29       3        8
   highest fan-in (classes that depend on it):
     Service                          registryclient   fan-in  32, from 6 modules; 15 lines, 1 methods, 0 decisions, fan-out 0
     LoadBalancerTimeoutException     registryclient   fan-in  24, from 5 modules; 13 lines, 1 methods, 0 decisions, fan-out 1
+    ICachable                        image            fan-in  20, from 1 modules; 5 lines, 0 methods, 0 decisions, fan-out 0
     OrderItem                        entities         fan-in  18, from 6 modules; 79 lines, 12 methods, 6 decisions, fan-out 0
     ImageSizePreset                  entities         fan-in  17, from 3 modules; 20 lines, 1 methods, 0 decisions, fan-out 1
-    Product                          entities         fan-in  17, from 6 modules; 75 lines, 12 methods, 5 decisions, fan-out 0
   highest fan-out (project classes it depends on):
     SetupController                  image            fan-out  33
     DataGenerator                    persistence      fan-out  16
+    ProductServlet                   webui            fan-out  13
     AuthUserActionsRest              auth             fan-out  12
-    ProductServlet                   webui            fan-out  12
-    CartServlet                      webui            fan-out  11
+    CartServlet                      webui            fan-out  12
 
 Part 6: propagation cost (share of all classes that depend, directly or through others, on a class; averaged)
-  direct dependencies only: 2.5% of all pairs of classes
-  with indirect dependencies (propagation cost): 7.4%
-  the class that depends on the most others: ImageProviderEndpoint, on 49 of 159
-  the class the most others depend on: Service, 59 of 159
-  inside webui alone: 6.2%
-  inside image alone: 15.0%
+  direct dependencies only: 2.7% of all pairs of classes
+  with indirect dependencies (propagation cost): 7.9%
+  the class that depends on the most others: ImageProviderEndpoint, on 56 of 159
+  the class the most others depend on: Order, 60 of 159
+  inside webui alone: 10.5%
+  inside image alone: 20.8%
   inside persistence alone: 39.8%

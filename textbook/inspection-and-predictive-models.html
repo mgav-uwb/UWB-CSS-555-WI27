@@ -16,7 +16,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 12 of 17 &middot; <a href="maintainability-from-history.html">&#8592; Maintainability from History</a> &middot; <a href="usability-testing.html">Usability Testing &#8594;</a></p>
   <h1>Inspection Methods and Predictive Models</h1>
   <blockquote class="epigraph">
     Usability: extent to which a system, product or service can be used by specified users to achieve
@@ -56,10 +56,10 @@
 
   <h2 id="quality">1. Usability as a quality attribute</h2>
   <table>
-    <tr><th>Measure</th><th>Question</th><th>Typical measurement</th></tr>
+    <thead><tr><th scope="col">Measure</th><th scope="col">Question</th><th scope="col">Typical measurement</th></tr></thead><tbody>
     <tr><td>Effectiveness</td><td>can users reach the goal, correctly?</td><td>share of tasks completed; errors</td></tr>
     <tr><td>Efficiency</td><td>at what cost?</td><td>time on task; steps; requests for help</td></tr>
-    <tr><td>Satisfaction</td><td>how do they judge the experience?</td><td>a questionnaire score</td></tr>
+    <tr><td>Satisfaction</td><td>how do they judge the experience?</td><td>a questionnaire score</td></tr></tbody>
   </table>
   <p>
     The definition attaches three conditions: specified users, specified goals, a specified context
@@ -71,21 +71,21 @@
   <p>A usability requirement in scenario form
     (<a href="quality-attribute-scenarios.html"><em>Quality-Attribute Scenarios</em></a>):</p>
   <table>
-    <tr><th>Part</th><th>Example</th></tr>
+    <thead><tr><th scope="col">Part</th><th scope="col">Example</th></tr></thead><tbody>
     <tr><td>Source</td><td>a first-time customer</td></tr>
     <tr><td>Stimulus</td><td>wants to order the two items in the cart</td></tr>
     <tr><td>Artifact</td><td>the store's checkout, in a desktop browser</td></tr>
     <tr><td>Environment</td><td>normal operation; no help available</td></tr>
     <tr><td>Response</td><td>completes the order with the right address and card</td></tr>
-    <tr><td>Response measure</td><td>90% of customers succeed without help, in a median time under 90 seconds</td></tr>
+    <tr><td>Response measure</td><td>90% of customers succeed without help, in a median time under 90 seconds</td></tr></tbody>
   </table>
 
   <h2 id="three">2. Three ways to evaluate</h2>
   <table>
-    <tr><th></th><th>Who looks</th><th>Needs</th><th>Gives</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Who looks</th><th scope="col">Needs</th><th scope="col">Gives</th></tr></thead><tbody>
     <tr><td>Inspection</td><td>evaluators, against principles or a task</td><td>a design, even on paper</td><td>a list of probable problems</td></tr>
     <tr><td>Model</td><td>an analyst, with a model of the user</td><td>a task and a design</td><td>a predicted time</td></tr>
-    <tr><td>Test</td><td>representative users, observed</td><td>something to use</td><td>what happens, and how often</td></tr>
+    <tr><td>Test</td><td>representative users, observed</td><td>something to use</td><td>what happens, and how often</td></tr></tbody>
   </table>
   <p>
     Inspections and models are cheap and early. An inspection overlooks problems that only real
@@ -100,7 +100,7 @@
     a short list of recognized principles. Nielsen's revised list (1994):
   </p>
   <table>
-    <tr><th></th><th>Heuristic</th><th>The interface should</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Heuristic</th><th scope="col">The interface should</th></tr></thead><tbody>
     <tr><td>1</td><td>visibility of system status</td><td>keep users informed of what is going on, promptly</td></tr>
     <tr><td>2</td><td>match between system and the real world</td><td>use the users' words and conventions, not the system's</td></tr>
     <tr><td>3</td><td>user control and freedom</td><td>offer a marked way out: undo, cancel, back</td></tr>
@@ -110,7 +110,7 @@
     <tr><td>7</td><td>flexibility and efficiency of use</td><td>give frequent users faster paths</td></tr>
     <tr><td>8</td><td>aesthetic and minimalist design</td><td>leave out what is irrelevant or rarely needed</td></tr>
     <tr><td>9</td><td>help users recognize, diagnose and recover from errors</td><td>state the problem in plain language and suggest a fix</td></tr>
-    <tr><td>10</td><td>help and documentation</td><td>provide help that is searchable and task-oriented</td></tr>
+    <tr><td>10</td><td>help and documentation</td><td>provide help that is searchable and task-oriented</td></tr></tbody>
   </table>
   <p>The procedure:</p>
   <ol>
@@ -130,17 +130,17 @@
   <h2 id="order">4. An inspection of the order page</h2>
   <figure>
     <img src="../topics/figures/usability/us-order.svg" alt="A schematic of the store's order page: a Billing Address column with First Name, Last Name, Address 1 and Address 2 fields already filled in with Jon, Snow, Winterfell and an address; a Payment Details column with Card Type, Card Number and Expiry Date fields, also filled in; and a Confirm button. Six numbered findings: 1 fields arrive filled with sample data; 2 no order summary or total; 3 Confirm orders at once, no review, no cancel; 4 card number is a numeric spinner field; 5 Address 2 is required; 6 any month of any year from 1900 is accepted.">
-    <figcaption>The order page of TeaStore 1.4.2, drawn from its source, with six findings.</figcaption>
+    <figcaption>The order page of TeaStore 1.4.2, drawn from its source, with the six findings that concern this page (finding 7 concerns the page that follows).</figcaption>
   </figure>
   <table>
-    <tr><th></th><th>Finding</th><th>Heuristic</th><th class="num">Severity</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Finding</th><th scope="col">Heuristic</th><th scope="col" class="num">Severity</th></tr></thead><tbody>
     <tr><td>1</td><td>every field arrives filled with sample data, and Confirm accepts it: an order can go to a fictional address with one click</td><td>error prevention</td><td class="num">4</td></tr>
     <tr><td>2</td><td>the page that places the order shows neither the items nor the total</td><td>recognition rather than recall</td><td class="num">3</td></tr>
     <tr><td>3</td><td>Confirm places the order at once; there is no review step, no cancel button and no way back except the browser's</td><td>user control and freedom</td><td class="num">3</td></tr>
     <tr><td>4</td><td>the card number is a numeric spinner field: the arrow keys and the scroll wheel change the number</td><td>error prevention</td><td class="num">3</td></tr>
     <tr><td>5</td><td>the second address line is required</td><td>match with the real world</td><td class="num">2</td></tr>
     <tr><td>6</td><td>the expiry date accepts any month of any year from 1900 on</td><td>error prevention</td><td class="num">2</td></tr>
-    <tr><td>7</td><td>after Confirm the home page shows &ldquo;Success! Your order is confirmed!&rdquo; with no order number and no summary</td><td>visibility of system status</td><td class="num">2</td></tr>
+    <tr><td>7</td><td>after Confirm the home page shows &ldquo;Success! Your order is confirmed!&rdquo; with no order number and no summary</td><td>visibility of system status</td><td class="num">2</td></tr></tbody>
   </table>
   <p>
     The store is a benchmark application and its checkout was never meant for customers, which makes
@@ -150,12 +150,12 @@
 
   <h2 id="severity">5. Severity</h2>
   <table>
-    <tr><th class="num">Rating</th><th>Meaning</th></tr>
+    <thead><tr><th scope="col" class="num">Rating</th><th scope="col">Meaning</th></tr></thead><tbody>
     <tr><td class="num">0</td><td>not a usability problem</td></tr>
     <tr><td class="num">1</td><td>cosmetic: fix if time allows</td></tr>
     <tr><td class="num">2</td><td>minor: low priority</td></tr>
     <tr><td class="num">3</td><td>major: important to fix</td></tr>
-    <tr><td class="num">4</td><td>catastrophe: fix before release</td></tr>
+    <tr><td class="num">4</td><td>catastrophe: fix before release</td></tr></tbody>
   </table>
   <p>
     A rating combines frequency (how many users meet the problem), impact (how hard it is to get
@@ -200,19 +200,19 @@
   </div>
   <p>User: a first-time customer who has used other web stores. Task: order the two items in the cart.</p>
   <table>
-    <tr><th>Step</th><th>Outcome</th><th>Story</th></tr>
+    <thead><tr><th scope="col">Step</th><th scope="col">Outcome</th><th scope="col">Story</th></tr></thead><tbody>
     <tr><td>open the cart</td><td>fails question 2</td><td>the cart is an unlabeled icon beside another unlabeled icon</td></tr>
     <tr><td>proceed to checkout</td><td>passes</td><td>a button labeled &ldquo;Proceed to Checkout&rdquo; sits under the items</td></tr>
     <tr><td>sign in</td><td>fails question 1</td><td>the user wanted to pay and is shown a sign-in page with no explanation; the store has no way to register</td></tr>
     <tr><td>fill in address and card</td><td>fails question 3</td><td>the fields are already filled in; nothing connects &ldquo;replace this sample data&rdquo; with ordering</td></tr>
-    <tr><td>confirm</td><td>fails question 4</td><td>the user lands on the home page; one line says the order is confirmed and nothing shows what was ordered</td></tr>
+    <tr><td>confirm</td><td>fails question 4</td><td>the user lands on the home page; one line says the order is confirmed and nothing shows what was ordered</td></tr></tbody>
   </table>
   <table>
-    <tr><th></th><th>Heuristic evaluation</th><th>Cognitive walkthrough</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Heuristic evaluation</th><th scope="col">Cognitive walkthrough</th></tr></thead><tbody>
     <tr><td>Unit</td><td>the whole interface</td><td>one task, one kind of user</td></tr>
     <tr><td>Asks</td><td>does this element break a principle?</td><td>would a newcomer know what to do here?</td></tr>
     <tr><td>Finds</td><td>many problems of all kinds</td><td>problems of learnability along the path</td></tr>
-    <tr><td>Misses</td><td>problems that arise only in a sequence</td><td>everything off the chosen path</td></tr>
+    <tr><td>Misses</td><td>problems that arise only in a sequence</td><td>everything off the chosen path</td></tr></tbody>
   </table>
   <p>
     The missing registration page shows the difference: a walkthrough meets it at step three, while
@@ -222,16 +222,17 @@
   <h2 id="klm">8. The keystroke-level model</h2>
   <p>
     Card, Moran and Newell (1980) predict the time a practiced user needs for a routine task by
-    listing the elementary actions and adding their times.
+    listing the elementary actions and adding their times. The button operator B is a later addition
+    (Kieras, 2001); the original model counted a mouse click as a keystroke.
   </p>
   <table>
-    <tr><th>Operator</th><th>Action</th><th class="num">Time</th></tr>
+    <thead><tr><th scope="col">Operator</th><th scope="col">Action</th><th scope="col" class="num">Time</th></tr></thead><tbody>
     <tr><td>K</td><td>press a key</td><td class="num">0.28 s for an average non-secretary typist; 0.08 to 1.20 s by skill</td></tr>
     <tr><td>P</td><td>point with the mouse at a target</td><td class="num">1.10 s</td></tr>
     <tr><td>B</td><td>press or release the mouse button (a click is two)</td><td class="num">0.10 s</td></tr>
     <tr><td>H</td><td>move the hands between keyboard and mouse</td><td class="num">0.40 s</td></tr>
     <tr><td>M</td><td>mentally prepare for a step</td><td class="num">1.35 s</td></tr>
-    <tr><td>R</td><td>wait for the system</td><td class="num">measured or assumed</td></tr>
+    <tr><td>R</td><td>wait for the system</td><td class="num">measured or assumed</td></tr></tbody>
   </table>
   <div class="thm"><span class="tag">Formula (keystroke-level model)</span>
     \[ T = n_K t_K + n_P t_P + n_B t_B + n_H t_H + n_M t_M + \sum R \]
@@ -289,7 +290,7 @@ Part 3: sensitivity of the design A prediction
   </p>
 
   <h2 id="fitts">11. Fitts's law and Hick's law</h2>
-  <div class="thm"><span class="tag">Law (Fitts, 1954; Shannon form)</span>
+  <div class="thm"><span class="tag">Law (Fitts, 1954; Shannon form, MacKenzie, 1992)</span>
     \[ T = a + b \log_2\!\left(\frac{D}{W} + 1\right) \]
     \(D\): distance to the target; \(W\): its width along the line of motion; \(a\), \(b\): constants fitted to the device and user.
   </div>
@@ -305,7 +306,9 @@ Part 3: sensitivity of the design A prediction
   </p>
   <div class="thm"><span class="tag">Law (Hick, 1952; Hyman, 1953)</span>
     \[ T = b \log_2(n + 1) \]
-    the time to choose among \(n\) equally likely, familiar alternatives.
+    the time to choose among \(n\) equally likely, familiar alternatives. Fitted to data the law
+    has a constant term as well, \(T = a + b \log_2(n + 1)\), for the part of a reaction that does not
+    depend on the number of alternatives; it cancels when two menus are compared.
   </div>
   <p>
     With \(b = 0.15\) s, choosing among 8 takes 0.48 s and among 32, 0.76 s. Choice time grows with
@@ -321,21 +324,21 @@ Part 3: sensitivity of the design A prediction
     measures apply (Myers and Stylos, 2016).
   </p>
   <table>
-    <tr><th>Measure</th><th>For a screen</th><th>For an API</th></tr>
+    <thead><tr><th scope="col">Measure</th><th scope="col">For a screen</th><th scope="col">For an API</th></tr></thead><tbody>
     <tr><td>Effectiveness</td><td>task completed correctly</td><td>working code, with no latent misuse</td></tr>
     <tr><td>Efficiency</td><td>time on task</td><td>time to a first successful call; documents read</td></tr>
-    <tr><td>Satisfaction</td><td>questionnaire</td><td>questionnaire; would they choose it again</td></tr>
+    <tr><td>Satisfaction</td><td>questionnaire</td><td>questionnaire; would they choose it again</td></tr></tbody>
   </table>
   <p>Latent misuse is the distinctive failure: the code runs, and is wrong. The heuristics transfer, with the call site as the screen:</p>
 <pre>client.book(roomId, 3, 5, true, false)
 client.cancel(bookingId)            // returns false on failure
 client.setTimeout(30)               // seconds? milliseconds?</pre>
   <table>
-    <tr><th>Finding</th><th>Heuristic</th></tr>
+    <thead><tr><th scope="col">Finding</th><th scope="col">Heuristic</th></tr></thead><tbody>
     <tr><td>five positional arguments, two of them booleans: the call cannot be read without the documentation</td><td>recognition rather than recall</td></tr>
     <tr><td>failure reported by a return value the caller can ignore</td><td>error prevention</td></tr>
     <tr><td>a duration without a unit</td><td>match with the real world</td></tr>
-    <tr><td><code>book</code> throws on failure and <code>cancel</code> returns false</td><td>consistency and standards</td></tr>
+    <tr><td><code>book</code> throws on failure and <code>cancel</code> returns false</td><td>consistency and standards</td></tr></tbody>
   </table>
   <p>
     A walkthrough uses the same four questions with a developer new to the library and a task such
@@ -351,6 +354,21 @@ client.setTimeout(30)               // seconds? milliseconds?</pre>
     (<a href="maintainability-from-structure.html"><em>Maintainability from Structure</em></a>).
     Usability problems found after publication are paid for by every client for the life of the interface.
   </p>
+
+  <div class="ex"><span class="tag">Sidebar: accessibility as an inspection</span>
+    The Web Content Accessibility Guidelines (WCAG; version 2.2, 2023) are a verification standard
+    for one part of usability: use by people with disabilities. Its success criteria are grouped
+    under four principles (content must be <strong>perceivable</strong>, <strong>operable</strong>,
+    <strong>understandable</strong> and <strong>robust</strong>) and three levels, A, AA and AAA; laws
+    and contracts usually name level AA. Three criteria that an inspector can check on any page in
+    minutes: text has a contrast ratio of at least 4.5 to 1 against its background; every action can
+    be reached and performed with the keyboard alone, with the focus visible; every form field has a
+    label that a screen reader announces. Automated checkers test the criteria that can be decided
+    from the markup, which is a minority of them; the rest need a person, and some need a test with
+    users of assistive technology. A report gives the version, the level, and a verdict for each
+    criterion, with &ldquo;not checked&rdquo; as a verdict, exactly as in
+    <a href="security-verification.html#checklist"><em>Security Verification</em></a>.
+  </div>
 
   <h2 id="hands">13. Hands-on</h2>
   <div class="demo"><span class="tag">Run it</span>
@@ -383,6 +401,8 @@ client.setTimeout(30)               // seconds? milliseconds?</pre>
   <h2 id="reading">15. Reading</h2>
   <ul>
     <li>J. Nielsen and R. Molich, &ldquo;Heuristic Evaluation of User Interfaces&rdquo;, ACM Conference on Human Factors in Computing Systems (CHI), 1990 (critique paper).</li>
+    <li>D. Kieras, &ldquo;Using the Keystroke-Level Model to Estimate Execution Times&rdquo;, University of Michigan, 2001.</li>
+    <li>I. S. MacKenzie, &ldquo;Fitts' Law as a Research and Design Tool in Human-Computer Interaction&rdquo;, <em>Human-Computer Interaction</em>, 7(1), 1992.</li>
     <li>B. A. Myers and J. Stylos, &ldquo;Improving API Usability&rdquo;, <em>Communications of the ACM</em>, 59(6), 2016.</li>
   </ul>
 
@@ -467,12 +487,16 @@ client.setTimeout(30)               // seconds? milliseconds?</pre>
     <li>S. K. Card, T. P. Moran and A. Newell, &ldquo;The Keystroke-Level Model for User Performance Time with Interactive Systems&rdquo;, <em>Communications of the ACM</em>, 23(7), 1980.</li>
     <li>P. M. Fitts, &ldquo;The Information Capacity of the Human Motor System in Controlling the Amplitude of Movement&rdquo;, <em>Journal of Experimental Psychology</em>, 47, 1954.</li>
     <li>W. E. Hick, &ldquo;On the Rate of Gain of Information&rdquo;, <em>Quarterly Journal of Experimental Psychology</em>, 4, 1952.</li>
+    <li>R. Hyman, &ldquo;Stimulus Information as a Determinant of Reaction Time&rdquo;, <em>Journal of Experimental Psychology</em>, 45(3), 1953.</li>
     <li>ISO 9241-11:2018, <em>Ergonomics of human-system interaction, Part 11: Usability: Definitions and concepts</em>.</li>
     <li>B. A. Myers and J. Stylos, &ldquo;Improving API Usability&rdquo;, <em>Communications of the ACM</em>, 59(6), 2016.</li>
     <li>J. Nielsen, &ldquo;Enhancing the Explanatory Power of Usability Heuristics&rdquo;, ACM CHI, 1994.</li>
     <li>J. Nielsen and R. Molich, &ldquo;Heuristic Evaluation of User Interfaces&rdquo;, ACM CHI, 1990.</li>
     <li>C. Wharton, J. Rieman, C. Lewis and P. Polson, &ldquo;The Cognitive Walkthrough Method: A Practitioner's Guide&rdquo;, in J. Nielsen and R. Mack (eds.), <em>Usability Inspection Methods</em>, Wiley, 1994.</li>
+    <li>World Wide Web Consortium, <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>, W3C Recommendation, 2023.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="maintainability-from-history.html">&#8592; Maintainability from History</a> <a href="index.html">Contents</a> <a href="usability-testing.html">Usability Testing &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Inspection Methods and Predictive Models v1.0 &middot; prepared by Dr. Marcel Gavriliu.

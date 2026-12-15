@@ -1,5 +1,5 @@
 <!--
-  CSS 555 · Winter 2027 · Lecture 10, opening: title, paper critique, reading.
+  CSS 555 · Winter 2027 · Lecture 10, opening: title, paper critiques, reading.
   Session logistics only.
 -->
 
@@ -17,17 +17,18 @@
 
 ---
 
-### Paper critique and reading
+### Paper critiques and reading
 
-<small>(~10 min)</small>
+<small>(~20 min)</small>
 
 --
 
-## Paper critique
+## Paper critiques
 
 - Xiao, Cai, Kazman, Mo and Feng, "Identifying and Quantifying Architectural Debt", International Conference on Software Engineering, 2016
+- Herzig, Just and Zeller, "It's Not a Bug, It's a Feature: How Misclassification Impacts Bug Prediction", ICSE, 2013
 
-8 minutes, then questions. The room listens for
+Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - the paper's **claim**
 - its **evidence**
@@ -38,6 +39,6 @@
 ## Reading
 
 - course text: <a href="../../textbook/maintainability-from-history.html">Maintainability from History</a>
-- the critique paper, on Canvas
-- optional: Tornhill, *Your Code as a Crime Scene*, the chapters on hotspots and on change coupling
+- the two critique papers, on Canvas
+- Tornhill, *Your Code as a Crime Scene*, the chapters on hotspots and on change coupling (free through the UW Library)
 

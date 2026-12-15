@@ -28,10 +28,15 @@ export const options = {
   summaryTrendStats: ['avg', 'med', 'p(90)', 'p(99)', 'max'],
 };
 
+// What counts as a correct answer. Anything else is counted as a failed check.
+function statusIs200(response) {
+  return response.status === 200;
+}
+
 export default function () {
   const id = FIRST_ID + Math.floor(Math.random() * PRODUCTS);
   const res = http.get(`${BASE}/product?id=${id}`, { timeout: '30s' });
-  check(res, { 'status is 200': (r) => r.status === 200 });
+  check(res, { 'status is 200': statusIs200 });
 }
 
 export function handleSummary(data) {

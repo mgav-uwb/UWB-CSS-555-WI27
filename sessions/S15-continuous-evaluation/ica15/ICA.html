@@ -8,12 +8,13 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../../../index.html">&#8592; CSS 555</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · In-Class Activity 15</p>
   <h1>Grade a Machine's Review</h1>
-  <p class="meta">Project teams · 35 minutes · one submission per team on Canvas before you leave · graded on completion and good-faith effort</p>
+  <p class="meta">Project teams · 35 minutes · one submission per team on Canvas by 11:59 PM today · graded on completion and good-faith effort</p>
 
   <p>A large language model (LLM) reviews the design of your project system. You grade its review against
-  the evidence you gathered in milestones E1 to E3, then turn three of your own findings into fitness functions.</p>
+  the evidence you gathered in milestones E1 and E2 and in your E3 work so far, then turn three of your own findings into fitness functions.</p>
 
   <div class="aside"><span class="tag">Before you paste anything</span>
     Give the model only material your system's owner has agreed may be shared: for an open-source system,
@@ -32,15 +33,15 @@
 
   <h2>Part 2: grade each finding (12 minutes)</h2>
   <table>
-    <tr><th>Grade</th><th>Meaning</th></tr>
+    <thead><tr><th scope="col">Grade</th><th scope="col">Meaning</th></tr></thead><tbody>
     <tr><td>supported</td><td>your measurements, your analysis of the code, or the code itself confirm it</td></tr>
     <tr><td>refuted</td><td>your evidence contradicts it</td></tr>
-    <tr><td>unverifiable</td><td>too vague to test, or you have no evidence either way</td></tr>
+    <tr><td>unverifiable</td><td>too vague to test, or you have no evidence either way</td></tr></tbody>
   </table>
   <p>Mark each finding also as <strong>specific</strong> (names a component, scenario or mechanism of your
   system) or <strong>generic</strong> (would be true of almost any system).</p>
   <table>
-    <tr><th style="width:4%">#</th><th>The model's finding, in a few words</th><th style="width:14%">Grade</th><th style="width:12%">Specific or generic</th><th style="width:28%">Your evidence (milestone and result)</th></tr>
+    <thead><tr><th scope="col" style="width:4%">#</th><th scope="col">The model's finding, in a few words</th><th scope="col" style="width:14%">Grade</th><th scope="col" style="width:12%">Specific or generic</th><th scope="col" style="width:28%">Your evidence (milestone and result)</th></tr></thead><tbody>
     <tr><td>1</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
@@ -50,37 +51,37 @@
     <tr><td>7</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>8</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>9</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td>10</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>10</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 3: two rates (5 minutes)</h2>
-  <p>List the five most important findings your team established by measurement or analysis in E1 to E3.
+  <p>List the five most important findings your team established by measurement or analysis in E1, E2 and your E3 work so far.
   For each, did the model raise it?</p>
   <table>
-    <tr><th style="width:4%">#</th><th>Your finding</th><th style="width:20%">Raised by the model? (yes / partly / no)</th></tr>
+    <thead><tr><th scope="col" style="width:4%">#</th><th scope="col">Your finding</th><th scope="col" style="width:20%">Raised by the model? (yes / partly / no)</th></tr></thead><tbody>
     <tr><td>1</td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>2</td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>3</td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>4</td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td>5</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>5</td><td class="fill"></td><td class="fill"></td></tr></tbody>
   </table>
   <table>
-    <tr><th style="width:60%">Quantity</th><th>Value</th></tr>
-    <tr><td>Precision: supported findings ÷ 10</td><td class="fill"></td></tr>
+    <thead><tr><th scope="col" style="width:60%">Quantity</th><th scope="col">Value</th></tr></thead><tbody>
+    <tr><td>Precision: supported ÷ (supported + refuted)</td><td class="fill"></td></tr>
     <tr><td>Share of its findings that were unverifiable</td><td class="fill"></td></tr>
     <tr><td>Share that were generic</td><td class="fill"></td></tr>
     <tr><td>Recall: your findings it raised ÷ 5 (count "partly" as one half)</td><td class="fill"></td></tr>
     <tr><td>Did it raise anything you had missed that looks worth checking? Which?</td><td class="fill" style="height:3.5em"></td></tr>
-    <tr><td>One thing it could not have known from the description</td><td class="fill" style="height:3.5em"></td></tr>
+    <tr><td>One thing it could not have known from the description</td><td class="fill" style="height:3.5em"></td></tr></tbody>
   </table>
 
   <h2>Part 4: three fitness functions (10 minutes)</h2>
   <p>Choose three of your own findings and write each as a fitness function. At least one static and one dynamic.</p>
   <table>
-    <tr><th style="width:4%">#</th><th>Scenario it protects</th><th>Measure</th><th style="width:14%">Threshold</th><th style="width:14%">Trigger</th><th style="width:16%">Action on failure</th></tr>
+    <thead><tr><th scope="col" style="width:4%">#</th><th scope="col">Scenario it protects</th><th scope="col">Measure</th><th scope="col" style="width:14%">Threshold</th><th scope="col" style="width:14%">Trigger</th><th scope="col" style="width:16%">Action on failure</th></tr></thead><tbody>
     <tr><td>1</td><td class="fill" style="height:4em"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>2</td><td class="fill" style="height:4em"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td>3</td><td class="fill" style="height:4em"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>3</td><td class="fill" style="height:4em"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr></tbody>
   </table>
   <p>For the dynamic one: how much does its measure vary from run to run, and how will the gate allow for that?</p>
   <table><tr><td class="fill" style="height:4em"></td></tr></table>

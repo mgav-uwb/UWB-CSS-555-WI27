@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 17 of 17 &middot; <a href="continuous-evaluation.html">&#8592; Fitness Functions, Conformance, and Continuous Evaluation</a></p>
   <h1>Tradeoffs and Reporting</h1>
   <blockquote class="epigraph">
     The first principle is that you must not fool yourself, and you are the easiest person to fool.
@@ -60,11 +60,11 @@
   <h2 id="effects">1. A decision has several effects</h2>
   <p>A city's transit trip planner has four scenarios that matter to its stakeholders:</p>
   <table>
-    <tr><th>Scenario</th><th>Measure</th><th>Today</th></tr>
+    <thead><tr><th scope="col">Scenario</th><th scope="col">Measure</th><th scope="col">Today</th></tr></thead><tbody>
     <tr><td>latency</td><td>95th percentile (p95) of a trip plan at peak</td><td>1,800 ms</td></tr>
     <tr><td>availability</td><td>downtime a month</td><td>90 minutes</td></tr>
     <tr><td>freshness</td><td>age of the vehicle positions shown</td><td>30 s</td></tr>
-    <tr><td>modifiability</td><td>time to add a transit agency's feed</td><td>25 days</td></tr>
+    <tr><td>modifiability</td><td>time to add a transit agency's feed</td><td>25 days</td></tr></tbody>
   </table>
   <p>
     One proposed strategy is to cache computed trip plans for 60 seconds. It would bring latency from
@@ -176,38 +176,44 @@
   taken in order of return:  benefit 3889, cost 215: A; E; C; D
   best subset (all 64 tried): benefit 3889, cost 215: A; C; D; E
   best subset if A is ruled out: benefit 2824, cost 185: C; D; E
-  A and C together: both act on latency; their benefits do not add (see the text)
-    if A and C together reach 500 ms: latency benefit 1820, against 1540 + 1260 = 2800 when added
-    C's benefit once A is in place: 280 for 90 thousand dollars, a return of 3.1
-    the chosen set's benefit, corrected: 2909, not 3889; without C: 2629 for 125 thousand dollars</pre>
+  A and C together: both act on latency; their benefits do not add
+    compounded, A and C reach 350 ms: latency benefit 2030, against 1540 + 1260 = 2800 when added
+    C's benefit once A is in place: 490 for 90 thousand dollars, a return of 5.4
+    the chosen set's benefit, valued together: 3119, not 3889; without C: 2629 for 125 thousand dollars
+  best subset when every subset is valued together: benefit 3119, cost 215: A; C; D; E</pre>
   <p>
-    A and C both act on latency. Added, their latency benefits come to 2,800. Together they might
-    reach 500 ms, worth 1,820: the utility curve is flat near the best case, and latency cannot fall
-    below zero. Once A is in place, C adds 280 for 90 thousand dollars, a return of 3.1 where the
-    table said 14.0. The same holds for B and E on availability. Strategies are evaluated in the
-    sets that would be built, and the benefit of each addition is recomputed given what is already
-    chosen.
+    A and C both act on latency. Added, their latency benefits come to 2,800. The program combines
+    them by letting each strategy multiply the response by its own factor (A: 700/1,800; C:
+    900/1,800), which gives 350 ms, worth 2,030: the utility curve flattens toward the best case and
+    stops at 100. Once A is in place, C adds 490 for 90 thousand dollars, a return of 5.4 where the
+    table said 14.0. The compounding rule is itself an assumption; what the two would reach together
+    is an estimate to be made, or measured on a prototype. The same holds for B and E on
+    availability. Strategies are evaluated in the sets that would be built, and the benefit of each
+    addition is recomputed given what is already chosen. Here the best subset is the same four
+    strategies either way; its benefit is 3,119, not 3,889.
   </p>
 
   <h2 id="ranges">8. Estimates as ranges</h2>
   <figure>
-    <img src="../topics/figures/tradeoffs/tf-stable.svg" alt="For each strategy, how often it ranks first by return and how often it is in the best subset under the budget, over 10,000 draws. A: first 51%, in the subset 99%. B: 0% and 9%. C: 0% and 91%. D: 0% and 90%. E: first 49%, in the subset 99%. F: 0% and 0%.">
+    <img src="../topics/figures/tradeoffs/tf-stable.svg" alt="For each strategy, how often it ranks first by return and how often it is in the best subset under the budget when each set is valued together, over 10,000 draws. A: first 51%, in the subset 80%. B: 0% and 9%. C: 0% and 88%. D: 0% and 92%. E: first 49%, in the subset 93%. F: 0% and 0%.">
     <figcaption>Ranking and choice when every estimate is a range.</figcaption>
   </figure>
 <pre>Part 5: the estimates as ranges (improvement and side effect within 40% either way, cost within 25%; 10,000 draws)
-  strategy                               first by return   in the top three   in the best subset   benefit below zero
-  A cache trip plans for 60 s                      51%               100%                  99%                  0%
-  B second region with failover                     0%                 4%                   9%                  0%
-  C precompute the transfer graph                   0%                75%                  91%                  0%
-  D adapter layer for agency feeds                  0%                22%                  90%                  0%
-  E health checks, automatic restart               49%               100%                  99%                  0%
-  F rewrite the planner's core                      0%                 0%                   0%                  0%</pre>
+                                                                               in the best subset
+  strategy                               first by return   in the top three   benefits added   valued together   benefit below zero
+  A cache trip plans for 60 s                      51%               100%              99%               80%                  0%
+  B second region with failover                     0%                 4%               9%                9%                  0%
+  C precompute the transfer graph                   0%                75%              91%               88%                  0%
+  D adapter layer for agency feeds                  0%                22%              90%               92%                  0%
+  E health checks, automatic restart               49%               100%              99%               93%                  0%
+  F rewrite the planner's core                      0%                 0%               0%                0%                  0%</pre>
   <table>
-    <tr><th>Claim</th><th>Under uncertainty</th></tr>
+    <thead><tr><th scope="col">Claim</th><th scope="col">Under uncertainty</th></tr></thead><tbody>
     <tr><td>&ldquo;A has the highest return&rdquo;</td><td>a coin toss with E: not supported</td></tr>
-    <tr><td>&ldquo;A and E are worth doing&rdquo;</td><td>in the best subset 99% of the time: robust</td></tr>
+    <tr><td>&ldquo;E is worth doing&rdquo;</td><td>in the best subset 93% of the time: robust</td></tr>
+    <tr><td>&ldquo;A is worth doing&rdquo;</td><td>99% when benefits are added, 80% when sets are valued together: depends on C</td></tr>
     <tr><td>&ldquo;the rewrite is the worst use of money&rdquo;</td><td>never chosen: robust</td></tr>
-    <tr><td>&ldquo;do not build the second region&rdquo;</td><td>chosen 9% of the time: fairly robust, at this budget</td></tr>
+    <tr><td>&ldquo;do not build the second region&rdquo;</td><td>chosen 9% of the time: fairly robust, at this budget</td></tr></tbody>
   </table>
   <p>
     The report states the conclusions that survive and says which did not. Where the choice is
@@ -222,18 +228,23 @@
     benefit is arithmetic on judgments: in the terms of
     <a href="measurement-as-evidence.html"><em>Measurement as Evidence</em></a>, ordinal judgments
     placed on a numeric scale so that they can be combined. It orders options, and its third digit
-    means nothing. Its value is that every assumption is written down and can be challenged, side
+    means nothing. Decision theory has a rigorous version of the same arithmetic, multi-attribute
+    utility theory (Keeney and Raiffa, 1976), in which utilities are interval scales obtained by a
+    defined procedure and a weighted sum is justified only when the preference for one attribute does
+    not depend on the level of another. The method's quick elicitation approximates that, and the
+    simulation of Section 8 varied the responses and costs while holding the weights fixed, so it
+    understates the uncertainty. The value of the number is that every assumption is written down and can be challenged, side
     effects are priced, and the option with the loudest advocate has to show its numbers. A CBAM
     result is reported with its inputs.
   </p>
 
   <h2 id="readers">10. Who reads a report</h2>
   <table>
-    <tr><th>Reader</th><th>Wants to know</th><th>Reads</th></tr>
+    <thead><tr><th scope="col">Reader</th><th scope="col">Wants to know</th><th scope="col">Reads</th></tr></thead><tbody>
     <tr><td>the decision maker</td><td>what to do, what it costs, what happens otherwise</td><td>the first page</td></tr>
     <tr><td>the architect or lead</td><td>which decisions are in question, and on what evidence</td><td>the findings</td></tr>
     <tr><td>the engineer who will act</td><td>exactly what was observed, and how to reproduce it</td><td>the evidence and appendices</td></tr>
-    <tr><td>a later evaluator</td><td>what was measured, how, and what was left out</td><td>the method and limits</td></tr>
+    <tr><td>a later evaluator</td><td>what was measured, how, and what was left out</td><td>the method and limits</td></tr></tbody>
   </table>
   <p>
     Each should be able to stop at the end of their part with what they need. The common failure is
@@ -242,12 +253,12 @@
 
   <h2 id="finding">11. The form of a finding</h2>
   <table>
-    <tr><th>Part</th><th>Content</th></tr>
+    <thead><tr><th scope="col">Part</th><th scope="col">Content</th></tr></thead><tbody>
     <tr><td>statement</td><td>one sentence, the conclusion, in the reader's terms</td></tr>
     <tr><td>evidence</td><td>what was measured or observed, with the number and its uncertainty</td></tr>
     <tr><td>consequence</td><td>what it means for a scenario or business goal, and when</td></tr>
     <tr><td>confidence</td><td>how sure, and what would change the conclusion</td></tr>
-    <tr><td>recommendation</td><td>an action, an owner, and what it would cost</td></tr>
+    <tr><td>recommendation</td><td>an action, an owner, and what it would cost</td></tr></tbody>
   </table>
   <p>
     The statement is a claim and not a topic. Every number has a unit, a condition and a comparison.
@@ -281,12 +292,12 @@
 
   <h2 id="report">13. The report</h2>
   <table>
-    <tr><th>Part</th><th>Length</th><th>Content</th></tr>
+    <thead><tr><th scope="col">Part</th><th scope="col">Length</th><th scope="col">Content</th></tr></thead><tbody>
     <tr><td>summary</td><td>one page</td><td>the question asked; three to five themes; the recommendation; what it costs</td></tr>
     <tr><td>findings</td><td>a paragraph to a page each</td><td>statement, evidence, consequence, confidence, recommendation</td></tr>
     <tr><td>non-risks</td><td>short</td><td>what was checked and found sound</td></tr>
     <tr><td>method and limits</td><td>a page or two</td><td>what was evaluated, how, on what version; what was not; threats to validity</td></tr>
-    <tr><td>appendices</td><td>as needed</td><td>data, scripts, configurations: enough to repeat it</td></tr>
+    <tr><td>appendices</td><td>as needed</td><td>data, scripts, configurations: enough to repeat it</td></tr></tbody>
   </table>
   <p>
     One figure per finding, with the conclusion as its caption. The report states its date and the
@@ -295,11 +306,11 @@
 
   <h2 id="validity">14. Threats to validity, and the limits section</h2>
   <table>
-    <tr><th>Threat to</th><th>The reader's question</th><th>In an evaluation report</th></tr>
+    <thead><tr><th scope="col">Threat to</th><th scope="col">The reader's question</th><th scope="col">In an evaluation report</th></tr></thead><tbody>
     <tr><td>construct validity</td><td>did you measure the thing you claim?</td><td>&ldquo;maintainability&rdquo; reported as a count of lines</td></tr>
     <tr><td>internal validity</td><td>was it the cause you say?</td><td>the new version was tested on a quieter machine</td></tr>
     <tr><td>external validity</td><td>does it hold elsewhere?</td><td>a laptop with test data stands for production</td></tr>
-    <tr><td>conclusion validity</td><td>is the difference real?</td><td>one run each, 4% apart, called an improvement</td></tr>
+    <tr><td>conclusion validity</td><td>is the difference real?</td><td>one run each, 4% apart, called an improvement</td></tr></tbody>
   </table>
   <p>
     The limits section states what was evaluated (version, configuration, data, load), what was not
@@ -314,14 +325,14 @@
 
   <h2 id="mislead">15. How reported numbers mislead</h2>
   <table>
-    <tr><th>Practice</th><th>Effect</th></tr>
+    <thead><tr><th scope="col">Practice</th><th scope="col">Effect</th></tr></thead><tbody>
     <tr><td>the best run of several</td><td>reports luck as capability</td></tr>
     <tr><td>a mean for a skewed measure</td><td>hides the tail that users feel</td></tr>
     <tr><td>a truncated axis</td><td>turns 3% into a cliff</td></tr>
     <tr><td>a percentage without the count</td><td>&ldquo;50% faster&rdquo; on two samples</td></tr>
     <tr><td>a surrogate for the quality</td><td>test coverage for correctness; lines changed for effort</td></tr>
     <tr><td>only the scenarios that passed</td><td>the reader assumes the rest were tested</td></tr>
-    <tr><td>precision beyond the data</td><td>a capacity given to two decimal places from two runs 20% apart</td></tr>
+    <tr><td>precision beyond the data</td><td>a capacity given to two decimal places from two runs 20% apart</td></tr></tbody>
   </table>
   <p>
     None of these needs bad faith. Each is avoided by showing the distribution, the count, the full
@@ -335,11 +346,11 @@
     evaluator's measures become the organization's targets when the report is read.
   </p>
   <table>
-    <tr><th>Reported upward</th><th>What a team learns to do</th></tr>
+    <thead><tr><th scope="col">Reported upward</th><th scope="col">What a team learns to do</th></tr></thead><tbody>
     <tr><td>test coverage of at least 80%</td><td>write tests that execute code and assert nothing</td></tr>
     <tr><td>zero critical scanner findings</td><td>mark findings &ldquo;accepted&rdquo;</td></tr>
     <tr><td>a service-level objective always met</td><td>set the objective where it cannot be missed</td></tr>
-    <tr><td>mean time to close a defect</td><td>close and reopen</td></tr>
+    <tr><td>mean time to close a defect</td><td>close and reopen</td></tr></tbody>
   </table>
   <p>Defenses:</p>
   <ul>
@@ -381,6 +392,7 @@
 
   <h2 id="reading">19. Reading</h2>
   <ul>
+    <li>C. A. E. Goodhart, &ldquo;Problems of Monetary Management: The U.K. Experience&rdquo;, <em>Papers in Monetary Economics</em>, Reserve Bank of Australia, 1975.</li>
     <li>R. Kazman, J. Asundi and M. Klein, &ldquo;Quantifying the Costs and Benefits of Architectural Decisions&rdquo;, <em>International Conference on Software Engineering</em>, 2001 (critique paper).</li>
     <li>N. Fenton and J. Bieman, <em>Software Metrics: A Rigorous and Practical Approach</em>, 3rd ed., CRC Press, 2014: the material on metrics for decision support.</li>
   </ul>
@@ -413,13 +425,13 @@
       Using the program's output in section 7: a manager proposes to fund A, C, D and E &ldquo;for a total benefit of 3,889&rdquo;. What do you say?
       <details><summary>solution</summary>
         A and C both act on latency and their benefits do not add: together the set is worth about
-        2,909. C's marginal benefit after A is 280 for 90 thousand dollars, a return of 3.1, the
-        lowest on the list. Fund A, D and E (2,629 for 125) and reconsider how to spend the
+        3,119. C's marginal benefit after A is 490 for 90 thousand dollars, a return of 5.4 against
+        the 14.0 in the table. Fund A, D and E (2,629 for 125) and reconsider how to spend the
         remainder; or prototype A first, since C matters only if the cache proves unacceptable.
       </details>
     </li>
     <li>
-      In section 8 strategy D is in the best subset in 90% of draws although it never ranks in first place. Explain.
+      In section 8 strategy D is in the best subset in about 90% of draws although it never ranks in first place. Explain.
       <details><summary>solution</summary>
         The choice under a budget depends on whether a strategy fits and adds benefit, not on its
         being first. D is cheap enough to fit beside A, E and usually C, and it is the only strategy
@@ -463,7 +475,11 @@
     <li>N. Fenton and J. Bieman, <em>Software Metrics: A Rigorous and Practical Approach</em>, 3rd ed., CRC Press, 2014.</li>
     <li>R. P. Feynman, &ldquo;Cargo Cult Science&rdquo;, <em>Engineering and Science</em>, 37(7), 1974.</li>
     <li>R. Kazman, J. Asundi and M. Klein, &ldquo;Quantifying the Costs and Benefits of Architectural Decisions&rdquo;, <em>International Conference on Software Engineering</em>, 2001.</li>
+    <li>R. L. Keeney and H. Raiffa, <em>Decisions with Multiple Objectives: Preferences and Value Tradeoffs</em>, Wiley, 1976.</li>
+    <li>M. Strathern, &ldquo;&lsquo;Improving Ratings&rsquo;: Audit in the British University System&rdquo;, <em>European Review</em> 5(3), 1997.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="continuous-evaluation.html">&#8592; Fitness Functions, Conformance, and Continuous Evaluation</a> <a href="index.html">Contents</a> <span></span></p>
 
   <footer>
     Evaluating Software Design &middot; Tradeoffs and Reporting v1.0 &middot; prepared by Dr. Marcel Gavriliu.

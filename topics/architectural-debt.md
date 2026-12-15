@@ -30,7 +30,7 @@ A structure that makes changes cost more than they would under a known alternati
 
 ## Structure against history
 
-<div><img src="../../topics/figures/history/hs-quadrant.svg" style="height:350px" alt="TeaStore's packages plotted by the number of classes that depend on each (horizontal) against commits per file (vertical). The entities package has 56 dependents and 2.0 commits per file, in the region marked many dependents, rarely changes: harmless. The registryclient packages have 18 to 30 dependents and 5.4 to 9.1 commits per file, in or at the edge of the region marked many dependents, changes often: costly."></div>
+<div><img src="../../topics/figures/history/hs-quadrant.svg" style="height:350px" alt="TeaStore's packages plotted by the number of classes that depend on each (horizontal) against commits per file (vertical). The entities package has 56 dependents and 5.9 commits per file, in the region marked many dependents, rarely changes: harmless. The registryclient packages have 18 to 30 dependents and 7.8 to 17.0 commits per file, in or at the edge of the region marked many dependents, changes often: costly."></div>
 
 --
 
@@ -38,9 +38,9 @@ A structure that makes changes cost more than they would under a known alternati
 
 | Package | Structure | History | Verdict |
 | --- | --- | --- | --- |
-| `entities` | 56 dependents, concrete, $D = 1.00$ | 2.0 commits per file (median 5.5); last changed 2018 | **non-risk**: record it |
-| `registryclient` and its sub-packages | 18 to 30 dependents each, concrete | 5.4 to 9.1 commits per file; 29 fix commits in the module; changed to 2021 | **debt**: every service is exposed to its changes |
-| `image.setup` (SetupController) | few dependents | 8.7 commits per file; 11 fix commits; 60% of the module's commits | **debt**, local to one service |
+| `entities` | 56 dependents, concrete, $D = 1.00$ | 5.9 commits per file (median 8.0); last changed 2018 | **non-risk**: record it |
+| `registryclient` and its sub-packages | 18 to 30 dependents each, concrete | 7.8 to 17.0 commits per file; 29 fix commits in the module; changed to 2021 | **debt**: every service is exposed to its changes |
+| `image.setup` (SetupController) | few dependents | 16.2 commits per file; 11 fix commits; 60% of the module's commits | **debt**, local to one service |
 
 --
 

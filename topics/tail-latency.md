@@ -45,9 +45,9 @@ Send the call to one replica. If no answer arrives within a short delay, send it
 | | Slow calls | Pages with a slow call, $n = 100$ |
 | --- | --: | --: |
 | no hedge | 1% | 63.4% |
-| hedge after the usual response time | 0.01% | 1.0% |
+| hedge after the 95th-percentile time | 0.01% | 1.0% |
 
-- cost: about 1% more requests sent, since only the slow ones are repeated
+- cost: a hedge after the 95th-percentile time goes out for **5%** of calls; after the 99th, 1%, and too late to help
 - the two replicas must be slow **independently**; a slow shared database defeats it
 - the request must be safe to perform twice
 

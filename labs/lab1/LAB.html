@@ -8,9 +8,10 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../../index.html">&#8592; CSS 555</a> &middot; <a href="../index.html">Labs</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Lab 1</p>
   <h1>Load-Test the Store; Compare with the Prediction</h1>
-  <p class="meta">Pairs or project teams · starts in Lecture 6 · report due before Lecture 7 (Wed Jan 27, start of class) · one PDF per team on Canvas · 20 points</p>
+  <p class="meta">Pairs or project teams · starts in Lecture 6 · report due Thu Jan 28, 11:59 PM · one PDF per team on Canvas · 20 points</p>
 
   <p class="lead">Lecture 5 predicted the product page's response time from assumed demands. In this lab you
   measure the demands, predict again from the measured ones, run the loads, and explain the difference between
@@ -25,10 +26,10 @@
 
   <h2>Part 1: predict (5 minutes, before running anything)</h2>
   <table>
-    <tr><th style="width:55%">Prediction</th><th>Your answer</th></tr>
+    <thead><tr><th scope="col" style="width:55%">Prediction</th><th scope="col">Your answer</th></tr></thead><tbody>
     <tr><td>Lecture 5's assumed demands gave the database as the bottleneck and a bound of 167 pages per second. Which service do you expect to be the bottleneck on your laptop?</td><td class="fill" style="height:3em"></td></tr>
     <tr><td>The largest load, in pages per second, at which the mean response time stays under 100 ms</td><td class="fill"></td></tr>
-    <tr><td>The shape of response time against load: a gradual curve, or flat and then a wall?</td><td class="fill"></td></tr>
+    <tr><td>The shape of response time against load: a gradual curve, or flat and then a wall?</td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 2: measure the demands (15 minutes)</h2>
@@ -44,13 +45,13 @@
   <em>U</em>, and the demand per page <em>D</em> = <em>U</em> / <em>X</em> with the idle utilization removed. Every run is appended to
   <code>out/runs.csv</code>.</p>
   <table>
-    <tr><th>Service</th><th>Assumed in Lecture 5</th><th>Your measured demand</th></tr>
+    <thead><tr><th scope="col">Service</th><th scope="col">Assumed in Lecture 5</th><th scope="col">Your measured demand</th></tr></thead><tbody>
     <tr><td>WebUI</td><td class="num">4 ms</td><td class="fill"></td></tr>
     <tr><td>Auth</td><td class="num">1 ms</td><td class="fill"></td></tr>
     <tr><td>Persistence</td><td class="num">3 ms</td><td class="fill"></td></tr>
     <tr><td>Database</td><td class="num">6 ms</td><td class="fill"></td></tr>
     <tr><td>Image Provider</td><td class="num">2 ms</td><td class="fill"></td></tr>
-    <tr><td>Recommender</td><td class="num">not included</td><td class="fill"></td></tr>
+    <tr><td>Recommender</td><td class="num">not included</td><td class="fill"></td></tr></tbody>
   </table>
   <p>Check one row by hand from the processor seconds and the pages completed.</p>
 
@@ -68,24 +69,25 @@ python3 run-test.py --rate 85 --duration 60 --label run1</pre>
   <ul>
     <li>Wait 20 seconds after each run, and a minute after a run that dropped requests, so the backlog drains.</li>
     <li>Then run the three loads <strong>a second time</strong> with <code>--label run2</code>.</li>
-    <li>Run <code>predict.py</code> again: it now prints measured beside predicted, with the lowest and highest run.</li>
+    <li>Run <code>predict.py</code> again: it now prints measured beside predicted, with the lowest and highest run, and the requests dropped.</li>
+    <li>Where the two runs of a load differ by more than a fifth, the program says so: run that load a <strong>third time</strong> (<code>--label run3</code>). With three runs the program's median sets aside the one that was disturbed; with two it cannot.</li>
   </ul>
   <table>
-    <tr><th>Load</th><th>Predicted mean</th><th>Measured mean, run 1 and run 2</th><th>Measured 99th percentile</th><th>Dropped</th><th>U of the bottleneck</th></tr>
+    <thead><tr><th scope="col">Load</th><th scope="col">Predicted mean</th><th scope="col">Measured mean, run 1 and run 2</th><th scope="col">Measured 99th percentile</th><th scope="col">Dropped</th><th scope="col">U of the bottleneck</th></tr></thead><tbody>
     <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr></tbody>
   </table>
 
   <h2>Part 5: explain the gap</h2>
   <p>For each load, say whether the model was pessimistic, close or optimistic. Then name the assumption of
   the model that fails, with evidence from your runs. Columns that help:</p>
   <table>
-    <tr><th style="width:28%">Column in the output</th><th>Meaning</th></tr>
+    <thead><tr><th scope="col" style="width:28%">Column in the output</th><th scope="col">Meaning</th></tr></thead><tbody>
     <tr><td>held back s</td><td>seconds the container's threads waited because its processor quota for the period was spent</td></tr>
     <tr><td>demand per page</td><td>compare the same service at a light and a heavy load: is it constant?</td></tr>
     <tr><td>dropped</td><td>requests the load generator could not start on time; the system was behind</td></tr>
-    <tr><td>sum of demands</td><td>compare with the measured mean response time at light load</td></tr>
+    <tr><td>sum of demands</td><td>compare with the measured mean response time at light load</td></tr></tbody>
   </table>
 
   <h2>Report</h2>
@@ -103,13 +105,13 @@ python3 run-test.py --rate 85 --duration 60 --label run1</pre>
 
   <h2>Grading (20 points)</h2>
   <table>
-    <tr><th>Criterion</th><th class="num" style="width:12%">Points</th></tr>
+    <thead><tr><th scope="col">Criterion</th><th scope="col" class="num" style="width:12%">Points</th></tr></thead><tbody>
     <tr><td>Predictions written first</td><td class="num">2</td></tr>
     <tr><td>Demands measured correctly: idle removed, warm-up discarded, one row checked by hand</td><td class="num">5</td></tr>
     <tr><td>Bottleneck, bound and predicted response times</td><td class="num">3</td></tr>
     <tr><td>Loads run twice; table complete, with percentiles and dropped requests</td><td class="num">4</td></tr>
     <tr><td>Gap explained by a named assumption, with evidence</td><td class="num">4</td></tr>
-    <tr><td>Environment described; one validity threat</td><td class="num">2</td></tr>
+    <tr><td>Environment described; one validity threat</td><td class="num">2</td></tr></tbody>
   </table>
   <p>A prediction that turns out wrong loses nothing. A gap left unexplained does.</p>
 

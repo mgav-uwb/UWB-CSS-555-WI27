@@ -101,6 +101,5 @@ A **dependency** here: the class names the other one in its source.
 
 SetupController: the largest class, 84 decision points, depends on 33 others.
 
-- hypothesis: changes to image storage, caching or generation all pass through it
-- evidence still needed: does it change often? (Lecture 10)
+- evidence still needed: does it change often? (the repository's history answers)
 

@@ -34,13 +34,12 @@ A machine-readable list of every component in a piece of software: name, version
 </div>
 
 - standard formats: **CycloneDX** and **SPDX**
-- produced by a tool from the build or from the built artifact, such as a container image
-- its use: answer "are we affected?" in minutes when a vulnerability is announced
+- produced by a tool from the build or the built artifact; answers "are we affected?" in minutes
 
-Known vulnerabilities are catalogued publicly:
+Known vulnerabilities are cataloged publicly:
 
-- a **CVE** identifier names one vulnerability in one product
-- a **CVSS** score from 0 to 10 rates its severity: 9.0 and above is "critical"
+- a **CVE** (Common Vulnerabilities and Exposures) identifier names one vulnerability in one product
+- a **CVSS** (Common Vulnerability Scoring System) score from 0 to 10 rates its severity: 9.0 and above is "critical"
 
 --
 

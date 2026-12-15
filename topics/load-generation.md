@@ -18,24 +18,21 @@
 ## A load script
 
 ```js
-import http from 'k6/http';
-import { check } from 'k6';
-
 export const options = {
-  scenarios: {
-    product_page: {
-      executor: 'constant-arrival-rate',   // open load
-      rate: 20, timeUnit: '1s',            // 20 pages per second
-      duration: '60s',
-      preAllocatedVUs: 50, maxVUs: 1000,   // workers for requests in flight
-    },
-  },
+  scenarios: { product_page: {
+    executor: 'constant-arrival-rate',                // open load
+    rate: 20, timeUnit: '1s', duration: '60s',        // 20 pages per second for a minute
+    preAllocatedVUs: 50, maxVUs: 1000,                // workers for requests in flight
+  } },
 };
 
-export default function () {
-  const id = 7 + Math.floor(Math.random() * 500);
-  const res = http.get(`${BASE}/product?id=${id}`);
-  check(res, { 'status is 200': (r) => r.status === 200 });
+function statusIs200(response) {                      // what counts as a correct answer
+  return response.status === 200;
+}
+export default function () {                          // runs once per arrival
+  const id = 7 + Math.floor(Math.random() * 500);     // a product chosen at random
+  const res = http.get(`${BASE}/product?id=${id}`);   // one product page
+  check(res, { 'status is 200': statusIs200 });       // anything else counts as failed
 }
 ```
 

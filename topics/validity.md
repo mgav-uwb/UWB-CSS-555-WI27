@@ -1,6 +1,6 @@
 <!--
   TOPIC · Validity of a measurement.
-  Teaches: reliability vs. validity; construct validity (does the measure capture the attribute), internal validity (did the cause we name produce the difference; confounds), external validity (does it hold elsewhere); a confound shown numerically (a drifting machine and the order of runs); defences (randomize, interleave, control, report); what happens when a measure becomes a target.
+  Teaches: reliability vs. validity; construct validity (does the measure capture the attribute), internal validity (did the cause we name produce the difference; confounds), external validity (does it hold elsewhere), conclusion validity (is the difference real or noise); a confound shown numerically (a drifting machine and the order of runs); defenses (randomize, interleave, control, report); what happens when a measure becomes a target.
   Needs:   measurement scales; evaluation as evidence (threats to validity named).
   Demos:   none
   Program: topics/code/measurement/compare.py (part 6)
@@ -32,13 +32,14 @@ It is **valid** if the value reflects the attribute it claims to measure.
 
 --
 
-## Three questions of validity
+## Four questions of validity
 
 | Kind | Question | Fails when |
 | --- | --- | --- |
 | **Construct** | does the measure capture the attribute? | test coverage is taken as test quality |
 | **Internal** | did the cause we name produce the difference? | the faster run also had a warm cache |
 | **External** | does the result hold outside this study? | a laptop result is applied to production |
+| **Conclusion** | is the difference real, or noise? | one run of each, 4% apart, called an improvement |
 
 Every evaluation report in this course names its main threat under each.
 
@@ -52,7 +53,7 @@ P and Q are **identical**. The machine gets 0.4 ms faster with each run, as its 
 
 --
 
-## Defences
+## Defenses
 
 | Order of the 20 runs | Measured difference | 95% interval |
 | --- | --: | --- |
@@ -76,7 +77,7 @@ P and Q are **identical**. The machine gets 0.4 ms faster with each run, as its 
 | Target | What people do | What the measure now shows |
 | --- | --- | --- |
 | 80% test coverage | write tests that execute lines and assert nothing | lines executed |
-| fewer open defects | close reports as "cannot reproduce" | closing behaviour |
+| fewer open defects | close reports as "cannot reproduce" | closing behavior |
 | lines of code per week | write longer code | typing |
 
 --

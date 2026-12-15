@@ -1,5 +1,5 @@
 <!--
-  CSS 555 · Winter 2027 · Lecture 8, opening: title, paper critique, reading.
+  CSS 555 · Winter 2027 · Lecture 8, opening: title, paper critiques, reading.
   Session logistics only.
 -->
 
@@ -17,17 +17,18 @@
 
 ---
 
-### Paper critique and reading
+### Paper critiques and reading
 
-<small>(~10 min)</small>
+<small>(~20 min)</small>
 
 --
 
-## Paper critique
+## Paper critiques
 
 - Basiri et al., "Chaos Engineering", *IEEE Software*, 2016
+- Yuan et al., "Simple Testing Can Prevent Most Critical Failures", OSDI, 2014
 
-8 minutes, then questions. The room listens for
+Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - the paper's **claim**
 - its **evidence**
@@ -38,6 +39,6 @@
 ## Reading
 
 - course text: <a href="../../textbook/resilience-experiments.html">Resilience Experiments</a>
-- the critique paper, on Canvas
+- the two critique papers, on Canvas
 - optional: Bronson et al., "Metastable Failures in Distributed Systems", HotOS, 2021
 

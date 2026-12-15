@@ -8,6 +8,7 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../index.html">&#8592; CSS 555</a> &middot; <a href="index.html">Project</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Evaluation Project</p>
   <h1>E0: The Evaluation Plan</h1>
   <p class="meta">Teams of 3 or 4 · due Sun Jan 17, 11:59 PM · 15 of the project's 200 points · one PDF per team on Canvas</p>
@@ -20,13 +21,13 @@
   <p>The system needs instructor approval. Post a one-paragraph proposal on Canvas by <strong>Mon Jan 11</strong>:
   its name and repository, what it does, and how it meets each requirement.</p>
   <table>
-    <tr><th>Requirement</th><th>Why</th></tr>
+    <thead><tr><th scope="col">Requirement</th><th scope="col">Why</th></tr></thead><tbody>
     <tr><td>Runs locally with Docker Compose</td><td>you will load-test it and inject faults into it</td></tr>
     <tr><td>Has a user interface and a documented API</td><td>usability is evaluated for end users and for developers</td></tr>
-    <tr><td>At least 10,000 lines of code and 2 years of public git history</td><td>maintainability is evaluated from structure and from history</td></tr>
+    <tr><td>At least 10,000 lines of code and 2 years of public git history</td><td>maintainability is evaluated from structure and from history</td></tr></tbody>
   </table>
   <p>The house system (the UWB social network built in CSS 553 Software Architecture, Spring 2026) is
-  pre-approved and exempt from the history requirement. The lab reference app, TeaStore, may not be chosen.</p>
+  pre-approved and exempt from the history requirement (Lab 4 and E2 say what house-system teams do instead). The lab reference app, TeaStore, may not be chosen.</p>
   <div class="aside"><span class="tag">Check before you commit</span>
     Start the system on one teammate's laptop this week. A system that takes a day to start will cost you that
     day at every milestone.
@@ -34,7 +35,7 @@
 
   <h2>2. What to submit</h2>
   <table>
-    <tr><th style="width:26%">Section</th><th>Contents</th><th style="width:12%">Length</th></tr>
+    <thead><tr><th scope="col" style="width:26%">Section</th><th scope="col">Contents</th><th scope="col" style="width:12%">Length</th></tr></thead><tbody>
     <tr><td>1. The system</td><td>Name, repository, version (commit) evaluated, what it does, who its stakeholders are. A context diagram: the system, its users, and the systems it talks to.</td><td>1 page</td></tr>
     <tr><td>2. Structure</td><td>A diagram of its main parts (services or modules) and how a typical request passes through them. Say what you learned from running it and what you took from its documents.</td><td>1 page</td></tr>
     <tr><td>3. Business goals</td><td>Three to five goals the system's owners would recognize. The scenarios hang from these.</td><td>half a page</td></tr>
@@ -42,7 +43,7 @@
     <tr><td>5. Method per scenario</td><td>A table: scenario, the question it raises, the metric, the method (model, inspection, measurement, history), and the milestone in which it will be done.</td><td>1 page</td></tr>
     <tr><td>6. One measurement plan</td><td>For one scenario you will test by measuring: the plan from In-Class Activity 4 (measure, scale, runs, order, threats).</td><td>1 page</td></tr>
     <tr><td>7. Risks to the evaluation</td><td>What could stop you: a part that will not run, data you cannot get, a method nobody on the team knows. One mitigation each.</td><td>half a page</td></tr>
-    <tr><td>8. Contributions</td><td>Who did what.</td><td>a few lines</td></tr>
+    <tr><td>8. Contributions and AI disclosure</td><td>Who did what. The AI tools used, what for, and at least one place where a tool was wrong and how you found out.</td><td>a few lines</td></tr></tbody>
   </table>
 
   <h2>3. A scenario that earns full marks</h2>
@@ -59,12 +60,12 @@
 
   <h2>4. Rubric (15 points)</h2>
   <table>
-    <tr><th style="width:24%">Criterion</th><th>Full marks</th><th class="num" style="width:10%">Points</th></tr>
+    <thead><tr><th scope="col" style="width:24%">Criterion</th><th scope="col">Full marks</th><th scope="col" class="num" style="width:10%">Points</th></tr></thead><tbody>
     <tr><td>System and structure</td><td>The system meets the requirements and runs; the diagrams are the team's own and match the running system.</td><td class="num">3</td></tr>
     <tr><td>Scenarios</td><td>10 to 15, all six parts present, every response measure can fail, all five dimensions covered, ratings given and plausible.</td><td class="num">5</td></tr>
     <tr><td>Methods</td><td>Each scenario has a question, a metric and a feasible method; analytical and empirical methods are both present.</td><td class="num">3</td></tr>
     <tr><td>Measurement plan</td><td>Measure defined with its scale; number and order of runs justified; one threat named under each kind of validity.</td><td class="num">3</td></tr>
-    <tr><td>Risks and contributions</td><td>Specific risks with mitigations; contributions stated.</td><td class="num">1</td></tr>
+    <tr><td>Risks and contributions</td><td>Specific risks with mitigations; contributions stated.</td><td class="num">1</td></tr></tbody>
   </table>
   <p>Late work loses 10% per day. E0 may be revised: scenarios that turn out to be untestable can be replaced in
   a later milestone, with a sentence saying why.</p>

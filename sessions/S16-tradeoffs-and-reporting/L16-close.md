@@ -5,7 +5,7 @@
 
 ### In-class activity and wrap
 
-<small>(~35 min)</small>
+<small>(~46 min)</small>
 
 --
 
@@ -18,7 +18,7 @@
 - group your findings into two or three risk themes
 - exchange with your partner team: they read for two minutes and say back what they would do
 - revise; write the limits paragraph
-- one submission per team on Canvas before you leave
+- one submission per team on Canvas by 11:59 PM tonight
 
 --
 

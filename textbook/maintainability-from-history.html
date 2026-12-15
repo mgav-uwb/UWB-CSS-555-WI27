@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 11 of 17 &middot; <a href="maintainability-from-structure.html">&#8592; Maintainability from Structure</a> &middot; <a href="inspection-and-predictive-models.html">Inspection Methods and Predictive Models &#8594;</a></p>
   <h1>Maintainability from History: Hotspots, Change Coupling, Debt</h1>
   <blockquote class="epigraph">
     Shipping first time code is like going into debt. A little debt speeds development so long as it
@@ -71,12 +71,12 @@
 
   <h2 id="clean">2. Cleaning the data</h2>
   <table>
-    <tr><th>Problem</th><th>Effect if ignored</th><th>Treatment</th></tr>
+    <thead><tr><th scope="col">Problem</th><th scope="col">Effect if ignored</th><th scope="col">Treatment</th></tr></thead><tbody>
     <tr><td>renames and moves</td><td>a file's history stops at the move</td><td>follow renames</td></tr>
     <tr><td>mass commits (license headers, reformatting)</td><td>every file appears coupled to every other</td><td>drop commits over a size limit</td></tr>
     <tr><td>merge commits</td><td>changes counted twice</td><td>leave merges out</td></tr>
     <tr><td>deleted files</td><td>noise from code that no longer exists</td><td>count only files alive at the revision</td></tr>
-    <tr><td>generated and vendored code</td><td>large and churning, and not designed</td><td>exclude by path</td></tr>
+    <tr><td>generated and vendored code</td><td>large and churning, and not designed</td><td>exclude by path</td></tr></tbody>
   </table>
   <p>
     TeaStore's code was moved to new package names in 2018. Without following renames the analysis
@@ -86,11 +86,11 @@
   </p>
   <p>The threats to validity, in the terms of <a href="measurement-as-evidence.html#validity"><em>Measurement as Evidence</em></a>:</p>
   <table>
-    <tr><th>Threat</th><th>Kind</th></tr>
+    <thead><tr><th scope="col">Threat</th><th scope="col">Kind</th></tr></thead><tbody>
     <tr><td>commit size is a team habit: hourly commits, or a week squashed into one</td><td>construct</td></tr>
     <tr><td>&ldquo;fix&rdquo; in a message is a free-text label</td><td>construct</td></tr>
     <tr><td>activity follows the roadmap: a file may be busy because that is where the product grew</td><td>internal</td></tr>
-    <tr><td>the history describes past changes; next year's may differ</td><td>external</td></tr>
+    <tr><td>the history describes past changes; next year's may differ</td><td>external</td></tr></tbody>
   </table>
   <p>
     Rankings of files within one repository, where habits are shared, survive most of these.
@@ -118,11 +118,11 @@
     <figcaption>Size against change frequency, per file. Dot color shows fix commits.</figcaption>
   </figure>
   <table>
-    <tr><th>File</th><th class="num">Commits</th><th class="num">Lines</th><th class="num">Fix commits</th><th>Reading</th></tr>
+    <thead><tr><th scope="col">File</th><th scope="col" class="num">Commits</th><th scope="col" class="num">Lines</th><th scope="col" class="num">Fix commits</th><th scope="col">Reading</th></tr></thead><tbody>
     <tr><td>SetupController (image)</td><td class="num">68</td><td class="num">548</td><td class="num">9</td><td>the top hotspot by a factor of five</td></tr>
     <tr><td>DataGenerator (persistence)</td><td class="num">24</td><td class="num">304</td><td class="num">3</td><td>large, moderately busy</td></tr>
     <tr><td>TrackingFilter (registryclient)</td><td class="num">43</td><td class="num">116</td><td class="num">3</td><td>small but very busy</td></tr>
-    <tr><td>PersistenceOrder (persistence)</td><td class="num">5</td><td class="num">166</td><td class="num">0</td><td>large and quiet: no finding</td></tr>
+    <tr><td>PersistenceOrder (persistence)</td><td class="num">5</td><td class="num">166</td><td class="num">0</td><td>large and quiet: no finding</td></tr></tbody>
   </table>
   <p>
     The structural hypothesis of the previous chapter, that <code>SetupController</code> is where
@@ -142,6 +142,7 @@
     Two files are change-coupled when they are changed in the same commits more often than chance
     would give. Its degree:
     \[ \text{degree}(A, B) = \frac{\text{commits changing both}}{\text{commits changing the less-changed of the two}} \]
+    with both counts taken over the same set of commits.
   </div>
   <p>
     Also called logical or temporal coupling (Gall, Hajek and Jazayeri, 1998). Two choices belong to
@@ -150,11 +151,24 @@
     (here 30 files). The same computation over modules asks how often a module can be changed alone.
   </p>
   <table>
-    <tr><th>Modules</th><th class="num">Commits together</th><th class="num">Share of the less-changed module's commits</th></tr>
+    <thead><tr><th scope="col">Measure</th><th scope="col">Formula, with \(n\) counting commits</th><th scope="col">Reads as</th></tr></thead><tbody>
+    <tr><td>degree, as here</td><td>\(n(A \cap B) / \min(n(A), n(B))\)</td><td>how often the less-changed file cannot change without the other</td></tr>
+    <tr><td>degree, as in Tornhill (2024)</td><td>\(n(A \cap B) / \tfrac{1}{2}(n(A) + n(B))\)</td><td>shared commits against the average; lower when one file changes far more than the other</td></tr>
+    <tr><td>confidence</td><td>\(n(A \cap B) / n(A)\)</td><td>directional: of the changes to A, the share that also change B</td></tr>
+    <tr><td>support</td><td>\(n(A \cap B)\)</td><td>how much data the figure rests on</td></tr>
+    <tr><td>lift</td><td>\(n(A \cap B)\, N / (n(A)\, n(B))\), with \(N\) all commits</td><td>above 1: together more often than two independent files would be</td></tr></tbody>
+  </table>
+  <p>
+    The definition says &ldquo;more often than chance&rdquo;, and only lift tests that. A degree is a
+    description; two files that are each in half of all commits share many commits by chance alone.
+    State which measure a tool reports before comparing its numbers with another's.
+  </p>
+  <table>
+    <thead><tr><th scope="col">Modules</th><th scope="col" class="num">Commits together</th><th scope="col" class="num">Share of the less-changed module's commits</th></tr></thead><tbody>
     <tr><td>auth and webui</td><td class="num">13</td><td class="num">59%</td></tr>
     <tr><td>auth and persistence</td><td class="num">11</td><td class="num">50%</td></tr>
     <tr><td>entities and webui</td><td class="num">5</td><td class="num">45%</td></tr>
-    <tr><td>entities and image</td><td class="num">5</td><td class="num">45%</td></tr>
+    <tr><td>entities and image</td><td class="num">5</td><td class="num">45%</td></tr></tbody>
   </table>
   <p>
     Sixteen percent of TeaStore's commits touch more than one module. More than half of the commits
@@ -164,9 +178,9 @@
 
   <h2 id="unexpected">6. Expected and unexpected coupling</h2>
   <table>
-    <tr><th></th><th>Structure says coupled</th><th>Structure says independent</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Structure says coupled</th><th scope="col">Structure says independent</th></tr></thead><tbody>
     <tr><td><strong>History says coupled</strong></td><td>expected: a class and its helper</td><td><strong>unexpected: the finding</strong></td></tr>
-    <tr><td><strong>History says independent</strong></td><td>a dependency on something stable</td><td>expected</td></tr>
+    <tr><td><strong>History says independent</strong></td><td>a dependency on something stable</td><td>expected</td></tr></tbody>
   </table>
   <p>
     Change coupling inside a module is cohesion. Across modules it is the cost the decomposition was
@@ -175,10 +189,10 @@
     and 16 across modules. The strongest of the 16:
   </p>
   <table>
-    <tr><th>Files, in different services</th><th class="num">Changed together</th><th class="num">Degree</th></tr>
-    <tr><td>AuthStartup and WebuiStartup</td><td class="num">10 times</td><td class="num">59%</td></tr>
-    <tr><td>AuthStartup and RecommenderStartup</td><td class="num">10 times</td><td class="num">59%</td></tr>
-    <tr><td>RecommenderStartup and WebuiStartup</td><td class="num">8 times</td><td class="num">44%</td></tr>
+    <thead><tr><th scope="col">Files, in different services</th><th scope="col" class="num">Changed together</th><th scope="col" class="num">Degree</th></tr></thead><tbody>
+    <tr><td>AuthStartup and WebuiStartup</td><td class="num">10 times</td><td class="num">67%</td></tr>
+    <tr><td>AuthStartup and RecommenderStartup</td><td class="num">10 times</td><td class="num">67%</td></tr>
+    <tr><td>RegistryStartup and WebuiStartup</td><td class="num">5 times</td><td class="num">71%</td></tr></tbody>
   </table>
   <p>
     No service imports another, and the module matrix of the previous chapter showed them
@@ -188,27 +202,27 @@
   </p>
   <p>
     The partners of a hotspot distinguish two problems. <code>SetupController</code>'s most frequent
-    partner shares only 18% of its commits: it mostly changes alone, for its own several reasons,
+    partner shares only 20% of its commits: it mostly changes alone, for its own several reasons,
     which is a cohesion problem and calls for splitting it. A hotspot that always changes with the
     same other files has a coupling problem, and the remedy is to hide the decision they share.
   </p>
 
   <h2 id="defects">7. Defect clustering</h2>
   <p>
-    Fix commits are found through an issue tracker, where commits link to issues labelled as defects,
+    Fix commits are found through an issue tracker, where commits link to issues labeled as defects,
     or through the commit message. By message (fix, bug, defect, fault, broken, crash, repair), 62 of
     TeaStore's 459 commits are fixes, 14%. The label needs validating: Herzig, Just and Zeller (2013)
     found about a third of the issue reports filed as bugs in five projects were not bugs, and
     free-text messages are looser still. Read a sample and report how many were right.
   </p>
   <table>
-    <tr><th>Module</th><th class="num">Lines</th><th class="num">Commits</th><th class="num">Fix commits</th><th class="num">Fixes per 1,000 lines</th></tr>
+    <thead><tr><th scope="col">Module</th><th scope="col" class="num">Lines</th><th scope="col" class="num">Commits</th><th scope="col" class="num">Fix commits</th><th scope="col" class="num">Fixes per 1,000 lines</th></tr></thead><tbody>
     <tr><td>registryclient</td><td class="num">1,650</td><td class="num">157</td><td class="num">29</td><td class="num">17.6</td></tr>
     <tr><td>recommender</td><td class="num">875</td><td class="num">71</td><td class="num">10</td><td class="num">11.4</td></tr>
     <tr><td>webui</td><td class="num">1,065</td><td class="num">87</td><td class="num">9</td><td class="num">8.5</td></tr>
     <tr><td>image</td><td class="num">2,249</td><td class="num">113</td><td class="num">16</td><td class="num">7.1</td></tr>
     <tr><td>entities</td><td class="num">572</td><td class="num">14</td><td class="num">3</td><td class="num">5.2</td></tr>
-    <tr><td>persistence</td><td class="num">2,075</td><td class="num">53</td><td class="num">7</td><td class="num">3.4</td></tr>
+    <tr><td>persistence</td><td class="num">2,075</td><td class="num">53</td><td class="num">7</td><td class="num">3.4</td></tr></tbody>
   </table>
   <p>
     Fixes are normalized by size, since a large module has more of everything, and modules under 400
@@ -238,19 +252,23 @@
     interest. Structure gives the principal and part of the interest; history gives the rate at
     which interest is paid. Xiao and colleagues (2016) identify debts as groups of architecturally
     connected files that keep changing together and accumulating fixes, and quantify each by the
-    maintenance effort its history shows.
+    maintenance effort its history shows. They sort the groups into four patterns: a <em>hub</em> (one
+    file with many dependencies in both directions), an <em>anchor</em> that the files around it depend
+    on, an anchor that depends on the files around it, and a <em>modularity violation</em> (files with
+    no structural dependency that change together, Section 6). In the open-source systems they studied a
+    small number of such groups accounted for a large share of the maintenance effort.
   </p>
 
   <h2 id="cases">9. Three cases</h2>
   <figure>
-    <img src="../topics/figures/history/hs-quadrant.svg" alt="TeaStore's packages plotted by the number of classes that depend on each against commits per file. The entities package has 56 dependents and 2.0 commits per file, in the region marked many dependents, rarely changes: harmless. The registryclient packages have 18 to 30 dependents and 5.4 to 9.1 commits per file, in or at the edge of the region marked many dependents, changes often: costly.">
+    <img src="../topics/figures/history/hs-quadrant.svg" alt="TeaStore's packages plotted by the number of classes that depend on each against commits per file. The entities package has 56 dependents and 5.9 commits per file, in the region marked many dependents, rarely changes: harmless. The registryclient packages have 18 to 30 dependents and 7.8 to 17.0 commits per file, in or at the edge of the region marked many dependents, changes often: costly.">
     <figcaption>Structure against history: dependents (from <code>structure.py</code>) against commits per file (from <code>history.py</code>).</figcaption>
   </figure>
   <table>
-    <tr><th>Package</th><th>Structure</th><th>History</th><th>Verdict</th></tr>
-    <tr><td><code>entities</code></td><td>56 dependents, concrete, \(D = 1.00\)</td><td>2.0 commits per file against a median of 5.5; last changed in 2018</td><td>non-risk</td></tr>
-    <tr><td><code>registryclient</code> and its sub-packages</td><td>18 to 30 dependents each, concrete</td><td>5.4 to 9.1 commits per file; 29 fix commits in the module; changed up to 2021</td><td>debt: every service is exposed to its changes</td></tr>
-    <tr><td><code>image.setup</code></td><td>few dependents; holds the largest class</td><td>8.7 commits per file; 11 fix commits</td><td>debt, local to one service</td></tr>
+    <thead><tr><th scope="col">Package</th><th scope="col">Structure</th><th scope="col">History</th><th scope="col">Verdict</th></tr></thead><tbody>
+    <tr><td><code>entities</code></td><td>56 dependents, concrete, \(D = 1.00\)</td><td>5.9 commits per file against a median of 8.0 over all packages; last changed in 2018</td><td>non-risk</td></tr>
+    <tr><td><code>registryclient</code> and its sub-packages</td><td>18 to 30 dependents each, concrete</td><td>7.8 to 17.0 commits per file; 29 fix commits in the module; changed up to 2021</td><td>debt: every service is exposed to its changes</td></tr>
+    <tr><td><code>image.setup</code></td><td>few dependents; holds the largest class</td><td>16.2 commits per file; 11 fix commits</td><td>debt, local to one service</td></tr></tbody>
   </table>
   <p>
     The packages that sat together in the zone of pain now separate. <code>entities</code> is this
@@ -260,27 +278,27 @@
 
   <h2 id="rank">10. Ranking and reporting debt</h2>
   <table>
-    <tr><th>Item</th><th>Principal</th><th>Interest per change</th><th>Rate</th></tr>
+    <thead><tr><th scope="col">Item</th><th scope="col">Principal</th><th scope="col">Interest per change</th><th scope="col">Rate</th></tr></thead><tbody>
     <tr><td>split SetupController by concern</td><td>days; one service; no interface change</td><td>each image change edits a 548-line class</td><td>highest in the system</td></tr>
     <tr><td>stabilize the registry client's interface</td><td>weeks; all services rebuild</td><td>each change risks every service</td><td>high</td></tr>
     <tr><td>break the <code>persistence</code> package cycle</td><td>hours: move five classes</td><td>small</td><td>moderate</td></tr>
-    <tr><td>make <code>entities</code> abstract</td><td>weeks</td><td>none observed</td><td>near zero</td></tr>
+    <tr><td>make <code>entities</code> abstract</td><td>weeks</td><td>none observed</td><td>near zero</td></tr></tbody>
   </table>
   <p>
     Pay down a debt when interest times change rate, over the planning horizon, exceeds the
-    principal. The principal column holds estimates and is labelled as such. A cleanup driven by
+    principal. The principal column holds estimates and is labeled as such. A cleanup driven by
     structural metrics alone would have started with the last row.
   </p>
   <p>A debt item is reported with:</p>
   <table>
-    <tr><th>Field</th><th>Content</th></tr>
+    <thead><tr><th scope="col">Field</th><th scope="col">Content</th></tr></thead><tbody>
     <tr><td>Where</td><td>the files or packages, as a group</td></tr>
     <tr><td>Structure</td><td>the smell and its numbers</td></tr>
     <tr><td>History</td><td>commits, fix commits, what it changes with; the period covered</td></tr>
     <tr><td>Scenario</td><td>the change it makes costly</td></tr>
     <tr><td>Interest</td><td>the observed extra cost: files touched per change, fixes</td></tr>
     <tr><td>Principal</td><td>what the fix involves, as an estimate</td></tr>
-    <tr><td>Threats</td><td>what the data cannot show</td></tr>
+    <tr><td>Threats</td><td>what the data cannot show</td></tr></tbody>
   </table>
 
   <h2 id="scores">11. Single-number scores</h2>
@@ -293,8 +311,9 @@
     with \(V\) the Halstead volume, \(G\) the cyclomatic complexity and \(L\) the lines of code of a
     module, averaged over modules. Such scores have four defects. They average a skewed distribution:
     TeaStore's <code>image</code> module has a mean of 59 lines per class and one class that takes
-    60% of its changes. They do arithmetic on ordinal ratings. Their weights are hidden, and were
-    fitted to other systems. And they name no scenario: the score is the same whether the tangled
+    60% of its changes. Their terms are counts on ratio scales, but the weights were fitted by regression
+    to engineers' subjective ratings of a few systems of 1992, so the index predicts an opinion about
+    other code. The weights are also hidden inside tools, which vary them. And they name no scenario: the score is the same whether the tangled
     code is the busiest in the system or dead. Once a score is a target it is also gamed (Goodhart's
     law): splitting a class in two improves every average and no change scenario.
   </p>
@@ -325,13 +344,13 @@ python3 history.py TeaStore --rev v1.4.2</pre>
   large but quiet (among the 10 largest, changed no more than the median file): PersistenceOrder (166 lines, 5 commits)
 
 Part 6: packages that many depend on: do they stay still?
-  commits per file, median over all packages: 5.5
-    entities                         7 files,   14 commits,   2.0 per file,  3 fix commits, last changed 2018
-    registryclient                   5 files,   32 commits,   6.4 per file,  9 fix commits, last changed 2021
-    registryclient.loadbalancers     5 files,   27 commits,   5.4 per file,  3 fix commits, last changed 2021
-    persistence.repository           5 files,   30 commits,   6.0 per file,  4 fix commits, last changed 2021
-    webui.servlet                   15 files,   76 commits,   5.1 per file,  7 fix commits, last changed 2021
-    image.setup                     10 files,   87 commits,   8.7 per file, 11 fix commits, last changed 2021</pre>
+  commits per file (mean over the package's files), median over all packages: 8.0
+    entities                         7 files,   14 commits,   5.9 per file,  3 fix commits, last changed 2018
+    registryclient                   5 files,   32 commits,   9.4 per file,  9 fix commits, last changed 2021
+    registryclient.loadbalancers     5 files,   27 commits,   7.8 per file,  3 fix commits, last changed 2021
+    persistence.repository           5 files,   30 commits,  10.0 per file,  4 fix commits, last changed 2021
+    webui.servlet                   15 files,   76 commits,  18.9 per file,  7 fix commits, last changed 2021
+    image.setup                     10 files,   87 commits,  16.2 per file, 11 fix commits, last changed 2021</pre>
     Predict, then run:
     <ul>
       <li>Run it without <code>--rev</code>, on the latest commit. Is SetupController still the top hotspot? Has <code>entities</code> changed since 2018?</li>
@@ -449,6 +468,8 @@ Part 6: packages that many depend on: do they stay still?
     <li>A. Tornhill, <em>Your Code as a Crime Scene</em>, 2nd ed., Pragmatic Bookshelf, 2024.</li>
     <li>L. Xiao, Y. Cai, R. Kazman, R. Mo and Q. Feng, &ldquo;Identifying and Quantifying Architectural Debt&rdquo;, International Conference on Software Engineering, 2016.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="maintainability-from-structure.html">&#8592; Maintainability from Structure</a> <a href="index.html">Contents</a> <a href="inspection-and-predictive-models.html">Inspection Methods and Predictive Models &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Maintainability from History v1.0 &middot; prepared by Dr. Marcel Gavriliu.

@@ -5,7 +5,7 @@
 
 ### In-class activity and wrap
 
-<small>(~40 min)</small>
+<small>(~50 min)</small>
 
 --
 
@@ -15,10 +15,10 @@
 
 - project teams; the handout is <a href="ica15/ICA.html">ICA 15</a>
 - give a language model your system's design description and ask for a review
-- grade each finding against your own evidence from E1 to E3
+- grade each finding against your own evidence from E1, E2 and E3 so far
 - compute its precision and its recall
 - choose three of your own findings and write each as a fitness function
-- one submission per team on Canvas before you leave
+- one submission per team on Canvas by 11:59 PM tonight
 
 --
 

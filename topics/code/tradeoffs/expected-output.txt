@@ -31,16 +31,18 @@ Part 4: a budget of 250 thousand dollars
   taken in order of return:  benefit 3889, cost 215: A; E; C; D
   best subset (all 64 tried): benefit 3889, cost 215: A; C; D; E
   best subset if A is ruled out: benefit 2824, cost 185: C; D; E
-  A and C together: both act on latency; their benefits do not add (see the text)
-    if A and C together reach 500 ms: latency benefit 1820, against 1540 + 1260 = 2800 when added
-    C's benefit once A is in place: 280 for 90 thousand dollars, a return of 3.1
-    the chosen set's benefit, corrected: 2909, not 3889; without C: 2629 for 125 thousand dollars
+  A and C together: both act on latency; their benefits do not add
+    compounded, A and C reach 350 ms: latency benefit 2030, against 1540 + 1260 = 2800 when added
+    C's benefit once A is in place: 490 for 90 thousand dollars, a return of 5.4
+    the chosen set's benefit, valued together: 3119, not 3889; without C: 2629 for 125 thousand dollars
+  best subset when every subset is valued together: benefit 3119, cost 215: A; C; D; E
 
 Part 5: the estimates as ranges (improvement and side effect within 40% either way, cost within 25%; 10,000 draws)
-  strategy                               first by return   in the top three   in the best subset   benefit below zero
-  A cache trip plans for 60 s                      51%               100%                  99%                  0%
-  B second region with failover                     0%                 4%                   9%                  0%
-  C precompute the transfer graph                   0%                75%                  91%                  0%
-  D adapter layer for agency feeds                  0%                22%                  90%                  0%
-  E health checks, automatic restart               49%               100%                  99%                  0%
-  F rewrite the planner's core                      0%                 0%                   0%                  0%
+                                                                               in the best subset
+  strategy                               first by return   in the top three   benefits added   valued together   benefit below zero
+  A cache trip plans for 60 s                      51%               100%              99%               80%                  0%
+  B second region with failover                     0%                 4%               9%                9%                  0%
+  C precompute the transfer graph                   0%                75%              91%               88%                  0%
+  D adapter layer for agency feeds                  0%                22%              90%               92%                  0%
+  E health checks, automatic restart               49%               100%              99%               93%                  0%
+  F rewrite the planner's core                      0%                 0%               0%                0%                  0%

@@ -49,7 +49,7 @@ Each is a construct-validity question: does this workload stand for the load the
 | --- | --- | --- |
 | Model | a fixed number of users; each waits for an answer before sending the next request | requests arrive at a set rate, whether or not earlier ones were answered |
 | When the system slows | the users send less | arrivals continue, and the line grows |
-| Stands for | a call centre's staff, a batch of workers | the public internet |
+| Stands for | a call center's staff, a batch of workers | the public internet |
 | In a tool | "virtual users" | "arrival rate" |
 
 - $R = S / (1 - U)$ describes open load
@@ -67,7 +67,7 @@ A closed test sends one request per second per user. The server stalls for 10 se
 
 This is **coordinated omission**: the load generator slows down together with the system it measures, and omits exactly the samples that matter.
 
-- defence: generate open load, at a set arrival rate
+- defense: generate open load, at a set arrival rate
 
 --
 

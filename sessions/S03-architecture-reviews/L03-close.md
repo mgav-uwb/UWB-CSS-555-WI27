@@ -18,7 +18,7 @@
 - you are its future users: rank the scenarios, then write pseudo-code against the interface for the top three
 - record every place you had to guess
 - classify your findings and name one measurement
-- one submission per team on Canvas before you leave
+- one submission per team on Canvas by 11:59 PM tonight
 
 --
 

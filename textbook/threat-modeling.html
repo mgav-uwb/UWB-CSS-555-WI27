@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <p class="upnav"><a href="index.html">&#8592; Contents</a> &middot; Chapter 14 of 17 &middot; <a href="usability-testing.html">&#8592; Usability Testing</a> &middot; <a href="security-verification.html">Security Verification &#8594;</a></p>
   <h1>Threat Modeling</h1>
   <blockquote class="epigraph">
     Fail-safe defaults: Base access decisions on permission rather than exclusion.
@@ -54,17 +54,17 @@
 
   <h2 id="quality">1. Security as a quality attribute</h2>
   <table>
-    <tr><th>Property</th><th>A violation</th></tr>
+    <thead><tr><th scope="col">Property</th><th scope="col">A violation</th></tr></thead><tbody>
     <tr><td>Confidentiality</td><td>someone reads what they should not</td></tr>
     <tr><td>Integrity</td><td>someone changes what they should not</td></tr>
-    <tr><td>Availability</td><td>someone prevents legitimate use</td></tr>
+    <tr><td>Availability</td><td>someone prevents legitimate use</td></tr></tbody>
   </table>
   <table>
-    <tr><th>Term</th><th>Meaning</th></tr>
+    <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody>
     <tr><td>asset</td><td>what is worth protecting: data, money, a capability</td></tr>
     <tr><td>threat</td><td>something that could go wrong, with someone who would cause it</td></tr>
     <tr><td>vulnerability</td><td>a weakness that lets a threat succeed</td></tr>
-    <tr><td>risk</td><td>the likelihood of a threat succeeding, combined with its impact</td></tr>
+    <tr><td>risk</td><td>the likelihood of a threat succeeding, combined with its impact</td></tr></tbody>
   </table>
   <p>
     A threat exists whether or not the system is weak; a vulnerability is the system's contribution.
@@ -72,13 +72,13 @@
     contains. A security requirement in scenario form:
   </p>
   <table>
-    <tr><th>Part</th><th>Example</th></tr>
+    <thead><tr><th scope="col">Part</th><th scope="col">Example</th></tr></thead><tbody>
     <tr><td>Source</td><td>a person outside the organization, with a list of passwords leaked from another site</td></tr>
     <tr><td>Stimulus</td><td>tries them against rider accounts</td></tr>
     <tr><td>Artifact</td><td>the sign-in service</td></tr>
     <tr><td>Environment</td><td>normal operation</td></tr>
     <tr><td>Response</td><td>attempts are slowed and blocked; affected riders are told; the event is logged</td></tr>
-    <tr><td>Response measure</td><td>fewer than 1 in 10,000 targeted accounts entered; detected within 10 minutes</td></tr>
+    <tr><td>Response measure</td><td>fewer than 1 in 10,000 targeted accounts entered; detected within 10 minutes</td></tr></tbody>
   </table>
   <p>
     The source names a capability. An anonymous outsider, an insider and a state intelligence service
@@ -87,12 +87,12 @@
 
   <h2 id="adversary">2. An adversary chooses</h2>
   <table>
-    <tr><th></th><th>Reliability</th><th>Security</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Reliability</th><th scope="col">Security</th></tr></thead><tbody>
     <tr><td>Cause</td><td>faults, at random</td><td>an adversary, on purpose</td></tr>
     <tr><td>Where it strikes</td><td>anywhere, in proportion to exposure</td><td>the weakest point</td></tr>
     <tr><td>A rare input</td><td>rarely matters</td><td>is the one sent, repeatedly</td></tr>
     <tr><td>Average-case measures</td><td>informative</td><td>misleading</td></tr>
-    <tr><td>After a fix</td><td>the fault is gone</td><td>the adversary moves to the next weakness</td></tr>
+    <tr><td>After a fix</td><td>the fault is gone</td><td>the adversary moves to the next weakness</td></tr></tbody>
   </table>
   <p>
     The availability arithmetic of
@@ -120,7 +120,7 @@
     Each can be put to a design as a question.
   </p>
   <table>
-    <tr><th>Principle</th><th>Ask of the design</th></tr>
+    <thead><tr><th scope="col">Principle</th><th scope="col">Ask of the design</th></tr></thead><tbody>
     <tr><td>Economy of mechanism</td><td>is the protection small and simple enough to be examined?</td></tr>
     <tr><td>Fail-safe defaults</td><td>when nothing is said, or something breaks, is access denied?</td></tr>
     <tr><td>Complete mediation</td><td>is every access checked, on every path?</td></tr>
@@ -128,16 +128,16 @@
     <tr><td>Separation of privilege</td><td>does a sensitive action need two independent conditions?</td></tr>
     <tr><td>Least privilege</td><td>does each component have only the access its job needs?</td></tr>
     <tr><td>Least common mechanism</td><td>what is shared between users of different trust?</td></tr>
-    <tr><td>Psychological acceptability</td><td>will people use the protection correctly, routinely?</td></tr>
+    <tr><td>Psychological acceptability</td><td>will people use the protection correctly, routinely?</td></tr></tbody>
   </table>
   <p>An inspection of the bike-share design against them:</p>
   <table>
-    <tr><th>Finding</th><th>Principle</th></tr>
-    <tr><td>every lock holds the same secret key</td><td>least common mechanism</td></tr>
+    <thead><tr><th scope="col">Finding</th><th scope="col">Principle</th></tr></thead><tbody>
+    <tr><td>every lock holds the same secret key</td><td>least common mechanism (one secret is shared by all locks, so a key taken from one opens every bike)</td></tr>
     <tr><td>the ride service's database account can read and write all tables, including accounts</td><td>least privilege</td></tr>
     <tr><td>an operator can issue a refund of any amount alone</td><td>separation of privilege</td></tr>
     <tr><td>if the accounts store cannot be reached, the gateway accepts a cached token indefinitely</td><td>fail-safe defaults</td></tr>
-    <tr><td>the admin console reaches the ride service by a path that skips the gateway's checks</td><td>complete mediation</td></tr>
+    <tr><td>the admin console reaches the ride service by a path that skips the gateway's checks</td><td>complete mediation</td></tr></tbody>
   </table>
   <p>
     The principles are heuristics in the sense of
@@ -150,15 +150,15 @@
 
   <h2 id="dfd">5. Data-flow diagrams and trust boundaries</h2>
   <table>
-    <tr><th>Element</th><th>Drawn as</th><th>Is</th></tr>
+    <thead><tr><th scope="col">Element</th><th scope="col">Drawn as</th><th scope="col">Is</th></tr></thead><tbody>
     <tr><td>external entity</td><td>rectangle</td><td>a person or system outside our control</td></tr>
     <tr><td>process</td><td>rounded shape</td><td>code we run that transforms or routes data</td></tr>
     <tr><td>data store</td><td>two parallel lines</td><td>data at rest: a database, a file, a queue, a log</td></tr>
     <tr><td>data flow</td><td>arrow</td><td>data moving between two of the above</td></tr>
-    <tr><td>trust boundary</td><td>dashed line</td><td>where the level of trust changes</td></tr>
+    <tr><td>trust boundary</td><td>dashed line</td><td>where the level of trust changes</td></tr></tbody>
   </table>
   <figure>
-    <img src="../topics/figures/security/se-dfd.svg" alt="A data-flow diagram. Outside a dashed trust boundary labelled the service network: the Rider's phone app on the internet, the Operator on the staff network, the Bike lock among the devices, and the Payment provider, a third party. Inside: four processes, the API gateway, Ride service, Billing service and Admin console, and three data stores, the Accounts store, Rides store and Audit log. Eleven flows, F1 to F11. Five cross the boundary and are drawn in red: F1 rider to gateway, F4 ride service to lock, F5 lock to ride service, F8 billing to payment provider, F9 operator to admin console.">
+    <img src="../topics/figures/security/se-dfd.svg" alt="A data-flow diagram. Outside a dashed trust boundary labeled the service network: the Rider's phone app on the internet, the Operator on the staff network, the Bike lock among the devices, and the Payment provider, a third party. Inside: four processes, the API gateway, Ride service, Billing service and Admin console, and three data stores, the Accounts store, Rides store and Audit log. Eleven flows, F1 to F11. Five cross the boundary and are drawn in red: F1 rider to gateway, F4 ride service to lock, F5 lock to ride service, F8 billing to payment provider, F9 operator to admin console.">
     <figcaption>The bike-share service: 4 external entities, 4 processes, 3 data stores, 11 flows, 5 trust zones.</figcaption>
   </figure>
   <p>
@@ -168,18 +168,21 @@
     else's hands. Five of the eleven flows cross a boundary (F1, F4, F5, F8, F9), and the analysis
     starts there, since that is where an adversary can reach the system. The useful level of detail
     shows every boundary crossing and little more. A diagram the team cannot agree on has found its
-    first problem.
+    first problem. Drawing one boundary around the whole service network says that everything inside
+    trusts everything else, which is a design decision and often a finding: a design with defense
+    in depth has boundaries inside as well (between the services and the stores, around the admin
+    console), and each is a place to ask the same questions.
   </p>
 
   <h2 id="stride">6. STRIDE</h2>
   <table>
-    <tr><th></th><th>Threat</th><th>Violates</th><th>Example</th></tr>
+    <thead><tr><th scope="col"></th><th scope="col">Threat</th><th scope="col">Violates</th><th scope="col">Example</th></tr></thead><tbody>
     <tr><td>S</td><td>Spoofing</td><td>authentication</td><td>signing in as another rider</td></tr>
     <tr><td>T</td><td>Tampering</td><td>integrity</td><td>changing an unlock command in transit</td></tr>
     <tr><td>R</td><td>Repudiation</td><td>non-repudiation</td><td>an operator denies having issued a refund</td></tr>
     <tr><td>I</td><td>Information disclosure</td><td>confidentiality</td><td>reading where riders have been</td></tr>
     <tr><td>D</td><td>Denial of service</td><td>availability</td><td>flooding the ride service with requests</td></tr>
-    <tr><td>E</td><td>Elevation of privilege</td><td>authorization</td><td>a rider's token accepted for an operator's action</td></tr>
+    <tr><td>E</td><td>Elevation of privilege</td><td>authorization</td><td>a rider's token accepted for an operator's action</td></tr></tbody>
   </table>
   <p>
     The list was written down at Microsoft by Kohnfelder and Garg in 1999. Each item negates a
@@ -203,9 +206,9 @@
 
   <h2 id="writing">8. Writing a threat</h2>
   <table>
-    <tr><th>Weak</th><th>Strong</th></tr>
+    <thead><tr><th scope="col">Weak</th><th scope="col">Strong</th></tr></thead><tbody>
     <tr><td>&ldquo;Tampering on F4.&rdquo;</td><td>&ldquo;Someone near a bike records the radio message that unlocks it and sends it again later: the lock opens with no ride started.&rdquo;</td></tr>
-    <tr><td>&ldquo;The database could be hacked.&rdquo;</td><td>&ldquo;A flaw in the ride service lets a request read other riders' rows in the rides store: the positions of all riders are exposed.&rdquo;</td></tr>
+    <tr><td>&ldquo;The database could be hacked.&rdquo;</td><td>&ldquo;A flaw in the ride service lets a request read other riders' rows in the rides store: the positions of all riders are exposed.&rdquo;</td></tr></tbody>
   </table>
   <p>
     A threat states who, with what access or capability, does what to which element, with what
@@ -228,11 +231,11 @@
 
   <h2 id="responses">10. Responses</h2>
   <table>
-    <tr><th>Response</th><th>Meaning</th><th>Example</th></tr>
+    <thead><tr><th scope="col">Response</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody>
     <tr><td>mitigate</td><td>add a control</td><td>a counter in every unlock command</td></tr>
     <tr><td>eliminate</td><td>remove the feature or the data</td><td>stop storing ride positions after billing</td></tr>
     <tr><td>transfer</td><td>make it another party's responsibility, by contract</td><td>the payment provider holds the card numbers</td></tr>
-    <tr><td>accept</td><td>decide to live with it, on the record</td><td>a cut lock</td></tr>
+    <tr><td>accept</td><td>decide to live with it, on the record</td><td>a cut lock</td></tr></tbody>
   </table>
   <p>
     Acceptance is legitimate when someone with authority makes it knowingly; an unexamined threat is
@@ -256,6 +259,14 @@
     is a fault tree with an opponent: where a fault tree's gates combine probabilities, the adversary
     picks the minimum.
   </p>
+  <p>The rule for combining children depends on what the leaves are annotated with:</p>
+  <table>
+    <thead><tr><th scope="col">Annotation</th><th scope="col">OR node</th><th scope="col">AND node</th></tr></thead><tbody>
+    <tr><td>cost to the attacker</td><td>smallest child</td><td>sum of the children</td></tr>
+    <tr><td>skill or privilege required</td><td>smallest child</td><td>largest child</td></tr>
+    <tr><td>possible at all (yes or no)</td><td>any child</td><td>every child</td></tr>
+    <tr><td>probability of success, steps independent</td><td>the best child, or \(1 - \prod (1 - p_i)\) if all are tried</td><td>\(\prod p_i\)</td></tr></tbody>
+  </table>
 
   <h2 id="moves">12. Mitigations move the cheapest attack</h2>
 <pre>Part 4: attack tree, cost of the cheapest attack at each node
@@ -288,13 +299,32 @@ Part 5: after mitigations, applied one after another
     counter that prevents replay, did nothing to the cheapest attack: it closed a path that was not
     the cheapest. After three controls the cheapest attack is a pair of bolt cutters. Cost is not
     the only annotation that matters: leaked passwords work against every account from anywhere and
-    are noticed only if someone looks, while a cut lock takes one bike, in person, visibly. For this
+    are noticed only if someone looks, while a cut lock takes one bike, in person, visibly. A cost
+    is also either paid once or paid per use: an extracted key or a list of passwords is bought once
+    and then serves for every ride, while bolt cutters must be carried to each bike. One total per
+    leaf hides the difference, so a leaf should say which kind it is. For this
     goal the software work is done when the cheapest remaining attack is no longer a software attack.
   </p>
   <p>
     Leaf costs are estimates, and the tree is as good as its cheapest wrong leaf. Its reliable uses
     are comparing designs and finding the path a mitigation leaves open.
   </p>
+
+  <div class="ex"><span class="tag">Sidebar: privacy threats</span>
+    STRIDE asks what an adversary can do to the system. A privacy threat model asks what the system,
+    working as designed, lets anyone learn about a person. LINDDUN (Deng et al., 2011) is the
+    counterpart of STRIDE for that question, applied to the same data-flow diagram. Its seven
+    categories: <strong>linking</strong> two records to the same person; <strong>identifying</strong>
+    the person behind a record; <strong>non-repudiation</strong>, when a person cannot deny an action
+    they have reason to deny; <strong>detecting</strong> that a record exists at all; <strong>data
+    disclosure</strong> beyond what the purpose needs; <strong>unawareness</strong>, when people do
+    not know what is collected and cannot correct or remove it; and <strong>non-compliance</strong>
+    with law and policy. In the bike-share service the rides store holds a start and an end point
+    for every ride. No account name is needed to identify a rider: rides that begin at the same
+    address most mornings link to one person and locate their home. The finding is about the data
+    kept, and its mitigations are of a different kind from those of Section 10: keep less, keep it
+    for a shorter time, and coarsen it (a zone in place of a position).
+  </div>
 
   <h2 id="hands">13. Hands-on</h2>
   <div class="demo"><span class="tag">Run it</span>
@@ -398,10 +428,13 @@ Part 5: after mitigations, applied one after another
   <h2>References</h2>
   <ul class="note">
     <li>L. Kohnfelder and P. Garg, &ldquo;The Threats to Our Products&rdquo;, Microsoft, 1999.</li>
+    <li>M. Deng, K. Wuyts, R. Scandariato, B. Preneel and W. Joosen, &ldquo;A Privacy Threat Analysis Framework: Supporting the Elicitation and Fulfillment of Privacy Requirements&rdquo;, <em>Requirements Engineering</em>, 16(1), 2011.</li>
     <li>J. H. Saltzer and M. D. Schroeder, &ldquo;The Protection of Information in Computer Systems&rdquo;, <em>Proceedings of the IEEE</em>, 63(9), 1975.</li>
     <li>B. Schneier, &ldquo;Attack Trees&rdquo;, <em>Dr. Dobb's Journal</em>, December 1999.</li>
     <li>A. Shostack, <em>Threat Modeling: Designing for Security</em>, Wiley, 2014.</li>
   </ul>
+
+  <p class="upnav chapnav"><a href="usability-testing.html">&#8592; Usability Testing</a> <a href="index.html">Contents</a> <a href="security-verification.html">Security Verification &#8594;</a></p>
 
   <footer>
     Evaluating Software Design &middot; Threat Modeling v1.0 &middot; prepared by Dr. Marcel Gavriliu.

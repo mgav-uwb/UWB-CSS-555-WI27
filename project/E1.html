@@ -8,6 +8,7 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../index.html">&#8592; CSS 555</a> &middot; <a href="index.html">Project</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Evaluation Project</p>
   <h1>E1: Performance, Scalability, Resilience</h1>
   <p class="meta">Teams of 3 or 4 · due Sun Feb 7, 11:59 PM · 45 of the project's 200 points · one PDF per team on Canvas, plus your scripts and raw results as a zip</p>
@@ -18,7 +19,7 @@
 
   <h2>1. What to do</h2>
   <table>
-    <tr><th style="width:17%">Part</th><th>Predict</th><th>Measure</th><th style="width:10%" class="num">Points</th></tr>
+    <thead><tr><th scope="col" style="width:17%">Part</th><th scope="col">Predict</th><th scope="col">Measure</th><th scope="col" style="width:10%" class="num">Points</th></tr></thead><tbody>
     <tr><td><strong>A. Performance</strong></td>
       <td>For one request type named in an E0 scenario: the services it passes through, each one's demand, the bottleneck, the throughput bound, and the mean response time at two loads.</td>
       <td>Demands from a light run (utilization law). A load sweep with open load, at least five levels, the top level near the bound; three runs per level in interleaved order. Mean and a named percentile with intervals.</td>
@@ -33,7 +34,7 @@
       <td class="num">10</td></tr>
     <tr><td><strong>D. The gap</strong></td>
       <td colspan="2">For every prediction above: the predicted value, the measured value, and one paragraph on the difference. Name the model assumption that failed, with evidence (a utilization, a trace, a configuration value), or say that the cause is not yet known and what measurement would find it.</td>
-      <td class="num">10</td></tr>
+      <td class="num">10</td></tr></tbody>
   </table>
 
   <h2>2. Report</h2>
@@ -43,6 +44,7 @@
     <li>For each E0 scenario touched: pass, fail, or not decided, with the number.</li>
     <li>Threats to validity, one under each of construct, internal and external, specific to what you did.</li>
     <li>A statement of who contributed what.</li>
+    <li>The AI disclosure: the tools used, what for, and at least one place where a tool was wrong and how you found out.</li>
   </ul>
   <p>Predictions are written before measuring. Include them as first written, even where they turned out wrong:
   a wrong prediction with a good explanation earns full marks for that item; a prediction adjusted afterwards
@@ -50,13 +52,13 @@
 
   <h2>3. Rubric notes</h2>
   <table>
-    <tr><th style="width:24%">Loses points</th><th>Because</th></tr>
+    <thead><tr><th scope="col" style="width:24%">Loses points</th><th scope="col">Because</th></tr></thead><tbody>
     <tr><td>One run per load level</td><td>a single run has no interval (Measurement as Evidence)</td></tr>
     <tr><td>Closed load for a scenario about the public</td><td>it hides overload (Measuring Performance)</td></tr>
     <tr><td>Dropped requests not reported</td><td>the delivered load differs from the stated one</td></tr>
     <tr><td>A scalability claim beyond the measured range</td><td>the fit does not support it (Scalability Models)</td></tr>
     <tr><td>&ldquo;The system handled the fault&rdquo; with no steady state defined</td><td>there is nothing to compare the response with</td></tr>
-    <tr><td>A gap explained by &ldquo;the model is approximate&rdquo;</td><td>that names no assumption and offers no evidence</td></tr>
+    <tr><td>A gap explained by &ldquo;the model is approximate&rdquo;</td><td>that names no assumption and offers no evidence</td></tr></tbody>
   </table>
 
   <h2>4. Safety</h2>
@@ -67,7 +69,7 @@
   <ul>
     <li><a href="../textbook/predicting-performance.html">Predicting Performance</a> and <a href="../textbook/measuring-performance.html">Measuring Performance</a>; <a href="../labs/lab1/LAB.html">Lab 1</a></li>
     <li><a href="../textbook/scalability-models.html">Scalability Models</a>; <a href="../labs/lab2/LAB.html">Lab 2</a></li>
-    <li>Resilience Experiments (course text) and Lab 3, posted with Lecture 8</li>
+    <li><a href="../textbook/resilience-experiments.html">Resilience Experiments</a>; <a href="../labs/lab3/LAB.html">Lab 3</a></li>
     <li>The lab scripts are a starting point: <code>run-test.py</code> works on any Compose project once the service names are changed.</li>
   </ul>
 

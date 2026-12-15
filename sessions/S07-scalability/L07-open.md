@@ -1,5 +1,5 @@
 <!--
-  CSS 555 · Winter 2027 · Lecture 7, opening: title, paper critique, reading.
+  CSS 555 · Winter 2027 · Lecture 7, opening: title, paper critiques, reading.
   Session logistics only.
 -->
 
@@ -17,17 +17,18 @@
 
 ---
 
-### Paper critique and reading
+### Paper critiques and reading
 
-<small>(~10 min)</small>
+<small>(~20 min)</small>
 
 --
 
-## Paper critique
+## Paper critiques
 
 - Amdahl, "Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities", AFIPS Spring Joint Computer Conference, 1967
+- McSherry, Isard and Murray, "Scalability! But at what COST?", HotOS, 2015
 
-8 minutes, then questions. The room listens for
+Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - the paper's **claim**
 - its **evidence**
@@ -38,5 +39,5 @@
 ## Reading
 
 - course text: <a href="../../textbook/scalability-models.html">Scalability Models</a>
-- the critique paper, on Canvas
+- the two critique papers, on Canvas
 

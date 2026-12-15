@@ -12,19 +12,18 @@
 
 > The OWASP Application Security Verification Standard states security requirements as things a reviewer can verify, at three levels of rigor. Level 1 is the minimum for any application.
 
-<small>OWASP Foundation, *Application Security Verification Standard* (ASVS), version 4.0.3, 2021</small>
+<small>OWASP Foundation, *Application Security Verification Standard* (ASVS), version 5.0, 2025</small>
 
 --
 
 ## What a verification standard is
 
-- a list of **requirements**, each written so that it can be checked on a built system
-- grouped by area: authentication, session management, access control, input handling, cryptography, logging, configuration, and more
+- OWASP: the Open Worldwide Application Security Project, a nonprofit foundation
+- its standard is a list of **requirements**, each written so that it can be checked on a built system
+- grouped by area: authentication, session management, access control, input handling, and more
 - three **levels**: 1 for every application; 2 for applications holding sensitive data; 3 for the most critical
 
-A requirement in its style:
-
-- "Verify that the application ends the session at the server when the user signs out."
+A requirement in its style: "Verify that the application ends the session at the server when the user signs out."
 
 Compare a principle: "complete mediation". The requirement can be **failed by an observation**.
 

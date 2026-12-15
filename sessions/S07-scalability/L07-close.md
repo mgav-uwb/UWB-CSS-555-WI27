@@ -5,7 +5,7 @@
 
 ### Lab 2 and wrap
 
-<small>(~50 min)</small>
+<small>(~29 min)</small>
 
 --
 
@@ -13,12 +13,11 @@
 
 **Fit the Universal Scalability Law to measured throughput.**
 
-- the same teams as Lab 1; the handout is <a href="../../labs/lab2/LAB.html">Lab 2</a>
-- predict first: which service limits the store, and what does adding instances of it buy?
-- measure the store's capacity with 1, 2, 3 and 4 instances
-- fit the law; read off σ, κ and the peak
+- the measurement series started before the lecture has finished: read `out/usl.csv`
+- take back your prediction, unchanged
+- fit the law; read off σ (sigma), κ (kappa) and the peak
 - say what the contention **is**, with evidence from the per-service processor times
-- due **before Lecture 8** (Mon Feb 1, start of class) on Canvas, one submission per team
+- due **Mon Feb 1, 11:59 PM** on Canvas, one submission per team
 
 --
 
@@ -35,6 +34,6 @@
 
 ## This week
 
-- **Lab 2 report**: due **Mon Feb 1**, start of class
+- **Lab 2 report**: due **Mon Feb 1**, 11:59 PM
 - **Reading quiz 7**: due at the start of Lecture 8
 - **E1** (performance, scalability, resilience on your project system): due **Sun Feb 7, 11:59 PM**

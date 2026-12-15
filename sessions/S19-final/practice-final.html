@@ -8,6 +8,7 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../../index.html">&#8592; CSS 555</a> &middot; <a href="index.html">Final exam</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Winter 2027</p>
   <h1>Practice Final Exam</h1>
   <table style="width:70%"><tr><th style="width:30%">Name</th><td class="fill" style="height:2em"></td></tr></table>
@@ -38,12 +39,12 @@
   <table style="width:75%"><tr><th class="num">Load (requests a second)</th><th class="num">Mean (ms)</th><th class="num">95th percentile (ms)</th><th class="num">Runs</th></tr><tr><td class='num'>20</td><td class='num'>33</td><td class='num'>70</td><td class='num'>1</td></tr><tr><td class='num'>40</td><td class='num'>52</td><td class='num'>140</td><td class='num'>1</td></tr><tr><td class='num'>60</td><td class='num'>96</td><td class='num'>410</td><td class='num'>1</td></tr><tr><td class='num'>72</td><td class='num'>310</td><td class='num'>2,900</td><td class='num'>1</td></tr></table>
 
   <h2>Exhibit B: service levels and availability</h2>
-  <p>The objective for place a hold: 99.5% of requests succeed, over 30 days. In the last 30 days there were
+  <p>The objective for place a hold: the service is available 99.5% of the time, over 30 days. In the last 30 days there were
   three outages, of 45, 62, 30 minutes. The team's estimates of each service's availability:</p>
   <table style="width:45%"><tr><th>Service</th><th class="num">Availability</th></tr><tr><td>gateway</td><td class='num'>99.95%</td></tr><tr><td>hold service</td><td class='num'>99.90%</td></tr><tr><td>catalog database</td><td class='num'>99.80%</td></tr></table>
 
   <h2>Exhibit C: capacity against instances of the bottleneck service</h2>
-  <table style="width:45%"><tr><th class="num">Instances</th><th class="num">Capacity (requests a second)</th></tr><tr><td class='num'>1</td><td class='num'>78</td></tr><tr><td class='num'>2</td><td class='num'>141</td></tr><tr><td class='num'>3</td><td class='num'>176</td></tr><tr><td class='num'>4</td><td class='num'>181</td></tr><tr><td class='num'>6</td><td class='num'>163</td></tr></table>
+  <table style="width:45%"><tr><th class="num">Instances</th><th class="num">Capacity (requests a second)</th></tr><tr><td class='num'>1</td><td class='num'>78</td></tr><tr><td class='num'>2</td><td class='num'>112</td></tr><tr><td class='num'>3</td><td class='num'>121</td></tr><tr><td class='num'>4</td><td class='num'>123</td></tr><tr><td class='num'>6</td><td class='num'>119</td></tr></table>
 
   <h2>Exhibit D: structure and history</h2>
   <p>Dependencies between the five modules; a row uses a column.</p>
@@ -55,7 +56,7 @@
   <h2>Exhibit E: a usability test</h2>
   <p>Five participants each tried to place a hold on their own phone, thinking aloud. 4 completed it without help.
   Times of the five, in seconds: 14, 31, 12, 58, 19. The keystroke-level model gives 9.5 s for an expert.
-  System Usability Scale scores: 72.5, 45, 80, 62.5, 55. One participant's ten answers, in order (1 = strongly disagree, 5 = strongly agree):
+  System Usability Scale scores: 75, 45, 80, 62.5, 55. One participant's ten answers, in order (1 = strongly disagree, 5 = strongly agree):
   4, 2, 4, 1, 3, 2, 5, 2, 4, 3.</p>
 
   <h2>Exhibit F: the team's threat model</h2>
@@ -73,7 +74,7 @@
   <ol type="a">
     <li>(6) &ldquo;Placing a hold should feel instant, even on the evening a popular title is released.&rdquo; (the head of public services) Rewrite this as a quality-attribute scenario with all six parts and a response measure that can be tested.<table><tr><td class="fill" style="height:9em"></td></tr></table></li>
     <li>(4) From Exhibit B: the error budget in minutes, and how much of it remains after the three outages.<table><tr><td class="fill" style="height:4em"></td></tr></table></li>
-    <li>(2) What does that state of the budget say the team should do next?<table><tr><td class="fill" style="height:3em"></td></tr></table></li>
+    <li>(2) What does that state of the budget say the team should do next?<table><tr><td class="fill" style="height:4em"></td></tr></table></li>
   </ol>
 
   <h2>Question 2: performance (18 points)</h2>
@@ -104,7 +105,7 @@
     <li>(3) Score the one participant's System Usability Scale answers.<table><tr><td class="fill" style="height:4em"></td></tr></table></li>
     <li>(4) 4 of 5 participants completed the task. Give a 95% interval for the completion rate (adjusted Wald). The team's scenario says &ldquo;90% of patrons complete it without help.&rdquo; What can be said?<table><tr><td class="fill" style="height:6em"></td></tr></table></li>
     <li>(3) Which single number would you report for the task time, and why? What does the ratio of that number to the model's prediction tell the team?<table><tr><td class="fill" style="height:5em"></td></tr></table></li>
-    <li>(2) Name one thing a five-person think-aloud test is good evidence for, and one thing it is not.<table><tr><td class="fill" style="height:3em"></td></tr></table></li>
+    <li>(2) Name one thing a five-person think-aloud test is good evidence for, and one thing it is not.<table><tr><td class="fill" style="height:4em"></td></tr></table></li>
   </ol>
 
   <h2>Question 6: security (14 points)</h2>
@@ -112,7 +113,7 @@
     <li>(3) How many candidate threats does STRIDE per element give for the diagram in Exhibit F?<table><tr><td class="fill" style="height:3em"></td></tr></table></li>
     <li>(5) Write two threats at trust boundaries of this system, in different STRIDE categories, in the strong form.<table><tr><td class="fill" style="height:8em"></td></tr></table></li>
     <li>(4) From the attack tree: the cheapest attack and its cost. The team proposes a control that raises &ldquo;guess a library-card number and PIN&rdquo; to 700 dollars. What is the cheapest attack then, and what does that say about the control's value?<table><tr><td class="fill" style="height:5em"></td></tr></table></li>
-    <li>(2) The team adds: &ldquo;A scan of the site found no high-severity issues, so the design is secure.&rdquo; What does the scan support?<table><tr><td class="fill" style="height:3em"></td></tr></table></li>
+    <li>(2) The team adds: &ldquo;A scan of the site found no high-severity issues, so the design is secure.&rdquo; What does the scan support?<table><tr><td class="fill" style="height:4em"></td></tr></table></li>
   </ol>
 
   <h2>Question 7: tradeoffs and reporting (16 points)</h2>

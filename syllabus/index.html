@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root{ --paper:#fbf7ee; --ink:#26252e; --dim:#6a6975; --line:#e3ded4; --card:#ffffff;
-    --lemon:#fbe9a6; --lemon-d:#9a6f00; --mint:#cbebd9; --mint-d:#217a4e; --peach:#fbd9c4; --peach-d:#b8521c;
+    --lemon:#fbe9a6; --lemon-d:#7a5600; --mint:#cbebd9; --mint-d:#217a4e; --peach:#fbd9c4; --peach-d:#b8521c;
     --sky:#cfe2f8; --sky-d:#2a62a8; --lilac:#e2d7fb; --lilac-d:#6446b9; --rose:#f9d3e2; --rose-d:#b33366;
     --aqua:#cbeeea; --aqua-d:#1e7d76; --exam:#e9e8ee; --exam-d:#5a5a6e; --accent:#2a62a8; --accent2:#1e7d76; }
   *{box-sizing:border-box}
@@ -24,6 +24,7 @@
   h1{font:700 clamp(30px,4.5vw,44px)/1.1 "Outfit",sans-serif;margin:0;background:linear-gradient(95deg,var(--accent),var(--lilac-d) 55%,var(--accent2));
      -webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
   .sub{color:var(--dim);font-size:15px;margin:6px 0 20px}
+  @media print{ h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)} }
   .draft{display:inline-block;font:600 12px "Outfit",sans-serif;border-radius:8px;padding:1px 9px;margin-left:6px;background:var(--lemon);color:var(--lemon-d);border:1px solid #e6d8a8}
   section{background:#ffffffe6;border:1px solid var(--line);border-left:6px solid var(--sec,var(--sky-d));border-radius:12px;padding:14px 20px;margin:14px 0;
           box-shadow:0 1px 3px rgba(38,37,46,.06)}
@@ -65,8 +66,8 @@ performance, scalability, maintainability, usability, and security."
 (University of Washington Bothell, <a
 href="https://www.washington.edu/students/crscatb/css.html">CSS course
 catalog</a>, 2026–27)</li>
-<li><strong>Meeting Time/Place:</strong> TBD (planned as
-Monday/Wednesday, 2-hour sessions).</li>
+<li><strong>Meeting Time/Place:</strong> Monday and Wednesday,
+8:00–10:00 PM, UW1 021 (Section A, SLN 13276).</li>
 <li><strong>Credit:</strong> 5 units. This translates into 10–11 hours
 of work per week outside of class.</li>
 <li><strong>Notice:</strong> Contents of this Syllabus and the course
@@ -126,13 +127,13 @@ coupling, and defects in version history</td>
 </tbody>
 </table></div>
 <p><strong>Course text (CT):</strong> chapters written for this course,
-on the course web site under Course text: evaluation as evidence,
-measurable requirements, scenario-based evaluation, measurement,
-performance and scalability models, resilience experiments,
-maintainability from structure and history, usability inspection and
-testing, threat modeling and security verification, fitness functions,
-tradeoffs and reporting. Each chapter works its formulas on numbers
-printed by a program you can run.</p>
+on the course web site under <a href="../textbook/index.html">Course
+text</a>: evaluation as evidence, measurable requirements,
+scenario-based evaluation, measurement, performance and scalability
+models, resilience experiments, maintainability from structure and
+history, usability inspection and testing, threat modeling and security
+verification, fitness functions, tradeoffs and reporting. Each chapter
+works its formulas on numbers printed by a program you can run.</p>
 <p><strong>Additional resources:</strong></p>
 <ul>
 <li><strong>B:</strong> Bass, Clements &amp; Kazman, <em>Software
@@ -177,19 +178,20 @@ href="mailto:printdrs@uw.edu">printdrs@uw.edu</a>; conversion can take
 4–6 weeks, so request early.</p>
 <p><strong>Computer requirements:</strong></p>
 <ul>
-<li>A laptop that runs Docker; 16 GB RAM recommended for the reference
-app and its monitoring stack</li>
+<li>A laptop that runs Docker; 16 GB RAM recommended (the reference app
+needs 6 GB for Docker, 8 GB for Lab 2)</li>
 <li>Git and a GitHub account</li>
-<li>Course tools (load generator, tracing and metrics stack, structure
-and history analyzers, security scanners): setup guide on Canvas in Week
-1</li>
+<li>Course tools (load generator, structure and history analyzers,
+security scanners) run from Docker images and Python scripts: follow the
+<a href="../labs/setup.html">setup guide</a> before Lecture 5 (Wed Jan
+20)</li>
 <li>Enable Canvas Notifications for this course</li>
 <li>Have a valid email account checked daily</li>
 </ul>
 <p><strong>What to bring to each lecture:</strong></p>
 <ul>
 <li>Your laptop, charged, with the reference app running locally from
-Week 3 on</li>
+Lecture 5 (Wed Jan 20) on</li>
 </ul>
 </section>
 <section id="topics-and-learning-objectives" class="level2">
@@ -289,8 +291,9 @@ about the modules they touch.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Session format</strong> (with some variation): paper critique
-(~15 min, Sessions 3–16), lecture (~60 min), ICA or lab (~45 min).</p>
+<p><strong>Session format</strong> (with some variation): two paper
+critiques (~20 min together, Sessions 4–16), lecture (~50 min), ICA or
+lab (~40–45 min; Lab 1 has an hour).</p>
 <p><strong>Where this course sits.</strong> CSS 553 (Software
 Architecture, Spring) teaches how to design for a quality; this course
 teaches how to tell whether a design achieved it; CSS 478 (Usability and
@@ -303,25 +306,33 @@ readings, and due dates.</p>
 <section id="requirements" class="level2">
 <h2>Requirements</h2>
 <p><strong>Pre-Class Activities (PCA):</strong> Readings listed in the
-schedule are due before the session they are listed under. Sessions with
-assigned reading have a short Canvas reading quiz, due at the start of
-class.</p>
+schedule are due before the session they are listed under. Sessions 2 to
+16 each have a short Canvas reading quiz on the course-text chapter, due
+at the start of class (Quiz 1 covers the reading of Sessions 1 and 2).
+The quizzes cover the course text; <strong>M</strong> and
+<strong>T</strong> supply the depth the labs and milestones draw on.</p>
 <p><strong>In-Class Activities (ICA):</strong> Structured team exercises
 (scenario writing, mini-reviews, threat modeling, a usability pilot).
-Submitted on Canvas by the end of class; graded on completion and
-good-faith effort.</p>
-<p><strong>Labs:</strong> Five labs on a shared reference app
-(TeaStore): load testing, scalability fitting, fault injection, history
-mining, and security scanning. Each lab report states the prediction,
-the method, the data, and the gap. Due before the next session.</p>
+Submitted on Canvas by 11:59 PM on the day of class; graded on
+completion and good-faith effort.</p>
+<p><strong>Labs:</strong> Five team labs: load testing, scalability
+fitting, fault injection, and security scanning on a shared reference
+app (TeaStore), and history mining (Lab 4) on your team's project
+repository. Each lab report states the prediction, the method, the data,
+and the gap. Labs start in class; a lab that starts on a Monday is due
+that Thursday at 11:59 PM, and one that starts on a Wednesday is due the
+following Monday at 11:59 PM (the dates are on the <a
+href="../labs/index.html">labs page</a>).</p>
 <p><strong>Evaluation Project:</strong> See <a
 href="#evaluation-project">Evaluation Project</a>.</p>
 <p><strong>Paper Critique:</strong> Each student gives one 8-minute
 individual critique of a paper from the <a
 href="../schedule/index.html#papers">schedule's paper list</a>: the
 claim, the evidence, what the evidence does not show, and what it means
-for evaluating designs today. Slides carry figures, charts, and diagrams
-only, no bullet text. Sign up by Week 1 Wednesday.</p>
+for evaluating designs today. Two critiques open each session from
+Session 4 to Session 16, except Session 6. Slides carry figures, charts,
+and diagrams only, no bullet text. Sign up by Week 1 Wednesday. Details
+and rubric: <a href="../project/critique.html">Paper Critique</a>.</p>
 <p><strong>Midterm:</strong> None. Milestones E1 and E2 assess the first
 half of the course.</p>
 <p><strong>Final Exam:</strong> In class, individual, 120 minutes,
@@ -352,9 +363,19 @@ handwritten reference sheet.</p>
 <td>Individual design evaluation, 120 min</td>
 </tr>
 <tr>
-<td>Labs and ICAs</td>
-<td>20%</td>
-<td>Five labs, in-class activities, reading quizzes</td>
+<td>Labs</td>
+<td>10%</td>
+<td>Five team labs, 20 points each; none dropped</td>
+</tr>
+<tr>
+<td>Reading Quizzes</td>
+<td>5%</td>
+<td>Fifteen quizzes; lowest 2 dropped</td>
+</tr>
+<tr>
+<td>In-Class Activities</td>
+<td>5%</td>
+<td>Thirteen activities, graded on completion; lowest 2 dropped</td>
 </tr>
 <tr>
 <td>Paper Critique</td>
@@ -435,6 +456,9 @@ presentations</td>
 </tr>
 </tbody>
 </table></div>
+<p>Graduate students: a grade below 1.7 is recorded as 0.0, and 2.7 is
+the minimum grade that counts toward the degree (UW Graduate School
+Policy 1.1).</p>
 <p>UW Bothell grading policies, including Incompletes: <a
 href="https://www.uwb.edu/academic-affairs/policies">UW Bothell academic
 policies</a>.</p>
@@ -449,10 +473,13 @@ deliver an evaluation a real team could act on.</p>
 <li>Has a user interface and a documented API</li>
 <li>At least 10K lines of code and 2 years of public git history</li>
 </ul>
+<p>Propose your system on Canvas by <strong>Mon Jan 11</strong>;
+approval comes back before E0 is due.</p>
 <p><strong>House system (pre-approved).</strong> The UWB social network
 built by CSS 553 in Spring 2026: 19 services on a Docker Swarm platform
 with monitoring, OpenAPI contracts, and ADRs, deployable on one host. It
-is exempt from the history requirement. With the team's written
+is exempt from the history requirement; house-system teams run Lab 4 and
+the history parts of E2 as those pages describe. With the team's written
 permission, a house-system E4 report becomes the inherited evaluation
 that CSS 553 teams start from in Spring 2027. Its git authors are
 pseudonymized; do not try to identify them.</p>
@@ -470,8 +497,8 @@ pseudonymized; do not try to identify them.</p>
 <tr>
 <td>E0</td>
 <td>Evaluation plan: system choice, utility tree with 10–15 measurable
-scenarios across all five dimensions, method and measurement plan
-(Goal-Question-Metric) per scenario</td>
+scenarios across all five dimensions, a method per scenario and one full
+measurement plan (Goal-Question-Metric)</td>
 <td>Sun Jan 17</td>
 <td>15</td>
 </tr>
@@ -514,7 +541,15 @@ in CI, presentation</td>
 </table></div>
 <p>Milestones are due at 11:59 PM PT. Every finding states its
 prediction, method, data, and the main threat to its validity. Each
-milestone includes a short statement of who contributed what.</p>
+milestone includes a short statement of who contributed what and the AI
+disclosure described under <a href="#ai-policy">AI Policy</a>.</p>
+<p><strong>Individual contribution.</strong> Project and lab grades are
+team grades. Each student submits a confidential peer evaluation on
+Canvas with E2 (for feedback) and with E4. Where the contribution
+statements, the peer evaluations and the repository history together
+show that a member contributed materially less than a fair share, that
+member's project grade is adjusted downward individually, after a
+conversation with the instructor.</p>
 <p><strong>Testing rules:</strong></p>
 <ul>
 <li>Load tests, fault injection, and security scans target only the
@@ -532,8 +567,8 @@ identifying data leaves the team's notes.</li>
 per day; the maximum grade for any late submission is 90%.</p>
 <p><strong>Lowest score drops:</strong></p>
 <ul>
-<li><strong>Pre-Class Activities:</strong> 2 reading quizzes</li>
-<li><strong>In-Class Activities:</strong> 2 ICAs</li>
+<li><strong>Reading quizzes:</strong> 2</li>
+<li><strong>In-class activities:</strong> 2</li>
 <li><strong>Labs:</strong> 0</li>
 </ul>
 <p>The drops cover a missed session or a bad week without paperwork.
@@ -636,10 +671,10 @@ Team</a>.</p>
 </section>
 <section id="class-cancellation-policy" class="level2">
 <h2>Class Cancellation Policy</h2>
-<p>If classes are cancelled or the mode of instruction is changed
-because of weather or other situations that impact the entire campus,
-please see the <a href="https://www.uwb.edu">UW Bothell main page</a>.
-You may also want to sign up for <a
+<p>If classes are canceled or the mode of instruction is changed because
+of weather or other situations that impact the entire campus, please see
+the <a href="https://www.uwb.edu">UW Bothell main page</a>. You may also
+want to sign up for <a
 href="https://www.washington.edu/safety/alert/">UW Alert</a>. For
 instructor-related cancellations, an announcement will be posted on
 Canvas.</p>

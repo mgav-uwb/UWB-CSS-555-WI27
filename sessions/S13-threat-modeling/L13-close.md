@@ -5,7 +5,7 @@
 
 ### Activity and wrap
 
-<small>(~45 min)</small>
+<small>(~50 min)</small>
 
 --
 
@@ -19,7 +19,7 @@
 - write five threats in the strong form; rate and rank them
 - for each, name the control you **predict** the store has, or lacks
 - keep a copy: Lab 5 checks these predictions against the running store
-- submit on Canvas before you leave, one per team
+- submit on Canvas by 11:59 PM tonight, one per team
 
 --
 

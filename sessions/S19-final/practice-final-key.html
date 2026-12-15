@@ -8,11 +8,13 @@
 </head>
 <body>
 <div class="page">
+  <p class="upnav"><a href="../../index.html">&#8592; CSS 555</a> &middot; <a href="index.html">Final exam</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Winter 2027</p>
   <h1>Practice Final Exam: Key</h1>
   <div class="aside"><span class="tag">Grading</span>
     Computed answers: full marks for the value with working; half for the right method with an arithmetic
-    slip; carry an earlier slip forward without penalizing it twice. Judgment answers: the listed points are
+    slip; carry an earlier slip forward without penalizing it twice. A value that differs in its last
+    digit because intermediate values were rounded is correct. Judgment answers: the listed points are
     examples; accept any answer that names evidence from the exhibits and reasons correctly from it.
   </div>
 
@@ -35,12 +37,12 @@
   <table style="width:75%"><tr><th class="num">Load (requests a second)</th><th class="num">Mean (ms)</th><th class="num">95th percentile (ms)</th><th class="num">Runs</th></tr><tr><td class='num'>20</td><td class='num'>33</td><td class='num'>70</td><td class='num'>1</td></tr><tr><td class='num'>40</td><td class='num'>52</td><td class='num'>140</td><td class='num'>1</td></tr><tr><td class='num'>60</td><td class='num'>96</td><td class='num'>410</td><td class='num'>1</td></tr><tr><td class='num'>72</td><td class='num'>310</td><td class='num'>2,900</td><td class='num'>1</td></tr></table>
 
   <h2>Exhibit B: service levels and availability</h2>
-  <p>The objective for place a hold: 99.5% of requests succeed, over 30 days. In the last 30 days there were
+  <p>The objective for place a hold: the service is available 99.5% of the time, over 30 days. In the last 30 days there were
   three outages, of 45, 62, 30 minutes. The team's estimates of each service's availability:</p>
   <table style="width:45%"><tr><th>Service</th><th class="num">Availability</th></tr><tr><td>gateway</td><td class='num'>99.95%</td></tr><tr><td>hold service</td><td class='num'>99.90%</td></tr><tr><td>catalog database</td><td class='num'>99.80%</td></tr></table>
 
   <h2>Exhibit C: capacity against instances of the bottleneck service</h2>
-  <table style="width:45%"><tr><th class="num">Instances</th><th class="num">Capacity (requests a second)</th></tr><tr><td class='num'>1</td><td class='num'>78</td></tr><tr><td class='num'>2</td><td class='num'>141</td></tr><tr><td class='num'>3</td><td class='num'>176</td></tr><tr><td class='num'>4</td><td class='num'>181</td></tr><tr><td class='num'>6</td><td class='num'>163</td></tr></table>
+  <table style="width:45%"><tr><th class="num">Instances</th><th class="num">Capacity (requests a second)</th></tr><tr><td class='num'>1</td><td class='num'>78</td></tr><tr><td class='num'>2</td><td class='num'>112</td></tr><tr><td class='num'>3</td><td class='num'>121</td></tr><tr><td class='num'>4</td><td class='num'>123</td></tr><tr><td class='num'>6</td><td class='num'>119</td></tr></table>
 
   <h2>Exhibit D: structure and history</h2>
   <p>Dependencies between the five modules; a row uses a column.</p>
@@ -52,7 +54,7 @@
   <h2>Exhibit E: a usability test</h2>
   <p>Five participants each tried to place a hold on their own phone, thinking aloud. 4 completed it without help.
   Times of the five, in seconds: 14, 31, 12, 58, 19. The keystroke-level model gives 9.5 s for an expert.
-  System Usability Scale scores: 72.5, 45, 80, 62.5, 55. One participant's ten answers, in order (1 = strongly disagree, 5 = strongly agree):
+  System Usability Scale scores: 75, 45, 80, 62.5, 55. One participant's ten answers, in order (1 = strongly disagree, 5 = strongly agree):
   4, 2, 4, 1, 3, 2, 5, 2, 4, 3.</p>
 
   <h2>Exhibit F: the team's threat model</h2>
@@ -73,7 +75,7 @@
         for an hour. Artifact: the hold path (gateway, hold service, catalog database). Environment: normal
         operation, one instance of each service. Response: each hold is recorded and confirmed. Response
         measure: for example, 95% confirmed within 500 ms and none lost. Any measurable threshold is accepted;
-        &ldquo;instant&rdquo; or &ldquo;fast&rdquo; is not.</div></li>
+        &ldquo;instant&rdquo; or &ldquo;fast&rdquo; is not. One point for each part.</div></li>
     <li>(4) From Exhibit B: the error budget in minutes, and how much of it remains after the three outages.
     <div class="def"><span class="tag">Key</span>Budget: (1 &minus; 0.995) &times; 30 &times; 24 &times; 60 = 216.0 minutes. Used: 45 + 62 + 30 = 137; 79.0 minutes remain (63% used).</div></li>
     <li>(2) What does that state of the budget say the team should do next?
@@ -85,20 +87,25 @@
     <li>(4) From Exhibit A: the bottleneck service and the bound on throughput.
     <div class="def"><span class="tag">Key</span>The catalog database, with the largest demand (12.5 ms). Bound: 1000 / 12.5 = 80.0 requests a second.</div></li>
     <li>(6) Predict the mean response time at 40 requests a second, treating each service as a single server with random arrivals. Show the utilization and the response time of each service.
-    <div class="def"><span class="tag">Key</span>gateway: U = 0.08, R = 2 / (1 &minus; 0.08) = 2.2; hold service: U = 0.32, R = 8 / (1 &minus; 0.32) = 11.8; catalog database: U = 0.50, R = 12.5 / (1 &minus; 0.50) = 25.0; notification service: U = 0.16, R = 4 / (1 &minus; 0.16) = 4.8. Sum: 43.7 ms.</div></li>
+    <div class="def"><span class="tag">Key</span>gateway: U = 0.08, R = 2 / (1 &minus; 0.08) = 2.2; hold service: U = 0.32, R = 8 / (1 &minus; 0.32) = 11.8; catalog database: U = 0.50, R = 12.5 / (1 &minus; 0.50) = 25.0; notification service: U = 0.16, R = 4 / (1 &minus; 0.16) = 4.8. Sum: 43.7 ms. One point for each service and two for the sum; a sum within 0.2 ms that comes from rounded parts is correct.</div></li>
     <li>(4) The same model gives the predictions below. At which loads does it agree with the measurements, and what are two assumptions of the model that could explain the gap at the highest load?
       <table style="width:70%"><tr><th class="num">Load</th><th class="num">Predicted mean (ms)</th><th class="num">Measured mean (ms)</th><th class="num">Difference</th></tr><tr><td class='num'>20</td><td class='num'>32.6</td><td class='num'>33</td><td class='num'>+1%</td></tr><tr><td class='num'>40</td><td class='num'>43.7</td><td class='num'>52</td><td class='num'>+19%</td></tr><tr><td class='num'>60</td><td class='num'>72.9</td><td class='num'>96</td><td class='num'>+32%</td></tr><tr><td class='num'>72</td><td class='num'>151.8</td><td class='num'>310</td><td class='num'>+104%</td></tr></table>
     <div class="def"><span class="tag">Key</span>It agrees at the two lower loads (within about a fifth) and fails at the top load, 72 a second, which is 90% of the bound: measured 310 ms against 151.8 predicted. Any two of: service times are not exponential (more variable than assumed); arrivals are burstier than random; a service is not a single server with one queue (thread or connection pools, locks, garbage collection); demand per request grows with load; the services are not independent; the measured mean includes time waiting for a connection, which the model does not have. Also valid: near the bound the model is very sensitive, so a small error in a demand moves the prediction a great deal.</div></li>
     <li>(4) The team's report says: &ldquo;Load testing shows the system handles 72 requests a second with a mean response time of 310 ms.&rdquo; Name three things about the evidence in Exhibit A that weaken this claim or are missing from it.
-    <div class="def"><span class="tag">Key</span>One run per load: no idea of run-to-run variation. The mean hides the tail: the 95th percentile at that load is 2,900 ms. How load was generated is not stated: closed load would hide queueing (coordinated omission); no count of dropped or failed requests. Also valid: 72 is 90% of the bound, with no headroom; no warm-up, duration or environment stated; &ldquo;handles&rdquo; is not tied to a scenario's threshold.</div></li>
+    <div class="def"><span class="tag">Key</span>One run per load: no idea of run-to-run variation. The mean hides the tail: the 95th percentile
+        at that load is 2,900 ms. How load was generated is not stated: closed load would hide queueing
+        (coordinated omission); no count of dropped or failed requests. Also valid: 72 is 90% of the
+        bound, with no headroom; no warm-up, duration or environment stated; &ldquo;handles&rdquo; is not
+        tied to a scenario's threshold.</div></li>
   </ol>
 
   <h2>Question 3: scalability and availability (12 points)</h2>
   <ol type="a">
     <li>(6) From Exhibit C: the efficiency (capacity relative to perfect scaling) at four instances; the size at which capacity peaks; and two different explanations for the fall after the peak, with the measurement that would tell them apart.
-    <div class="def"><span class="tag">Key</span>Efficiency at four: 181 / (4 &times; 78) = 58%. Highest measured capacity: 181 at 4 instances; at six it has fallen to 163. Explanations: a coherency cost among the instances (they coordinate with each other: shared locks, cache invalidation, chatter that grows with the square of their number); or a downstream service with one instance has saturated and more instances only press on it. To tell them apart: each service's utilization at every size. A downstream service at 100% from the peak on is the second story; no saturated service and rising time spent waiting on each other is the first.</div></li>
+    <div class="def"><span class="tag">Key</span>Efficiency at four: 123 / (4 &times; 78) = 39%. Highest measured capacity: 123 at 4 instances; at six it has fallen to 119. Explanations: a coherency cost among the instances (they coordinate with each other: shared locks, cache invalidation, chatter that grows with the square of their number); or a downstream service with one instance has saturated and more instances only press on it. To tell them apart: each service's utilization at every size. A downstream service at 100% from the peak on is the second story; no saturated service and rising time spent waiting on each other is the first. Exhibit A favors the second story here: with the catalog database scaled out, the hold service's 8 ms
+        alone allows 125 a second, and the peak is 98% of that. Two points for the efficiency, one for the peak, two for the explanations, one for the measurement.</div></li>
     <li>(6) From Exhibit B: the availability of the three services in series, and the downtime that implies in a 30-day month. Then the same with two independent instances of the catalog database. State the assumption the second calculation depends on.
-    <div class="def"><span class="tag">Key</span>Series: 0.9995 &times; 0.999 &times; 0.998 = 0.99650, or 99.65%: 151 minutes a month. With two instances of the catalog database: 1 &minus; (1 &minus; 0.998)&sup2; = 0.999996; the chain becomes 0.99850, or 99.85%: 65 minutes a month. Assumption: the two instances fail independently. A shared cause (the same bad deployment, the same upstream dependency, the same data center) fails both, and the gain is smaller.</div></li>
+    <div class="def"><span class="tag">Key</span>Series: 0.9995 &times; 0.999 &times; 0.998 = 0.99650, or 99.65%: 151 minutes a month. With two instances of the catalog database: 1 &minus; (1 &minus; 0.998)&sup2; = 0.999996; the chain becomes 0.99850, or 99.85%: 65 minutes a month. Assumption: the two instances fail independently. A shared cause (the same bad deployment, the same upstream dependency, the same data center) fails both, and the gain is smaller. Two points for the series value, one for its downtime, two for the replicated chain, one for the assumption.</div></li>
   </ol>
 
   <h2>Question 4: maintainability (16 points)</h2>
@@ -106,15 +113,15 @@
     <li>(4) From Exhibit D: the instability of <code>holds</code> and of <code>common</code>. Which of the two is the safer place for a frequently changing rule, and why?
     <div class="def"><span class="tag">Key</span><code>holds</code>: uses 3, used by 2: I = 3 / 5 = 0.60. <code>common</code>: uses 0, used by 4: I = 0.00. <code>holds</code>: fewer modules depend on it, so a change there disturbs less. <code>common</code> is depended on by all four others; a change to it can reach everything.</div></li>
     <li>(3) Find the dependency cycle in the matrix and say what it costs.
-    <div class="def"><span class="tag">Key</span><code>catalog</code> uses <code>holds</code> and <code>holds</code> uses <code>catalog</code>. Cost: any change to the interface of either module forces the other to be rebuilt and retested, and neither can be released or tested alone.</div></li>
+    <div class="def"><span class="tag">Key</span><code>holds</code> uses <code>catalog</code>, <code>catalog</code> uses <code>holds</code>. Cost: any change to the interface of either module forces the other to be rebuilt and retested, and neither can be released or tested alone.</div></li>
     <li>(5) Rank the five files as hotspots by commits &times; lines. Which file would you examine first, and does the fix column agree?
-    <div class="def"><span class="tag">Key</span><table style='width:60%'><tr><th>File</th><th class='num'>Commits &times; lines / 1000</th><th class='num'>Fix share</th></tr><tr><td><code>HoldService</code></td><td class='num'>89.9</td><td class='num'>34%</td></tr><tr><td><code>CatalogSearch</code></td><td class='num'>39.6</td><td class='num'>22%</td></tr><tr><td><code>PatronAccount</code></td><td class='num'>27.9</td><td class='num'>39%</td></tr><tr><td><code>NoticeTemplates</code></td><td class='num'>16.5</td><td class='num'>5%</td></tr><tr><td><code>BranchHours</code></td><td class='num'>1.1</td><td class='num'>0%</td></tr></table> First: <code>HoldService</code>, the largest product and a high share of fixes. The fix column mostly agrees; note any file with a high fix share and a low rank (it is small or seldom changed, and still error-prone), and any often-changed file with few fixes (churn that is not a defect problem).</div></li>
+    <div class="def"><span class="tag">Key</span><table style='width:60%'><tr><th>File</th><th class='num'>Commits &times; lines / 1000</th><th class='num'>Fix share</th></tr><tr><td><code>HoldService</code></td><td class='num'>89.9</td><td class='num'>34%</td></tr><tr><td><code>CatalogSearch</code></td><td class='num'>39.6</td><td class='num'>22%</td></tr><tr><td><code>PatronAccount</code></td><td class='num'>27.9</td><td class='num'>39%</td></tr><tr><td><code>NoticeTemplates</code></td><td class='num'>16.5</td><td class='num'>5%</td></tr><tr><td><code>BranchHours</code></td><td class='num'>1.1</td><td class='num'>0%</td></tr></table> First: <code>HoldService</code>, the largest product and a high share of fixes. The fix column mostly agrees; note any file with a high fix share and a low rank (it is small or seldom changed, and still error-prone), and any often-changed file with few fixes (churn that is not a defect problem). Two points for the products, one for the ranking, one for the first file, one for reading the fix column. A share that falls on a half (12.5%) is correct rounded either way.</div></li>
     <li>(4) <code>HoldService</code> and <code>NoticeTemplates</code> change together in 38 commits. Express that as a share of each file's commits, say what it suggests, and what you would check before calling it a design problem.
-    <div class="def"><span class="tag">Key</span>38 / 62 = 61% of <code>HoldService</code>'s commits and 38 / 55 = 69% of <code>NoticeTemplates</code>'s. The two files have no dependency in the matrix (<code>holds</code> uses <code>notify</code>
-        only through its interface) and yet change together in 61% and 69% of their commits: a hidden
-        dependency, probably the wording or fields of a notice being decided in <code>HoldService</code> and
-        again in <code>NoticeTemplates</code>. Check a sample of the shared commits to see what kind of change
-        they were, and whether the knowledge could live in one place.</div></li>
+    <div class="def"><span class="tag">Key</span>38 / 62 = 61% of <code>HoldService</code>'s commits and 38 / 55 = 69% of <code>NoticeTemplates</code>'s. The matrix shows that <code>holds</code> uses <code>notify</code>, but a call through an
+        interface does not explain two files changing together in 61% and 69% of their commits: each
+        file holds knowledge the other also holds, probably the wording or fields of a notice decided in
+        <code>HoldService</code> and again in <code>NoticeTemplates</code>. Check a sample of the shared
+        commits to see what kind of change they were, and whether the knowledge could live in one place.</div></li>
   </ol>
 
   <h2>Question 5: usability (12 points)</h2>
@@ -126,7 +133,8 @@
     <li>(3) Which single number would you report for the task time, and why? What does the ratio of that number to the model's prediction tell the team?
     <div class="def"><span class="tag">Key</span>The median, 19 s (or the geometric mean): times are skewed by one slow participant, and the mean (26.8 s) describes nobody. Median / model = 2.0: these first-time users take 2.0 times as long as an error-free expert. The model is a lower bound; the gap is time spent reading, deciding and recovering from errors, and is where the think-aloud notes should be read.</div></li>
     <li>(2) Name one thing a five-person think-aloud test is good evidence for, and one thing it is not.
-    <div class="def"><span class="tag">Key</span>Good for: finding the problems that many users hit, and why (what they expected). Not for: a precise completion rate or time, rare problems, or a comparison between two designs.</div></li>
+    <div class="def"><span class="tag">Key</span>Good for: finding the problems that many users hit, and why (what they expected). Not for: a
+        precise completion rate or time, rare problems, or a comparison between two designs.</div></li>
   </ol>
 
   <h2>Question 6: security (14 points)</h2>
@@ -139,17 +147,19 @@
         disclosure</em>: the text sent through the outside provider names the title on hold, so the provider
         (or anyone reading the patron's phone) learns what the patron borrows. <em>Tampering</em>: a patron
         changes the hold number in a cancel request and cancels someone else's hold, if the hold service does
-        not check ownership. Full marks need who, what, which element, and the effect.</div></li>
+        not check ownership. Full marks need who, what, which element, and the effect. Two points for each threat and one for two different categories at trust boundaries.</div></li>
     <li>(4) From the attack tree: the cheapest attack and its cost. The team proposes a control that raises &ldquo;guess a library-card number and PIN&rdquo; to 700 dollars. What is the cheapest attack then, and what does that say about the control's value?
     <div class="def"><span class="tag">Key</span>Cheapest: guess a library-card number and PIN, 60 dollars. After the control: phish a patron, 90 dollars. The control raised the cost of an attack by 30 dollars, not by 640: the attacker moves to the next-cheapest branch, which now deserves the next control.</div></li>
     <li>(2) The team adds: &ldquo;A scan of the site found no high-severity issues, so the design is secure.&rdquo; What does the scan support?
-    <div class="def"><span class="tag">Key</span>That the scanner matched no known high-severity pattern on the pages it reached, in the mode it was run. It says nothing about pages behind sign-in that it did not reach, about authorization (who may do what), or about the threats above; and &ldquo;secure&rdquo; is not a conclusion any test supports.</div></li>
+    <div class="def"><span class="tag">Key</span>That the scanner matched no known high-severity pattern on the pages it reached, in the mode it
+        was run. It says nothing about pages behind sign-in that it did not reach, about authorization (who
+        may do what), or about the threats above; and &ldquo;secure&rdquo; is not a conclusion any test supports.</div></li>
   </ol>
 
   <h2>Question 7: tradeoffs and reporting (16 points)</h2>
   <ol type="a">
     <li>(6) From Exhibit G: the benefit and the return on investment of each strategy, and the ranking by each.
-    <div class="def"><span class="tag">Key</span><table><tr><th>Strategy</th><th>Weight &times; change in utility</th><th class='num'>Benefit</th><th class='num'>Return</th></tr><tr><td>add a read replica</td><td>latency +1,200; availability +350</td><td class='num'>1,550</td><td class='num'>19.4</td></tr><tr><td>cache catalog lookups</td><td>latency +1,000; modifiability -250</td><td class='num'>750</td><td class='num'>37.5</td></tr><tr><td>split the hold service</td><td>modifiability +750; latency -200</td><td class='num'>550</td><td class='num'>3.7</td></tr></table> By benefit: add a read replica &gt; cache catalog lookups &gt; split the hold service. By return: cache catalog lookups &gt; add a read replica &gt; split the hold service.</div></li>
+    <div class="def"><span class="tag">Key</span><table><tr><th>Strategy</th><th>Weight &times; change in utility</th><th class='num'>Benefit</th><th class='num'>Return</th></tr><tr><td>add a read replica</td><td>latency +1,200; availability +350</td><td class='num'>1,550</td><td class='num'>19.4</td></tr><tr><td>cache catalog lookups</td><td>latency +1,000; modifiability -250</td><td class='num'>750</td><td class='num'>37.5</td></tr><tr><td>split the hold service</td><td>modifiability +750; latency -200</td><td class='num'>550</td><td class='num'>3.7</td></tr></table> By benefit: add a read replica &gt; cache catalog lookups &gt; split the hold service. By return: cache catalog lookups &gt; add a read replica &gt; split the hold service. Three points for the benefits, two for the returns, one for the two rankings.</div></li>
     <li>(2) The strategy &ldquo;cache catalog lookups&rdquo; has a side effect that Exhibit G does not price. What is it?
     <div class="def"><span class="tag">Key</span>The cache serves catalog data that may be out of date: a patron can be shown an item as
         available after the last copy was taken, and a hold can be placed against stale information. That is
@@ -158,11 +168,12 @@
     <li>(5) Write the most important finding of this evaluation for the person who decides, in the five-part form: statement, evidence, consequence, confidence, recommendation. Use numbers from the exhibits.
     <div class="def"><span class="tag">Key</span><em>Statement</em>: Shelfmark cannot carry a release evening. <em>Evidence</em>: the catalog
         database needs 12.5 ms a hold, so the path is bounded at 80 a second; at 60 a second the one measured
-        run already shows a 95th percentile of 410 ms, and at 72 it is 2.9 s. Adding hold-service instances
-        does not help past four (181 a second, then falling). <em>Consequence</em>: on a release evening
+        run already shows a 95th percentile of 410 ms, and at 72 it is 2.9 s. Adding catalog-database
+        instances stops helping at four (123 a second, then falling), just under the 125 a second that the
+        hold service's 8 ms allows. <em>Consequence</em>: on a release evening
         (60 a second expected) patrons wait, retry, and may see errors, with no headroom. <em>Confidence</em>:
         moderate; one run per load, and the load model is not stated. <em>Recommendation</em>: add a read
-        replica or cache catalog lookups, then retest with open load at 60 and 80 a second, three runs each. Other findings are acceptable if they are stated as a claim, carry numbers from the exhibits, and end in an action.</div></li>
+        replica or cache catalog lookups, then retest with open load at 60 and 80 a second, three runs each. Other findings are acceptable if they are stated as a claim, carry numbers from the exhibits, and end in an action. One point for each of the five parts.</div></li>
     <li>(3) Write one fitness function that would keep that finding from recurring: measure, threshold, trigger, action.
     <div class="def"><span class="tag">Key</span>For example: measure, the 95th percentile of place-a-hold at 60 requests a second, open load,
         median of three runs; threshold, 500 ms; trigger, nightly; action, block the release and notify the

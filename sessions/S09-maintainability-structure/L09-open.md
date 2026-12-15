@@ -1,5 +1,5 @@
 <!--
-  CSS 555 · Winter 2027 · Lecture 9, opening: title, paper critique, reading.
+  CSS 555 · Winter 2027 · Lecture 9, opening: title, paper critiques, reading.
   Session logistics only.
 -->
 
@@ -17,17 +17,18 @@
 
 ---
 
-### Paper critique and reading
+### Paper critiques and reading
 
-<small>(~10 min)</small>
+<small>(~20 min)</small>
 
 --
 
-## Paper critique
+## Paper critiques
 
 - Parnas, "On the Criteria To Be Used in Decomposing Systems into Modules", *Communications of the ACM*, 1972
+- MacCormack, Rusnak and Baldwin, "Exploring the Structure of Complex Software Designs", *Management Science*, 2006
 
-8 minutes, then questions. The room listens for
+Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - the paper's **claim**
 - its **evidence**
@@ -38,6 +39,7 @@
 ## Reading
 
 - course text: <a href="../../textbook/maintainability-from-structure.html">Maintainability from Structure</a>
-- the critique paper, on Canvas
+- the two critique papers, on Canvas
+- Fenton and Bieman, *Software Metrics*, the chapter on measuring structure (free through the UW Library)
 - optional: Ousterhout, *A Philosophy of Software Design*, chapters 4 and 5
 

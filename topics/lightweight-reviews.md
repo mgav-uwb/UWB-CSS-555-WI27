@@ -53,7 +53,7 @@ The **Tiny Architectural Review Approach**:
 
 - one or two assessors, a few days
 - inputs: the documents **and** the code and the running system
-- structure analysis and metrics computed by tools, where ATAM relies on the architects' account
+- structure analysis and metrics computed by tools, where the Architecture Tradeoff Analysis Method (ATAM) relies on the architects' account
 - a short list of requirements stands in for the utility tree
 - output: findings and recommendations, with no stakeholders' workshop
 
