@@ -5,7 +5,7 @@
   Demos:   none
   Program: topics/code/history/history.py (parts 2, 3, 7)
   Figures: hs-share, hs-hotspots (tools/gen-history-figures.py)
-  Budget:  ~13 min, 6 slides.
+  Budget:  ~13 min, 7 slides.
 -->
 
 ### Change Frequency and Hotspots

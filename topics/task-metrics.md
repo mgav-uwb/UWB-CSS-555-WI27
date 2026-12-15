@@ -5,7 +5,7 @@
   Demos:   none
   Program: topics/code/usability/testing.py (parts 1, 2)
   Figures: ut-success, ut-times (tools/gen-usability-figures.py)
-  Budget:  ~15 min, 7 slides.
+  Budget:  ~15 min, 8 slides.
 -->
 
 ### Task metrics

@@ -40,5 +40,6 @@ Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - course text: <a href="../../textbook/tradeoffs-and-reporting.html">Tradeoffs and Reporting</a>
 - Fenton and Bieman, *Software Metrics*: the material on metrics for decision support
+- the two critique papers, on Canvas
 - reading quiz 15 was due at the start of class
 

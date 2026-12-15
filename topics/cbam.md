@@ -5,7 +5,7 @@
   Demos:   none
   Program: topics/code/tradeoffs/cbam.py (parts 1 to 4)
   Figures: tf-utility, tf-plane (tools/gen-tradeoff-figures.py)
-  Budget:  ~14 min, 7 slides.
+  Budget:  ~14 min, 8 slides.
 -->
 
 ### Benefit and cost

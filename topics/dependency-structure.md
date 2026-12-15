@@ -5,7 +5,7 @@
   Demos:   none
   Program: topics/code/structure/structure.py (parts 2, 4, 6)
   Figures: st-dsm, st-services (tools/gen-structure-figures.py)
-  Budget:  ~16 min, 7 slides.
+  Budget:  ~16 min, 8 slides.
 -->
 
 ### Dependency Structure: Matrices, Cycles, Propagation

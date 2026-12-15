@@ -74,7 +74,7 @@ The measured curve is **flat, then a wall**. The model's curve bends gradually.
 | the demand is **constant** | WebUI's demand is 10.5 ms at 20 per second and 12.3 ms at 80 |
 | stages are visited **one after another** | the demands sum to 21.0 ms; the measured response time is 18.2 ms |
 
-At 80 pages per second WebUI's threads were **held back** by the quota for a total of 359 seconds in a 60-second run.
+At 80 pages per second WebUI's threads were **held back** by the quota for a total of 359 thread-seconds in a 60-second run.
 
 --
 

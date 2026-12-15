@@ -298,7 +298,7 @@
     By the module matrix the six services are independent. At run time they call each other over
     the network: 21 places in WebUI name the Persistence service. A matrix of services has to be
     built from calls, taken from client code, configuration, or traces
-    (<em>Measuring Performance</em>). Two further kinds of coupling escape import analysis: services that
+    (<a href="measuring-performance.html"><em>Measuring Performance</em></a>). Two further kinds of coupling escape import analysis: services that
     read and write the same data, and services that must agree on a message format. The first graph
     shows one more thing: every service compiles against the same <code>entities</code> module, so a
     change to an entity means rebuilding and redeploying all of them together.
@@ -382,8 +382,8 @@ Part 6: propagation cost (share of all classes that depend, directly or through 
 
   <h2 id="pitfalls">14. Pitfalls</h2>
   <div class="aside"><span class="tag">Pitfall: a metric as a grade</span>
-    &ldquo;Maintainability index 71&rdquo; and letter grades from tools combine ordinal judgments into one
-    number with no stated change scenario. They cannot be checked against anything.
+    &ldquo;Maintainability index 71&rdquo; and letter grades from tools combine several counts into one
+    number, with weights fitted to engineers' opinions of other code and no stated change scenario. They cannot be checked against anything.
   </div>
   <div class="aside"><span class="tag">Pitfall: universal thresholds</span>
     Generated code, data classes and test fixtures are large for good reasons. Compare a class with

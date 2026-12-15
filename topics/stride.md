@@ -5,7 +5,7 @@
   Demos:   none
   Program: topics/code/security/threats.py (parts 2, 3)
   Figures: se-stride, se-risk (tools/gen-security-figures.py)
-  Budget:  ~17 min, 7 slides.
+  Budget:  ~17 min, 8 slides.
 -->
 
 ### What can go wrong?

@@ -5,7 +5,7 @@
   Demos:   none
   Program: none
   Figures: rs-experiment (tools/gen-resilience-figures.py)
-  Budget:  ~14 min, 6 slides.
+  Budget:  ~14 min, 7 slides.
 -->
 
 ### Chaos Experiments

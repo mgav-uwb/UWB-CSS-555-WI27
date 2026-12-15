@@ -39,6 +39,6 @@ Two critiques, 8 minutes each, with questions after each. The room listens for
 ## Reading
 
 - course text: <a href="../../textbook/inspection-and-predictive-models.html">Inspection Methods and Predictive Models</a>
-- Myers and Stylos, "Improving API Usability", *Communications of the ACM*, 2016
+- the two critique papers, on Canvas
 - reading quiz 10 was due at the start of class
 

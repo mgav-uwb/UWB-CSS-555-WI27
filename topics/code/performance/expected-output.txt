@@ -31,8 +31,9 @@ Part 6: fan-out. Each service is slow on 1% of calls; a page calls n of them
   n =  10: at least one slow call on 9.6% of pages
   n =  50: at least one slow call on 39.5% of pages
   n = 100: at least one slow call on 63.4% of pages
-  with a hedge: a call not answered in time is repeated on a second, independent replica
-  a call is slow only if both copies are: 0.01% of calls, for 1% more requests sent
+  with a hedge: a call not answered within the 95th-percentile time is repeated on a second,
+  independent replica, so the hedge goes out for 5% of calls
+  a call is slow only if the first copy is slow and the second does not answer in the time left: 0.01% of calls
   n =  10: at least one slow call on 0.1% of pages
   n = 100: at least one slow call on 1.0% of pages
 

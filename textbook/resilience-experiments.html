@@ -241,9 +241,9 @@
   </figure>
   <table>
     <thead><tr><th scope="col">Policy</th><th scope="col" class="num">Arrivals after the fault</th><th scope="col" class="num">Answered in time, seconds 20 to 60</th><th scope="col">Back to normal</th></tr></thead><tbody>
-    <tr><td>no retry</td><td class="num">about 50/s</td><td class="num">1594</td><td>second 27</td></tr>
+    <tr><td>no retry</td><td class="num">about 50/s</td><td class="num">1,594</td><td>second 27</td></tr>
     <tr><td>up to 3 attempts, retried at once</td><td class="num">about 145/s</td><td class="num">8</td><td>never, in this run</td></tr>
-    <tr><td>the same, with retries capped at 10% of attempts</td><td class="num">about 50/s</td><td class="num">1559</td><td>second 28</td></tr></tbody>
+    <tr><td>the same, with retries capped at 10% of attempts</td><td class="num">about 50/s</td><td class="num">1,559</td><td>second 28</td></tr></tbody>
   </table>
   <p>
     The fault ends at second 25. Under the second policy the system stays failed: the queue built

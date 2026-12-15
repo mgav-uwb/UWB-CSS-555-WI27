@@ -36,7 +36,7 @@ The argument:
 
 <div><img src="../../topics/figures/usability/ut-users.svg" style="height:270px" alt="Share of problems seen against users tested, from 1 to 15. The formula with every problem met by 31 percent of users rises to 84 percent at 5 users and nearly 100 percent at 15. A simulation with 20 problems of mixed frequency rises more slowly: a mean of 70 percent at 5 users, 81 percent at 10 and 86 percent at 15, with bars showing that 90 percent of random groups of five fall between 60 and 80 percent."></div>
 
-- same average λ; 6 problems common, 8 moderate, 6 rare
+- nearly the same average (0.32); 6 problems common, 8 moderate, 6 rare
 - five users: a mean of **70%**, and as low as **40%** in an unlucky group
 
 --

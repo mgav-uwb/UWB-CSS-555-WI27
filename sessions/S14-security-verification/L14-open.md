@@ -39,6 +39,7 @@ Two critiques, 8 minutes each, with questions after each. The room listens for
 ## Reading
 
 - course text: <a href="../../textbook/security-verification.html">Security Verification</a>
+- the two critique papers, on Canvas
 - OWASP Application Security Verification Standard: the Level 1 requirements for authentication and session management
 - reading quiz 13 was due at the start of class
 

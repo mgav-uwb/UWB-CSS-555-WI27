@@ -40,6 +40,7 @@ Two critiques, 8 minutes each, with questions after each. The room listens for
 
 - course text: <a href="../../textbook/continuous-evaluation.html">Fitness Functions, Conformance, and Continuous Evaluation</a>
 - optional: Ford, Parsons, Kua and Sadalage, *Building Evolutionary Architectures*, 2nd edition, the chapters on fitness functions
+- the two critique papers, on Canvas
 - reading quiz 14 was due at the start of class
 - Lab 5 report is due tonight, 11:59 PM
 

@@ -39,6 +39,7 @@ Two critiques, 8 minutes each, with questions after each. The room listens for
 ## Reading
 
 - course text: <a href="../../textbook/usability-testing.html">Usability Testing</a>
+- the two critique papers, on Canvas
 - reading quiz 11 was due at the start of class
 - **Milestone E2** is due Sunday
 

@@ -5,7 +5,7 @@
   Demos:   none
   Program: topics/code/usability/klm.py (part 6)
   Figures: us-order, us-found (tools/gen-usability-figures.py)
-  Budget:  ~17 min, 7 slides.
+  Budget:  ~17 min, 8 slides.
 -->
 
 ### Heuristic evaluation

@@ -21,7 +21,7 @@
   <table>
     <thead><tr><th scope="col">Item</th><th scope="col">Minimum</th></tr></thead><tbody>
     <tr><td>Memory</td><td>6 GB given to Docker for Labs 1, 3 and 5; 8 GB for Lab 2. The store alone grows to about 4 GB under load. On a laptop with 8 GB in all, close everything else, and do Lab 2 on a teammate's larger machine.</td></tr>
-    <tr><td>Disk</td><td>6 GB free</td></tr>
+    <tr><td>Disk</td><td>10 GB free (the store about 3 GB, Lab 5's scanner about 3.5 GB, the rest for the smaller images and results)</td></tr>
     <tr><td>Docker</td><td>Docker Desktop (macOS, Windows) or Docker Engine with the Compose plugin (Linux)</td></tr>
     <tr><td>Docker Compose</td><td>2.24 or newer (<code>docker compose version</code>); any Docker Desktop from 2024 on has it</td></tr>
     <tr><td>Python</td><td>3.9 or newer, standard library only</td></tr>
@@ -91,12 +91,12 @@ docker compose down      # stop and remove them; the next "up" regenerates the d
     <tr><td><code>run-test.py</code> cannot find the network</td><td>The compose project must be named <code>teastore</code> (it is, in the file provided). Check with <code>docker network ls</code> for <code>teastore_default</code>.</td></tr></tbody>
   </table>
 
-  <h2 id="lab5">7. Before Lab 5: two more images</h2>
+  <h2 id="lab5">7. Before Lab 5: the scanner images</h2>
   <p>Lab 5 (Wednesday, February 24) uses two scanners that are large downloads. Fetch them at home, the week before:</p>
 <pre>docker pull ghcr.io/zaproxy/zaproxy:2.17.1
 docker pull aquasec/trivy:0.77.0
 docker pull curlimages/curl:8.11.1</pre>
-  <p>The first is about 3.5 GB on disk; make room for it. Then, with the store running, fetch the component
+  <p>The first is about 3.5 GB on disk; make room for it. The third is a small tool the lab scripts use; Lab 2 fetches it on its own if it is not there yet. Then, with the store running, fetch the component
   scanner's vulnerability database by running the lab's component scan once, from the <code>lab5</code> folder:</p>
 <pre>sh scan.sh components</pre>
   <p>It ends with a count of findings. The database is kept in a Docker volume, so the run in class starts at once.</p>

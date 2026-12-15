@@ -98,6 +98,9 @@ def report_fit(points):
     if kappa > 0 and sigma < 1:
         n_star = peak(sigma, kappa)
         print(f"  throughput peaks at N = {n_star:.1f}, at {usl(n_star, lam, sigma, kappa):.0f} per second")
+    elif kappa > 0:
+        # sigma of 1 or more: the fitted curve falls from the first worker on
+        print("  sigma is 1 or more: the fitted throughput falls from N = 1 on, so there is no peak to report.")
     else:
         # a kappa that is not positive is noise: with it the fitted curve has no ceiling at all.
         # Refit with kappa = 0 (contention only) and report that curve's ceiling.
@@ -152,8 +155,10 @@ def main():
         lam, sigma, kappa = fit(measurements((1, 2, 3, 4), 100.0, 0.05, 0.002, 0.03, rng))
         if kappa <= 0:
             failed += 1
-        elif not 0 <= sigma < 1:
+        elif sigma < 0:
             negative += 1                  # a peak could be computed, from a sigma the law does not allow
+        elif sigma >= 1:
+            raise AssertionError("a fit with sigma of 1 or more: report it as its own row")
         else:
             peaks.append(peak(sigma, kappa))
     peaks.sort()

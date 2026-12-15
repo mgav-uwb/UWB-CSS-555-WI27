@@ -57,11 +57,11 @@ A **dependency** here: the class names the other one in its source.
 | Metric | Counts | Attribute intended |
 | --- | --- | --- |
 | **WMC** weighted methods per class | methods, by complexity | effort to understand the class |
-| **DIT** depth of inheritance tree | ancestors | how much is inherited |
+| **DIT** depth of inheritance tree | longest path to the root | how much is inherited |
 | **NOC** number of children | direct subclasses | reach of a change to the class |
 | **CBO** coupling between objects | other classes used or using | coupling |
-| **RFC** response for a class | methods a message can set running | testing effort |
-| **LCOM** lack of cohesion in methods | method pairs sharing no field | cohesion |
+| **RFC** response for a class | own methods plus those they call directly | testing effort |
+| **LCOM** lack of cohesion in methods | method pairs sharing no field, less pairs sharing one | cohesion |
 
 
 --

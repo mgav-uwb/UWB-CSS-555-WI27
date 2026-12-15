@@ -112,7 +112,9 @@
 
   <div class="aside"><span class="tag">Rules</span>
     Run load only against the store on your own laptop. The load generator and the store share the machine
-    and its memory in this lab; say so among your threats.
+    and its memory in this lab; say so among your threats. A second one: each virtual user keeps its
+    connection open, so it stays with the instance it first reached, and the instances do not share the load
+    evenly. The script's table of U per container shows how unevenly.
   </div>
 
   <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>

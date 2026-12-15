@@ -40,6 +40,10 @@
   th, td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: right; }
   th:first-child, td:first-child { text-align: left; }
   th { font-size: 13px; color: var(--dim); font-weight: 600; }
+  @media (max-width: 640px) {
+    .controls { grid-template-columns: 1fr; }
+    table { display: block; overflow-x: auto; }
+  }
   .note { color: var(--dim); font-size: 13px; margin: 6px 0 0; }
   .over { color: var(--red); font-weight: 600; }
 </style>

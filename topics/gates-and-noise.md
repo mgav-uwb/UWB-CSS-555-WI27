@@ -5,7 +5,7 @@
   Demos:   none
   Program: topics/code/continuous/fitness.py (part 3)
   Figures: ce-gate (tools/gen-continuous-figures.py)
-  Budget:  ~10 min, 5 slides.
+  Budget:  ~10 min, 6 slides.
 -->
 
 ### Gates on noisy measurements

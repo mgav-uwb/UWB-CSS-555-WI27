@@ -132,9 +132,12 @@ def main():
     print("Part 6: fan-out. Each service is slow on 1% of calls; a page calls n of them")
     for n_calls in (1, 5, 10, 50, 100):
         print(f"  n = {n_calls:3d}: at least one slow call on {100 * (1 - 0.99 ** n_calls):.1f}% of pages")
-    print("  with a hedge: a call not answered in time is repeated on a second, independent replica")
+    print("  with a hedge: a call not answered within the 95th-percentile time is repeated on a second,")
+    print("  independent replica, so the hedge goes out for 5% of calls")
+    # slow only if the first copy is slow (1%) and the second does not answer in the time left (taken as 1%)
     slow_both = 0.01 * 0.01
-    print(f"  a call is slow only if both copies are: {100 * slow_both:.2f}% of calls, for 1% more requests sent")
+    print(f"  a call is slow only if the first copy is slow and the second does not answer in the time left: "
+          f"{100 * slow_both:.2f}% of calls")
     for n_calls in (10, 100):
         print(f"  n = {n_calls:3d}: at least one slow call on {100 * (1 - (1 - slow_both) ** n_calls):.1f}% of pages")
     print()

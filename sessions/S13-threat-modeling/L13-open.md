@@ -39,6 +39,7 @@ Two critiques, 8 minutes each, with questions after each. The room listens for
 ## Reading
 
 - course text: <a href="../../textbook/threat-modeling.html">Threat Modeling</a>
+- the two critique papers, on Canvas
 - reading quiz 12 was due at the start of class
 - keep today's threat model: Lab 5 on Wednesday uses it
 

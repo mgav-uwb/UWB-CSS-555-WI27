@@ -5,7 +5,7 @@
   Demos:   none
   Program: topics/code/security/surface.py (part 4)
   Figures: sv-reconcile (tools/gen-security-figures.py)
-  Budget:  ~9 min, 5 slides.
+  Budget:  ~9 min, 6 slides.
 -->
 
 ### Predictions against findings

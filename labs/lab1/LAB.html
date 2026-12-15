@@ -73,7 +73,7 @@ python3 run-test.py --rate 85 --duration 60 --label run1</pre>
     <li>Where the two runs of a load differ by more than a fifth, the program says so: run that load a <strong>third time</strong> (<code>--label run3</code>). With three runs the program's median sets aside the one that was disturbed; with two it cannot.</li>
   </ul>
   <table>
-    <thead><tr><th scope="col">Load</th><th scope="col">Predicted mean</th><th scope="col">Measured mean, run 1 and run 2</th><th scope="col">Measured 99th percentile</th><th scope="col">Dropped</th><th scope="col">U of the bottleneck</th></tr></thead><tbody>
+    <thead><tr><th scope="col">Load</th><th scope="col">Predicted mean</th><th scope="col">Measured mean, each run</th><th scope="col">Measured 99th percentile</th><th scope="col">Dropped</th><th scope="col">U of the bottleneck</th></tr></thead><tbody>
     <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr></tbody>
@@ -97,7 +97,7 @@ python3 run-test.py --rate 85 --duration 60 --label run1</pre>
     <li>the environment: laptop model, processor, memory, Docker version, what else was running;</li>
     <li>the demand table, with one row checked by hand;</li>
     <li>the bottleneck, the bound, and the three loads chosen;</li>
-    <li>the table of Part 4, both runs;</li>
+    <li>the table of Part 4, with every run (two, or three where you repeated a load);</li>
     <li>one paragraph explaining the gap, naming the failed assumption and its evidence;</li>
     <li>one threat to the validity of your measurement (<a href="../../textbook/measurement-as-evidence.html#validity"><em>Measurement as Evidence</em></a>).</li>
   </ul>

@@ -32,6 +32,11 @@ T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8:
        20: 2.086, 58: 2.002}
 
 
+def t95(df):
+    """The critical value for df degrees of freedom; between table rows, the next lower row (slightly wide)."""
+    return T95[max(k for k in T95 if k <= df)]
+
+
 def one_run(rng, true_value):
     """The median response time one load-test run reports."""
     return rng.gauss(true_value, RUN_SD)
@@ -64,7 +69,7 @@ def welch_ci(p, q):
     The degrees of freedom come from the Welch-Satterthwaite formula, rounded down."""
     vp, vq = statistics.variance(p) / len(p), statistics.variance(q) / len(q)
     df = (vp + vq) ** 2 / (vp ** 2 / (len(p) - 1) + vq ** 2 / (len(q) - 1))
-    return statistics.mean(q) - statistics.mean(p), T95[int(df)] * math.sqrt(vp + vq), int(df)
+    return statistics.mean(q) - statistics.mean(p), t95(int(df)) * math.sqrt(vp + vq), int(df)
 
 
 def paired_ci(p, q):

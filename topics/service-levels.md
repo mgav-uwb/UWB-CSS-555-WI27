@@ -110,7 +110,7 @@ At burn rate 1 the budget lasts exactly the window.
 | | bad fraction | burn rate | a 30-day budget lasts |
 | --- | --: | --: | --: |
 | ordinary day | 0.04% | 0.40 | 75 days |
-| day 12 | 2% | 20.03 | 1.5 days |
+| day 12 | 2.003% | 20.03 | 1.5 days |
 
 - alert on the burn rate, since it says how soon the budget runs out
 - budget left: spend it on change, such as deployments and experiments

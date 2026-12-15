@@ -38,6 +38,6 @@
 
 ## This week
 
-- **Lab 5** on Wednesday: bring a laptop with the store installed and today's threat model
+- **Lab 5** on Wednesday: bring a laptop with the store installed and today's threat model; fetch the scanner images at home first (setup page, last section)
 - **Reading quiz 13**: due at the start of Lecture 14
 - **Milestone E3** (usability and security): due **Sun Mar 7**
