@@ -1,0 +1,58 @@
+Part 1: Little's Law. One server, mean service time 10 ms, 80 requests/s arriving
+  measured throughput X = 80.0/s, mean response time R = 48.6 ms
+  X * R = 3.89 requests; counted at 20,000 random instants: N = 3.92
+
+Part 2 and 3: response time against utilization (one server, S = 10 ms)
+  arrivals/s     U   R predicted   R simulated     p50     p90     p99
+          10  0.10        11.1          11.1     7.7    25.5    50.9
+          30  0.30        14.3          14.2     9.8    32.8    65.7
+          50  0.50        20.0          19.8    13.7    45.5    91.9
+          70  0.70        33.3          32.7    22.8    74.8   147.4
+          80  0.80        50.0          48.6    34.1   111.8   220.7
+          90  0.90       100.0          96.4    66.6   218.3   452.0
+          95  0.95       200.0         187.9   131.6   430.0   936.8
+
+Part 4: the same mean service time, constant against exponential (R in ms)
+     U   exponential: predicted  simulated   constant: predicted  simulated
+  0.50                     20.0       19.8                  15.0       15.1
+  0.80                     50.0       48.6                  30.0       30.3
+  0.90                    100.0       96.4                  55.0       58.1
+
+Part 5: c servers behind one queue, each at 80% utilization (S = 10 ms)
+  servers  arrivals/s   R predicted   R simulated
+        1          80          50.0          48.6
+        2         160          27.8          27.1
+        4         320          17.5          17.1
+        8         640          12.9          12.7
+
+Part 6: fan-out. Each service is slow on 1% of calls; a page calls n of them
+  n =   1: at least one slow call on 1.0% of pages
+  n =   5: at least one slow call on 4.9% of pages
+  n =  10: at least one slow call on 9.6% of pages
+  n =  50: at least one slow call on 39.5% of pages
+  n = 100: at least one slow call on 63.4% of pages
+  with a hedge: a call not answered in time is repeated on a second, independent replica
+  a call is slow only if both copies are: 0.01% of calls, for 1% more requests sent
+  n =  10: at least one slow call on 0.1% of pages
+  n = 100: at least one slow call on 1.0% of pages
+
+Part 7: a product page as a chain of single-server services (assumed demands)
+  total demand 16.0 ms; largest demand 6.0 ms; throughput bound 1000 / 6.0 = 167 pages/s
+  at 50 pages/s: predicted response time 20.4 ms
+      WebUI           demand 4.0 ms   U = 0.20   R =   5.0 ms
+      Auth            demand 1.0 ms   U = 0.05   R =   1.1 ms
+      Persistence     demand 3.0 ms   U = 0.15   R =   3.5 ms
+      Database        demand 6.0 ms   U = 0.30   R =   8.6 ms
+      Image Provider  demand 2.0 ms   U = 0.10   R =   2.2 ms
+  at 100 pages/s: predicted response time 29.6 ms
+      WebUI           demand 4.0 ms   U = 0.40   R =   6.7 ms
+      Auth            demand 1.0 ms   U = 0.10   R =   1.1 ms
+      Persistence     demand 3.0 ms   U = 0.30   R =   4.3 ms
+      Database        demand 6.0 ms   U = 0.60   R =  15.0 ms
+      Image Provider  demand 2.0 ms   U = 0.20   R =   2.5 ms
+  at 150 pages/s: predicted response time 79.5 ms
+      WebUI           demand 4.0 ms   U = 0.60   R =  10.0 ms
+      Auth            demand 1.0 ms   U = 0.15   R =   1.2 ms
+      Persistence     demand 3.0 ms   U = 0.45   R =   5.5 ms
+      Database        demand 6.0 ms   U = 0.90   R =  60.0 ms
+      Image Provider  demand 2.0 ms   U = 0.30   R =   2.9 ms

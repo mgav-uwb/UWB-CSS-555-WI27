@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" role="img"><title>Two designs for reading a product</title>
+<rect width="860" height="250" fill="#fff"/>
+<defs><marker id="ahb3312c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3312c"/></marker></defs>
+<defs><marker id="ah1a1c22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a1c22"/></marker></defs>
+<text x="215.0" y="28.0" font-size="17" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Design A: database only</text>
+<rect x="40.0" y="70.0" width="130.0" height="60.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="105.0" y="105.2" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Product page</text>
+<rect x="260.0" y="70.0" width="130.0" height="60.0" rx="8" fill="#f4f5f8" stroke="#5c6270" stroke-width="1.6"/>
+<text x="325.0" y="97.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Database</text>
+<text x="325.0" y="116.5" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">median 20 ms</text>
+<line x1="170.0" y1="100.0" x2="258.0" y2="100.0" stroke="#1a1c22" stroke-width="1.6" marker-end="url(#ah1a1c22)"/>
+<text x="214.0" y="94.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">read</text>
+<text x="215.0" y="180.0" font-size="13.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">every request pays for a database read</text>
+<line x1="430.0" y1="20.0" x2="430.0" y2="235.0" stroke="#c9ced8" stroke-width="1.6"/>
+<text x="650.0" y="28.0" font-size="17" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Design B: cache in front</text>
+<rect x="470.0" y="70.0" width="130.0" height="60.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="535.0" y="105.2" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Product page</text>
+<rect x="690.0" y="45.0" width="130.0" height="50.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="755.0" y="67.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Cache</text>
+<text x="755.0" y="86.5" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">median 1 ms</text>
+<rect x="690.0" y="125.0" width="130.0" height="50.0" rx="8" fill="#f4f5f8" stroke="#5c6270" stroke-width="1.6"/>
+<text x="755.0" y="147.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Database</text>
+<text x="755.0" y="166.5" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">median 20 ms</text>
+<line x1="600.0" y1="90.0" x2="688.0" y2="72.0" stroke="#1a1c22" stroke-width="1.6" marker-end="url(#ah1a1c22)"/>
+<text x="644.0" y="69.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1. look up</text>
+<line x1="600.0" y1="112.0" x2="688.0" y2="148.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="604.0" y="152.0" font-size="12.5" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2. on a miss</text>
+<text x="650.0" y="215.0" font-size="13.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">9 requests in 10 stop at the cache (90% hits)</text>
+</svg>

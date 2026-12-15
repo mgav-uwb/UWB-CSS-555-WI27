@@ -1,0 +1,34 @@
+Part 1: task success
+  6 of 8 completed without help: 75%
+  95% interval, simple formula:   45% to 105%
+  95% interval, adjusted Wald:    40% to 94%
+  5 of 5: 100%, adjusted Wald 51% to 100%
+  3 of 3: 100%, adjusted Wald 38% to 100%
+  18 of 20: 90%, adjusted Wald 69% to 98%
+  45 of 50: 90%, adjusted Wald 78% to 96%
+
+Part 2: time on task, the six who completed (seconds)
+  times: [49, 58, 64, 71, 96, 142]
+  mean 80.0   median 67.5   geometric mean 74.9
+  95% interval for the geometric mean: 50 to 112 s
+  the keystroke-level prediction for a practiced user: 42.6 s; observed / predicted = 1.8
+
+Part 3: System Usability Scale
+  one participant's answers: [4, 2, 4, 1, 3, 2, 5, 2, 4, 2]
+  item contributions:        [3, 3, 3, 4, 2, 3, 4, 3, 3, 3]   sum 31   score 77.5
+  eight participants: ['77.5', '55.0', '27.5', '95.0', '67.5', '60.0', '30.0', '75.0']
+  mean 60.9, 95% interval 41.5 to 80.4; median 63.8
+
+Part 4: share of the problems seen by n users
+  the formula 1 - (1 - p)^n, every problem met by a user with probability p = 0.31:
+    n=1: 31%  n=3: 67%  n=5: 84%  n=8: 95%  n=10: 98%  n=15: 100%
+  20 problems that differ: 6 met by 60% of users, 8 by 31%, 6 by 5% (mean p = 0.32)
+     5 users, 2000 random groups: mean 70%, lowest 40%, middle 90% from 60% to 80%
+    10 users, 2000 random groups: mean 81%, lowest 60%, middle 90% from 70% to 90%
+    15 users, 2000 random groups: mean 86%, lowest 65%, middle 90% from 75% to 95%
+  chance that five users all miss a problem that 5% of users meet: 77%
+
+Part 5: participants needed to estimate a success rate within a margin (95%, worst case p = 0.5)
+  within 20 points: 25
+  within 10 points: 97
+  within 5 points: 385

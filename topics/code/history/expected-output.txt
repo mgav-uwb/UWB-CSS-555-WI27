@@ -1,0 +1,89 @@
+Part 1: the history up to v1.4.2
+  commits (merges left out): 1462; of these, 459 change a .java file that still exists
+  authors: 24
+  commits per year: 2017: 520, 2018: 545, 2019: 71, 2020: 158, 2021: 113, 2022: 55
+
+Part 2: change frequency (commits per file)
+  files: 160; median 7, 90th percentile 23, most 68
+  half of all file changes fall on 37 files, 23% of the files
+  files changed at most once since they were added: 1 (1%)
+
+Part 3: hotspots (commits x lines of code)
+  file                               module           commits  lines   score
+  SetupController                    image                 68    548   37264
+  DataGenerator                      persistence           24    304    7296
+  RegistryClient                     registryclient        25    202    5050
+  ServiceLoadBalancer                registryclient        25    202    5050
+  TrackingFilter                     registryclient        43    116    4988
+  TrainingSynchronizer               recommender           27    173    4671
+  AbstractUIServlet                  webui                 24    175    4200
+  AbstractCache                      image                 17    236    4012
+  of the 10 largest files, 4 are also among the 10 most changed
+  large but quiet (among the 10 largest, changed no more than the median file): PersistenceOrder (166 lines, 5 commits)
+
+Part 4: change coupling (commits touching at most 30 files)
+  commits used: 452 of 459
+  commits that touch more than one module: 73 (16%)
+  modules that change together (share of the less-changed module's commits that also touch the other):
+    auth             webui              13 commits together,  59%   (22 and 82 commits)
+    auth             persistence        11 commits together,  50%   (22 and 48 commits)
+    registry         webui               7 commits together,  50%   (14 and 82 commits)
+    recommender      registry            7 commits together,  50%   (66 and 14 commits)
+    auth             recommender        10 commits together,  45%   (22 and 66 commits)
+    entities         webui               5 commits together,  45%   (11 and 82 commits)
+    entities         image               5 commits together,  45%   (11 and 106 commits)
+    auth             registryclient      8 commits together,  36%   (22 and 152 commits)
+  pairs of files in different modules that changed together at least 5 times:
+    AuthStartup (auth)  +  WebuiStartup (webui): 10 times, 59% of the less-changed file's commits
+    AuthStartup (auth)  +  RecommenderStartup (recommender): 10 times, 59% of the less-changed file's commits
+    RegistryStartup (registry)  +  WebuiStartup (webui): 5 times, 45% of the less-changed file's commits
+    RecommenderStartup (recommender)  +  RegistryStartup (registry): 5 times, 45% of the less-changed file's commits
+    InitialDataGenerationDaemon (persistence)  +  RegistryStartup (registry): 5 times, 45% of the less-changed file's commits
+    AuthStartup (auth)  +  RegistryStartup (registry): 5 times, 45% of the less-changed file's commits
+    RecommenderStartup (recommender)  +  WebuiStartup (webui): 8 times, 44% of the less-changed file's commits
+    InitialDataGenerationDaemon (persistence)  +  WebuiStartup (webui): 7 times, 44% of the less-changed file's commits
+  pairs with at least 5 shared commits: 146 inside one module, 16 across modules
+  what changes with the top hotspot, SetupController (68 commits):
+    ImageProvider                image           12 times (18% of its commits)
+    ImageProviderEndpoint        image           11 times (16% of its commits)
+    ImageProviderStartup         image            7 times (10% of its commits)
+    CreatorRunner                image            7 times (10% of its commits)
+    StatusServlet                webui            6 times (9% of its commits)
+
+Part 5: fixes (commits whose message matches fix, bug, defect, fault, broken, crash, repair)
+  fix commits: 62 of 459 (14%)
+  module             lines  commits  fix commits  fixes per 1000 lines
+  kieker.rabbitmq      253       53            5                  19.8
+  registryclient      1650      157           29                  17.6
+  registry             211       18            3                  14.2
+  recommender          875       71           10                  11.4
+  kieker.probes        318       23            3                   9.4
+  webui               1065       87            9                   8.5
+  image               2249      113           16                   7.1
+  auth                 332       25            2                   6.0
+  entities             572       14            3                   5.2
+  persistence         2075       53            7                   3.4
+  the 10 files with the most fixes (6% of files) receive 31% of all fix changes
+  of those 10, 6 are among the 10 hotspots of Part 3
+  most fixed: SetupController (9), Tracing (9), RegistryClient (6), AbstractCache (6), LoadBalancedStoreOperations (5)
+
+Part 6: packages that many depend on: do they stay still?
+  commits per file, median over all packages: 5.5
+    entities                         7 files,   14 commits,   2.0 per file,  3 fix commits, last changed 2018
+    registryclient                   5 files,   32 commits,   6.4 per file,  9 fix commits, last changed 2021
+    registryclient.loadbalancers     5 files,   27 commits,   5.4 per file,  3 fix commits, last changed 2021
+    persistence.repository           5 files,   30 commits,   6.0 per file,  4 fix commits, last changed 2021
+    webui.servlet                   15 files,   76 commits,   5.1 per file,  7 fix commits, last changed 2021
+    image.setup                     10 files,   87 commits,   8.7 per file, 11 fix commits, last changed 2021
+
+Part 7: what an average hides (lines per file, by module)
+  module             files   mean  largest   share of the module's commits that touch its largest file
+  image                 38     59      548   SetupController: 60%
+  persistence           26     80      304   DataGenerator: 45%
+  registryclient        25     66      202   RegistryClient: 16%
+  webui                 18     59      175   AbstractUIServlet: 28%
+  recommender           17     51      173   TrainingSynchronizer: 38%
+  entities               8     72      115   Order: 36%
+  auth                  11     30      109   AuthUserActionsRest: 12%
+  kieker.rabbitmq        8     32       45   Reset: 15%
+  registry               5     42      105   Registry: 61%

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" role="img"><title>Principal and interest</title>
+<rect width="880" height="250" fill="#fff"/>
+<rect x="40.0" y="70.0" width="220.0" height="90.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="150.0" y="111.8" font-size="16" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">principal</text>
+<text x="150.0" y="132.6" font-size="12.48" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">the cost of fixing the structure, once</text>
+<rect x="330.0" y="70.0" width="220.0" height="90.0" rx="8" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="440.0" y="111.8" font-size="16" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">interest</text>
+<text x="440.0" y="132.6" font-size="12.48" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">extra cost of each change, until fixed</text>
+<rect x="620.0" y="70.0" width="220.0" height="90.0" rx="8" fill="#fff5e6" stroke="#b26a00" stroke-width="1.6"/>
+<text x="730.0" y="111.8" font-size="16" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">change rate</text>
+<text x="730.0" y="132.6" font-size="12.48" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">how often the interest is paid</text>
+<text x="295.0" y="122.0" font-size="16" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">vs.</text>
+<text x="585.0" y="122.0" font-size="18" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">x</text>
+<text x="150.0" y="190.0" font-size="12" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">from structure:</text>
+<text x="150.0" y="208.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">what must be moved or split</text>
+<text x="440.0" y="190.0" font-size="12" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">from structure and history:</text>
+<text x="440.0" y="208.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">extra files touched, extra fixes</text>
+<text x="730.0" y="190.0" font-size="12" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">from history:</text>
+<text x="730.0" y="208.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">commits per month</text>
+<text x="440.0" y="36.0" font-size="13" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">pay down a debt when interest x change rate, over the planning horizon, exceeds the principal</text>
+</svg>

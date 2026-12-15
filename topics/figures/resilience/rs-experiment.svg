@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img"><title>A resilience experiment</title>
+<rect width="880" height="360" fill="#fff"/>
+<rect x="343.3" y="44.0" width="63.3" height="236.0" rx="0" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<line x1="90.0" y1="280.0" x2="850.0" y2="280.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="80.0" y="285.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">0</text>
+<line x1="90.0" y1="221.0" x2="850.0" y2="221.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="80.0" y="226.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">20</text>
+<line x1="90.0" y1="162.0" x2="850.0" y2="162.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="80.0" y="167.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">40</text>
+<line x1="90.0" y1="103.0" x2="850.0" y2="103.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="80.0" y="108.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">60</text>
+<line x1="90.0" y1="44.0" x2="850.0" y2="44.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="80.0" y="49.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">80</text>
+<text x="90.0" y="304.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">0</text>
+<text x="216.7" y="304.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">10</text>
+<text x="343.3" y="304.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">20</text>
+<text x="470.0" y="304.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">30</text>
+<text x="596.7" y="304.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">40</text>
+<text x="723.3" y="304.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">50</text>
+<text x="850.0" y="304.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">60</text>
+<text x="470.0" y="330.0" font-size="16.9" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">seconds</text>
+<text x="16.0" y="26.0" font-size="15.6" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">requests answered in time, per second</text>
+<rect x="90.0" y="88.2" width="760.0" height="67.8" rx="0" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<polyline points="121.7,164.9 134.3,150.2 147.0,135.4 159.7,132.5 172.3,123.7 185.0,156.1 197.7,135.4 210.3,117.8 223.0,94.2 235.7,103.0 248.3,111.8 261.0,135.4 273.7,100.1 286.3,111.8 299.0,88.2 311.7,129.6 324.3,120.7 337.0,114.8 349.7,274.1 362.3,280.0 375.0,280.0 387.7,280.0 400.3,280.0 413.0,280.0 425.7,229.8 438.3,147.2 451.0,144.3 463.7,153.2 476.3,129.6 489.0,147.2 501.7,129.6 514.3,167.9 527.0,123.7 539.7,108.9 552.3,150.2 565.0,114.8 577.7,120.7 590.3,126.6 603.0,120.7 615.7,135.4 628.3,120.7 641.0,164.9 653.7,144.3 666.3,159.1 679.0,138.4 691.7,173.8 704.3,141.3 717.0,126.6 729.7,138.4 742.3,159.1 755.0,144.3 767.7,153.2 780.3,138.4 793.0,114.8 805.7,135.4 818.3,132.5 831.0,141.3" fill="none" stroke="#2a62a8" stroke-width="2.6"/>
+<text x="216.7" y="78.2" font-size="15.6" fill="#0a7d4d" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">steady state</text>
+<text x="375.0" y="38.0" font-size="15.6" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">fault</text>
+<line x1="406.7" y1="256.4" x2="438.3" y2="256.4" stroke="#1a1c22" stroke-width="1.6"/>
+<line x1="406.7" y1="268.2" x2="406.7" y2="244.6" stroke="#1a1c22" stroke-width="1.6"/>
+<line x1="438.3" y1="268.2" x2="438.3" y2="244.6" stroke="#1a1c22" stroke-width="1.6"/>
+<text x="451.0" y="261.4" font-size="15.6" fill="#1a1c22" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">time to recover: 2 s</text>
+<text x="837.3" y="78.2" font-size="14.3" fill="#0a7d4d" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">band: the range seen before the fault (42 to 65 per second)</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img"><title>Success rate with its interval, by sample size</title>
+<rect width="880" height="300" fill="#fff"/>
+<line x1="250.0" y1="40.0" x2="250.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="250.0" y="258.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">0%</text>
+<line x1="368.0" y1="40.0" x2="368.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="368.0" y="258.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">20%</text>
+<line x1="486.0" y1="40.0" x2="486.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="486.0" y="258.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">40%</text>
+<line x1="604.0" y1="40.0" x2="604.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="604.0" y="258.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">60%</text>
+<line x1="722.0" y1="40.0" x2="722.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="722.0" y="258.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">80%</text>
+<line x1="840.0" y1="40.0" x2="840.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="840.0" y="258.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">100%</text>
+<text x="545.0" y="284.0" font-size="16.2" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">share of users who complete the task (95% interval, adjusted Wald)</text>
+<text x="234.0" y="67.0" font-size="16.9" fill="#1a1c22" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">3 of 3 succeed (100%)</text>
+<line x1="475.7" y1="62.0" x2="840.0" y2="62.0" stroke="#b3312c" stroke-width="5"/>
+<circle cx="840.0" cy="62.0" r="7" fill="#b3312c" fill-opacity="0.8"/>
+<text x="467.7" y="67.0" font-size="15.0" fill="#b3312c" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">38%</text>
+<text x="234.0" y="105.0" font-size="16.9" fill="#1a1c22" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">5 of 5 succeed (100%)</text>
+<line x1="551.5" y1="100.0" x2="840.0" y2="100.0" stroke="#b3312c" stroke-width="5"/>
+<circle cx="840.0" cy="100.0" r="7" fill="#b3312c" fill-opacity="0.8"/>
+<text x="543.5" y="105.0" font-size="15.0" fill="#b3312c" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">51%</text>
+<text x="234.0" y="143.0" font-size="16.9" fill="#1a1c22" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">6 of 8 succeed (75%)</text>
+<line x1="486.5" y1="138.0" x2="802.8" y2="138.0" stroke="#b3312c" stroke-width="5"/>
+<circle cx="692.5" cy="138.0" r="7" fill="#b3312c" fill-opacity="0.8"/>
+<text x="478.5" y="143.0" font-size="15.0" fill="#b3312c" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">40%</text>
+<text x="234.0" y="181.0" font-size="16.9" fill="#1a1c22" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">18 of 20 succeed (90%)</text>
+<line x1="655.2" y1="176.0" x2="830.8" y2="176.0" stroke="#b26a00" stroke-width="5"/>
+<circle cx="781.0" cy="176.0" r="7" fill="#b26a00" fill-opacity="0.8"/>
+<text x="647.2" y="181.0" font-size="15.0" fill="#b26a00" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">69%</text>
+<text x="234.0" y="219.0" font-size="16.9" fill="#1a1c22" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">45 of 50 succeed (90%)</text>
+<line x1="711.4" y1="214.0" x2="816.9" y2="214.0" stroke="#0a7d4d" stroke-width="5"/>
+<circle cx="781.0" cy="214.0" r="7" fill="#0a7d4d" fill-opacity="0.8"/>
+<text x="703.4" y="219.0" font-size="15.0" fill="#0a7d4d" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">78%</text>
+</svg>

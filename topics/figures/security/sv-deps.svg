@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img"><title>Dependencies of the ride service</title>
+<rect width="900" height="380" fill="#fff"/>
+<line x1="450.0" y1="58.0" x2="90.0" y2="106.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="450.0" y1="58.0" x2="270.0" y2="106.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="450.0" y1="58.0" x2="630.0" y2="106.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="450.0" y1="58.0" x2="810.0" y2="106.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="450.0" y1="58.0" x2="450.0" y2="106.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="90.0" y1="142.0" x2="75.0" y2="190.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="90.0" y1="142.0" x2="270.0" y2="106.0" stroke="#c9ced8" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="90.0" y1="142.0" x2="375.0" y2="190.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="90.0" y1="142.0" x2="450.0" y2="106.0" stroke="#c9ced8" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="75.0" y1="226.0" x2="225.0" y2="190.0" stroke="#c9ced8" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="75.0" y1="226.0" x2="150.0" y2="274.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="630.0" y1="142.0" x2="225.0" y2="190.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="810.0" y1="142.0" x2="675.0" y2="190.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="810.0" y1="142.0" x2="825.0" y2="190.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="450.0" y1="142.0" x2="525.0" y2="190.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="375.0" y1="226.0" x2="450.0" y2="274.0" stroke="#5c6270" stroke-width="1.2"/>
+<line x1="525.0" y1="226.0" x2="750.0" y2="274.0" stroke="#5c6270" stroke-width="1.2"/>
+<rect x="382.0" y="22.0" width="136.0" height="36.0" rx="7" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="450.0" y="45.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">ride-service</text>
+<rect x="22.0" y="106.0" width="136.0" height="36.0" rx="7" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="90.0" y="129.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">web-framework 5.2</text>
+<rect x="202.0" y="106.0" width="136.0" height="36.0" rx="7" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="270.0" y="129.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">json-lib 2.9</text>
+<rect x="382.0" y="106.0" width="136.0" height="36.0" rx="7" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="450.0" y="124.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">log-lib 2.14</text>
+<text x="450.0" y="138.0" font-size="10.5" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">score 10.0</text>
+<rect x="562.0" y="106.0" width="136.0" height="36.0" rx="7" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="630.0" y="129.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">db-driver 42.1</text>
+<rect x="742.0" y="106.0" width="136.0" height="36.0" rx="7" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="810.0" y="129.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">geo-utils 1.4</text>
+<rect x="7.0" y="190.0" width="136.0" height="36.0" rx="7" fill="#f4f5f8" stroke="#5c6270" stroke-width="1.6"/>
+<text x="75.0" y="213.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">http-core 4.4</text>
+<rect x="157.0" y="190.0" width="136.0" height="36.0" rx="7" fill="#f4f5f8" stroke="#5c6270" stroke-width="1.6"/>
+<text x="225.0" y="213.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">tls-lib 1.1</text>
+<rect x="307.0" y="190.0" width="136.0" height="36.0" rx="7" fill="#f4f5f8" stroke="#5c6270" stroke-width="1.6"/>
+<text x="375.0" y="213.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">template-engine 3.0</text>
+<rect x="457.0" y="190.0" width="136.0" height="36.0" rx="7" fill="#f4f5f8" stroke="#5c6270" stroke-width="1.6"/>
+<text x="525.0" y="213.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">config-loader 1.2</text>
+<rect x="607.0" y="190.0" width="136.0" height="36.0" rx="7" fill="#f4f5f8" stroke="#5c6270" stroke-width="1.6"/>
+<text x="675.0" y="213.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">math-lib 3.6</text>
+<rect x="757.0" y="190.0" width="136.0" height="36.0" rx="7" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="825.0" y="208.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">xml-parser 2.7</text>
+<text x="825.0" y="222.0" font-size="10.5" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">score 7.5</text>
+<rect x="82.0" y="274.0" width="136.0" height="36.0" rx="7" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="150.0" y="292.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">codec 1.9</text>
+<text x="150.0" y="306.0" font-size="10.5" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">score 5.3</text>
+<rect x="382.0" y="274.0" width="136.0" height="36.0" rx="7" fill="#f4f5f8" stroke="#5c6270" stroke-width="1.6"/>
+<text x="450.0" y="297.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">expr-lang 2.0</text>
+<rect x="682.0" y="274.0" width="136.0" height="36.0" rx="7" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="750.0" y="292.0" font-size="12" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">yaml-parser 1.26</text>
+<text x="750.0" y="306.0" font-size="10.5" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">score 9.8</text>
+<text x="20.0" y="372.0" font-size="11.5" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">blue: declared by the team    grey: brought in by another package    red: a known vulnerability</text>
+</svg>

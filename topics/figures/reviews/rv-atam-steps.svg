@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 316" width="880" height="316" role="img"><title>The nine steps of the ATAM</title>
+<rect width="880" height="316" fill="#fff"/>
+<rect x="8.0" y="28.0" width="820.0" height="146.0" rx="8" fill="#f5f8fd" stroke="#2a62a8" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="18.0" y="20.0" font-size="13.5" fill="#2a62a8" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Phase 1: evaluation team and the project's decision makers</text>
+<rect x="22.0" y="44.0" width="196.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="120.0" y="70.3" font-size="12.2" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1. Present the method</text>
+<rect x="232.0" y="44.0" width="196.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="330.0" y="70.3" font-size="12.2" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2. Present the business goals</text>
+<rect x="442.0" y="44.0" width="196.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="540.0" y="70.3" font-size="12.2" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">3. Present the architecture</text>
+<rect x="22.0" y="102.0" width="196.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="120.0" y="128.3" font-size="12.2" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">4. Identify the approaches</text>
+<rect x="232.0" y="102.0" width="196.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="330.0" y="128.3" font-size="12.2" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">5. Build the utility tree</text>
+<rect x="442.0" y="102.0" width="196.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="540.0" y="128.3" font-size="12.2" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">6. Analyze the approaches</text>
+<rect x="8.0" y="212.0" width="820.0" height="88.0" rx="8" fill="#f3faf6" stroke="#0a7d4d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="18.0" y="203.0" font-size="13.5" fill="#0a7d4d" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Phase 2: the same people plus the wider stakeholders (steps 1 to 6 are summarized first)</text>
+<rect x="22.0" y="234.0" width="196.0" height="44.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="120.0" y="260.3" font-size="12.2" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">7. Brainstorm, rank scenarios</text>
+<rect x="232.0" y="234.0" width="196.0" height="44.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="330.0" y="260.3" font-size="12.2" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">8. Analyze approaches again</text>
+<rect x="442.0" y="234.0" width="196.0" height="44.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="540.0" y="260.3" font-size="12.2" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">9. Present the results</text>
+<text x="745.0" y="85.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">outputs so far:</text>
+<text x="745.0" y="103.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">utility tree,</text>
+<text x="745.0" y="121.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">first risks</text>
+<text x="745.0" y="250.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">outputs: the full list,</text>
+<text x="745.0" y="268.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">risk themes</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img"><title>The product page as a chain of services</title>
+<rect width="880" height="340" fill="#fff"/>
+<defs><marker id="ah1a1c22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a1c22"/></marker></defs>
+<rect x="26.0" y="30.0" width="148.0" height="58.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="100.0" y="56.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">WebUI</text>
+<text x="100.0" y="75.5" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">demand 4 ms</text>
+<rect x="196.0" y="30.0" width="148.0" height="58.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="270.0" y="56.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Auth</text>
+<text x="270.0" y="75.5" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">demand 1 ms</text>
+<line x1="174.0" y1="59.0" x2="194.0" y2="59.0" stroke="#1a1c22" stroke-width="1.6" marker-end="url(#ah1a1c22)"/>
+<rect x="366.0" y="30.0" width="148.0" height="58.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="440.0" y="56.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Persistence</text>
+<text x="440.0" y="75.5" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">demand 3 ms</text>
+<line x1="344.0" y1="59.0" x2="364.0" y2="59.0" stroke="#1a1c22" stroke-width="1.6" marker-end="url(#ah1a1c22)"/>
+<rect x="536.0" y="30.0" width="148.0" height="58.0" rx="8" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="610.0" y="56.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Database</text>
+<text x="610.0" y="75.5" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">demand 6 ms</text>
+<line x1="514.0" y1="59.0" x2="534.0" y2="59.0" stroke="#1a1c22" stroke-width="1.6" marker-end="url(#ah1a1c22)"/>
+<rect x="706.0" y="30.0" width="148.0" height="58.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="780.0" y="56.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Image Provider</text>
+<text x="780.0" y="75.5" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">demand 2 ms</text>
+<line x1="684.0" y1="59.0" x2="704.0" y2="59.0" stroke="#1a1c22" stroke-width="1.6" marker-end="url(#ah1a1c22)"/>
+<text x="26.0" y="124.0" font-size="14" fill="#1a1c22" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">50 pages/s: predicted 20.4 ms</text>
+<rect x="26.0" y="136.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="26.0" y="136.0" width="29.6" height="10" rx="4" fill="#0a7d4d"/>
+<text x="100.0" y="163.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.20,  R 5.0 ms</text>
+<rect x="196.0" y="136.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="196.0" y="136.0" width="7.4" height="10" rx="4" fill="#0a7d4d"/>
+<text x="270.0" y="163.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.05,  R 1.1 ms</text>
+<rect x="366.0" y="136.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="366.0" y="136.0" width="22.2" height="10" rx="4" fill="#0a7d4d"/>
+<text x="440.0" y="163.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.15,  R 3.5 ms</text>
+<rect x="536.0" y="136.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="536.0" y="136.0" width="44.4" height="10" rx="4" fill="#0a7d4d"/>
+<text x="610.0" y="163.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.30,  R 8.6 ms</text>
+<rect x="706.0" y="136.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="706.0" y="136.0" width="14.8" height="10" rx="4" fill="#0a7d4d"/>
+<text x="780.0" y="163.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.10,  R 2.2 ms</text>
+<text x="26.0" y="190.0" font-size="14" fill="#1a1c22" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">100 pages/s: predicted 29.6 ms</text>
+<rect x="26.0" y="202.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="26.0" y="202.0" width="59.2" height="10" rx="4" fill="#0a7d4d"/>
+<text x="100.0" y="229.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.40,  R 6.7 ms</text>
+<rect x="196.0" y="202.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="196.0" y="202.0" width="14.8" height="10" rx="4" fill="#0a7d4d"/>
+<text x="270.0" y="229.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.10,  R 1.1 ms</text>
+<rect x="366.0" y="202.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="366.0" y="202.0" width="44.4" height="10" rx="4" fill="#0a7d4d"/>
+<text x="440.0" y="229.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.30,  R 4.3 ms</text>
+<rect x="536.0" y="202.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="536.0" y="202.0" width="88.8" height="10" rx="4" fill="#b26a00"/>
+<text x="610.0" y="229.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.60,  R 15.0 ms</text>
+<rect x="706.0" y="202.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="706.0" y="202.0" width="29.6" height="10" rx="4" fill="#0a7d4d"/>
+<text x="780.0" y="229.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.20,  R 2.5 ms</text>
+<text x="26.0" y="256.0" font-size="14" fill="#1a1c22" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">150 pages/s: predicted 79.5 ms</text>
+<rect x="26.0" y="268.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="26.0" y="268.0" width="88.8" height="10" rx="4" fill="#b26a00"/>
+<text x="100.0" y="295.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.60,  R 10.0 ms</text>
+<rect x="196.0" y="268.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="196.0" y="268.0" width="22.2" height="10" rx="4" fill="#0a7d4d"/>
+<text x="270.0" y="295.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.15,  R 1.2 ms</text>
+<rect x="366.0" y="268.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="366.0" y="268.0" width="66.6" height="10" rx="4" fill="#0a7d4d"/>
+<text x="440.0" y="295.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.45,  R 5.5 ms</text>
+<rect x="536.0" y="268.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="536.0" y="268.0" width="133.2" height="10" rx="4" fill="#b3312c"/>
+<text x="610.0" y="295.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.90,  R 60.0 ms</text>
+<rect x="706.0" y="268.0" width="148.0" height="10.0" rx="4" fill="#f4f5f8" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="706.0" y="268.0" width="44.4" height="10" rx="4" fill="#0a7d4d"/>
+<text x="780.0" y="295.0" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">U 0.30,  R 2.9 ms</text>
+</svg>

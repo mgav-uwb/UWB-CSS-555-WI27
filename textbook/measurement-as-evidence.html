@@ -1,0 +1,453 @@
+<!doctype html>
+<!-- CSS 555 course text: Measurement as Evidence.
+     Every number comes from topics/code/measurement/compare.py;
+     figures from tools/gen-measurement-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measurement as Evidence - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Measurement as Evidence: Scales, Validity, Variation</h1>
+  <blockquote class="epigraph">
+    &ldquo;Far better an approximate answer to the right question, which is often vague, than an exact
+    answer to the wrong question, which can always be made precise.&rdquo;
+    <cite>J. W. Tukey, &ldquo;The Future of Data Analysis&rdquo;, Annals of Mathematical Statistics, 1962</cite>
+  </blockquote>
+
+  <p class="lead">
+    A number supports a claim only if three things hold: the arithmetic done on it is permitted by its
+    scale, it reflects the attribute it is said to measure, and the difference it shows is larger than
+    the variation between one run and the next. This chapter takes the three in turn and ends with
+    what a report of a comparison must contain.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#what">What measuring is</a></li>
+      <li><a href="#scales">Four scales</a></li>
+      <li><a href="#ordinal">The mean of a rating</a></li>
+      <li><a href="#validity">Reliability and validity</a></li>
+      <li><a href="#confound">A confound, measured</a></li>
+      <li><a href="#target">When a measure becomes a target</a></li>
+      <li><a href="#vary">Every run differs</a></li>
+      <li><a href="#ci">Mean, standard error, confidence interval</a></li>
+      <li><a href="#diff">The interval on a difference</a></li>
+      <li><a href="#effect">Effect size, and significant against important</a></li>
+      <li><a href="#n">How many runs</a></li>
+      <li><a href="#report">Reporting a comparison</a></li>
+      <li><a href="#hands">Hands-on: change the noise</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="what">1. What measuring is</h2>
+  <div class="def"><span class="tag">Definition (measurement)</span>
+    Assigning a number or symbol to an <strong>attribute</strong> of an <strong>entity</strong>, by a
+    stated rule, so that relations among the numbers reflect relations among the entities.
+  </div>
+  <p>
+    Fenton and Bieman sort the entities of software into products, processes and resources, and the
+    attributes into two kinds. An <strong>internal</strong> attribute is measured from the entity
+    alone: a module's size, a review's duration, a server's memory. An <strong>external</strong>
+    attribute appears only when the entity meets an environment: how hard the module is to change,
+    how many defects the review prevents, how many requests the server can carry. Every quality in a
+    quality model is external; most things that are easy to measure are internal. Much of evaluation
+    is the question of when an internal measure predicts an external one.
+  </p>
+  <p>
+    A <strong>direct</strong> measure involves one attribute (lines of code, a response time). A
+    <strong>derived</strong> measure is computed from others (defects per thousand lines) and inherits
+    every counting rule inside it: which lines count, which reports are defects. The definition is
+    part of the measure; two teams with different counting rules report different measures under one name.
+  </p>
+
+  <h2 id="scales">2. Four scales</h2>
+  <table>
+    <tr><th>Scale</th><th>The numbers say</th><th>Software example</th><th>Meaningful summary</th></tr>
+    <tr><td><strong>Nominal</strong></td><td>same or different</td><td>defect type, programming language</td><td>counts, the mode</td></tr>
+    <tr><td><strong>Ordinal</strong></td><td>also: more or less</td><td>severity 1 to 5, a satisfaction rating</td><td>the median, percentiles</td></tr>
+    <tr><td><strong>Interval</strong></td><td>also: how much more</td><td>a calendar date, a timestamp</td><td>the mean, differences</td></tr>
+    <tr><td><strong>Ratio</strong></td><td>also: how many times more</td><td>response time, lines of code, memory</td><td>all of these, and ratios</td></tr>
+  </table>
+  <p>
+    The classification is due to Stevens (1946). Each scale allows its numbers to be changed in certain
+    ways without loss: nominal labels can be renamed at will, ordinal values relabelled by any
+    increasing function, interval values shifted and stretched (as Celsius to Fahrenheit), ratio values
+    only stretched (milliseconds to seconds). A statement about measurements is
+    <strong>meaningful</strong> only if it stays true under every change its scale allows.
+  </p>
+
+  <h2 id="ordinal">3. The mean of a rating</h2>
+  <p>Two modules have five open defects each, rated by severity from 1 (cosmetic) to 5 (data loss).</p>
+  <table>
+    <tr><th></th><th>Severities</th><th class="num">Mean</th><th class="num">Median</th><th class="num">Worst</th></tr>
+    <tr><td>Module X</td><td>1, 1, 1, 1, 5</td><td class="num">1.8</td><td class="num">1</td><td class="num">5</td></tr>
+    <tr><td>Module Y</td><td>2, 2, 2, 2, 2</td><td class="num">2.0</td><td class="num">2</td><td class="num">2</td></tr>
+  </table>
+  <p>
+    By the mean, X is in better shape, and X has a defect that loses data. The mean treats the step
+    from 4 to 5 as equal to the step from 1 to 2, which nothing in the scale says. Relabel severity 5
+    as 50, an allowed change for an ordinal scale, and the mean of X becomes 10.8: the ranking by mean
+    reverses with nothing changed in the modules. For ordinal data, report how many fall at each level.
+  </p>
+
+  <h2 id="validity">4. Reliability and validity</h2>
+  <div class="def"><span class="tag">Definition</span>
+    A measurement is <strong>reliable</strong> if repeating it gives nearly the same value. It is
+    <strong>valid</strong> if the value reflects the attribute it claims to measure.
+  </div>
+  <p>
+    A clock that is always ten minutes fast is reliable and not valid. Reliability can be checked by
+    repeating; validity needs an argument and outside evidence. Tools make the first look like the
+    second, because they print the same number every time. Validity is asked in three ways.
+  </p>
+  <table>
+    <tr><th>Kind</th><th>Question</th><th>Fails when</th></tr>
+    <tr><td><strong>Construct</strong></td><td>Does the measure capture the attribute?</td><td>test coverage is taken as test quality</td></tr>
+    <tr><td><strong>Internal</strong></td><td>Did the cause we name produce the difference?</td><td>the faster run also had a warm cache</td></tr>
+    <tr><td><strong>External</strong></td><td>Does the result hold outside this study?</td><td>a laptop result is applied to production</td></tr>
+  </table>
+  <p>
+    Construct validity concerns the measure, internal validity the comparison, external validity the
+    generalization. Kitchenham, Pfleeger and Fenton (1995) set out what validating a software measure
+    requires, starting from whether the attribute itself is well defined.
+  </p>
+
+  <h2 id="confound">5. A confound, measured</h2>
+  <p>
+    Two configurations, P and Q, are <em>identical</em>: each has a true median response time of
+    40.0 ms. Twenty load-test runs are made in one evening, during which the machine's background load
+    falls, so each run is 0.4 ms faster than the one before. Only the order of the runs differs below.
+  </p>
+  <figure>
+    <img src="../topics/figures/measurement/mv-drift.svg" alt="Two panels of 20 runs on a machine that gets 0.4 ms faster with each run. Left, all ten P runs and then all ten Q runs: measured difference minus 3.40 ms, interval minus 5.31 to minus 1.49. Right, alternating P and Q: measured difference plus 0.29 ms, interval minus 2.26 to plus 2.83.">
+    <figcaption>The same drifting machine, two orders of running (computed by <code>compare.py</code>).</figcaption>
+  </figure>
+  <table>
+    <tr><th>Order of the 20 runs</th><th class="num">Measured difference Q &minus; P</th><th>95% interval</th></tr>
+    <tr><td>all P, then all Q</td><td class="num">&minus;3.40 ms</td><td>&minus;5.31 to &minus;1.49</td></tr>
+    <tr><td>alternating P, Q, P, Q</td><td class="num">+0.29 ms</td><td>&minus;2.26 to +2.83</td></tr>
+    <tr><td>random order</td><td class="num">+1.38 ms</td><td>&minus;1.08 to +3.83</td></tr>
+  </table>
+  <p>
+    The first row reports a 3.4 ms improvement, with an interval that excludes zero, between two
+    configurations that do not differ. The statistics are correct; the comparison is not, because time
+    of day was confounded with configuration. Alternating or randomizing the order lets the drift fall
+    on both configurations. It does not remove the drift; it turns a bias into noise, which the
+    interval then reports honestly (both lower intervals contain the true value, zero).
+  </p>
+  <p>The defences, in order of preference:</p>
+  <ul>
+    <li><strong>Control</strong> what can be controlled: the same machine, data and warm-up.</li>
+    <li><strong>Interleave or randomize</strong> the order of runs.</li>
+    <li>Change <strong>one thing</strong> between the configurations.</li>
+    <li><strong>Record</strong> what cannot be controlled (time, machine, versions, background load), so that a reader can look for a confound.</li>
+  </ul>
+
+  <h2 id="target">6. When a measure becomes a target</h2>
+  <p>
+    Goodhart's law, in Strathern's wording (1997): &ldquo;When a measure becomes a target, it ceases to
+    be a good measure.&rdquo; A coverage target of 80% produces tests that execute lines and assert
+    nothing; the measure now shows lines executed. A target of fewer open defects produces reports
+    closed as &ldquo;cannot reproduce&rdquo;. This is a failure of construct validity that develops
+    over time: the measure was valid until people were rewarded on it. Before trusting a number from
+    an organization, ask what it was used for.
+  </p>
+
+  <h2 id="vary">7. Every run differs</h2>
+  <p>
+    The question for the rest of the chapter: configuration P uses a database connection pool of 16
+    and configuration Q a pool of 64; is Q faster? One <strong>run</strong> is a five-minute load test
+    reporting one number, its median response time. No two runs give the same number, because the
+    machine, the network and the data are never in the same state. The runs here are simulated, so
+    the truth is known and each method can be checked against it: P's true value is 40.0 ms, Q's is
+    38.0 ms (5% faster), and the run-to-run standard deviation is 2.0 ms.
+  </p>
+  <p>
+    Run each configuration once and compare: <strong>in 23.9% of such comparisons, Q looks slower
+    than P.</strong> The difference of two runs has standard deviation \(2.0 \times \sqrt{2} = 2.83\) ms,
+    larger than the 2.0 ms being looked for, and nothing in a single pair of numbers reveals whether
+    it is one of the 23.9%.
+  </p>
+
+  <h2 id="ci">8. Mean, standard error, confidence interval</h2>
+  <figure>
+    <img src="../topics/figures/measurement/mv-runs.svg" alt="Dot plot of ten runs each. Configuration P: runs from 35.8 to 41.7 ms, mean 39.38, 95 percent interval 38.00 to 40.76; true value 40. Configuration Q: runs from 36.5 to 40.9 ms, mean 38.47, interval 37.27 to 39.66; true value 38.">
+    <figcaption>Ten runs of each configuration (computed by <code>compare.py</code>).</figcaption>
+  </figure>
+  <div class="def"><span class="tag">Definition</span>
+    For \(n\) runs with mean \(\bar{x}\) and standard deviation \(s\):
+    \[ \text{standard error} = \frac{s}{\sqrt{n}} \qquad\qquad 95\% \text{ interval} = \bar{x} \pm t \times \frac{s}{\sqrt{n}} \]
+    where \(t\) comes from Student's distribution with \(n - 1\) degrees of freedom (2.776 for 5 runs, 2.262 for 10, 2.045 for 30).
+  </div>
+  <table>
+    <tr><th></th><th class="num">Mean</th><th class="num">\(s\)</th><th class="num">Standard error</th><th>95% interval</th></tr>
+    <tr><td>P</td><td class="num">39.38</td><td class="num">1.92</td><td class="num">0.61</td><td>38.00 to 40.76</td></tr>
+    <tr><td>Q</td><td class="num">38.47</td><td class="num">1.66</td><td class="num">0.53</td><td>37.27 to 39.66</td></tr>
+  </table>
+  <p>
+    The standard deviation describes the runs and does not shrink as runs are added; it is a property
+    of the system and its environment. The standard error describes the mean and shrinks with
+    \(\sqrt{n}\): four times the runs for half the error.
+  </p>
+  <p>
+    The &ldquo;95%&rdquo; is a property of the procedure. Repeating the whole experiment 10,000 times in
+    simulation, the interval on the difference contains the true difference in 95.0% of the
+    experiments. For any one interval the truth is inside or it is not, and we cannot tell which. The
+    interval accounts for run-to-run variation only: the confounded comparison of Section 5 produced a
+    narrow interval around a wrong value.
+  </p>
+
+  <h2 id="diff">9. The interval on a difference</h2>
+  <div class="def"><span class="tag">Formula (difference of two means, n runs of each)</span>
+    \[ d = \bar{x}_Q - \bar{x}_P \qquad\qquad 95\% \text{ interval} = d \pm t \times s_p \sqrt{\frac{2}{n}} \qquad\qquad s_p = \sqrt{\frac{s_P^2 + s_Q^2}{2}} \]
+    \(s_p\) is the pooled standard deviation; \(t\) has \(2n - 2\) degrees of freedom (2.306 for 5 runs of each, 2.101 for 10, 2.002 for 30).
+  </div>
+  <figure>
+    <img src="../topics/figures/measurement/mv-ci-n.svg" alt="The 95 percent interval on the difference Q minus P. With 5 runs each: plus 0.12, from minus 2.80 to plus 3.05. With 10 runs each: minus 0.91, from minus 2.60 to plus 0.78. With 30 runs each: minus 1.78, from minus 2.74 to minus 0.81. The true difference, minus 2, lies inside all three; only the third excludes zero.">
+    <figcaption>The same comparison with 5, 10 and 30 runs of each configuration.</figcaption>
+  </figure>
+  <p>
+    With five runs the estimate has the wrong sign. With ten, the interval still contains zero: the
+    experiment cannot say whether Q is faster, which is different from showing that the two are equal.
+    With thirty, the interval excludes zero, and Q is faster by between 0.8 and 2.7 ms. All three
+    intervals contain the true difference; they differ in how much they rule out.
+  </p>
+  <p>
+    Read an interval against the <strong>smallest difference that matters</strong>, decided
+    beforehand. Suppose it is 1 ms.
+  </p>
+  <table>
+    <tr><th>The interval</th><th>Reading</th></tr>
+    <tr><td>lies entirely beyond &minus;1 ms</td><td>Q is faster by an amount that matters</td></tr>
+    <tr><td>excludes 0 and includes &minus;1 (here, &minus;2.74 to &minus;0.81)</td><td>Q is faster; whether by enough is not settled</td></tr>
+    <tr><td>includes 0 and is narrower than &plusmn;1</td><td>no difference that matters</td></tr>
+    <tr><td>includes 0 and is wide</td><td>the experiment could not tell; run more</td></tr>
+  </table>
+  <p>
+    &ldquo;No significant difference&rdquo; covers the last two rows, which call for opposite decisions.
+    That is the reason to report the interval and not only a verdict.
+  </p>
+
+  <h2 id="effect">10. Effect size, and significant against important</h2>
+  <div class="def"><span class="tag">Definition (effect size)</span>
+    \[ \text{Cohen's } d = \frac{\bar{x}_Q - \bar{x}_P}{s_p} \qquad\qquad \text{relative change} = \frac{\bar{x}_Q - \bar{x}_P}{\bar{x}_P} \]
+  </div>
+  <table>
+    <tr><th class="num">Runs of each</th><th class="num">Difference</th><th class="num">Cohen's \(d\)</th></tr>
+    <tr><td class="num">5</td><td class="num">+0.12 ms</td><td class="num">+0.06</td></tr>
+    <tr><td class="num">10</td><td class="num">&minus;0.91 ms</td><td class="num">&minus;0.51</td></tr>
+    <tr><td class="num">30</td><td class="num">&minus;1.78 ms</td><td class="num">&minus;0.95</td></tr>
+  </table>
+  <p>
+    Cohen's \(d\) expresses the difference in units of run-to-run noise; its true value here is
+    \(-2.0 / 2.0 = -1.0\). The relative change says what the difference is worth: 38 ms against 40 ms
+    is &minus;5%.
+  </p>
+  <p>
+    With enough runs, any difference becomes statistically detectable; whether it matters is a
+    question about the scenario's response measure. The reverse also happens: a difference that
+    matters, hidden by too few runs.
+  </p>
+  <table>
+    <tr><th></th><th>Matters</th><th>Does not matter</th></tr>
+    <tr><td><strong>Detected</strong></td><td>act on it</td><td>report it, do not act</td></tr>
+    <tr><td><strong>Not detected</strong></td><td>run more</td><td>stop</td></tr>
+  </table>
+
+  <h2 id="n">11. How many runs</h2>
+  <div class="thm"><span class="tag">Rule of thumb</span>
+    For a 95% interval on the difference of two means no wider than \(\pm w\), with run-to-run standard deviation \(s\):
+    \[ n \approx 2 \left( \frac{1.96 \times s}{w} \right)^2 \text{ runs of each configuration} \]
+  </div>
+  <table>
+    <tr><th class="num">Wanted precision \(w\)</th><th class="num">Runs of each, with \(s = 2.0\) ms</th></tr>
+    <tr><td class="num">&plusmn;2.0 ms</td><td class="num">8</td></tr>
+    <tr><td class="num">&plusmn;1.0 ms</td><td class="num">31</td></tr>
+    <tr><td class="num">&plusmn;0.5 ms</td><td class="num">123</td></tr>
+  </table>
+  <p>
+    Half the width costs four times the runs. The plan comes before the measurement: decide the
+    smallest difference that matters, estimate \(s\) from a few pilot runs, and compute \(n\). If
+    \(n\) is unaffordable, reduce \(s\) by controlling the environment, or lengthen each run.
+  </p>
+
+  <h2 id="report">12. Reporting a comparison</h2>
+  <ul>
+    <li>What was compared, and the one thing that differed.</li>
+    <li>The environment: machine, data, versions, warm-up.</li>
+    <li>The number of runs and the order they were made in.</li>
+    <li>Each mean with its 95% interval.</li>
+    <li>The difference with its 95% interval, and the relative change.</li>
+    <li>The smallest difference that matters, and the reading.</li>
+    <li>The main threat to validity.</li>
+  </ul>
+  <p>
+    A check that needs no formula is the <strong>bootstrap</strong>: resample the runs with
+    replacement many times, compute the difference of means each time, and take the middle 95% of the
+    results. For ten runs of each it gives &minus;2.37 to +0.59 ms, against &minus;2.60 to +0.78 from
+    the formula (slightly narrower, as it tends to be in small samples). It is the practical method
+    when the statistic is a percentile, for which no simple formula exists.
+  </p>
+
+  <h2 id="hands">13. Hands-on: change the noise</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/measurement/compare.py"><code>compare.py</code></a> and run
+    <code>python3 compare.py</code>. Part of its output:
+<pre>True values: P 40.0 ms, Q 38.0 ms, difference -2.0 ms; run-to-run standard deviation 2.0 ms
+
+Part 1: one run of each
+  Q looks slower than P in 23.9% of 100,000 single-run comparisons
+
+Part 3: the difference Q - P
+  runs each   difference   95% interval        Cohen's d   contains 0?
+          5        +0.12    -2.80 to  +3.05       +0.06   yes
+         10        -0.91    -2.60 to  +0.78       -0.51   yes
+         30        -1.78    -2.74 to  -0.81       -0.95   no
+  bootstrap, 10 runs each: -2.37 to +0.59
+  relative change at 10 runs: -2.3%
+
+Part 4: runs per configuration for a 95% interval of the difference within +/- w
+  w = 2.0 ms: 8 runs
+  w = 1.0 ms: 31 runs
+  w = 0.5 ms: 123 runs
+
+Part 5: 10,000 repeated experiments of 10 runs each
+  the 95% interval contains the true difference in 95.0% of them</pre>
+    Predict, then run:
+    <ul>
+      <li>Set <code>RUN_SD = 1.0</code>. What happens to the 23.9%, and to the runs needed for &plusmn;1.0 ms?</li>
+      <li>Set <code>TRUE_Q = 40.0</code> (no difference). How often should a 95% interval exclude zero? Check with part 5.</li>
+      <li>In part 6, set <code>DRIFT_PER_RUN = 0.0</code>. What do the three orders report now?</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">14. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: one run</span>
+    A single run of each configuration pointed the wrong way in almost a quarter of the simulated
+    comparisons. One number has no interval, so nothing about it says how far to trust it.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the best of several</span>
+    Reporting the fastest of ten runs measures the luckiest state of the machine. Report the mean (or
+    median) of all runs with its interval, and say how many runs there were.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: comparing two intervals by eye</span>
+    Two intervals that overlap do not show the difference is undetectable; the interval on the
+    difference is narrower than that test suggests. Compute the interval on the difference.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: &ldquo;not significant&rdquo; read as &ldquo;no difference&rdquo;</span>
+    A wide interval containing zero means the experiment was too small. Only a narrow interval around
+    zero supports &ldquo;no difference that matters&rdquo;.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: a narrow interval taken as a valid one</span>
+    Intervals measure noise. Bias (a confound, a wrong measure, an unrepresentative load) moves the
+    whole interval and leaves it narrow.
+  </div>
+
+  <h2 id="reading">15. Reading</h2>
+  <ul>
+    <li>Fenton and Bieman, <em>Software Metrics: A Rigorous and Practical Approach</em>, 3rd edition: the chapters on the basics of measurement, on empirical investigation, and on analyzing software measurement data.</li>
+    <li>B. Kitchenham, S. L. Pfleeger and N. Fenton, &ldquo;Towards a Framework for Software Measurement Validation&rdquo;, <em>IEEE Transactions on Software Engineering</em>, 1995 (critique paper).</li>
+  </ul>
+
+  <h2 id="ex">16. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      Name the scale of each: (a) the operating system a defect was reported on; (b) a build's duration; (c) a risk rated low, medium or high; (d) the date a release shipped.
+      <details><summary>solution</summary>
+        (a) Nominal. (b) Ratio. (c) Ordinal. (d) Interval: the difference between two dates is
+        meaningful, &ldquo;twice the date&rdquo; is not.
+      </details>
+    </li>
+    <li>
+      A survey reports &ldquo;mean satisfaction rose from 3.6 to 3.9 on a five-point scale&rdquo;. What is wrong with the statement, and what should be reported?
+      <details><summary>solution</summary>
+        The rating is ordinal; a mean assumes the steps between levels are equal. Report the
+        distribution (the number or percentage at each level) before and after, or the median and the
+        share rating 4 or 5.
+      </details>
+    </li>
+    <li>
+      Five runs give a mean of 120.0 ms with a standard deviation of 4.0 ms. Compute the standard error and the 95% interval (\(t = 2.776\)).
+      <details><summary>solution</summary>
+        Standard error \(4.0 / \sqrt{5} = 1.79\) ms. Half-width \(2.776 \times 1.79 = 4.97\) ms.
+        Interval 115.0 to 125.0 ms.
+      </details>
+    </li>
+    <li>
+      Ten runs of each configuration give P: mean 52.0 ms, \(s\) = 3.0; Q: mean 47.5 ms, \(s\) = 4.0. Compute the difference, its 95% interval (\(t = 2.101\)), Cohen's \(d\) and the relative change. If the smallest difference that matters is 2 ms, what is the reading?
+      <details><summary>solution</summary>
+        \(d = -4.5\) ms. \(s_p = \sqrt{(9 + 16)/2} = 3.54\). Half-width
+        \(2.101 \times 3.54 \times \sqrt{0.2} = 3.32\). Interval &minus;7.82 to &minus;1.18 ms. Cohen's
+        \(d = -4.5 / 3.54 = -1.27\). Relative change \(-4.5 / 52.0 = -8.7\%\). The interval excludes
+        zero and includes &minus;2: Q is faster, and whether by enough to matter is not yet settled.
+      </details>
+    </li>
+    <li>
+      Pilot runs show a run-to-run standard deviation of 3.0 ms. How many runs of each configuration are needed for a 95% interval on the difference of &plusmn;1.5 ms? The team then pins the test to a dedicated machine and the standard deviation falls to 1.0 ms. How many now?
+      <details><summary>solution</summary>
+        \(2 \times (1.96 \times 3.0 / 1.5)^2 = 30.7\), so 31 runs. With \(s = 1.0\):
+        \(2 \times (1.96 / 1.5)^2 = 3.4\), so 4 runs by the rule of thumb (use at least 5; the rule's
+        1.96 understates \(t\) for very small samples). Cutting the noise to a third cut the runs to
+        about a ninth.
+      </details>
+    </li>
+    <li>
+      For each claim name the kind of validity most at risk: (a) &ldquo;The new framework is easier to learn: our three senior engineers picked it up in a day.&rdquo; (b) &ldquo;Module A is higher quality: it has fewer reported defects.&rdquo; (c) &ldquo;The index made queries faster: the test after adding it ran in half the time.&rdquo;
+      <details><summary>solution</summary>
+        (a) External: three senior engineers do not represent the people who will learn it.
+        (b) Construct: reported defects depend on how much the module is used and tested, so the count
+        may measure attention. (c) Internal (and reliability): one run before and one after; the second
+        run may have had warm caches.
+      </details>
+    </li>
+    <li>
+      In Section 5 the random order produced +1.38 ms when the true difference was zero. Does this show that randomizing failed?
+      <details><summary>solution</summary>
+        No. Its interval, &minus;1.08 to +3.83, contains zero: the result is consistent with no
+        difference. The random order happened to place four Q runs first, when the machine was
+        slowest, so Q's mean came out higher; the interval is wide enough to cover that. Randomizing
+        guarantees that such luck is covered by the interval, which the sequential order did not.
+      </details>
+    </li>
+    <li>
+      A team's dashboard shows test coverage rising from 60% to 85% over a year in which coverage was part of each engineer's review. What would you check before concluding that testing improved?
+      <details><summary>solution</summary>
+        Whether the measure kept its meaning once it was a target: do the new tests assert on
+        results; did the number of defects found by tests before release change; does mutation
+        testing (changing the code and seeing whether a test fails) score the new tests as well as
+        the old. Coverage counts lines executed, which a test can do without checking anything.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>J. Cohen, &ldquo;The Earth Is Round (p &lt; .05)&rdquo;, <em>American Psychologist</em> 49(12), 1994.</li>
+    <li>N. Fenton and J. Bieman, <em>Software Metrics: A Rigorous and Practical Approach</em>, 3rd edition, CRC Press, 2014.</li>
+    <li>B. Kitchenham, S. L. Pfleeger and N. Fenton, &ldquo;Towards a Framework for Software Measurement Validation&rdquo;, <em>IEEE Transactions on Software Engineering</em> 21(12), 1995.</li>
+    <li>S. S. Stevens, &ldquo;On the Theory of Scales of Measurement&rdquo;, <em>Science</em> 103, 1946.</li>
+    <li>M. Strathern, &ldquo;&lsquo;Improving Ratings&rsquo;: Audit in the British University System&rdquo;, <em>European Review</em> 5(3), 1997.</li>
+    <li>Student (W. S. Gosset), &ldquo;The Probable Error of a Mean&rdquo;, <em>Biometrika</em> 6(1), 1908.</li>
+    <li>J. W. Tukey, &ldquo;The Future of Data Analysis&rdquo;, <em>Annals of Mathematical Statistics</em> 33(1), 1962.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Measurement as Evidence v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number in this chapter is printed by <code>compare.py</code>.
+  </footer>
+</div>
+</body>
+</html>

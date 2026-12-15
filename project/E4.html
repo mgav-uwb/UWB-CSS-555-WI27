@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · E4: Final Report and Presentation</title>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design · Evaluation Project</p>
+  <h1>E4: Final Report and Presentation</h1>
+  <p class="meta">Teams of 3 or 4 · presentations Mon Mar 8 and Wed Mar 10 · report due Sun Mar 14, 11:59 PM · 60 of the project's 200 points · one PDF per team on Canvas, plus the repository link or zip for part C</p>
+
+  <p class="lead">E4 turns ten weeks of evidence into an evaluation that the system's owner could act on. It adds
+  little new measurement. It consolidates, weighs, states limits, and leaves behind checks that keep the
+  findings true.</p>
+
+  <h2>1. What to deliver</h2>
+  <table>
+    <tr><th style="width:20%">Part</th><th>Content</th><th style="width:9%" class="num">Points</th></tr>
+    <tr><td><strong>A. The report</strong></td>
+      <td>In the form of an architecture review. A one-page summary: the question, three to five risk themes each tied to a goal of the owner, the recommendation. Then the findings, each with statement, evidence, consequence, confidence and recommendation, classified as risk, non-risk, sensitivity point or tradeoff point. At least three non-risks. The final status of every E0 scenario: pass, fail or not decided, with the number.</td>
+      <td class="num">22</td></tr>
+    <tr><td><strong>B. Tradeoffs</strong></td>
+      <td>Three to five candidate strategies that respond to your risks. For each: its expected effect on each scenario it touches, including side effects, and a cost estimate as a range. A ranking by benefit and cost with the inputs shown, a note on which strategies interact, and which conclusions survive the uncertainty of the estimates.</td>
+      <td class="num">8</td></tr>
+    <tr><td><strong>C. Continuous evaluation</strong></td>
+      <td>Three fitness functions, runnable: at least one static and one dynamic, each tied to an E0 scenario, with measure, threshold, trigger and action. One conformance check: a reflexion model or a set of architecture rules with a baseline. Delivered as scripts and a pipeline definition in a fork or a zip, with the output of one run. For the dynamic one, its run-to-run variation and how the gate allows for it.</td>
+      <td class="num">12</td></tr>
+    <tr><td><strong>D. Method and limits</strong></td>
+      <td>What was evaluated (version, configuration, data, load) and what was not. Threats to validity across the whole evaluation. For three predictions made during the quarter that turned out wrong: what was predicted, what was measured, and what the team learned about the method.</td>
+      <td class="num">8</td></tr>
+    <tr><td><strong>E. Presentation</strong></td>
+      <td>Twelve minutes, then questions, to an audience playing the system's owner. Themes first. Every member speaks. One slide on limits.</td>
+      <td class="num">10</td></tr>
+  </table>
+
+  <h2>2. Report</h2>
+  <ul>
+    <li>At most 15 pages, figures included; appendices (data, full tables, scripts) do not count.</li>
+    <li>Written for the owner: the first page must stand alone.</li>
+    <li>It reuses and corrects E1 to E3; it does not paste them. Where feedback on an earlier milestone showed an error, say what changed.</li>
+    <li>The date and the commit evaluated on the first page.</li>
+    <li>A statement of who contributed what.</li>
+  </ul>
+  <p>House-system teams: with every member's written permission, the report is handed to the
+  <a href="https://www.washington.edu/students/crscatb/css.html#css553">CSS 553 Software Architecture</a>
+  teams of Spring 2027 as the evaluation they start from. Permission is optional and does not affect the grade.</p>
+
+  <h2>3. Rubric notes</h2>
+  <table>
+    <tr><th style="width:32%">Loses points</th><th>Because</th></tr>
+    <tr><td>Findings whose statement is a topic</td><td>the reader cannot act on &ldquo;performance results&rdquo; (Tradeoffs and Reporting)</td></tr>
+    <tr><td>Themes that are quality-attribute headings</td><td>a theme is a sentence about this system and a goal</td></tr>
+    <tr><td>No non-risks</td><td>the owner learns nothing about what to keep</td></tr>
+    <tr><td>A strategy ranking with no inputs shown</td><td>the ranking cannot be challenged</td></tr>
+    <tr><td>A fitness function tied to no scenario, or one that cannot be run</td><td>it protects nothing (Continuous Evaluation)</td></tr>
+    <tr><td>A dynamic gate with a threshold inside its own noise</td><td>it will fail unchanged builds</td></tr>
+    <tr><td>Limits copied from a template</td><td>they tell the reader nothing about this evaluation</td></tr>
+  </table>
+
+  <h2>4. Presentation logistics</h2>
+  <ul>
+    <li>The order is posted on Canvas a week ahead. Slides are submitted by 3:00 PM on the day.</li>
+    <li>Each team is assigned another team's presentation to question, as the owner would.</li>
+    <li>Attendance on both days is part of the participation grade.</li>
+  </ul>
+
+  <h2>5. Where the material is</h2>
+  <ul>
+    <li><a href="../textbook/scenario-based-evaluation.html">Scenario-Based Evaluation</a>, for the report's form and the four kinds of finding</li>
+    <li><a href="../textbook/continuous-evaluation.html">Fitness Functions, Conformance, and Continuous Evaluation</a>; <code><a href="../topics/code/continuous/fitness.py">fitness.py</a></code></li>
+    <li><a href="../textbook/tradeoffs-and-reporting.html">Tradeoffs and Reporting</a>; <code><a href="../topics/code/tradeoffs/cbam.py">cbam.py</a></code></li>
+  </ul>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

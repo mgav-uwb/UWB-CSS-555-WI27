@@ -1,0 +1,64 @@
+# CSS 555 reference application: TeaStore (Descartes Research, University of Wuerzburg).
+# Six services and a database, each in its own container. The store is served at
+# http://localhost:8080/tools.descartes.teastore.webui/
+#
+#   docker compose up -d        start (first start downloads the images, about 3 GB)
+#   docker compose ps           every service should be "running"
+#   docker compose down         stop and remove the containers
+#
+# Wait about a minute after "up": the services register with the registry and the
+# database is filled with generated products before the store answers.
+#
+# Every container is limited to one processor's worth of time (cpus: 1.0). The limit is a
+# quota, not one core: a service still runs many threads, and its work may move between cores.
+# It puts saturation within reach of a laptop and makes utilization = processor seconds used
+# per second. Memory is not limited: each Java service grows to between 0.5 and 0.9 GB.
+name: teastore
+services:
+  registry:
+    image: descartesresearch/teastore-registry
+    cpus: 1.0
+    expose: ["8080"]
+  db:
+    image: descartesresearch/teastore-db
+    cpus: 1.0
+    expose: ["3306"]
+  persistence:
+    image: descartesresearch/teastore-persistence
+    cpus: 1.0
+    expose: ["8080"]
+    environment:
+      HOST_NAME: "persistence"
+      REGISTRY_HOST: "registry"
+      DB_HOST: "db"
+      DB_PORT: "3306"
+  auth:
+    image: descartesresearch/teastore-auth
+    cpus: 1.0
+    expose: ["8080"]
+    environment:
+      HOST_NAME: "auth"
+      REGISTRY_HOST: "registry"
+  image:
+    image: descartesresearch/teastore-image
+    cpus: 1.0
+    expose: ["8080"]
+    environment:
+      HOST_NAME: "image"
+      REGISTRY_HOST: "registry"
+  recommender:
+    image: descartesresearch/teastore-recommender
+    cpus: 1.0
+    expose: ["8080"]
+    environment:
+      HOST_NAME: "recommender"
+      REGISTRY_HOST: "registry"
+  webui:
+    image: descartesresearch/teastore-webui
+    cpus: 1.0
+    expose: ["8080"]
+    environment:
+      HOST_NAME: "webui"
+      REGISTRY_HOST: "registry"
+    ports:
+      - "8080:8080"

@@ -1,0 +1,471 @@
+<!doctype html>
+<!-- CSS 555 course text: Fitness Functions, Conformance, and Continuous Evaluation.
+     Every number comes from topics/code/continuous/fitness.py (parts 1 and 2 on the reference store's extracted dependencies);
+     figures from tools/gen-continuous-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fitness Functions, Conformance, and Continuous Evaluation - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Fitness Functions, Conformance, and Continuous Evaluation</h1>
+  <blockquote class="epigraph">
+    A Microsoft engineer used reflexion models to study the structure of Excel, a program of over a
+    million lines of C, before an experimental restructuring.
+    <cite>G. C. Murphy, D. Notkin and K. Sullivan, &ldquo;Software Reflexion Models: Bridging the Gap between Source and High-Level Models&rdquo;, 1995</cite>
+  </blockquote>
+
+  <p class="lead">
+    An evaluation describes one version of a system. This chapter covers the means of keeping its
+    findings true as the system changes: fitness functions, conformance checking with reflexion
+    models, architecture rules run as tests, gates on noisy measurements, and the choice of how
+    often each evaluation runs. The structural examples use the dependencies extracted from the
+    reference store in <a href="maintainability-from-structure.html"><em>Maintainability from Structure</em></a>.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#expires">An evaluation expires</a></li>
+      <li><a href="#ff">Fitness functions</a></li>
+      <li><a href="#kinds">Kinds of fitness function</a></li>
+      <li><a href="#each">One for each quality</a></li>
+      <li><a href="#reflexion">Reflexion models</a></li>
+      <li><a href="#store">The reference store</a></li>
+      <li><a href="#reading-mismatch">Reading a mismatch</a></li>
+      <li><a href="#rules">Architecture rules as tests</a></li>
+      <li><a href="#ratchet">The ratchet</a></li>
+      <li><a href="#gate">A gate is a decision under noise</a></li>
+      <li><a href="#median">One run or the median of five</a></li>
+      <li><a href="#usable">Making a gate usable</a></li>
+      <li><a href="#cadence">Cadence</a></li>
+      <li><a href="#people">What stays with people</a></li>
+      <li><a href="#machine">A language model as a reviewer</a></li>
+      <li><a href="#hands">Hands-on</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="expires">1. An evaluation expires</h2>
+  <p>
+    An architecture review is true of the design on the day of the review, and a load test of the
+    build it ran against. Every later commit can invalidate either. <strong>Drift</strong> is the
+    movement of the built system away from its intended design through changes that are each
+    reasonable: a deadline adds an import that closes a dependency cycle; ten changes each add 8% to
+    a response time, which compounds to \(1.08^{10} = 2.16\) times. No single change would have
+    failed a review. The remedy is to run the evaluation again, automatically, whenever the system
+    changes, and against a fixed limit.
+  </p>
+
+  <h2 id="ff">2. Fitness functions</h2>
+  <div class="def"><span class="tag">Definition (fitness function)</span>
+    An automated check that a system still meets one stated quality requirement. It has a
+    <strong>measure</strong>, taken from the code or the running system; a <strong>threshold</strong>,
+    from the scenario's response measure; a <strong>trigger</strong>, which says when it runs; and
+    an <strong>action</strong>, which says what happens when it fails.
+  </div>
+  <p>
+    The term is from Ford, Parsons and Kua (2017). The scenario &ldquo;95% of page loads within 300
+    ms at 50 requests per second&rdquo; becomes a load test on every merge that fails the build when
+    the 95th percentile exceeds 300 ms. A team with good scenarios has most of its fitness functions
+    already written in prose.
+  </p>
+
+  <h2 id="kinds">3. Kinds of fitness function</h2>
+  <table>
+    <tr><th>Distinction</th><th>One</th><th>The other</th></tr>
+    <tr><td>what it examines</td><td>static: the code and its structure</td><td>dynamic: the running system</td></tr>
+    <tr><td>scope</td><td>atomic: one characteristic in isolation</td><td>holistic: several together, as in a load test with a failure injected</td></tr>
+    <tr><td>when it runs</td><td>triggered: by a commit, a merge, a schedule</td><td>continual: always, in production, as a monitor with an alert</td></tr>
+  </table>
+  <p>
+    An alert on the error budget of a service-level objective
+    (<a href="service-levels.html"><em>Service Levels and Error Budgets</em></a>) is a continual
+    fitness function. Static, atomic, triggered checks are the cheapest, and the place to start.
+  </p>
+
+  <h2 id="each">4. One for each quality</h2>
+  <table>
+    <tr><th>Quality</th><th>Measure and threshold</th><th>Trigger</th></tr>
+    <tr><td>performance</td><td>p95 of the browse scenario at most 300 ms at 50 requests per second</td><td>every merge</td></tr>
+    <tr><td>scalability</td><td>capacity with 2 instances at least 1.7 times capacity with 1</td><td>nightly</td></tr>
+    <tr><td>availability</td><td>with one instance stopped, error rate at most 1%</td><td>nightly</td></tr>
+    <tr><td>maintainability</td><td>no dependency cycles among packages; no class over 300 lines</td><td>every commit</td></tr>
+    <tr><td>security</td><td>no component with a critical known vulnerability and an available fix</td><td>every commit</td></tr>
+    <tr><td>usability</td><td>checkout time by the keystroke-level model at most 15 s</td><td>on a change to the form</td></tr>
+  </table>
+  <p>
+    A good fitness function is tied to a scenario, so that someone can say which requirement fails
+    when it fails; objective, so that two runs agree or their disagreement is allowed for; fast
+    enough for its trigger; actionable; and owned, so that when it becomes wrong someone changes it
+    on purpose.
+  </p>
+
+  <h2 id="reflexion">5. Reflexion models</h2>
+  <p>
+    Every architecture diagram is a claim about the code. Murphy, Notkin and Sullivan (1995) gave a
+    method for testing the claim, from three inputs:
+  </p>
+  <table>
+    <tr><th>Input</th><th>Is</th><th>Made by</th></tr>
+    <tr><td>high-level model</td><td>boxes and the dependencies expected between them</td><td>the architect, from memory or documents</td></tr>
+    <tr><td>source model</td><td>the dependencies actually in the code</td><td>a tool: imports, calls, references</td></tr>
+    <tr><td>mapping</td><td>which source entities belong to which box</td><td>the architect, usually by name patterns</td></tr>
+  </table>
+  <div class="def"><span class="tag">Definition (reflexion model)</span>
+    The high-level model, with each dependency classified as a <strong>convergence</strong>
+    (expected, and found in the source), a <strong>divergence</strong> (found, and not expected) or
+    an <strong>absence</strong> (expected, and not found).
+  </div>
+  <p>
+    None of the inputs needs to be complete or correct at the start. The high-level model is a
+    hypothesis; the mapping may be partial, and unmapped code is reported. The architect inspects
+    the source dependencies behind each divergence and absence, revises the model, the mapping or
+    the code, and computes again.
+  </p>
+
+  <h2 id="store">6. The reference store</h2>
+  <figure>
+    <img src="../topics/figures/continuous/ce-reflexion.svg" alt="A reflexion model with seven boxes. Green convergences: WebUI to Auth with 2 uses, to Image 3, to Recommender 4, to Persistence 21; Auth, Image and Recommender to Persistence with 5, 5 and 6; and all five services to the Shared library. Red divergences: the Shared library to Auth with 8 uses, to Image 3, to Recommender 1. Amber dashed absences: each of the five services to the Registry.">
+    <figcaption>An architect's model of the store against the dependencies extracted from its source.</figcaption>
+  </figure>
+<pre>Part 1: reflexion model of the reference store
+  architect's model: 7 boxes, 17 expected dependencies
+  source model: 22 module-level dependencies; 15 between boxes after mapping; unmapped modules: dockermemoryconfigurator, kieker.probes, kieker.rabbitmq
+  convergences 12, divergences 3, absences 5
+    convergence  Auth            -&gt; Persistence       5 uses
+    convergence  Auth            -&gt; Shared library   25 uses
+    convergence  Image           -&gt; Persistence       5 uses
+    convergence  Image           -&gt; Shared library   30 uses
+    convergence  Persistence     -&gt; Shared library   33 uses
+    convergence  Recommender     -&gt; Persistence       6 uses
+    convergence  Recommender     -&gt; Shared library   36 uses
+    convergence  WebUI           -&gt; Auth              2 uses
+    convergence  WebUI           -&gt; Image             3 uses
+    convergence  WebUI           -&gt; Persistence      21 uses
+    convergence  WebUI           -&gt; Recommender       4 uses
+    convergence  WebUI           -&gt; Shared library  103 uses
+    DIVERGENCE   Shared library  -&gt; Auth              8 uses
+    DIVERGENCE   Shared library  -&gt; Image             3 uses
+    DIVERGENCE   Shared library  -&gt; Recommender       1 uses
+    ABSENCE      Auth            -&gt; Registry          0 uses
+    ABSENCE      Image           -&gt; Registry          0 uses
+    ABSENCE      Persistence     -&gt; Registry          0 uses
+    ABSENCE      Recommender     -&gt; Registry          0 uses
+    ABSENCE      WebUI           -&gt; Registry          0 uses</pre>
+
+  <h2 id="reading-mismatch">7. Reading a mismatch</h2>
+  <p>
+    <strong>The divergences.</strong> The shared library contains typed client code for three
+    specific services, so every service ships code that knows the other services' interfaces.
+    Either the model is wrong (a client-library box is missing) or the code is; the architect
+    decides.
+  </p>
+  <p>
+    <strong>The absences.</strong> Every service does register itself with the Registry. It does so
+    through the shared library, which builds a web address as text. The extractor reads imports and
+    typed calls, and cannot see it. The fault is in the source model.
+  </p>
+  <p>
+    Any mismatch has three possible explanations: the model is wrong, the code is wrong, or the
+    extractor is blind. A conformance result is a measurement, and the instrument misses
+    dependencies made by reflection, configuration, text addresses and messages.
+  </p>
+  <p>
+    Iterated until what remains is agreed to be violations, and stored in the repository with the
+    mapping and the agreed exceptions, the model becomes a check: it is recomputed on every change,
+    and a new divergence fails the build.
+  </p>
+
+  <h2 id="rules">8. Architecture rules as tests</h2>
+  <p>
+    A reflexion model checks a whole diagram. A rule checks one statement about structure, written
+    where the tests live. In the style of the Java library ArchUnit:
+  </p>
+<pre><code>@ArchTest
+static final ArchRule domain_ignores_repository =
+    noClasses().that().resideInAPackage("..persistence.domain..")
+        .should().dependOnClassesThat()
+        .resideInAPackage("..persistence.repository..");</code></pre>
+  <table>
+    <tr><th>Kind of rule</th><th>Example</th><th>Quality it serves</th></tr>
+    <tr><td>dependency direction, layering</td><td>the domain does not depend on the web layer</td><td>modifiability</td></tr>
+    <tr><td>cycles</td><td>no cycle among packages</td><td>modifiability, testability</td></tr>
+    <tr><td>isolation</td><td>service modules share no code except through the common library</td><td>independent deployment</td></tr>
+    <tr><td>naming and placement</td><td>classes named <code>*Repository</code> live in a <code>repository</code> package</td><td>the cost of finding things</td></tr>
+    <tr><td>size and complexity limits</td><td>no class over 300 lines</td><td>the cost of understanding</td></tr>
+  </table>
+  <p>
+    A rule that cannot be traced to a quality is disabled the first time it blocks a release.
+  </p>
+
+  <h2 id="ratchet">9. The ratchet</h2>
+<pre>Part 2: architecture rules
+  first run, no baseline (every violation fails):
+    FAIL   4 violation(s)  no cycles among packages
+    pass   0 violation(s)  service modules do not depend on each other
+    pass   0 violation(s)  nothing depends on a service's rest package
+    FAIL   1 violation(s)  persistence.domain does not use persistence.repository
+    FAIL   2 violation(s)  no class longer than 300 lines
+  the counts are frozen as the baseline; a build now fails only if a count rises
+  change A: a WebUI servlet imports a Persistence domain class
+    FAIL   1 (baseline 0)  service modules do not depend on each other
+  change B: persistence.domain stops using persistence.repository
+    pass   3 (baseline 4; lower the baseline to 3)  no cycles among packages
+    pass   0 (baseline 1; lower the baseline to 0)  persistence.domain does not use persistence.repository</pre>
+  <p>
+    Three of five rules fail on the day they are introduced, which is the normal state of a real
+    system meeting its first rules. A build that is red from the first day is ignored or switched
+    off, and nobody will stop feature work to remove four cycles this week.
+  </p>
+  <div class="def"><span class="tag">Definition (ratchet)</span>
+    Record the current violations as a baseline. The check fails only when a rule's violations rise
+    above its baseline. When a violation is fixed, the baseline is lowered and cannot rise again.
+  </div>
+  <p>
+    Existing debt is tolerated and visible; new debt is refused. Change B fixed one violation and
+    removed a cycle with it, since those two packages formed the cycle. The history of the baseline
+    file measures the debt over time. Rules cannot express whether the boxes are the right boxes:
+    conformance is to the stated design, whatever its merit.
+  </p>
+
+  <h2 id="gate">10. A gate is a decision under noise</h2>
+  <p>
+    An architecture rule gives the same answer every time. A performance check is a measurement
+    with run-to-run spread, and a gate on it can be wrong in two ways:
+  </p>
+  <table>
+    <tr><th></th><th>The system did not change</th><th>The system got worse</th></tr>
+    <tr><td>gate fails the build</td><td>false alarm</td><td>correct</td></tr>
+    <tr><td>gate passes the build</td><td>correct</td><td>miss</td></tr>
+  </table>
+  <figure>
+    <img src="../topics/figures/continuous/ce-gate.svg" alt="Two bell-shaped distributions of the p95 measured by one run. With no change the values centre on 200 milliseconds; with the true p95 up ten percent they centre on 220. The two overlap heavily. Three gate thresholds are marked at plus 5, plus 10 and plus 15 percent: 210, 220 and 230 milliseconds.">
+    <figcaption>A p95 with baseline 200 ms and a run-to-run standard deviation of 12 ms (6%), unchanged and with a 10% regression.</figcaption>
+  </figure>
+  <p>
+    The two distributions overlap, so no threshold separates them with one run. Moving the threshold
+    trades false alarms for misses.
+  </p>
+
+  <h2 id="median">11. One run or the median of five</h2>
+<pre>Part 3: a gate on p95 (baseline 200 ms, run-to-run standard deviation 12 ms; 100,000 simulated builds each)
+  gate fails the build when p95 exceeds the baseline by more than the threshold
+  threshold   decide on        false alarms    10% regression caught    20% regression caught
+  + 5%        one run            20.2%            79.9%                    99.4%
+  + 5%        median of 5         5.9%            94.0%                   100.0%
+  +10%        one run             4.8%            49.9%                    95.2%
+  +10%        median of 5         0.1%            50.1%                    99.9%
+  +15%        one run             0.6%            20.3%                    79.7%
+  +15%        median of 5         0.0%             6.0%                    93.9%
+  noise as a share of the baseline: 6%; standard deviation of a median of 5: 6.4 ms</pre>
+  <p>
+    The median of five runs has about half the spread of one run. Repetition sharpens the gate and
+    does not move it: a regression equal to the threshold is caught half the time, however many runs
+    are taken. To catch a change of a given size reliably, the threshold must sit well inside that
+    change, and the spread well inside the threshold. At 40 builds a week, a 20% false-alarm rate is
+    eight spurious failures a week.
+  </p>
+
+  <h2 id="usable">12. Making a gate usable</h2>
+  <ul>
+    <li>Repeat and take the median: the cheapest cure, paid in machine time.</li>
+    <li>Quieten the environment: dedicated machines, fixed data, warm-up.</li>
+    <li>Gate on a fixed limit from the scenario, with margin, as well as on the change from the last build, since small steps add up.</li>
+    <li>Prefer stable measures: a count of database queries per page is exact; a 99th percentile is not.</li>
+    <li>Warn, then fail: a soft band that reports and a hard limit that blocks.</li>
+  </ul>
+  <p>
+    A gate with frequent false alarms is removed. Its false-alarm rate is part of its design and is
+    measured, by running it repeatedly on an unchanged build.
+  </p>
+
+  <h2 id="cadence">13. Cadence</h2>
+  <figure>
+    <img src="../topics/figures/continuous/ce-cadence.svg" alt="Four cadences for a team making 8 commits a day, 5 days a week. Every commit: 40 runs a week, 0 days to detection, the commit is known. Nightly: 5 runs a week, half a day to detection, 3 more runs to find the commit. Weekly: 1 run a week, 2.5 days, 6 more runs. Each release of 4 weeks: a quarter of a run a week, 10 working days, 8 more runs.">
+    <figcaption>What each choice of &ldquo;how often&rdquo; costs, and how late it finds a regression.</figcaption>
+  </figure>
+<pre>Part 4: cadence (8 commits a day, 5 days a week)
+  check runs          runs per week   commits per run   mean days to detection   extra runs to find the commit
+  every commit              40.00               1                  0.0                    0
+  nightly                    5.00               8                  0.5                    3
+  weekly                     1.00              40                  2.5                    6
+  each release (4 weeks)     0.25             160                 10.0                    8</pre>
+  <p>
+    A check over a batch of \(k\) commits needs about \(\log_2 k\) further runs to find the commit
+    responsible, more if the measure is noisy. Delay is the larger cost: the later a regression is
+    found, the more has been built on it. A check runs at the earliest stage whose time budget it
+    fits:
+  </p>
+  <table>
+    <tr><th>Stage</th><th>Budget</th><th>Belongs here</th></tr>
+    <tr><td>every commit</td><td>seconds to a few minutes</td><td>architecture rules, size limits, dependency scan, unit tests</td></tr>
+    <tr><td>every merge</td><td>about ten minutes</td><td>a short load test on the key scenario; a passive security scan</td></tr>
+    <tr><td>nightly</td><td>an hour or more</td><td>the full load test, the capacity series, failure injection</td></tr>
+    <tr><td>each release</td><td>a day</td><td>soak tests; the manual rows of the verification checklist</td></tr>
+    <tr><td>each quarter, or on a major change</td><td>days, with people</td><td>architecture review, threat model, usability test</td></tr>
+    <tr><td>production, continually</td><td>always on</td><td>service-level objectives and error-budget alerts</td></tr>
+  </table>
+
+  <h2 id="people">14. What stays with people</h2>
+  <p>
+    Automated checks hold the line on known requirements. They do not notice that the scenarios no
+    longer describe what stakeholders need, find the threat nobody modeled or the task no user can
+    finish, or weigh one quality against another. A complete plan has continuous checks for every
+    finding that can be stated as a limit, and a periodic review that asks what has changed in the
+    system, its use and its risks, and revises the scenarios and the checks. The list of checks in
+    a team's pipeline is its evaluation plan: set beside the scenarios, it shows which qualities are
+    watched and which are not.
+  </p>
+
+  <h2 id="machine">15. A language model as a reviewer</h2>
+  <p>
+    A large language model (LLM) asked to review a design is one more inspector, of unknown
+    reliability. It has the documents it is given and general knowledge of common failures. It has
+    not seen the running system, the measurements or the stakeholders, and it cannot check its own
+    claims. It reviews the description, so an omission in the document becomes a finding about the
+    system. Its output is a list of hypotheses.
+  </p>
+  <table>
+    <tr><th>Grade</th><th>Meaning</th></tr>
+    <tr><td>supported</td><td>measurements or the code confirm it</td></tr>
+    <tr><td>refuted</td><td>the evidence contradicts it</td></tr>
+    <tr><td>unverifiable</td><td>too vague to test, or no evidence either way</td></tr>
+  </table>
+  <p>
+    Against a team's own evaluation as reference, two rates describe a review: precision, the share
+    of its findings that are supported, and recall, the share of the team's established findings
+    that it raised. A finding it raised and the team missed is checked before it is counted as
+    wrong. Source code and design documents may be confidential; only what the owner permits is
+    given to such a tool.
+  </p>
+
+  <h2 id="hands">16. Hands-on</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/continuous/fitness.py"><code>fitness.py</code></a> and
+    <a href="../topics/code/structure/teastore-v1.4.2.json">the store's dependency data</a> (keep the
+    folders <code>continuous</code> and <code>structure</code> side by side) and run
+    <code>python3 fitness.py</code>. Predict, then run:
+    <ul>
+      <li>Add a box &ldquo;Client library&rdquo; for <code>registryclient</code> and expect it to depend on Auth, Image and Recommender. How do the three counts change?</li>
+      <li>Add a rule: no package has more than ten types. How many violations on the first run?</li>
+      <li>Halve the run-to-run standard deviation to 6 ms. What happens to the false alarms of the +5% gate on one run?</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">17. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: the check with no requirement</span>
+    A limit nobody can trace to a scenario is switched off under the first deadline.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: trusting the extractor</span>
+    A clean conformance report on a system that wires itself by configuration or messages says little.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: red from the first day</span>
+    Rules introduced without a baseline fail every build and are removed.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: gating on the difference from yesterday</span>
+    Ten steps of 8% each pass a 10% gate and double the response time.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the flaky gate</span>
+    A threshold inside the measurement's noise trains the team to press &ldquo;run again&rdquo;.
+  </div>
+
+  <h2 id="reading">18. Reading</h2>
+  <ul>
+    <li>G. C. Murphy, D. Notkin and K. Sullivan, &ldquo;Software Reflexion Models: Bridging the Gap between Source and High-Level Models&rdquo;, <em>ACM SIGSOFT Symposium on the Foundations of Software Engineering</em>, 1995 (critique paper).</li>
+    <li>Optional: N. Ford, R. Parsons and P. Kua, <em>Building Evolutionary Architectures</em>, O'Reilly, 2017, the chapters on fitness functions.</li>
+  </ul>
+
+  <h2 id="ex">19. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      Write a fitness function for the scenario &ldquo;when one of two instances of the catalog service stops under normal load, fewer than 1% of requests fail and service is fully restored within 30 seconds&rdquo;. Give measure, threshold, trigger and action, and classify it.
+      <details><summary>solution</summary>
+        Measure: error rate and time until the error rate returns below 0.1%, from a load test at
+        normal load during which one instance is stopped. Threshold: error rate under 1%; recovery
+        within 30 s. Trigger: nightly (it takes minutes and needs a deployed environment). Action:
+        report to the owning team; block the next release. Dynamic, holistic, triggered.
+      </details>
+    </li>
+    <li>
+      A response time grows by 4% in each of 12 consecutive releases. A gate fails any release more than 5% slower than the one before. How much slower is the last release than the first, and how many releases did the gate fail?
+      <details><summary>solution</summary>
+        \(1.04^{12} = 1.60\): 60% slower. The gate failed none. A fixed limit would have failed once the total passed it.
+      </details>
+    </li>
+    <li>
+      A high-level model expects A → B, A → C and B → C. The source, after mapping, shows A → B, B → C, C → A and B → D, where D is a module the mapping does not mention. List convergences, divergences and absences, and say what happens to B → D.
+      <details><summary>solution</summary>
+        Convergences: A → B, B → C. Absence: A → C. Divergence: C → A (which also closes a cycle
+        A → B → C → A). B → D involves an unmapped module: it is reported as unmapped, and the
+        architect extends the mapping or the model.
+      </details>
+    </li>
+    <li>
+      A reflexion model of a system built on a message queue shows ten absences and no divergences. What is the likely explanation, and what would you do?
+      <details><summary>solution</summary>
+        The services depend on each other through messages, which an extractor of imports and calls
+        cannot see. Build the source model from another source: the topics each service publishes
+        and subscribes to (from configuration or code), or traces of the running system.
+      </details>
+    </li>
+    <li>
+      A rule's baseline is 14 violations. A commit fixes 3 and adds 1 new one elsewhere. Does a ratchet that compares counts pass the commit? What does that show?
+      <details><summary>solution</summary>
+        The count is 12, under 14, so it passes, and a new violation entered unnoticed. A ratchet
+        that stores the list of violations and fails on any not in the list is stricter than one
+        that stores a count.
+      </details>
+    </li>
+    <li>
+      Using the table of section 11: a team runs 60 builds a week and can tolerate about one false alarm a week. It wants to catch a 20% regression at least 95% of the time. Which configurations qualify?
+      <details><summary>solution</summary>
+        One false alarm in 60 is 1.7%. Qualifying on false alarms: +10% with the median of 5 (0.1%),
+        +15% on one run (0.6%), +15% with the median of 5 (0.0%). Catching 20% at 95% or better: of
+        those, only +10% with the median of 5 (99.9%); +15% gives 79.7% and 93.9%. (+10% on one run
+        catches 95.2% and has 4.8% false alarms, about three a week.)
+      </details>
+    </li>
+    <li>
+      A check takes 25 minutes. A team makes 30 commits a day. Where does the check belong, and what does it cost in detection compared with running on every commit?
+      <details><summary>solution</summary>
+        Too slow for every commit; nightly, or on every merge if merges are few. Nightly it covers a
+        batch of 30 commits: mean delay half a day, and about \(\lceil \log_2 30 \rceil = 5\) further
+        runs (about two hours) to find the commit.
+      </details>
+    </li>
+    <li>
+      A language model's review lists 12 findings: 5 supported by the team's evidence, 2 refuted, 5 unverifiable. Of the team's 8 established findings it raised 3. Compute precision and recall, and say what the 5 unverifiable findings call for.
+      <details><summary>solution</summary>
+        Precision \(5/12 = 42\%\); recall \(3/8 = 38\%\). The unverifiable ones are either too vague to
+        be findings (discard, or ask for a mechanism and a test) or point at something the team has
+        not measured (a candidate for the next evaluation).
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>N. Ford, R. Parsons and P. Kua, <em>Building Evolutionary Architectures</em>, O'Reilly, 2017.</li>
+    <li>N. Forsgren, J. Humble and G. Kim, <em>Accelerate: The Science of Lean Software and DevOps</em>, IT Revolution, 2018.</li>
+    <li>J. Micco, &ldquo;Flaky Tests at Google and How We Mitigate Them&rdquo;, Google Testing Blog, 2016.</li>
+    <li>G. C. Murphy, D. Notkin and K. Sullivan, &ldquo;Software Reflexion Models: Bridging the Gap between Source and High-Level Models&rdquo;, <em>ACM SIGSOFT Symposium on the Foundations of Software Engineering</em>, 1995.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Fitness Functions, Conformance, and Continuous Evaluation v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number in this chapter is printed by <code>fitness.py</code>.
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img"><title>Predicted threats against measured findings</title>
+<rect width="880" height="330" fill="#fff"/>
+<rect x="20.0" y="16.0" width="414.0" height="144.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="34.0" y="42.0" font-size="14" fill="#0a7d4d" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">predicted and found (3)</text>
+<text x="34.0" y="66.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">leaked passwords reused</text>
+<text x="34.0" y="86.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">replayed unlock command</text>
+<text x="34.0" y="106.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">rider positions read</text>
+<text x="34.0" y="146.0" font-size="12" fill="#5c6270" text-anchor="start" font-weight="400" font-style="italic" font-family="system-ui, -apple-system, Segoe UI, sans-serif">the model was right; fix</text>
+<rect x="450.0" y="16.0" width="414.0" height="144.0" rx="8" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="464.0" y="42.0" font-size="14" fill="#b3312c" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">found, not predicted (3)</text>
+<text x="464.0" y="66.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">session survives sign-out</text>
+<text x="464.0" y="86.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">debug endpoint publishes configuration</text>
+<text x="464.0" y="106.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">log library with a critical known vulnerability</text>
+<text x="464.0" y="146.0" font-size="12" fill="#5c6270" text-anchor="start" font-weight="400" font-style="italic" font-family="system-ui, -apple-system, Segoe UI, sans-serif">the model has a gap; revise it</text>
+<rect x="20.0" y="172.0" width="414.0" height="144.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="34.0" y="198.0" font-size="14" fill="#2a62a8" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">predicted, tested, not found (3)</text>
+<text x="34.0" y="222.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">flood of unlock requests</text>
+<text x="34.0" y="242.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">rider token used for override</text>
+<text x="34.0" y="262.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">false position ends ride</text>
+<text x="34.0" y="302.0" font-size="12" fill="#5c6270" text-anchor="start" font-weight="400" font-style="italic" font-family="system-ui, -apple-system, Segoe UI, sans-serif">a control works, or the test was weak</text>
+<rect x="450.0" y="172.0" width="414.0" height="144.0" rx="8" fill="#fff5e6" stroke="#b26a00" stroke-width="1.6"/>
+<text x="464.0" y="198.0" font-size="14" fill="#b26a00" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">predicted, not tested (2)</text>
+<text x="464.0" y="222.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">card details in logs</text>
+<text x="464.0" y="242.0" font-size="12.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">refunds denied afterwards</text>
+<text x="464.0" y="302.0" font-size="12" fill="#5c6270" text-anchor="start" font-weight="400" font-style="italic" font-family="system-ui, -apple-system, Segoe UI, sans-serif">unknown; say so</text>
+</svg>

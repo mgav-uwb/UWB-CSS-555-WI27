@@ -1,0 +1,232 @@
+<!doctype html>
+<!--
+  CSS 555 · Queue lab. One queue, c servers, random arrivals. Sliders set the arrival rate,
+  the mean service time and the number of servers; the page simulates the queue and shows the
+  measured utilization, number in the system and response time beside the predicted values
+  (Erlang C, which for one server is R = S / (1 - U)).
+  Standalone page; a deck embeds it in an iframe. Add ?embed=1 to hide the heading.
+  The simulation core (QueueSim) has no page dependencies; tools/test-queue-lab.py checks it
+  against the formulas.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queue lab - CSS 555</title>
+<style>
+  :root { --ink:#22242e; --dim:#5d6270; --line:#d6d9e2; --blue:#2a62a8; --green:#0a7d4d; --amber:#b56a00; --red:#b3302a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 12px 16px; }
+  h1 { font-size: 20px; margin: 4px 0 2px; }
+  p.sub { margin: 0 0 10px; color: var(--dim); }
+  body.embed h1, body.embed p.sub { display: none; }
+  /* inside a slide the page is shown beside 34 px text: scale everything up */
+  body.embed { font-size: 21px; }
+  body.embed .wrap { max-width: none; padding: 4px 6px; }
+  body.embed label { font-size: 19px; }
+  body.embed th { font-size: 17px; }
+  body.embed .note { font-size: 16px; }
+  body.embed canvas { height: 170px; }
+  body.embed button { padding: 6px 10px; }
+  .controls { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px 18px; align-items: end; }
+  label { display: block; font-size: 13.5px; color: var(--dim); }
+  label b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; }
+  button { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: #f4f5f8; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  canvas { width: 100%; height: 150px; border: 1px solid var(--line); border-radius: 8px; margin: 10px 0 8px; display: block; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 13px; color: var(--dim); font-weight: 600; }
+  .note { color: var(--dim); font-size: 13px; margin: 6px 0 0; }
+  .over { color: var(--red); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Queue lab</h1>
+  <p class="sub">One waiting line, random arrivals. Move a slider, watch the line, compare measured with predicted.</p>
+
+  <div class="controls">
+    <label>Arrivals per second: <b id="rateOut"></b>
+      <input id="rate" type="range" min="5" max="400" step="5" value="80" aria-label="Arrival rate, requests per second"></label>
+    <label>Service time, ms: <b id="svcOut"></b>
+      <input id="svc" type="range" min="2" max="40" step="1" value="10" aria-label="Mean service time in milliseconds"></label>
+    <label>Servers: <b id="srvOut"></b>
+      <input id="srv" type="range" min="1" max="8" step="1" value="1" aria-label="Number of servers"></label>
+    <span><button id="skip" type="button" title="Advance the simulation by 60 seconds at once">Skip 60 s</button> <button id="pause" type="button">Pause</button> <button id="reset" type="button">Reset</button></span>
+  </div>
+
+  <canvas id="view" width="1900" height="300" role="img" aria-label="Animation of requests waiting in line and being served"></canvas>
+
+  <table>
+    <thead><tr><th></th><th>Utilization U</th><th>In the system N</th><th>Mean response R</th><th>99th percentile</th><th>Requests done</th></tr></thead>
+    <tbody>
+      <tr><td>Predicted</td><td id="pU"></td><td id="pN"></td><td id="pR"></td><td id="pP"></td><td></td></tr>
+      <tr><td>Measured</td><td id="mU"></td><td id="mN"></td><td id="mR"></td><td id="mP"></td><td id="mC"></td></tr>
+    </tbody>
+  </table>
+  <p class="note" id="note"></p>
+</div>
+
+<script>
+"use strict";
+
+/* ---- simulation core: no page dependencies ---- */
+
+// A small seeded generator (mulberry32), so a run can be repeated.
+function makeRandom(seed) {
+  let a = seed >>> 0;
+  return function next() {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function factorial(n) { let f = 1; for (let k = 2; k <= n; k++) f *= k; return f; }
+
+// Predicted values for c servers behind one queue (Erlang C). Times in ms, rate per second.
+function predict(ratePerS, serviceMs, servers) {
+  const load = ratePerS * serviceMs / 1000;       // offered load, in servers
+  const u = load / servers;
+  if (u >= 1) return { U: u, stable: false };
+  let sum = 0;
+  for (let k = 0; k < servers; k++) sum += Math.pow(load, k) / factorial(k);
+  const tail = Math.pow(load, servers) / factorial(servers) / (1 - u);
+  const pWait = tail / (sum + tail);
+  const R = serviceMs + pWait * serviceMs / (servers * (1 - u));
+  // 99th percentile: exact for one server (response time is exponential); not shown otherwise.
+  const p99 = servers === 1 ? R * Math.log(100) : null;
+  return { U: u, R: R, N: ratePerS * R / 1000, p99: p99, stable: true };
+}
+
+class QueueSim {
+  constructor(ratePerS, serviceMs, servers, seed) {
+    this.rate = ratePerS; this.service = serviceMs; this.servers = servers;
+    this.random = makeRandom(seed === undefined ? 555 : seed);
+    this.now = 0;                       // ms
+    this.waiting = [];                  // arrival times of waiting requests
+    this.busy = [];                     // {arrived, done} for requests in service
+    this.nextArrival = this.gap();
+    this.done = 0; this.sumR = 0; this.busyArea = 0; this.nArea = 0;
+    this.recent = [];                   // last response times, for the percentile
+  }
+  exp(mean) { return -mean * Math.log(1 - this.random()); }
+  gap() { return this.exp(1000 / this.rate); }
+  startService(arrived) { this.busy.push({ arrived: arrived, done: this.now + this.exp(this.service) }); }
+  // Advance the clock by dt ms, processing every arrival and departure on the way.
+  advance(dt) {
+    const end = this.now + dt;
+    for (;;) {
+      let nextDone = Infinity, idx = -1;
+      for (let i = 0; i < this.busy.length; i++) if (this.busy[i].done < nextDone) { nextDone = this.busy[i].done; idx = i; }
+      const t = Math.min(this.nextArrival, nextDone, end);
+      this.busyArea += this.busy.length * (t - this.now);
+      this.nArea += (this.busy.length + this.waiting.length) * (t - this.now);
+      this.now = t;
+      if (t === end) break;
+      if (t === this.nextArrival) {
+        if (this.busy.length < this.servers) this.startService(this.now); else this.waiting.push(this.now);
+        this.nextArrival = this.now + this.gap();
+      } else {
+        const job = this.busy.splice(idx, 1)[0];
+        const r = this.now - job.arrived;
+        this.done++; this.sumR += r;
+        this.recent.push(r); if (this.recent.length > 20000) this.recent.shift();
+        if (this.waiting.length) this.startService(this.waiting.shift());
+      }
+    }
+  }
+  measured() {
+    const sorted = this.recent.slice().sort(function (a, b) { return a - b; });
+    return {
+      U: this.now ? this.busyArea / (this.now * this.servers) : 0,
+      N: this.now ? this.nArea / this.now : 0,
+      R: this.done ? this.sumR / this.done : 0,
+      p99: sorted.length ? sorted[Math.floor(0.99 * sorted.length)] : 0,
+      done: this.done, inLine: this.waiting.length, inService: this.busy.length
+    };
+  }
+}
+
+/* ---- page ---- */
+
+const $ = function (id) { return document.getElementById(id); };
+if (new URLSearchParams(location.search).get("embed")) document.body.classList.add("embed");
+const canvas = $("view"), g = canvas.getContext("2d");
+let sim = null, paused = false, last = null;
+const SPEED = 0.1;   // simulated seconds per real second: slow enough to see single requests
+
+function settings() { return { rate: +$("rate").value, svc: +$("svc").value, srv: +$("srv").value }; }
+
+function restart() {
+  const s = settings();
+  $("rateOut").textContent = s.rate; $("svcOut").textContent = s.svc; $("srvOut").textContent = s.srv;
+  sim = new QueueSim(s.rate, s.svc, s.srv, 555);
+  const p = predict(s.rate, s.svc, s.srv);
+  $("pU").textContent = (100 * p.U).toFixed(0) + "%";
+  $("pU").className = p.stable ? "" : "over";
+  $("pN").textContent = p.stable ? p.N.toFixed(2) : "grows without limit";
+  $("pR").textContent = p.stable ? p.R.toFixed(1) + " ms" : "grows without limit";
+  $("pP").textContent = p.stable && p.p99 !== null ? p.p99.toFixed(0) + " ms" : (p.stable ? "(no simple formula)" : "");
+  $("note").textContent = p.stable
+    ? "The animation runs at one tenth of real time. Skip 60 s to let the measured row settle toward the predicted row; near 100% utilization it takes far longer."
+    : "Arrivals exceed capacity (" + s.rate + " per second against " + (1000 * s.srv / s.svc).toFixed(0) + "): the line grows for as long as this lasts.";
+}
+
+function draw(m) {
+  const W = canvas.width, H = canvas.height, s = settings();
+  g.clearRect(0, 0, W, H);
+  g.font = "38px system-ui, sans-serif"; g.fillStyle = "#5d6270";
+  g.fillText("waiting: " + m.inLine, 30, 54);
+  const boxW = 34, gapX = 8, lineRight = 1380, maxShown = 34;
+  const shown = Math.min(m.inLine, maxShown);
+  for (let i = 0; i < shown; i++) {
+    g.fillStyle = "#f3c98b"; g.strokeStyle = "#b56a00"; g.lineWidth = 2;
+    const x = lineRight - (i + 1) * (boxW + gapX);
+    g.fillRect(x, 120, boxW, 70); g.strokeRect(x, 120, boxW, 70);
+  }
+  if (m.inLine > maxShown) { g.fillStyle = "#b3302a"; g.fillText("+" + (m.inLine - maxShown) + " more", 30, 110); }
+  const rows = Math.min(s.srv, 8), sh = Math.min(60, (H - 40) / rows - 6);
+  for (let i = 0; i < rows; i++) {
+    const y = 20 + i * (sh + 6) + ((H - 40) - rows * (sh + 6)) / 2;
+    const on = i < m.inService;
+    g.fillStyle = on ? "#2a62a8" : "#e9f0fa"; g.strokeStyle = "#2a62a8"; g.lineWidth = 2;
+    g.fillRect(1440, y, 300, sh); g.strokeRect(1440, y, 300, sh);
+    g.fillStyle = on ? "#fff" : "#5d6270"; g.font = Math.min(36, sh * 0.6) + "px system-ui, sans-serif";
+    g.fillText(on ? "serving" : "idle", 1460, y + sh * 0.68);
+  }
+  g.strokeStyle = "#22242e"; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(1385, 155); g.lineTo(1432, 155); g.stroke();
+  g.beginPath(); g.moveTo(1748, 155); g.lineTo(1880, 155); g.stroke();
+}
+
+function show(m) {
+  $("mU").textContent = (100 * m.U).toFixed(0) + "%";
+  $("mN").textContent = m.N.toFixed(2);
+  $("mR").textContent = m.R.toFixed(1) + " ms";
+  $("mP").textContent = m.p99.toFixed(0) + " ms";
+  $("mC").textContent = m.done.toLocaleString("en-US");
+}
+
+function frame(ts) {
+  if (last !== null && !paused) sim.advance(Math.min(100, ts - last) * SPEED);
+  last = ts;
+  const m = sim.measured(); draw(m); show(m);
+  requestAnimationFrame(frame);
+}
+
+["rate", "svc", "srv"].forEach(function (id) { $(id).addEventListener("input", restart); });
+$("reset").addEventListener("click", restart);
+$("skip").addEventListener("click", function () { sim.advance(60000); });
+$("pause").addEventListener("click", function () { paused = !paused; $("pause").textContent = paused ? "Resume" : "Pause"; });
+restart();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+Part 1: inventory
+  module                       files  packages   lines of code
+  auth                            11         3             332
+  dockermemoryconfigurator         1         1              85
+  entities                         8         2             572
+  image                           38         8            2249
+  kieker.probes                    3         2             318
+  kieker.rabbitmq                  8         1             253
+  persistence                     26         6            2075
+  recommender                     17         7             875
+  registry                         5         2             211
+  registryclient                  25         5            1650
+  webui                           18         4            1065
+  total                          160        41            9685
+
+Part 2: dependencies between modules (a row depends on a column; the number counts class-to-class uses)
+                                 1    2    3    4    5    6    7    8    9   10   11
+   1 entities                    .
+   2 registryclient              9    .
+   3 auth                       11   14    .
+   4 dockermemoryconfigurator                   .
+   5 image                      18   12              .
+   6 kieker.probes               2                        .
+   7 kieker.rabbitmq                                           .
+   8 persistence                20   13                             .
+   9 recommender                23   13                                  .
+  10 registry                                                                 .
+  11 webui                      33   70                                            .
+  uses above the diagonal (a module depending on one listed after it): 0
+  cycles among modules: none
+  calls between services at run time (places in the code that name a remote service):
+    auth             -> persistence      5
+    image            -> persistence      5
+    recommender      -> persistence      6
+    registryclient   -> auth             8
+    registryclient   -> image            3
+    registryclient   -> recommender      1
+    webui            -> persistence     21
+    webui            -> recommender      4
+    webui            -> image            3
+    webui            -> auth             2
+
+Part 3: packages (Ca = classes outside that depend on the package; Ce = classes inside that depend on other packages)
+  I = Ce / (Ca + Ce); A = abstract types / types; D = |A + I - 1|
+  package                                  types   Ca   Ce      I      A      D
+  entities                                     7   56    0   0.00   0.00   1.00
+  registryclient                               5   30    1   0.03   0.20   0.77
+  registryclient.loadbalancers                 5   30    4   0.12   0.00   0.88
+  registryclient.util                          4   23    0   0.00   0.25   0.75
+  persistence.repository                       5   18    2   0.10   0.20   0.70
+  registryclient.rest                         10   18    8   0.31   0.00   0.69
+  image.cache.entry                            6   15    0   0.00   0.50   0.50
+  entities.message                             1   13    1   0.07   0.00   0.93
+  (the eight packages with the most classes depending on them)
+  entities: its 56 dependents are in 7 other modules
+  registryclient: its 30 dependents are in 5 other modules
+  most outgoing, nothing incoming: webui.servlet (Ce 15, D 0.07), persistence.rest (Ce 7, D 0.00), recommender.rest (Ce 3, D 0.00)
+  stable and concrete (I <= 0.3, A <= 0.3, Ca >= 5): entities (D 1.00), registryclient.tracing (D 1.00), entities.message (D 0.93), registryclient.loadbalancers (D 0.88), image.cache.rules (D 0.88), registryclient (D 0.77), registryclient.util (D 0.75), persistence.repository (D 0.70)
+
+Part 4: cycles among packages
+  5 packages: image, image.cache, image.setup, image.storage, image.storage.rules
+      image -> image.setup: 1 uses
+      image -> image.storage: 1 uses
+      image.cache -> image.storage: 11 uses
+      image.setup -> image: 6 uses
+      image.setup -> image.cache: 7 uses
+      image.setup -> image.storage: 2 uses
+      image.setup -> image.storage.rules: 2 uses
+      image.storage -> image: 2 uses
+      image.storage.rules -> image: 1 uses
+  5 packages: recommender.algorithm, recommender.algorithm.impl, recommender.algorithm.impl.cf, recommender.algorithm.impl.orderbased, recommender.algorithm.impl.pop
+      recommender.algorithm -> recommender.algorithm.impl: 1 uses
+      recommender.algorithm -> recommender.algorithm.impl.cf: 2 uses
+      recommender.algorithm -> recommender.algorithm.impl.orderbased: 1 uses
+      recommender.algorithm -> recommender.algorithm.impl.pop: 1 uses
+      recommender.algorithm.impl -> recommender.algorithm: 1 uses
+      recommender.algorithm.impl.cf -> recommender.algorithm: 1 uses
+      recommender.algorithm.impl.cf -> recommender.algorithm.impl: 1 uses
+      recommender.algorithm.impl.orderbased -> recommender.algorithm: 2 uses
+      recommender.algorithm.impl.orderbased -> recommender.algorithm.impl: 1 uses
+      recommender.algorithm.impl.pop -> recommender.algorithm: 1 uses
+  2 packages: persistence.domain, persistence.repository
+      persistence.domain -> persistence.repository: 10 uses
+      persistence.repository -> persistence.domain: 8 uses
+  2 packages: registryclient, registryclient.loadbalancers
+      registryclient -> registryclient.loadbalancers: 1 uses
+      registryclient.loadbalancers -> registryclient: 4 uses
+  packages in a cycle: 14 of 41
+
+Part 5: classes
+  lines of code per class: median 42, 90th percentile 131, largest 548
+  the 8 largest of 160 classes hold 21% of the code
+  class                              module            lines  methods  decisions  fan-in  fan-out
+  SetupController                    image               548       27         84       3       33
+  DataGenerator                      persistence         304       15         20       7       16
+  AbstractCache                      image               236       23         19       0        4
+  RegistryClient                     registryclient      202       17         19      12        5
+  ServiceLoadBalancer                registryclient      202       13         32      16        7
+  AbstractUIServlet                  webui               175       12         23       0        5
+  NonBalancedCRUDOperations          registryclient      174        7         58       1        5
+  TrainingSynchronizer               recommender         173       11         29       3        8
+  highest fan-in (classes that depend on it):
+    Service                          registryclient   fan-in  32, from 6 modules; 15 lines, 1 methods, 0 decisions, fan-out 0
+    LoadBalancerTimeoutException     registryclient   fan-in  24, from 5 modules; 13 lines, 1 methods, 0 decisions, fan-out 1
+    OrderItem                        entities         fan-in  18, from 6 modules; 79 lines, 12 methods, 6 decisions, fan-out 0
+    ImageSizePreset                  entities         fan-in  17, from 3 modules; 20 lines, 1 methods, 0 decisions, fan-out 1
+    Product                          entities         fan-in  17, from 6 modules; 75 lines, 12 methods, 5 decisions, fan-out 0
+  highest fan-out (project classes it depends on):
+    SetupController                  image            fan-out  33
+    DataGenerator                    persistence      fan-out  16
+    AuthUserActionsRest              auth             fan-out  12
+    ProductServlet                   webui            fan-out  12
+    CartServlet                      webui            fan-out  11
+
+Part 6: propagation cost (share of all classes that depend, directly or through others, on a class; averaged)
+  direct dependencies only: 2.5% of all pairs of classes
+  with indirect dependencies (propagation cost): 7.4%
+  the class that depends on the most others: ImageProviderEndpoint, on 49 of 159
+  the class the most others depend on: Service, 59 of 159
+  inside webui alone: 6.2%
+  inside image alone: 15.0%
+  inside persistence alone: 39.8%

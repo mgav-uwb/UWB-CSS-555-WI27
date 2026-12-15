@@ -1,0 +1,1747 @@
+{
+ "rev": "v1.4.2",
+ "years": {
+  "2017": 520,
+  "2018": 545,
+  "2019": 71,
+  "2020": 158,
+  "2021": 113,
+  "2022": 55
+ },
+ "files": [
+  {
+   "name": "Category",
+   "module": "entities",
+   "package": "entities",
+   "commits": 5,
+   "lines": 55,
+   "fixes": 1
+  },
+  {
+   "name": "ImageSize",
+   "module": "entities",
+   "package": "entities",
+   "commits": 10,
+   "lines": 91,
+   "fixes": 1
+  },
+  {
+   "name": "ImageSizePreset",
+   "module": "entities",
+   "package": "entities",
+   "commits": 6,
+   "lines": 20,
+   "fixes": 2
+  },
+  {
+   "name": "Order",
+   "module": "entities",
+   "package": "entities",
+   "commits": 5,
+   "lines": 115,
+   "fixes": 1
+  },
+  {
+   "name": "OrderItem",
+   "module": "entities",
+   "package": "entities",
+   "commits": 5,
+   "lines": 79,
+   "fixes": 1
+  },
+  {
+   "name": "Product",
+   "module": "entities",
+   "package": "entities",
+   "commits": 5,
+   "lines": 75,
+   "fixes": 1
+  },
+  {
+   "name": "User",
+   "module": "entities",
+   "package": "entities",
+   "commits": 5,
+   "lines": 85,
+   "fixes": 1
+  },
+  {
+   "name": "SessionBlob",
+   "module": "entities",
+   "package": "entities.message",
+   "commits": 3,
+   "lines": 52,
+   "fixes": 0
+  },
+  {
+   "name": "AuthCartRest",
+   "module": "auth",
+   "package": "auth.rest",
+   "commits": 3,
+   "lines": 79,
+   "fixes": 1
+  },
+  {
+   "name": "AuthUserActionsRest",
+   "module": "auth",
+   "package": "auth.rest",
+   "commits": 3,
+   "lines": 109,
+   "fixes": 1
+  },
+  {
+   "name": "ReadyRest",
+   "module": "auth",
+   "package": "auth.rest",
+   "commits": 3,
+   "lines": 14,
+   "fixes": 0
+  },
+  {
+   "name": "BCryptProvider",
+   "module": "auth",
+   "package": "auth.security",
+   "commits": 5,
+   "lines": 9,
+   "fixes": 1
+  },
+  {
+   "name": "ConstantKeyProvider",
+   "module": "auth",
+   "package": "auth.security",
+   "commits": 5,
+   "lines": 8,
+   "fixes": 1
+  },
+  {
+   "name": "IKeyProvider",
+   "module": "auth",
+   "package": "auth.security",
+   "commits": 5,
+   "lines": 5,
+   "fixes": 1
+  },
+  {
+   "name": "ISecurityProvider",
+   "module": "auth",
+   "package": "auth.security",
+   "commits": 5,
+   "lines": 7,
+   "fixes": 1
+  },
+  {
+   "name": "ISessionIdGenerator",
+   "module": "auth",
+   "package": "auth.security",
+   "commits": 5,
+   "lines": 4,
+   "fixes": 1
+  },
+  {
+   "name": "RandomSessionIdGenerator",
+   "module": "auth",
+   "package": "auth.security",
+   "commits": 5,
+   "lines": 9,
+   "fixes": 1
+  },
+  {
+   "name": "ShaSecurityProvider",
+   "module": "auth",
+   "package": "auth.security",
+   "commits": 1,
+   "lines": 63,
+   "fixes": 1
+  },
+  {
+   "name": "AuthStartup",
+   "module": "auth",
+   "package": "auth.startup",
+   "commits": 17,
+   "lines": 25,
+   "fixes": 2
+  },
+  {
+   "name": "ImageDB",
+   "module": "image",
+   "package": "image",
+   "commits": 22,
+   "lines": 140,
+   "fixes": 1
+  },
+  {
+   "name": "ImageDBKey",
+   "module": "image",
+   "package": "image",
+   "commits": 6,
+   "lines": 25,
+   "fixes": 1
+  },
+  {
+   "name": "ImageProvider",
+   "module": "image",
+   "package": "image",
+   "commits": 23,
+   "lines": 95,
+   "fixes": 3
+  },
+  {
+   "name": "ImageScaler",
+   "module": "image",
+   "package": "image",
+   "commits": 12,
+   "lines": 74,
+   "fixes": 1
+  },
+  {
+   "name": "StoreImage",
+   "module": "image",
+   "package": "image",
+   "commits": 9,
+   "lines": 118,
+   "fixes": 0
+  },
+  {
+   "name": "AbstractCache",
+   "module": "image",
+   "package": "image.cache",
+   "commits": 17,
+   "lines": 236,
+   "fixes": 6
+  },
+  {
+   "name": "AbstractQueueCache",
+   "module": "image",
+   "package": "image.cache",
+   "commits": 8,
+   "lines": 19,
+   "fixes": 1
+  },
+  {
+   "name": "AbstractTreeCache",
+   "module": "image",
+   "package": "image.cache",
+   "commits": 7,
+   "lines": 26,
+   "fixes": 1
+  },
+  {
+   "name": "FirstInFirstOut",
+   "module": "image",
+   "package": "image.cache",
+   "commits": 8,
+   "lines": 24,
+   "fixes": 1
+  },
+  {
+   "name": "IDataCache",
+   "module": "image",
+   "package": "image.cache",
+   "commits": 8,
+   "lines": 16,
+   "fixes": 1
+  },
+  {
+   "name": "LastInFirstOut",
+   "module": "image",
+   "package": "image.cache",
+   "commits": 8,
+   "lines": 24,
+   "fixes": 1
+  },
+  {
+   "name": "LeastFrequentlyUsed",
+   "module": "image",
+   "package": "image.cache",
+   "commits": 7,
+   "lines": 37,
+   "fixes": 1
+  },
+  {
+   "name": "LeastRecentlyUsed",
+   "module": "image",
+   "package": "image.cache",
+   "commits": 6,
+   "lines": 38,
+   "fixes": 1
+  },
+  {
+   "name": "MostRecentlyUsed",
+   "module": "image",
+   "package": "image.cache",
+   "commits": 7,
+   "lines": 36,
+   "fixes": 2
+  },
+  {
+   "name": "RandomReplacement",
+   "module": "image",
+   "package": "image.cache",
+   "commits": 7,
+   "lines": 34,
+   "fixes": 1
+  },
+  {
+   "name": "AbstractEntry",
+   "module": "image",
+   "package": "image.cache.entry",
+   "commits": 9,
+   "lines": 60,
+   "fixes": 1
+  },
+  {
+   "name": "CountedEntry",
+   "module": "image",
+   "package": "image.cache.entry",
+   "commits": 7,
+   "lines": 15,
+   "fixes": 1
+  },
+  {
+   "name": "ICachable",
+   "module": "image",
+   "package": "image.cache.entry",
+   "commits": 6,
+   "lines": 5,
+   "fixes": 0
+  },
+  {
+   "name": "ICacheEntry",
+   "module": "image",
+   "package": "image.cache.entry",
+   "commits": 6,
+   "lines": 5,
+   "fixes": 0
+  },
+  {
+   "name": "SimpleEntry",
+   "module": "image",
+   "package": "image.cache.entry",
+   "commits": 6,
+   "lines": 9,
+   "fixes": 0
+  },
+  {
+   "name": "TimedEntry",
+   "module": "image",
+   "package": "image.cache.entry",
+   "commits": 7,
+   "lines": 16,
+   "fixes": 1
+  },
+  {
+   "name": "CacheAll",
+   "module": "image",
+   "package": "image.cache.rules",
+   "commits": 6,
+   "lines": 9,
+   "fixes": 1
+  },
+  {
+   "name": "ImageProviderEndpoint",
+   "module": "image",
+   "package": "image.rest",
+   "commits": 25,
+   "lines": 59,
+   "fixes": 4
+  },
+  {
+   "name": "CachingMode",
+   "module": "image",
+   "package": "image.setup",
+   "commits": 7,
+   "lines": 24,
+   "fixes": 1
+  },
+  {
+   "name": "CachingRule",
+   "module": "image",
+   "package": "image.setup",
+   "commits": 7,
+   "lines": 18,
+   "fixes": 1
+  },
+  {
+   "name": "CreatorFactory",
+   "module": "image",
+   "package": "image.setup",
+   "commits": 9,
+   "lines": 72,
+   "fixes": 3
+  },
+  {
+   "name": "CreatorRunner",
+   "module": "image",
+   "package": "image.setup",
+   "commits": 15,
+   "lines": 66,
+   "fixes": 2
+  },
+  {
+   "name": "ImageCreator",
+   "module": "image",
+   "package": "image.setup",
+   "commits": 12,
+   "lines": 133,
+   "fixes": 1
+  },
+  {
+   "name": "ImageIDFactory",
+   "module": "image",
+   "package": "image.setup",
+   "commits": 7,
+   "lines": 14,
+   "fixes": 0
+  },
+  {
+   "name": "ImageProviderStartup",
+   "module": "image",
+   "package": "image.setup",
+   "commits": 22,
+   "lines": 31,
+   "fixes": 2
+  },
+  {
+   "name": "SetupController",
+   "module": "image",
+   "package": "image.setup",
+   "commits": 68,
+   "lines": 548,
+   "fixes": 9
+  },
+  {
+   "name": "StorageMode",
+   "module": "image",
+   "package": "image.setup",
+   "commits": 8,
+   "lines": 18,
+   "fixes": 0
+  },
+  {
+   "name": "StorageRule",
+   "module": "image",
+   "package": "image.setup",
+   "commits": 7,
+   "lines": 19,
+   "fixes": 0
+  },
+  {
+   "name": "DriveStorage",
+   "module": "image",
+   "package": "image.storage",
+   "commits": 12,
+   "lines": 131,
+   "fixes": 3
+  },
+  {
+   "name": "IDataStorage",
+   "module": "image",
+   "package": "image.storage",
+   "commits": 6,
+   "lines": 9,
+   "fixes": 0
+  },
+  {
+   "name": "NoStorage",
+   "module": "image",
+   "package": "image.storage",
+   "commits": 6,
+   "lines": 24,
+   "fixes": 2
+  },
+  {
+   "name": "StoreAll",
+   "module": "image",
+   "package": "image.storage.rules",
+   "commits": 5,
+   "lines": 9,
+   "fixes": 0
+  },
+  {
+   "name": "StoreLargeImages",
+   "module": "image",
+   "package": "image.storage.rules",
+   "commits": 9,
+   "lines": 13,
+   "fixes": 1
+  },
+  {
+   "name": "InitialDataGenerationDaemon",
+   "module": "persistence",
+   "package": "persistence.daemons",
+   "commits": 16,
+   "lines": 55,
+   "fixes": 1
+  },
+  {
+   "name": "CategoryRepository",
+   "module": "persistence",
+   "package": "persistence.domain",
+   "commits": 5,
+   "lines": 50,
+   "fixes": 0
+  },
+  {
+   "name": "OrderItemRepository",
+   "module": "persistence",
+   "package": "persistence.domain",
+   "commits": 5,
+   "lines": 105,
+   "fixes": 0
+  },
+  {
+   "name": "OrderRepository",
+   "module": "persistence",
+   "package": "persistence.domain",
+   "commits": 5,
+   "lines": 93,
+   "fixes": 0
+  },
+  {
+   "name": "PersistenceCategory",
+   "module": "persistence",
+   "package": "persistence.domain",
+   "commits": 5,
+   "lines": 61,
+   "fixes": 0
+  },
+  {
+   "name": "PersistenceOrder",
+   "module": "persistence",
+   "package": "persistence.domain",
+   "commits": 5,
+   "lines": 166,
+   "fixes": 0
+  },
+  {
+   "name": "PersistenceOrderItem",
+   "module": "persistence",
+   "package": "persistence.domain",
+   "commits": 5,
+   "lines": 78,
+   "fixes": 0
+  },
+  {
+   "name": "PersistenceProduct",
+   "module": "persistence",
+   "package": "persistence.domain",
+   "commits": 8,
+   "lines": 86,
+   "fixes": 0
+  },
+  {
+   "name": "PersistenceUser",
+   "module": "persistence",
+   "package": "persistence.domain",
+   "commits": 5,
+   "lines": 91,
+   "fixes": 0
+  },
+  {
+   "name": "ProductRepository",
+   "module": "persistence",
+   "package": "persistence.domain",
+   "commits": 5,
+   "lines": 105,
+   "fixes": 0
+  },
+  {
+   "name": "UserRepository",
+   "module": "persistence",
+   "package": "persistence.domain",
+   "commits": 5,
+   "lines": 74,
+   "fixes": 0
+  },
+  {
+   "name": "LocalDateAttributeConverter",
+   "module": "persistence",
+   "package": "persistence.domain.converters",
+   "commits": 4,
+   "lines": 22,
+   "fixes": 0
+  },
+  {
+   "name": "LocalDateTimeAttributeConverter",
+   "module": "persistence",
+   "package": "persistence.domain.converters",
+   "commits": 4,
+   "lines": 22,
+   "fixes": 0
+  },
+  {
+   "name": "AbstractPersistenceRepository",
+   "module": "persistence",
+   "package": "persistence.repository",
+   "commits": 5,
+   "lines": 77,
+   "fixes": 1
+  },
+  {
+   "name": "CacheManager",
+   "module": "persistence",
+   "package": "persistence.repository",
+   "commits": 8,
+   "lines": 83,
+   "fixes": 1
+  },
+  {
+   "name": "DataGenerator",
+   "module": "persistence",
+   "package": "persistence.repository",
+   "commits": 24,
+   "lines": 304,
+   "fixes": 3
+  },
+  {
+   "name": "DatabaseManagementEntity",
+   "module": "persistence",
+   "package": "persistence.repository",
+   "commits": 4,
+   "lines": 23,
+   "fixes": 0
+  },
+  {
+   "name": "EMFManager",
+   "module": "persistence",
+   "package": "persistence.repository",
+   "commits": 9,
+   "lines": 104,
+   "fixes": 2
+  },
+  {
+   "name": "CacheManagerEndpoint",
+   "module": "persistence",
+   "package": "persistence.rest",
+   "commits": 5,
+   "lines": 39,
+   "fixes": 1
+  },
+  {
+   "name": "CategoryEndpoint",
+   "module": "persistence",
+   "package": "persistence.rest",
+   "commits": 7,
+   "lines": 45,
+   "fixes": 0
+  },
+  {
+   "name": "DatabaseGenerationEndpoint",
+   "module": "persistence",
+   "package": "persistence.rest",
+   "commits": 13,
+   "lines": 86,
+   "fixes": 2
+  },
+  {
+   "name": "OrderEndpoint",
+   "module": "persistence",
+   "package": "persistence.rest",
+   "commits": 7,
+   "lines": 63,
+   "fixes": 0
+  },
+  {
+   "name": "OrderItemEndpoint",
+   "module": "persistence",
+   "package": "persistence.rest",
+   "commits": 7,
+   "lines": 78,
+   "fixes": 0
+  },
+  {
+   "name": "ProductEndpoint",
+   "module": "persistence",
+   "package": "persistence.rest",
+   "commits": 8,
+   "lines": 76,
+   "fixes": 0
+  },
+  {
+   "name": "UserEndpoint",
+   "module": "persistence",
+   "package": "persistence.rest",
+   "commits": 11,
+   "lines": 65,
+   "fixes": 0
+  },
+  {
+   "name": "IndexServlet",
+   "module": "persistence",
+   "package": "persistence.servlet",
+   "commits": 7,
+   "lines": 24,
+   "fixes": 0
+  },
+  {
+   "name": "AbstractRecommender",
+   "module": "recommender",
+   "package": "recommender.algorithm",
+   "commits": 16,
+   "lines": 148,
+   "fixes": 1
+  },
+  {
+   "name": "IRecommender",
+   "module": "recommender",
+   "package": "recommender.algorithm",
+   "commits": 12,
+   "lines": 10,
+   "fixes": 0
+  },
+  {
+   "name": "OrderItemSet",
+   "module": "recommender",
+   "package": "recommender.algorithm",
+   "commits": 8,
+   "lines": 32,
+   "fixes": 0
+  },
+  {
+   "name": "RecommenderSelector",
+   "module": "recommender",
+   "package": "recommender.algorithm",
+   "commits": 23,
+   "lines": 117,
+   "fixes": 1
+  },
+  {
+   "name": "DummyRecommender",
+   "module": "recommender",
+   "package": "recommender.algorithm.impl",
+   "commits": 8,
+   "lines": 12,
+   "fixes": 0
+  },
+  {
+   "name": "UseFallBackException",
+   "module": "recommender",
+   "package": "recommender.algorithm.impl",
+   "commits": 2,
+   "lines": 7,
+   "fixes": 0
+  },
+  {
+   "name": "PreprocessedSlopeOneRecommender",
+   "module": "recommender",
+   "package": "recommender.algorithm.impl.cf",
+   "commits": 2,
+   "lines": 25,
+   "fixes": 0
+  },
+  {
+   "name": "SlopeOneRecommender",
+   "module": "recommender",
+   "package": "recommender.algorithm.impl.cf",
+   "commits": 7,
+   "lines": 96,
+   "fixes": 0
+  },
+  {
+   "name": "OrderBasedRecommender",
+   "module": "recommender",
+   "package": "recommender.algorithm.impl.orderbased",
+   "commits": 2,
+   "lines": 36,
+   "fixes": 0
+  },
+  {
+   "name": "PopularityBasedRecommender",
+   "module": "recommender",
+   "package": "recommender.algorithm.impl.pop",
+   "commits": 7,
+   "lines": 26,
+   "fixes": 1
+  },
+  {
+   "name": "RecommendEndpoint",
+   "module": "recommender",
+   "package": "recommender.rest",
+   "commits": 11,
+   "lines": 22,
+   "fixes": 0
+  },
+  {
+   "name": "RecommendSingleEndpoint",
+   "module": "recommender",
+   "package": "recommender.rest",
+   "commits": 11,
+   "lines": 28,
+   "fixes": 0
+  },
+  {
+   "name": "TrainEndpoint",
+   "module": "recommender",
+   "package": "recommender.rest",
+   "commits": 28,
+   "lines": 47,
+   "fixes": 2
+  },
+  {
+   "name": "IndexServlet",
+   "module": "recommender",
+   "package": "recommender.servlet",
+   "commits": 7,
+   "lines": 23,
+   "fixes": 0
+  },
+  {
+   "name": "RecommenderStartup",
+   "module": "recommender",
+   "package": "recommender.servlet",
+   "commits": 26,
+   "lines": 44,
+   "fixes": 3
+  },
+  {
+   "name": "RetrainDaemon",
+   "module": "recommender",
+   "package": "recommender.servlet",
+   "commits": 3,
+   "lines": 29,
+   "fixes": 0
+  },
+  {
+   "name": "TrainingSynchronizer",
+   "module": "recommender",
+   "package": "recommender.servlet",
+   "commits": 27,
+   "lines": 173,
+   "fixes": 4
+  },
+  {
+   "name": "HeartbeatInfo",
+   "module": "registry",
+   "package": "registry.rest",
+   "commits": 3,
+   "lines": 13,
+   "fixes": 0
+  },
+  {
+   "name": "Registry",
+   "module": "registry",
+   "package": "registry.rest",
+   "commits": 11,
+   "lines": 105,
+   "fixes": 2
+  },
+  {
+   "name": "RegistryREST",
+   "module": "registry",
+   "package": "registry.rest",
+   "commits": 5,
+   "lines": 38,
+   "fixes": 1
+  },
+  {
+   "name": "RegistryStartup",
+   "module": "registry",
+   "package": "registry.rest",
+   "commits": 11,
+   "lines": 31,
+   "fixes": 0
+  },
+  {
+   "name": "IndexServlet",
+   "module": "registry",
+   "package": "registry.servlet",
+   "commits": 4,
+   "lines": 24,
+   "fixes": 0
+  },
+  {
+   "name": "ReadyRest",
+   "module": "webui",
+   "package": "webui.rest",
+   "commits": 4,
+   "lines": 14,
+   "fixes": 0
+  },
+  {
+   "name": "AboutUsServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 16,
+   "lines": 41,
+   "fixes": 1
+  },
+  {
+   "name": "AbstractUIServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 24,
+   "lines": 175,
+   "fixes": 0
+  },
+  {
+   "name": "CartActionServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 13,
+   "lines": 100,
+   "fixes": 1
+  },
+  {
+   "name": "CartServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 20,
+   "lines": 67,
+   "fixes": 2
+  },
+  {
+   "name": "CategoryServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 25,
+   "lines": 131,
+   "fixes": 4
+  },
+  {
+   "name": "DataBaseActionServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 19,
+   "lines": 70,
+   "fixes": 1
+  },
+  {
+   "name": "DataBaseServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 17,
+   "lines": 26,
+   "fixes": 1
+  },
+  {
+   "name": "ErrorServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 18,
+   "lines": 39,
+   "fixes": 1
+  },
+  {
+   "name": "IndexServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 22,
+   "lines": 33,
+   "fixes": 1
+  },
+  {
+   "name": "LoginActionServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 14,
+   "lines": 50,
+   "fixes": 0
+  },
+  {
+   "name": "LoginServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 17,
+   "lines": 34,
+   "fixes": 1
+  },
+  {
+   "name": "OrderServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 17,
+   "lines": 42,
+   "fixes": 1
+  },
+  {
+   "name": "ProductServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 22,
+   "lines": 70,
+   "fixes": 2
+  },
+  {
+   "name": "ProfileServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 16,
+   "lines": 46,
+   "fixes": 1
+  },
+  {
+   "name": "StatusServlet",
+   "module": "webui",
+   "package": "webui.servlet",
+   "commits": 24,
+   "lines": 86,
+   "fixes": 1
+  },
+  {
+   "name": "ELHelperUtils",
+   "module": "webui",
+   "package": "webui.servlet.elhelper",
+   "commits": 3,
+   "lines": 18,
+   "fixes": 0
+  },
+  {
+   "name": "WebuiStartup",
+   "module": "webui",
+   "package": "webui.startup",
+   "commits": 18,
+   "lines": 23,
+   "fixes": 2
+  },
+  {
+   "name": "Configurator",
+   "module": "dockermemoryconfigurator",
+   "package": "dockermemoryconfigurator",
+   "commits": 10,
+   "lines": 85,
+   "fixes": 1
+  },
+  {
+   "name": "AbstractOperationExecutionWithParameterAspect",
+   "module": "kieker.probes",
+   "package": "kieker.probes",
+   "commits": 20,
+   "lines": 139,
+   "fixes": 2
+  },
+  {
+   "name": "IPayloadCharacterization",
+   "module": "kieker.probes",
+   "package": "kieker.probes.records",
+   "commits": 6,
+   "lines": 8,
+   "fixes": 0
+  },
+  {
+   "name": "OperationExecutionWithParametersRecord",
+   "module": "kieker.probes",
+   "package": "kieker.probes.records",
+   "commits": 10,
+   "lines": 171,
+   "fixes": 1
+  },
+  {
+   "name": "DisplayLogs",
+   "module": "kieker.rabbitmq",
+   "package": "kieker.rabbitmq",
+   "commits": 17,
+   "lines": 21,
+   "fixes": 0
+  },
+  {
+   "name": "FileWriterDaemon",
+   "module": "kieker.rabbitmq",
+   "package": "kieker.rabbitmq",
+   "commits": 22,
+   "lines": 40,
+   "fixes": 1
+  },
+  {
+   "name": "IndexServlet",
+   "module": "kieker.rabbitmq",
+   "package": "kieker.rabbitmq",
+   "commits": 6,
+   "lines": 23,
+   "fixes": 1
+  },
+  {
+   "name": "LogConsumer",
+   "module": "kieker.rabbitmq",
+   "package": "kieker.rabbitmq",
+   "commits": 6,
+   "lines": 30,
+   "fixes": 1
+  },
+  {
+   "name": "LogReaderDaemon",
+   "module": "kieker.rabbitmq",
+   "package": "kieker.rabbitmq",
+   "commits": 12,
+   "lines": 34,
+   "fixes": 1
+  },
+  {
+   "name": "LogReaderStartup",
+   "module": "kieker.rabbitmq",
+   "package": "kieker.rabbitmq",
+   "commits": 11,
+   "lines": 42,
+   "fixes": 3
+  },
+  {
+   "name": "MemoryLogStorage",
+   "module": "kieker.rabbitmq",
+   "package": "kieker.rabbitmq",
+   "commits": 4,
+   "lines": 18,
+   "fixes": 0
+  },
+  {
+   "name": "Reset",
+   "module": "kieker.rabbitmq",
+   "package": "kieker.rabbitmq",
+   "commits": 8,
+   "lines": 45,
+   "fixes": 1
+  },
+  {
+   "name": "RegistryClient",
+   "module": "registryclient",
+   "package": "registryclient",
+   "commits": 25,
+   "lines": 202,
+   "fixes": 6
+  },
+  {
+   "name": "RegistryClientHeartbeatDaemon",
+   "module": "registryclient",
+   "package": "registryclient",
+   "commits": 6,
+   "lines": 19,
+   "fixes": 1
+  },
+  {
+   "name": "Service",
+   "module": "registryclient",
+   "package": "registryclient",
+   "commits": 5,
+   "lines": 15,
+   "fixes": 0
+  },
+  {
+   "name": "StartupCallback",
+   "module": "registryclient",
+   "package": "registryclient",
+   "commits": 6,
+   "lines": 4,
+   "fixes": 1
+  },
+  {
+   "name": "StartupCallbackTask",
+   "module": "registryclient",
+   "package": "registryclient",
+   "commits": 5,
+   "lines": 46,
+   "fixes": 2
+  },
+  {
+   "name": "EndpointClientCollection",
+   "module": "registryclient",
+   "package": "registryclient.loadbalancers",
+   "commits": 4,
+   "lines": 43,
+   "fixes": 0
+  },
+  {
+   "name": "LoadBalancerTimeoutException",
+   "module": "registryclient",
+   "package": "registryclient.loadbalancers",
+   "commits": 3,
+   "lines": 13,
+   "fixes": 0
+  },
+  {
+   "name": "LoadBalancerUpdaterDaemon",
+   "module": "registryclient",
+   "package": "registryclient.loadbalancers",
+   "commits": 4,
+   "lines": 12,
+   "fixes": 0
+  },
+  {
+   "name": "ServiceLoadBalancer",
+   "module": "registryclient",
+   "package": "registryclient.loadbalancers",
+   "commits": 25,
+   "lines": 202,
+   "fixes": 3
+  },
+  {
+   "name": "ServiceLoadBalancerResult",
+   "module": "registryclient",
+   "package": "registryclient.loadbalancers",
+   "commits": 3,
+   "lines": 36,
+   "fixes": 0
+  },
+  {
+   "name": "CharResponseWrapper",
+   "module": "registryclient",
+   "package": "registryclient.rest",
+   "commits": 3,
+   "lines": 37,
+   "fixes": 0
+  },
+  {
+   "name": "HttpWrapper",
+   "module": "registryclient",
+   "package": "registryclient.rest",
+   "commits": 21,
+   "lines": 49,
+   "fixes": 3
+  },
+  {
+   "name": "LoadBalancedCRUDOperations",
+   "module": "registryclient",
+   "package": "registryclient.rest",
+   "commits": 9,
+   "lines": 46,
+   "fixes": 0
+  },
+  {
+   "name": "LoadBalancedImageOperations",
+   "module": "registryclient",
+   "package": "registryclient.rest",
+   "commits": 18,
+   "lines": 96,
+   "fixes": 2
+  },
+  {
+   "name": "LoadBalancedRecommenderOperations",
+   "module": "registryclient",
+   "package": "registryclient.rest",
+   "commits": 15,
+   "lines": 32,
+   "fixes": 2
+  },
+  {
+   "name": "LoadBalancedStoreOperations",
+   "module": "registryclient",
+   "package": "registryclient.rest",
+   "commits": 28,
+   "lines": 84,
+   "fixes": 5
+  },
+  {
+   "name": "NonBalancedCRUDOperations",
+   "module": "registryclient",
+   "package": "registryclient.rest",
+   "commits": 21,
+   "lines": 174,
+   "fixes": 2
+  },
+  {
+   "name": "ResponseWrapper",
+   "module": "registryclient",
+   "package": "registryclient.rest",
+   "commits": 5,
+   "lines": 69,
+   "fixes": 0
+  },
+  {
+   "name": "RestUtil",
+   "module": "registryclient",
+   "package": "registryclient.rest",
+   "commits": 7,
+   "lines": 69,
+   "fixes": 0
+  },
+  {
+   "name": "TrackingFilter",
+   "module": "registryclient",
+   "package": "registryclient.rest",
+   "commits": 43,
+   "lines": 116,
+   "fixes": 3
+  },
+  {
+   "name": "Tracing",
+   "module": "registryclient",
+   "package": "registryclient.tracing",
+   "commits": 18,
+   "lines": 75,
+   "fixes": 9
+  },
+  {
+   "name": "AbstractCRUDEndpoint",
+   "module": "registryclient",
+   "package": "registryclient.util",
+   "commits": 6,
+   "lines": 77,
+   "fixes": 0
+  },
+  {
+   "name": "NotFoundException",
+   "module": "registryclient",
+   "package": "registryclient.util",
+   "commits": 3,
+   "lines": 8,
+   "fixes": 0
+  },
+  {
+   "name": "RESTClient",
+   "module": "registryclient",
+   "package": "registryclient.util",
+   "commits": 25,
+   "lines": 118,
+   "fixes": 2
+  },
+  {
+   "name": "TimeoutException",
+   "module": "registryclient",
+   "package": "registryclient.util",
+   "commits": 3,
+   "lines": 8,
+   "fixes": 0
+  }
+ ],
+ "packages": [
+  {
+   "name": "auth.rest",
+   "files": 3,
+   "commits": 6,
+   "fixes": 1,
+   "last": 2021
+  },
+  {
+   "name": "auth.security",
+   "files": 7,
+   "commits": 9,
+   "fixes": 1,
+   "last": 2018
+  },
+  {
+   "name": "auth.startup",
+   "files": 1,
+   "commits": 17,
+   "fixes": 2,
+   "last": 2021
+  },
+  {
+   "name": "dockermemoryconfigurator",
+   "files": 1,
+   "commits": 10,
+   "fixes": 1,
+   "last": 2022
+  },
+  {
+   "name": "entities",
+   "files": 7,
+   "commits": 14,
+   "fixes": 3,
+   "last": 2018
+  },
+  {
+   "name": "entities.message",
+   "files": 1,
+   "commits": 3,
+   "fixes": 0,
+   "last": 2018
+  },
+  {
+   "name": "image",
+   "files": 5,
+   "commits": 39,
+   "fixes": 3,
+   "last": 2018
+  },
+  {
+   "name": "image.cache",
+   "files": 10,
+   "commits": 19,
+   "fixes": 6,
+   "last": 2018
+  },
+  {
+   "name": "image.cache.entry",
+   "files": 6,
+   "commits": 11,
+   "fixes": 2,
+   "last": 2018
+  },
+  {
+   "name": "image.cache.rules",
+   "files": 1,
+   "commits": 6,
+   "fixes": 1,
+   "last": 2018
+  },
+  {
+   "name": "image.rest",
+   "files": 1,
+   "commits": 25,
+   "fixes": 4,
+   "last": 2021
+  },
+  {
+   "name": "image.setup",
+   "files": 10,
+   "commits": 87,
+   "fixes": 11,
+   "last": 2021
+  },
+  {
+   "name": "image.storage",
+   "files": 3,
+   "commits": 13,
+   "fixes": 4,
+   "last": 2018
+  },
+  {
+   "name": "image.storage.rules",
+   "files": 2,
+   "commits": 9,
+   "fixes": 1,
+   "last": 2018
+  },
+  {
+   "name": "kieker.probes",
+   "files": 1,
+   "commits": 20,
+   "fixes": 2,
+   "last": 2019
+  },
+  {
+   "name": "kieker.probes.records",
+   "files": 2,
+   "commits": 11,
+   "fixes": 1,
+   "last": 2021
+  },
+  {
+   "name": "kieker.rabbitmq",
+   "files": 8,
+   "commits": 53,
+   "fixes": 5,
+   "last": 2022
+  },
+  {
+   "name": "persistence.daemons",
+   "files": 1,
+   "commits": 16,
+   "fixes": 1,
+   "last": 2022
+  },
+  {
+   "name": "persistence.domain",
+   "files": 10,
+   "commits": 8,
+   "fixes": 0,
+   "last": 2021
+  },
+  {
+   "name": "persistence.domain.converters",
+   "files": 2,
+   "commits": 4,
+   "fixes": 0,
+   "last": 2021
+  },
+  {
+   "name": "persistence.repository",
+   "files": 5,
+   "commits": 30,
+   "fixes": 4,
+   "last": 2021
+  },
+  {
+   "name": "persistence.rest",
+   "files": 7,
+   "commits": 21,
+   "fixes": 3,
+   "last": 2021
+  },
+  {
+   "name": "persistence.servlet",
+   "files": 1,
+   "commits": 7,
+   "fixes": 0,
+   "last": 2021
+  },
+  {
+   "name": "recommender.algorithm",
+   "files": 4,
+   "commits": 28,
+   "fixes": 2,
+   "last": 2022
+  },
+  {
+   "name": "recommender.algorithm.impl",
+   "files": 2,
+   "commits": 9,
+   "fixes": 0,
+   "last": 2018
+  },
+  {
+   "name": "recommender.algorithm.impl.cf",
+   "files": 2,
+   "commits": 7,
+   "fixes": 0,
+   "last": 2018
+  },
+  {
+   "name": "recommender.algorithm.impl.orderbased",
+   "files": 1,
+   "commits": 2,
+   "fixes": 0,
+   "last": 2018
+  },
+  {
+   "name": "recommender.algorithm.impl.pop",
+   "files": 1,
+   "commits": 7,
+   "fixes": 1,
+   "last": 2018
+  },
+  {
+   "name": "recommender.rest",
+   "files": 3,
+   "commits": 30,
+   "fixes": 2,
+   "last": 2021
+  },
+  {
+   "name": "recommender.servlet",
+   "files": 4,
+   "commits": 46,
+   "fixes": 7,
+   "last": 2021
+  },
+  {
+   "name": "registry.rest",
+   "files": 4,
+   "commits": 18,
+   "fixes": 3,
+   "last": 2021
+  },
+  {
+   "name": "registry.servlet",
+   "files": 1,
+   "commits": 4,
+   "fixes": 0,
+   "last": 2021
+  },
+  {
+   "name": "registryclient",
+   "files": 5,
+   "commits": 32,
+   "fixes": 9,
+   "last": 2021
+  },
+  {
+   "name": "registryclient.loadbalancers",
+   "files": 5,
+   "commits": 27,
+   "fixes": 3,
+   "last": 2021
+  },
+  {
+   "name": "registryclient.rest",
+   "files": 10,
+   "commits": 91,
+   "fixes": 13,
+   "last": 2021
+  },
+  {
+   "name": "registryclient.tracing",
+   "files": 1,
+   "commits": 18,
+   "fixes": 9,
+   "last": 2021
+  },
+  {
+   "name": "registryclient.util",
+   "files": 4,
+   "commits": 27,
+   "fixes": 2,
+   "last": 2021
+  },
+  {
+   "name": "webui.rest",
+   "files": 1,
+   "commits": 4,
+   "fixes": 0,
+   "last": 2021
+  },
+  {
+   "name": "webui.servlet",
+   "files": 15,
+   "commits": 76,
+   "fixes": 7,
+   "last": 2021
+  },
+  {
+   "name": "webui.servlet.elhelper",
+   "files": 1,
+   "commits": 3,
+   "fixes": 0,
+   "last": 2018
+  },
+  {
+   "name": "webui.startup",
+   "files": 1,
+   "commits": 18,
+   "fixes": 2,
+   "last": 2021
+  }
+ ],
+ "module_commits": {
+  "persistence": 48,
+  "recommender": 66,
+  "dockermemoryconfigurator": 10,
+  "kieker.rabbitmq": 51,
+  "registryclient": 152,
+  "kieker.probes": 23,
+  "webui": 82,
+  "registry": 14,
+  "image": 106,
+  "auth": 22,
+  "entities": 11
+ },
+ "module_together": [
+  [
+   "auth",
+   "image",
+   5
+  ],
+  [
+   "auth",
+   "kieker.rabbitmq",
+   1
+  ],
+  [
+   "auth",
+   "persistence",
+   11
+  ],
+  [
+   "auth",
+   "recommender",
+   10
+  ],
+  [
+   "auth",
+   "registry",
+   5
+  ],
+  [
+   "auth",
+   "registryclient",
+   8
+  ],
+  [
+   "auth",
+   "webui",
+   13
+  ],
+  [
+   "dockermemoryconfigurator",
+   "image",
+   1
+  ],
+  [
+   "dockermemoryconfigurator",
+   "recommender",
+   1
+  ],
+  [
+   "dockermemoryconfigurator",
+   "webui",
+   1
+  ],
+  [
+   "entities",
+   "image",
+   5
+  ],
+  [
+   "entities",
+   "registryclient",
+   3
+  ],
+  [
+   "entities",
+   "webui",
+   5
+  ],
+  [
+   "image",
+   "persistence",
+   9
+  ],
+  [
+   "image",
+   "recommender",
+   14
+  ],
+  [
+   "image",
+   "registry",
+   3
+  ],
+  [
+   "image",
+   "registryclient",
+   11
+  ],
+  [
+   "image",
+   "webui",
+   19
+  ],
+  [
+   "kieker.probes",
+   "registryclient",
+   2
+  ],
+  [
+   "kieker.rabbitmq",
+   "registryclient",
+   2
+  ],
+  [
+   "persistence",
+   "recommender",
+   13
+  ],
+  [
+   "persistence",
+   "registry",
+   5
+  ],
+  [
+   "persistence",
+   "registryclient",
+   8
+  ],
+  [
+   "persistence",
+   "webui",
+   14
+  ],
+  [
+   "recommender",
+   "registry",
+   7
+  ],
+  [
+   "recommender",
+   "registryclient",
+   18
+  ],
+  [
+   "recommender",
+   "webui",
+   16
+  ],
+  [
+   "registry",
+   "registryclient",
+   4
+  ],
+  [
+   "registry",
+   "webui",
+   7
+  ],
+  [
+   "registryclient",
+   "webui",
+   20
+  ]
+ ]
+}

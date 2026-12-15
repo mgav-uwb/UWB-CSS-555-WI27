@@ -1,0 +1,469 @@
+<!doctype html>
+<!-- CSS 555 course text: Usability Testing.
+     Every number comes from topics/code/usability/testing.py (observations invented for the example);
+     figures from tools/gen-usability-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usability Testing - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Usability Testing</h1>
+  <blockquote class="epigraph">
+    To design an easy-to-use interface, pay attention to what users do, not what they say.
+    <cite>J. Nielsen, &ldquo;First Rule of Usability? Don't Listen to Users&rdquo;, Nielsen Norman Group, 2001</cite>
+  </blockquote>
+
+  <p class="lead">
+    <a href="inspection-and-predictive-models.html"><em>Inspection Methods and Predictive Models</em></a>
+    predicted usability problems and task times. A usability test observes representative users
+    attempting real tasks. This chapter covers the design of a test, the think-aloud protocol, the
+    three measures (success, time, satisfaction) with the statistics that small samples require, and
+    the question of how many participants are enough. The observations in the worked example are
+    invented; the methods are the subject.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#experiment">A test is an experiment</a></li>
+      <li><a href="#purposes">Formative and summative</a></li>
+      <li><a href="#tasks">Tasks</a></li>
+      <li><a href="#people">Participants and roles</a></li>
+      <li><a href="#aloud">Thinking aloud</a></li>
+      <li><a href="#log">From observations to problems</a></li>
+      <li><a href="#success">Task success</a></li>
+      <li><a href="#time">Time on task</a></li>
+      <li><a href="#gap">Against the prediction</a></li>
+      <li><a href="#sus">The System Usability Scale</a></li>
+      <li><a href="#many">How many users</a></li>
+      <li><a href="#report">Reporting</a></li>
+      <li><a href="#hands">Hands-on</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="experiment">1. A test is an experiment</h2>
+  <table>
+    <tr><th>Part of the plan</th><th>Question it answers</th></tr>
+    <tr><td>Question</td><td>which scenario, or which predicted problems, are being checked?</td></tr>
+    <tr><td>Participants</td><td>who, how many, and how are they like the scenario's users?</td></tr>
+    <tr><td>Tasks</td><td>which goals are they given?</td></tr>
+    <tr><td>Measures</td><td>success, time, errors, a questionnaire: defined how?</td></tr>
+    <tr><td>Protocol</td><td>what the facilitator says and does, identically each time</td></tr>
+    <tr><td>Pass rule</td><td>what result would mean the scenario is not met?</td></tr>
+  </table>
+  <p>
+    The rows are those of a load test
+    (<a href="measuring-performance.html#experiment"><em>Measuring Performance</em></a>) with people in
+    place of a load generator, and the failure modes correspond: an unrepresentative workload there
+    is an unrepresentative participant here, and a generator that interferes with the system is a
+    facilitator who helps.
+  </p>
+
+  <h2 id="purposes">2. Formative and summative</h2>
+  <table>
+    <tr><th></th><th>Formative</th><th>Summative</th></tr>
+    <tr><td>Question</td><td>what are the problems, and why?</td><td>does it meet the requirement?</td></tr>
+    <tr><td>When</td><td>during design, repeatedly</td><td>before release, or to compare two designs</td></tr>
+    <tr><td>Data</td><td>observations, mostly qualitative</td><td>success rate, time, scores</td></tr>
+    <tr><td>Participants</td><td>few per round, several rounds</td><td>enough for the interval the decision needs</td></tr>
+    <tr><td>Result</td><td>a ranked list of problems</td><td>a number with its interval</td></tr>
+  </table>
+  <p>
+    Most confusion about sample size comes from mixing the two. A formative test stops being useful
+    when the same problems repeat. A summative test estimates a rate and is governed by the
+    statistics of small samples.
+  </p>
+
+  <h2 id="tasks">3. Tasks</h2>
+  <table>
+    <tr><th>Weak</th><th>Strong</th></tr>
+    <tr><td>&ldquo;Click the cart icon and press Proceed to Checkout.&rdquo;</td><td>&ldquo;You have two teas in your cart. Order them, to be delivered to your home.&rdquo;</td></tr>
+    <tr><td>&ldquo;Use the search filter.&rdquo;</td><td>&ldquo;Find a green tea under 10 dollars.&rdquo;</td></tr>
+    <tr><td>&ldquo;What do you think of this page?&rdquo;</td><td>&ldquo;Your card expired last month. Update it.&rdquo;</td></tr>
+  </table>
+  <p>
+    A task states a goal in the user's words, without the interface's labels; a task that names the
+    button tests reading. It has a checkable end, so that the observer can say whether it was
+    reached; it is realistic for the participant; and it comes with the data it needs. The success
+    rule is written before the first session.
+  </p>
+
+  <h2 id="people">4. Participants and roles</h2>
+  <p>
+    Participants are drawn from the scenario's specified users, not from the team that built the
+    system, and are screened for what matters: knowledge of the domain, experience with similar
+    systems. Classmates stand for technically skilled newcomers and for nobody else. The report
+    states who the participants were, since that bounds every conclusion.
+  </p>
+  <table>
+    <tr><th>Role</th><th>Does</th></tr>
+    <tr><td>facilitator</td><td>reads the script, keeps the participant talking, does not help</td></tr>
+    <tr><td>observer</td><td>records what happens, with times; says nothing</td></tr>
+    <tr><td>participant</td><td>attempts the tasks</td></tr>
+  </table>
+  <p>
+    The interface's developer is the worst facilitator, since every instinct says to explain. A
+    <strong>pilot</strong> session before the real ones exposes tasks that cannot be completed and
+    instructions that mislead. Participants are told that the system is being tested, not them, and
+    that they may stop at any time; only what was agreed is recorded, and notes carry no names. A
+    study meant for publication needs review by the institution's human-subjects board.
+  </p>
+
+  <h2 id="aloud">5. Thinking aloud</h2>
+  <p>
+    The participant says what they are looking at, trying to do and expecting while they work.
+    Ericsson and Simon (1980) found that such concurrent reports of what a person is attending to
+    are little distorted, while explanations given afterwards of why they acted are far less
+    reliable. The facilitator's wording follows from that.
+  </p>
+  <table>
+    <tr><th>Says</th><th>Does not say</th></tr>
+    <tr><td>&ldquo;Please keep talking.&rdquo;</td><td>&ldquo;Try the icon on the right.&rdquo;</td></tr>
+    <tr><td>&ldquo;What are you looking for?&rdquo;</td><td>&ldquo;Why did you click that?&rdquo;</td></tr>
+    <tr><td>&ldquo;What did you expect to happen?&rdquo;</td><td>&ldquo;Most people find that easy.&rdquo;</td></tr>
+  </table>
+  <p>
+    Help is given only at a limit fixed in advance, and the task is then recorded as success with
+    help. The instrument affects the measurement: thinking aloud slows most participants, a watched
+    participant persists longer than one at home, and the facilitator's reactions steer. For finding
+    problems the distortion is tolerable. For time on task, measure silently and ask for comments
+    afterwards, and report which was done.
+  </p>
+
+  <h2 id="log">6. From observations to problems</h2>
+  <table>
+    <tr><th>Time</th><th>Event</th><th>Participant said</th></tr>
+    <tr><td>0:12</td><td>opens the profile icon, closes it</td><td>&ldquo;Is that the cart? No.&rdquo;</td></tr>
+    <tr><td>0:31</td><td>opens the cart</td><td></td></tr>
+    <tr><td>0:48</td><td>on the order page, scrolls up and down</td><td>&ldquo;Where is the total?&rdquo;</td></tr>
+    <tr><td>1:10</td><td>presses Confirm with the sample address</td><td>&ldquo;Oh. Did that just order?&rdquo;</td></tr>
+  </table>
+  <p>
+    The observer writes events with times and the participant's words, and no interpretations.
+    Afterwards each problem is stated with its evidence: &ldquo;3 of 5 participants pressed Confirm
+    without changing the sample address; two said they took it for a review page.&rdquo; A problem in
+    that form can be weighed, and compared with the inspection's list: which predictions were
+    confirmed, which never occurred, and what nobody predicted.
+  </p>
+
+  <h2 id="success">7. Task success</h2>
+  <table>
+    <tr><th>Outcome</th><th>Definition</th></tr>
+    <tr><td>success</td><td>reached the checkable end, unaided</td></tr>
+    <tr><td>success with help</td><td>reached it after the facilitator intervened</td></tr>
+    <tr><td>failure</td><td>gave up, ran out of time, or believed they had finished and had not</td></tr>
+  </table>
+  <p>
+    The last kind of failure is the dangerous one: the user leaves satisfied and wrong. The success
+    rate is unaided successes over attempts, reported as counts.
+  </p>
+  <figure>
+    <img src="../topics/figures/usability/ut-success.svg" alt="Success rates with 95 percent intervals for five samples. 3 of 3 succeed: interval 38 to 100 percent. 5 of 5: 51 to 100 percent. 6 of 8: 40 to 94 percent. 18 of 20: 69 to 98 percent. 45 of 50: 78 to 96 percent.">
+    <figcaption>What a success count says about the true rate.</figcaption>
+  </figure>
+  <div class="thm"><span class="tag">Formula (adjusted Wald interval, 95%)</span>
+    \[ \hat p = \frac{x + 2}{n + 4}, \qquad \hat p \pm 1.96 \sqrt{\frac{\hat p\,(1 - \hat p)}{n + 4}} \]
+    \(x\) successes among \(n\) participants (Agresti and Coull, 1998). The program uses \(1.96^2 / 2 = 1.92\) and \(1.96^2 = 3.84\) in place of 2 and 4.
+  </div>
+  <p>
+    The textbook formula fails for small samples: for 6 of 8 it gives 45% to 105%, and for 5 of 5 an
+    interval of zero width. The adjusted interval gives 40% to 94% for 6 of 8. Five successes of five
+    allow a true rate as low as 51%. Against a requirement of 90%, 6 of 8 neither meets nor refutes it.
+  </p>
+
+  <h2 id="time">8. Time on task</h2>
+  <figure>
+    <img src="../topics/figures/usability/ut-times.svg" alt="Six task times on a line from 0 to 160 seconds: 49, 58, 64, 71, 96 and 142. Marked: the model's prediction at 42.6, the median at 67.5, the geometric mean at 74.9, and the mean at 80.0.">
+    <figcaption>Six task times and four summaries.</figcaption>
+  </figure>
+  <p>
+    Task times are bounded below and have a long tail of participants who got stuck. The arithmetic
+    mean (80.0 s) is pulled by one participant; the median (67.5 s) and the geometric mean (74.9 s)
+    are not.
+  </p>
+  <div class="def"><span class="tag">Definition (geometric mean)</span>
+    \[ \bar t_g = \exp\!\left(\frac{1}{n}\sum_i \ln t_i\right) \]
+    An interval is computed for the mean of the logarithms and transformed back.
+  </div>
+  <p>
+    For these six times the 95% interval is 50 to 112 s. Sauro and Lewis (2010) found the geometric
+    mean the better estimate of the typical time for samples under about 25. Time is reported for
+    successes only, beside the success rate; the time of a participant who failed is a time until
+    giving up.
+  </p>
+
+  <h2 id="gap">9. Against the prediction</h2>
+  <table>
+    <tr><th></th><th class="num">Time</th></tr>
+    <tr><td>keystroke-level model, practiced user</td><td class="num">42.6 s</td></tr>
+    <tr><td>measured, geometric mean of six first-time users</td><td class="num">74.9 s (50 to 112 s)</td></tr>
+    <tr><td>ratio</td><td class="num">1.8</td></tr>
+  </table>
+  <p>
+    The gap is explained by the model's assumptions, each with an observation: the participants were
+    not practiced (they searched for the cart and read the form), they made errors (one retyped the
+    card number after the spinner changed it), and they did not know the method (two looked for a
+    review page). The model was built for a different user, so its absolute time was expected to be
+    low. A requirement of 90 seconds lies inside the measured interval: with six participants it is
+    neither met nor refuted.
+  </p>
+
+  <h2 id="sus">10. The System Usability Scale</h2>
+  <p>
+    Brooke's System Usability Scale (SUS; written 1986, published 1996) measures satisfaction with
+    ten statements, each rated from 1 (strongly disagree) to 5 (strongly agree) directly after the tasks.
+  </p>
+  <ol>
+    <li>I think that I would like to use this system frequently.</li>
+    <li>I found the system unnecessarily complex.</li>
+    <li>I thought the system was easy to use.</li>
+    <li>I think that I would need the support of a technical person to be able to use this system.</li>
+    <li>I found the various functions in this system were well integrated.</li>
+    <li>I thought there was too much inconsistency in this system.</li>
+    <li>I would imagine that most people would learn to use this system very quickly.</li>
+    <li>I found the system very cumbersome to use.</li>
+    <li>I felt very confident using the system.</li>
+    <li>I needed to learn a lot of things before I could get going with this system.</li>
+  </ol>
+  <div class="def"><span class="tag">Rule (scoring)</span>
+    Odd items contribute the answer minus 1; even items contribute 5 minus the answer. The ten
+    contributions (0 to 40 in total) are added and multiplied by 2.5.
+  </div>
+  <p>
+    Answers of 4, 2, 4, 1, 3, 2, 5, 2, 4, 2 contribute 3, 3, 3, 4, 2, 3, 4, 3, 3, 3: a sum of 31 and a
+    score of 77.5. The score runs from 0 to 100 and is not a percentage.
+  </p>
+  <figure>
+    <img src="../topics/figures/usability/ut-sus.svg" alt="Eight System Usability Scale scores on a line from 0 to 100: 27.5, 30, 55, 60, 67.5, 75, 77.5 and 95. Their mean is 60.9 with a 95 percent interval from 41.5 to 80.4. A reference line at 68 marks the average across published studies.">
+    <figcaption>Eight participants' scores, their mean and its interval.</figcaption>
+  </figure>
+  <p>
+    Across several hundred published studies the average score is about 68 (Sauro, 2011). The eight
+    scores here have a mean of 60.9 with an interval from 41.5 to 80.4, which contains 68: the sample
+    cannot place the system below or above average. The scale does not say what is wrong, it records
+    an impression that follows the last task more than the first, and participants who failed a task
+    often still rate the system kindly. The answers are ordinal and their sum is a convention,
+    accepted because decades of use show the result behaves well. It is reported beside success and
+    time, never in their place.
+  </p>
+
+  <h2 id="many">11. How many users</h2>
+  <p>
+    Nielsen and Landauer (1993) modelled the problems found by \(n\) users as
+    \(1 - (1 - \lambda)^n\), where \(\lambda\) (lambda) is the share of problems one user reveals. In
+    their data the average was 0.31, which gives 84% for five users: the source of the advice to
+    test with five. Their argument was economic, that several small rounds with fixes in between
+    find more than one large round.
+  </p>
+  <figure>
+    <img src="../topics/figures/usability/ut-users.svg" alt="Share of problems seen against users tested, from 1 to 15. The formula with every problem met by 31 percent of users rises to 84 percent at 5 users and nearly 100 percent at 15. A simulation with 20 problems of mixed frequency rises more slowly: a mean of 70 percent at 5 users, 81 percent at 10 and 86 percent at 15, with bars showing that 90 percent of random groups of five fall between 60 and 80 percent.">
+    <figcaption>The formula, and a simulation in which problems differ in how often users meet them.</figcaption>
+  </figure>
+  <p>
+    The formula assumes every problem is equally likely to be met. In the simulation, 20 problems
+    have the same average frequency but differ: six are met by 60% of users, eight by 31% and six by
+    5%. Five users then see 70% of the problems on average, and one random group in the 2,000 saw
+    only 40%. Faulkner (2003) drew random groups of five from sixty real participants and observed
+    the same spread, from 55% to nearly all of the known problems.
+  </p>
+  <p>
+    A problem that 5% of users meet is missed by all of five users with probability
+    \(0.95^5 = 77\%\). Frequency and severity are independent, so the rare problem may be the one
+    that loses an order. Small tests find what is common; inspections, logs and support requests
+    find what is rare.
+  </p>
+  <table>
+    <tr><th>Question</th><th>Kind</th><th>Participants</th></tr>
+    <tr><td>what are the main problems?</td><td>formative</td><td>3 to 5 per round, several rounds</td></tr>
+    <tr><td>is the success rate at least 90%?</td><td>summative</td><td>by the interval needed</td></tr>
+    <tr><td>is design B faster than design A?</td><td>comparative</td><td>by the size of the difference and the spread</td></tr>
+  </table>
+  <p>
+    To estimate a success rate within 20 points at 95% confidence takes 25 participants in the worst
+    case (a true rate of 50%); within 10 points, 97; within 5 points, 385. A scenario whose response
+    measure is a rate cannot be confirmed by five people; a report on such a test says the
+    requirement was probed.
+  </p>
+
+  <h2 id="report">12. Reporting</h2>
+  <table>
+    <tr><th>Element</th><th>Example</th></tr>
+    <tr><td>who</td><td>8 classmates, first use, desktop browser</td></tr>
+    <tr><td>task and success rule</td><td>as given to participants</td></tr>
+    <tr><td>success</td><td>6 of 8 (95% interval 40% to 94%)</td></tr>
+    <tr><td>time, successes only</td><td>geometric mean 74.9 s (50 to 112 s), measured while thinking aloud</td></tr>
+    <tr><td>satisfaction</td><td>SUS mean 60.9 (41.5 to 80.4), n = 8</td></tr>
+    <tr><td>problems</td><td>ranked, each with how many participants met it and what they did</td></tr>
+    <tr><td>against the predictions</td><td>which inspection findings were confirmed, which were not seen, what was new</td></tr>
+  </table>
+
+  <h2 id="hands">13. Hands-on</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/usability/testing.py"><code>testing.py</code></a> and run
+    <code>python3 testing.py</code>. Its output:
+<pre>Part 1: task success
+  6 of 8 completed without help: 75%
+  95% interval, simple formula:   45% to 105%
+  95% interval, adjusted Wald:    40% to 94%
+  5 of 5: 100%, adjusted Wald 51% to 100%
+  3 of 3: 100%, adjusted Wald 38% to 100%
+  18 of 20: 90%, adjusted Wald 69% to 98%
+  45 of 50: 90%, adjusted Wald 78% to 96%
+
+Part 2: time on task, the six who completed (seconds)
+  times: [49, 58, 64, 71, 96, 142]
+  mean 80.0   median 67.5   geometric mean 74.9
+  95% interval for the geometric mean: 50 to 112 s
+  the keystroke-level prediction for a practiced user: 42.6 s; observed / predicted = 1.8
+
+Part 3: System Usability Scale
+  one participant's answers: [4, 2, 4, 1, 3, 2, 5, 2, 4, 2]
+  item contributions:        [3, 3, 3, 4, 2, 3, 4, 3, 3, 3]   sum 31   score 77.5
+  eight participants: ['77.5', '55.0', '27.5', '95.0', '67.5', '60.0', '30.0', '75.0']
+  mean 60.9, 95% interval 41.5 to 80.4; median 63.8
+
+Part 4: share of the problems seen by n users
+  the formula 1 - (1 - p)^n, every problem met by a user with probability p = 0.31:
+    n=1: 31%  n=3: 67%  n=5: 84%  n=8: 95%  n=10: 98%  n=15: 100%
+  20 problems that differ: 6 met by 60% of users, 8 by 31%, 6 by 5% (mean p = 0.32)
+     5 users, 2000 random groups: mean 70%, lowest 40%, middle 90% from 60% to 80%
+    10 users, 2000 random groups: mean 81%, lowest 60%, middle 90% from 70% to 90%
+    15 users, 2000 random groups: mean 86%, lowest 65%, middle 90% from 75% to 95%
+  chance that five users all miss a problem that 5% of users meet: 77%
+
+Part 5: participants needed to estimate a success rate within a margin (95%, worst case p = 0.5)
+  within 20 points: 25
+  within 10 points: 97
+  within 5 points: 385</pre>
+    Predict, then run:
+    <ul>
+      <li>Change <code>SUCCESS</code> to eight successes of eight. Where does the interval start?</li>
+      <li>Replace the slowest time, 142, by 300. Which of the mean, the median and the geometric mean moves most?</li>
+      <li>In part 4, make all twenty problems equally frequent at 0.32. How does the simulation compare with the formula?</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">14. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: a percentage from five people</span>
+    &ldquo;80% of users succeeded&rdquo; for 4 of 5 hides an interval from 36% to 98%. Report the counts and the interval.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the helpful facilitator</span>
+    One hint turns a failure into a success and removes the observation the test was run for.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: colleagues as users</span>
+    People who know the system, or systems like it, pass tasks that the scenario's users would fail.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: satisfaction as the result</span>
+    Participants rate kindly what they failed to use. A questionnaire score without success and time describes an unknown experience.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: &ldquo;five users found nothing&rdquo;</span>
+    Five users miss a problem that one user in twenty meets three times out of four.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: think-aloud times compared with silent ones</span>
+    The condition is part of the measurement. State it, and compare like with like.
+  </div>
+
+  <h2 id="reading">15. Reading</h2>
+  <ul>
+    <li>J. Nielsen and T. K. Landauer, &ldquo;A Mathematical Model of the Finding of Usability Problems&rdquo;, ACM INTERCHI, 1993 (critique paper).</li>
+  </ul>
+
+  <h2 id="ex">16. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      Rewrite as a test task: &ldquo;Go to Settings, open Notifications, and switch off the weekly digest.&rdquo; State the success rule.
+      <details><summary>solution</summary>
+        &ldquo;You get an email from this service every Monday and no longer want it. Stop it.&rdquo;
+        Success: the weekly digest setting is off when the participant says they are done, with no
+        other notification changed, unaided and within the time limit.
+      </details>
+    </li>
+    <li>
+      Four of five participants complete a task unaided. Compute the adjusted-Wald interval with \(\hat p = (x + 2)/(n + 4)\). The requirement is 80%. What does the report say?
+      <details><summary>solution</summary>
+        \(\hat p = 6/9 = 0.667\); half-width \(1.96\sqrt{0.667 \times 0.333 / 9} = 0.308\): about 36%
+        to 97%. (The program, using 1.92 and 3.84, gives 36% to 98%.) The interval contains 80% and
+        values far below it: the requirement is neither met nor refuted by this test.
+      </details>
+    </li>
+    <li>
+      Task times of 30, 35, 40 and 160 seconds. Compute the mean, the median and the geometric mean. Which would you report, and with what else?
+      <details><summary>solution</summary>
+        Mean 66.3 s; median 37.5 s; geometric mean \(\exp((\ln 30 + \ln 35 + \ln 40 + \ln 160)/4) = 50.9\) s.
+        Report the median or geometric mean with all four values (with four data points, list them),
+        and describe what happened to the participant at 160 s: that is a finding.
+      </details>
+    </li>
+    <li>
+      Score this System Usability Scale response: 5, 1, 4, 2, 4, 2, 5, 1, 4, 3.
+      <details><summary>solution</summary>
+        Odd items: 4, 3, 3, 4, 3 (sum 17). Even items: 4, 3, 3, 4, 2 (sum 16). Total 33; score
+        \(33 \times 2.5 = 82.5\).
+      </details>
+    </li>
+    <li>
+      A participant answers 3 to all ten items. What is the score, and what does the alternation of positive and negative items achieve?
+      <details><summary>solution</summary>
+        Each item contributes 2: total 20, score 50. A participant who marks one column throughout
+        gets 50 whatever the column, so careless or acquiescent answering cannot produce an extreme score.
+      </details>
+    </li>
+    <li>
+      With \(\lambda = 0.31\), how many users show 95% of the problems under the formula? A problem is met by 10% of users: what is the chance five users miss it, and fifteen?
+      <details><summary>solution</summary>
+        \(1 - 0.69^n \ge 0.95\) gives \(n \ge \ln 0.05 / \ln 0.69 = 8.1\): nine users (the formula
+        gives 95% at eight, to the nearest percent). Missed by five: \(0.9^5 = 59\%\); by fifteen: \(0.9^{15} = 21\%\).
+      </details>
+    </li>
+    <li>
+      During a session the participant says &ldquo;I'm stuck, what now?&rdquo; three minutes into a task with a five-minute limit. What does the facilitator do, and how is the outcome recorded if the participant then finishes at 4:30? If the facilitator gives a hint at 5:00 and the participant finishes at 5:40?
+      <details><summary>solution</summary>
+        A neutral prompt (&ldquo;What would you try next?&rdquo; or &ldquo;What are you looking
+        for?&rdquo;) and no hint before the limit. Finished at 4:30 unaided: success, time 270 s.
+        Hint at the limit, finished at 5:40: success with help, counted as not an unaided success;
+        its time is not included with the successes' times.
+      </details>
+    </li>
+    <li>
+      An inspection listed 12 problems. A test with six users showed 5 of those, did not show 7, and showed 3 that the inspection had missed. Write two sentences for the report, and say what the 7 unseen problems are.
+      <details><summary>solution</summary>
+        &ldquo;Of 12 problems predicted by inspection, 5 were observed in a test with six
+        participants; 3 further problems were observed that the inspection did not predict. The 7
+        predicted problems that were not observed are unconfirmed.&rdquo; Unconfirmed does not mean
+        absent: six users miss a problem met by 10% of users more than half the time
+        (\(0.9^6 = 53\%\)). Each stays on the list with its status.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>A. Agresti and B. A. Coull, &ldquo;Approximate Is Better than &lsquo;Exact&rsquo; for Interval Estimation of Binomial Proportions&rdquo;, <em>The American Statistician</em>, 52(2), 1998.</li>
+    <li>J. Brooke, &ldquo;SUS: A &lsquo;Quick and Dirty&rsquo; Usability Scale&rdquo;, in P. W. Jordan et al. (eds.), <em>Usability Evaluation in Industry</em>, Taylor and Francis, 1996.</li>
+    <li>K. A. Ericsson and H. A. Simon, &ldquo;Verbal Reports as Data&rdquo;, <em>Psychological Review</em>, 87(3), 1980.</li>
+    <li>L. Faulkner, &ldquo;Beyond the Five-User Assumption: Benefits of Increased Sample Sizes in Usability Testing&rdquo;, <em>Behavior Research Methods, Instruments, and Computers</em>, 35(3), 2003.</li>
+    <li>J. Nielsen and T. K. Landauer, &ldquo;A Mathematical Model of the Finding of Usability Problems&rdquo;, ACM INTERCHI, 1993.</li>
+    <li>J. Sauro, <em>A Practical Guide to the System Usability Scale</em>, Measuring Usability, 2011.</li>
+    <li>J. Sauro and J. R. Lewis, &ldquo;Estimating Completion Rates from Small Samples Using Binomial Confidence Intervals&rdquo;, Human Factors and Ergonomics Society Annual Meeting, 2005.</li>
+    <li>J. Sauro and J. R. Lewis, &ldquo;Average Task Times in Usability Tests: What to Report?&rdquo;, ACM CHI, 2010.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Usability Testing v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number in this chapter is printed by <code>testing.py</code>; its observations are invented for the example.
+  </footer>
+</div>
+</body>
+</html>

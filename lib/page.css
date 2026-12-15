@@ -1,0 +1,71 @@
+/* CSS 555: one stylesheet for the course text (textbook/*.html) and for handout pages
+   (in-class activities, labs, project milestones, guides). The boxes match the deck's
+   formula cards: green Definition, blue Theorem or Model. */
+:root {
+  --ink: #1a1c22; --dim: #5c6270; --line: #d7dbe3; --bg: #ffffff;
+  --accent: #2a62a8; --def: #0a7d4d; --defbg: #eaf6ef; --thm: #1f5fb0; --thmbg: #eef4fc;
+  --box: #f6f8fb; --warn: #9a5b00; --warnbg: #fff5e6; --demo: #6b40d8; --demobg: #f3efff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef0f4; color: var(--ink);
+  font: 16px/1.62 "Charter", "Iowan Old Style", "Palatino", Georgia, serif; }
+.page { max-width: 840px; margin: 28px auto; background: var(--bg);
+  padding: 48px clamp(20px, 6vw, 64px) 64px; box-shadow: 0 1px 4px #0002; border-radius: 4px; }
+h1 { font-size: 27px; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 20px; margin: 34px 0 10px; padding-top: 6px; }
+h3 { font-size: 16.5px; margin: 22px 0 6px; color: #2a2d36; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+.kicker { font-family: system-ui, sans-serif; font-size: 13px; color: var(--dim); margin: 0 0 4px;
+  text-transform: uppercase; letter-spacing: 0.06em; }
+.epigraph { margin: 6px 0 22px; padding: 4px 0 4px 16px; border-left: 3px solid #b9c0d0; color: #33363f;
+  font-style: italic; font-size: 17px; }
+.epigraph.fact { font-style: normal; font-size: 16px; }
+.epigraph cite { display: block; font-style: normal; font-size: 13.5px; color: var(--dim); margin-top: 4px; }
+.lead { font-size: 16.5px; color: #33363f; }
+code, .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; background: #f1f3f7;
+  border-radius: 4px; padding: 0.5px 4px; }
+pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; background: #f6f8fb;
+  border: 1px solid var(--line); border-left: 3px solid #b9c0d0; border-radius: 6px; padding: 12px 14px;
+  margin: 14px 0; overflow-x: auto; }
+pre code { background: none; padding: 0; font-size: 1em; }
+.def, .thm, .ex, .aside, .demo, .task { border: 1px solid var(--line); border-radius: 8px; padding: 13px 16px;
+  margin: 16px 0; background: var(--box); }
+.def { border-left: 4px solid var(--def); background: var(--defbg); }
+.thm { border-left: 4px solid var(--thm); background: var(--thmbg); }
+.ex { border-left: 4px solid #777; background: #f6f7f9; }
+.aside { border-left: 4px solid var(--warn); background: var(--warnbg); }
+.demo { border-left: 4px solid var(--demo); background: var(--demobg); }
+.task { border-left: 4px solid var(--accent); background: #f2f6fc; }
+.tag { font-variant: small-caps; letter-spacing: 0.4px; font-weight: 700; font-family: system-ui, sans-serif;
+  font-size: 13px; margin-right: 8px; }
+.def .tag { color: var(--def); } .thm .tag { color: var(--thm); } .ex .tag { color: #555; }
+.aside .tag { color: var(--warn); } .demo .tag { color: var(--demo); } .task .tag { color: var(--accent); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-family: system-ui, sans-serif; font-size: 14.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: #f0f2f6; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.fill { height: 3.2em; }
+figure { margin: 18px 0 6px; text-align: center; }
+figure img, figure svg { max-width: 100%; height: auto; }
+figcaption { font-family: system-ui, sans-serif; font-size: 13px; color: var(--dim); margin: 7px auto 0; max-width: 92%; }
+details { margin: 8px 0 8px 2px; font-size: 15px; }
+summary { cursor: pointer; color: var(--accent); font-family: system-ui, sans-serif; font-size: 14px; }
+details[open] summary { margin-bottom: 6px; }
+ul, ol { margin: 8px 0; padding-left: 24px; } li { margin: 5px 0; }
+.toc { font-family: system-ui, sans-serif; font-size: 14.5px; background: var(--box); border: 1px solid var(--line);
+  border-radius: 8px; padding: 12px 18px; margin: 18px 0; }
+.toc ol { margin: 4px 0; padding-left: 22px; } .toc a { text-decoration: none; }
+.note { font-size: 13.5px; color: var(--dim); }
+.upnav { font-family: system-ui, sans-serif; font-size: 13px; margin: 0 0 20px; }
+.upnav a { color: var(--dim); text-decoration: none; }
+.upnav a:hover { color: var(--accent); text-decoration: underline; }
+.meta { font-family: system-ui, sans-serif; font-size: 14px; color: var(--dim); margin: 2px 0 18px; }
+footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 14px; color: var(--dim); font-size: 13px;
+  font-family: system-ui, sans-serif; }
+@media print {
+  body { background: #fff; font-size: 11.5pt; }
+  .page { box-shadow: none; margin: 0; max-width: none; padding: 0; }
+  .upnav { display: none; }
+  .def, .thm, .ex, .aside, .demo, .task, table, figure { break-inside: avoid; }
+}

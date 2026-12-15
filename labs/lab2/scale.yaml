@@ -1,0 +1,11 @@
+# CSS 555 Lab 2: an override for labs/teastore/docker-compose.yaml that lets the WebUI
+# service run as several instances. Each instance needs its own port on your machine,
+# so the single port 8080 becomes the range 8080 to 8089.
+#
+#   docker compose -f ../teastore/docker-compose.yaml -f scale.yaml up -d --scale webui=3
+#
+# run-capacity.py issues this command for you.
+services:
+  webui:
+    ports: !override
+      - "8080-8089:8080"

@@ -1,0 +1,480 @@
+<!doctype html>
+<!-- CSS 555 course text: Resilience Experiments.
+     Every number comes from topics/code/resilience/resilience.py;
+     figures from tools/gen-resilience-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resilience Experiments - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Resilience Experiments: Availability, Failure Modes, Fault Injection</h1>
+  <blockquote class="epigraph fact">
+    Jim Gray's 1985 study of failures reported by customers of Tandem's fault-tolerant systems
+    attributed more outages to system administration and to software than to hardware.
+    <cite>J. Gray, &ldquo;Why Do Computers Stop and What Can Be Done About It?&rdquo;, Tandem Technical Report 85.7, 1985</cite>
+  </blockquote>
+
+  <p class="lead">
+    A design is resilient to the extent that a fault in one part stays small: few users notice, and
+    service returns quickly. This chapter predicts that from the design (availability arithmetic and a
+    failure-mode table), examines the mechanisms that limit or spread a fault (timeouts, retries,
+    circuit breakers), and then tests the predictions by experiment: load shapes that stress the
+    system, and faults injected on purpose.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#words">Availability and resilience</a></li>
+      <li><a href="#one">Availability of one service</a></li>
+      <li><a href="#series">Services in series</a></li>
+      <li><a href="#replicas">Replicas and shared causes</a></li>
+      <li><a href="#degraded">Degraded service</a></li>
+      <li><a href="#modes">Failure modes</a></li>
+      <li><a href="#table">The failure-mode table</a></li>
+      <li><a href="#timeouts">Timeouts and retries</a></li>
+      <li><a href="#storm">A retry storm</a></li>
+      <li><a href="#guards">Budgets, breakers, shedding</a></li>
+      <li><a href="#shapes">Stress, spike and soak tests</a></li>
+      <li><a href="#experiments">Fault-injection experiments</a></li>
+      <li><a href="#hands">Hands-on: the storm</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="words">1. Availability and resilience</h2>
+  <div class="def"><span class="tag">Definition (availability)</span>
+    The fraction of time, or of requests, for which a system gives correct service.
+  </div>
+  <div class="def"><span class="tag">Definition (resilience)</span>
+    How a system behaves when something goes wrong: how far the fault spreads, what users see
+    meanwhile, and how long recovery takes.
+  </div>
+  <p>
+    Availability is an outcome; resilience is the property of the design that produces it. A
+    resilience requirement fits the six-part scenario of
+    <a href="quality-attribute-scenarios.html"><em>Quality-Attribute Scenarios</em></a> with the fault as
+    its stimulus: &ldquo;the Recommender stops (stimulus) during normal operation (environment); the
+    product page (artifact) is still served (response); 99% within 500 ms, and service is normal
+    within 30 s of the Recommender's return (response measure).&rdquo;
+  </p>
+
+  <h2 id="one">2. Availability of one service</h2>
+  <div class="thm"><span class="tag">Formula</span>
+    With MTBF the mean time between failures and MTTR the mean time to repair:
+    \[ A = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}} \]
+  </div>
+  <table>
+    <tr><th class="num">Fails every</th><th class="num">Repaired in</th><th class="num">Availability</th><th class="num">Down per 30 days</th></tr>
+    <tr><td class="num">720 h</td><td class="num">0.5 h</td><td class="num">99.931%</td><td class="num">30 min</td></tr>
+    <tr><td class="num">720 h</td><td class="num">4 h</td><td class="num">99.448%</td><td class="num">239 min</td></tr>
+    <tr><td class="num">168 h</td><td class="num">0.5 h</td><td class="num">99.703%</td><td class="num">128 min</td></tr>
+  </table>
+  <p>
+    A service that fails weekly and is repaired in half an hour is more available than one that fails
+    monthly and takes four hours. Time to repair is the sum of the time to detect the failure, the
+    time to decide what to do, and the time to do it. A design influences all three: detection
+    through what it measures, decision through how clearly a fault is located, repair through how
+    quickly a part can be restarted or replaced.
+  </p>
+
+  <h2 id="series">3. Services in series</h2>
+  <div class="thm"><span class="tag">Rule (series)</span>
+    If a request needs every one of \(n\) services and they fail independently:
+    \[ A = A_1 \times A_2 \times \dots \times A_n \]
+  </div>
+  <figure>
+    <img src="../topics/figures/resilience/rs-series.svg" alt="Availability of a request against the number of services it needs, each 99.9 percent available: 99.90 percent with 1, 99.70 with 3, 99.50 with 5, 99.00 with 10, 97.04 with 30. Downtime per 30 days rises from 43 minutes to 1277 minutes.">
+    <figcaption>A request that needs \(n\) services, each available 99.9% of the time (computed by <code>resilience.py</code>).</figcaption>
+  </figure>
+  <p>
+    Dividing a system into services multiplies the ways a request can fail. A page that needs ten
+    services at 99.9% each is available 99.0% of the time, about seven hours down in a month. An
+    objective for the page is therefore a much stricter objective for each service behind it.
+  </p>
+
+  <h2 id="replicas">4. Replicas and shared causes</h2>
+  <div class="thm"><span class="tag">Rule (parallel)</span>
+    If any one of \(n\) independent replicas suffices:
+    \[ A = 1 - (1 - A_1)^n \]
+  </div>
+  <table>
+    <tr><th class="num">Replicas of a 99% service</th><th class="num">Independent</th><th class="num">10% of downtime has a shared cause</th></tr>
+    <tr><td class="num">1</td><td class="num">99.0000%</td><td class="num">99.0000%</td></tr>
+    <tr><td class="num">2</td><td class="num">99.9900%</td><td class="num">99.8910%</td></tr>
+    <tr><td class="num">3</td><td class="num">99.9999%</td><td class="num">99.8999%</td></tr>
+  </table>
+  <p>
+    The rule assumes the replicas fail independently. A <strong>shared cause</strong> takes all of
+    them at once: the same deployment, the same configuration change, the same bug met by the same
+    input, the same network or power. If a tenth of each replica's downtime has such a cause, a
+    second replica still removes most of the rest, and a third buys almost nothing. Gray's finding at
+    the head of this chapter is the reason to doubt independence: administration and software are
+    common to every replica. In a review, ask of any redundant pair what the two have in common.
+  </p>
+
+  <h2 id="degraded">5. Degraded service</h2>
+  <p>
+    TeaStore's product page uses WebUI, Auth, Persistence, the database and the Image Provider. With
+    assumed availabilities of 99.95% for each service and 99.9% for the database:
+  </p>
+  <table>
+    <tr><th>Design</th><th class="num">Availability of the page</th></tr>
+    <tr><td>every service required</td><td class="num">99.70%</td></tr>
+    <tr><td>page served without images when the Image Provider is down</td><td class="num">99.75%</td></tr>
+  </table>
+  <p>
+    A dependency the request can do without should not be in the series. For each dependency the
+    design question is whether it is required, or optional with a <strong>fallback</strong>: a
+    placeholder image, a cached list, an empty panel. A fallback written in a design document is a
+    claim, and it is tested by removing the dependency.
+  </p>
+
+  <h2 id="modes">6. Failure modes</h2>
+  <table>
+    <tr><th>Mode</th><th>What the caller sees</th><th>Example</th></tr>
+    <tr><td><strong>stopped</strong></td><td>an immediate error</td><td>the process crashed</td></tr>
+    <tr><td><strong>slow</strong></td><td>no answer for a long time</td><td>a lock, a full disk, an overloaded database</td></tr>
+    <tr><td><strong>wrong</strong></td><td>an incorrect answer</td><td>a stale cache, a bad deployment</td></tr>
+    <tr><td><strong>overloaded</strong></td><td>some requests answered, others refused or slow</td><td>traffic above capacity</td></tr>
+    <tr><td><strong>unreachable</strong></td><td>nothing</td><td>the network between the two is cut</td></tr>
+  </table>
+  <figure>
+    <img src="../topics/figures/resilience/rs-slow.svg" alt="Two cases of a caller with a pool of four threads. When the dependency is stopped, each call fails at once, the thread is free again, and the caller serves other requests. When the dependency is slow, each thread waits on its call; all four threads are held, and the caller can serve nothing.">
+    <figcaption>A stopped dependency against a slow one (schematic).</figcaption>
+  </figure>
+  <p>
+    &ldquo;Down&rdquo; is one mode of five and the easiest to handle, because the caller learns of it at
+    once. A slow dependency holds the caller's thread until the call times out. In the terms of
+    <a href="predicting-performance.html"><em>Predicting Performance</em></a>, the caller's threads are
+    servers whose service time has become the timeout: a pool of 4 threads with a 30-second timeout
+    completes one request every 7.5 seconds. The caller then fails for all of its work, including
+    requests that never needed the slow dependency, and its own callers begin to wait on it. This is
+    a <strong>cascading failure</strong>.
+  </p>
+
+  <h2 id="table">7. The failure-mode table</h2>
+  <p>
+    Failure mode and effects analysis lists each part of a design, each way it can fail, and the
+    effect on the whole. For a system of services, one row per dependency and mode:
+  </p>
+  <table>
+    <tr><th>Column</th><th>Question</th></tr>
+    <tr><td>Effect</td><td>What does the user see? What else stops working?</td></tr>
+    <tr><td>Detection</td><td>How would the team know, and how soon?</td></tr>
+    <tr><td>Mitigation</td><td>What in the design limits the effect: a timeout, a fallback, a replica?</td></tr>
+    <tr><td>Severity and likelihood</td><td>Each on an ordinal scale, used to rank the rows</td></tr>
+    <tr><td>Scenario</td><td>Which resilience scenario does the failure threaten?</td></tr>
+  </table>
+  <div class="def"><span class="tag">Definition (blast radius)</span>
+    Everything that stops working when one component fails.
+  </div>
+  <p>
+    The effect column is the blast radius, read from the dependency diagram: everything that calls
+    the failed component directly or through others, less the callers that have a fallback, plus
+    anything that shares a resource with a caller (its thread pool, its machine, its database
+    connections). The last group is the one diagrams hide. A <strong>bulkhead</strong> is a separate
+    pool per dependency, so that one slow dependency can exhaust only its own.
+  </p>
+  <div class="ex"><span class="tag">Example: three rows for the store</span>
+    <table>
+      <tr><th>Dependency, mode</th><th>Predicted effect</th><th>Mitigation in the design</th><th>How to check</th></tr>
+      <tr><td>Recommender stopped</td><td>product page shows no recommendations</td><td>a fallback that omits the list?</td><td>read the WebUI code; experiment</td></tr>
+      <tr><td>Image Provider slow</td><td>every page with images waits; WebUI threads held</td><td>a timeout? of what length?</td><td>find the timeout; experiment</td></tr>
+      <tr><td>Database stopped</td><td>no page with data can be served</td><td>none: one database</td><td>accept, or add a replica</td></tr>
+    </table>
+    Each row is a prediction written before any experiment. Rows with a severe effect and nothing in
+    the mitigation column are the risks, in the sense of
+    <a href="scenario-based-evaluation.html"><em>Scenario-Based Evaluation</em></a>.
+  </div>
+
+  <h2 id="timeouts">8. Timeouts and retries</h2>
+  <div class="def"><span class="tag">Definition (timeout)</span>
+    How long a caller waits for an answer before treating the call as failed.
+  </div>
+  <p>
+    A timeout converts a slow dependency into a stopped one. Too long, and threads are held and the
+    fault spreads; too short, and healthy answers are discarded and the work behind them wasted. A
+    starting value is a little above the dependency's 99th-percentile response time under normal
+    load. A remote call with no timeout, or with a library default of tens of seconds, is a finding.
+  </p>
+  <p>If each attempt fails independently with probability \(q\), up to \(n\) attempts succeed with probability \(1 - q^n\):</p>
+  <table>
+    <tr><th class="num">\(q\)</th><th class="num">1 attempt</th><th class="num">up to 2</th><th class="num">up to 3</th><th class="num">Attempts sent per request (up to 3)</th></tr>
+    <tr><td class="num">0.01</td><td class="num">99.00%</td><td class="num">99.99%</td><td class="num">100.000%</td><td class="num">1.01</td></tr>
+    <tr><td class="num">0.10</td><td class="num">90.00%</td><td class="num">99.00%</td><td class="num">99.900%</td><td class="num">1.11</td></tr>
+    <tr><td class="num">0.50</td><td class="num">50.00%</td><td class="num">75.00%</td><td class="num">87.500%</td><td class="num">1.75</td></tr>
+    <tr><td class="num">0.90</td><td class="num">10.00%</td><td class="num">19.00%</td><td class="num">27.100%</td><td class="num">2.71</td></tr>
+    <tr><td class="num">1.00</td><td class="num">0.00%</td><td class="num">0.00%</td><td class="num">0.000%</td><td class="num">3.00</td></tr>
+  </table>
+  <p>
+    Against rare, independent failures a retry is nearly free and very effective. When the dependency
+    fails because it is overloaded, failures are not independent: the retries succeed no more often
+    and send up to three times the traffic to the component that is already short of capacity.
+  </p>
+
+  <h2 id="storm">9. A retry storm</h2>
+  <p>
+    A simulation: one server with a capacity of 100 requests per second; users send 50 per second; a
+    client gives up on an attempt after 100 ms. From second 20 to second 25 the server is three times
+    slower. Three client policies are compared.
+  </p>
+  <figure>
+    <img src="../topics/figures/resilience/rs-storm.svg" alt="Requests answered in time per second over 60 seconds for three client policies. All three run near 50 per second until second 20, when the server slows for five seconds and all fall to near zero. With no retries the system is back to normal at second 27. With retries inside a 10 percent budget it is back at second 30. With up to three immediate retries it never recovers.">
+    <figcaption>Requests answered in time, per second, under three client policies (computed by <code>resilience.py</code>).</figcaption>
+  </figure>
+  <table>
+    <tr><th>Policy</th><th class="num">Arrivals after the fault</th><th class="num">Answered in time, seconds 20 to 60</th><th>Back to normal</th></tr>
+    <tr><td>no retry</td><td class="num">about 50/s</td><td class="num">1594</td><td>second 27</td></tr>
+    <tr><td>up to 3 attempts, retried at once</td><td class="num">about 145/s</td><td class="num">8</td><td>never, in this run</td></tr>
+    <tr><td>the same, with retries capped at 10% of attempts</td><td class="num">about 50/s</td><td class="num">1478</td><td>second 30</td></tr>
+  </table>
+  <p>
+    The fault ends at second 25. Under the second policy the system stays failed: the queue built
+    during the slow period makes every request time out, every timeout sends a retry, and about 145
+    arrivals per second exceed a capacity of 100. The server cannot tell that a client has given up,
+    so it spends its whole capacity producing answers nobody is waiting for. Nothing is broken any
+    longer, and nothing works.
+  </p>
+  <div class="def"><span class="tag">Definition (metastable failure)</span>
+    A failed state that persists after its trigger is gone, sustained by a feedback loop
+    (Bronson et al., 2021).
+  </div>
+  <p>
+    Recovery requires breaking the loop by reducing load: retries turned off, or traffic refused,
+    until the queue drains. Restarting the server does not help while the retries keep arriving.
+  </p>
+
+  <h2 id="guards">10. Budgets, breakers, shedding</h2>
+  <ul>
+    <li>A <strong>retry budget</strong> caps retries at a share of all requests; the third policy above uses 10%.</li>
+    <li><strong>Backoff</strong> lengthens the wait before each further attempt (100 ms, 200 ms, 400 ms); <strong>jitter</strong> randomizes it so that clients do not retry in step.</li>
+    <li>Retry at one layer only: three layers of three attempts each are 27 attempts at the bottom.</li>
+    <li>Retry only an <strong>idempotent</strong> operation, one whose repetition has the same effect as doing it once.</li>
+  </ul>
+  <div class="def"><span class="tag">Definition (circuit breaker)</span>
+    A guard in the caller: after repeated failures it stops calling the dependency for a period and
+    fails at once, then lets a trial call through.
+  </div>
+  <div class="def"><span class="tag">Definition (load shedding)</span>
+    A guard in the callee: when overloaded, it refuses the excess quickly instead of queueing it.
+  </div>
+  <p>
+    Both turn slow into stopped on purpose, and both require a decision about what the user receives
+    instead. Each of these mechanisms is an entry for the mitigation column of the failure-mode
+    table, and each is a claim an experiment can test.
+  </p>
+
+  <h2 id="shapes">11. Stress, spike and soak tests</h2>
+  <figure>
+    <img src="../topics/figures/resilience/rs-shapes.svg" alt="Four small charts of load against time. Load test: a steady level below capacity. Stress test: steps rising past capacity, then back down. Spike test: a low level with one sudden tall burst. Soak test: a steady moderate level held for hours.">
+    <figcaption>Four shapes of load (schematic).</figcaption>
+  </figure>
+  <table>
+    <tr><th>Test</th><th>Question</th></tr>
+    <tr><td>load</td><td>Does the system meet its scenario at the expected load?</td></tr>
+    <tr><td>stress</td><td>How does it fail above capacity, and does it recover?</td></tr>
+    <tr><td>spike</td><td>What happens when load jumps faster than the system can adapt?</td></tr>
+    <tr><td>soak</td><td>What changes after hours at a normal load?</td></tr>
+  </table>
+  <p>Above capacity, the behavior of throughput is the reading:</p>
+  <table>
+    <tr><th>Behavior above capacity</th><th>Reading</th></tr>
+    <tr><td>throughput holds at capacity; the excess is refused quickly</td><td>the system sheds load</td></tr>
+    <tr><td>throughput holds; response time grows without limit</td><td>an unbounded queue</td></tr>
+    <tr><td>throughput falls as load rises</td><td>work is wasted on requests that time out</td></tr>
+    <tr><td>the system stays failed after load returns to normal</td><td>metastable</td></tr>
+  </table>
+  <p>
+    A stress test always brings the load back down: recovery is half the result. A soak test looks
+    for what grows slowly, such as memory never released, connections never returned, disks filling
+    with logs, and clocks or counters that drift or overflow. Its measure is a slope: memory rising
+    40 MB per hour with 1,000 MB free gives 25 hours to failure, which a one-hour test would not
+    show. A soak test supports claims only about durations it covered.
+  </p>
+
+  <h2 id="experiments">12. Fault-injection experiments</h2>
+  <figure>
+    <img src="../topics/figures/resilience/rs-experiment.svg" alt="A timeline of requests answered in time per second. A steady state between 42 and 65 per second; a fault from second 20 to 25 during which the measure falls to zero; recovery two seconds after the fault ends.">
+    <figcaption>The parts of an experiment, on the no-retry run of Section 9.</figcaption>
+  </figure>
+  <ol>
+    <li>Define the <strong>steady state</strong>: a measure of normal service and its normal range.</li>
+    <li>State the <strong>hypothesis</strong>: with this fault, the measure stays within this range.</li>
+    <li><strong>Inject</strong> the fault in a controlled way.</li>
+    <li><strong>Observe</strong> the measure during the fault and after it is removed.</li>
+    <li>The hypothesis holds, or a weakness has been found.</li>
+  </ol>
+  <p>
+    Basiri and colleagues give four principles: build the hypothesis around steady-state behavior;
+    vary real-world events; run experiments in production; automate them to run continuously. The
+    argument for production is external validity, since a test environment differs in load, data and
+    configuration. In this course experiments run only on your own local deployment.
+  </p>
+  <p>
+    The steady-state measure is something users receive, taken at the edge of the system: requests
+    answered in time, orders completed. Processor utilization or &ldquo;all instances up&rdquo; explain a
+    result and do not define one; in Section 9 the server was up throughout. Using the indicator
+    behind a service-level objective (<a href="service-levels.html"><em>Service Levels</em></a>) gives the
+    experiment a verdict. In the figure the measure dips below the band several times after recovery: the
+    band came from fifteen seconds of baseline, too short to show the normal range.
+  </p>
+  <p>The experiment itself has a blast radius, and it is kept small:</p>
+  <ul>
+    <li>start with the smallest fault that could refute the hypothesis</li>
+    <li>fix the abort condition in advance (&ldquo;stop if the error rate passes 20% for 30 seconds&rdquo;)</li>
+    <li>have the command that removes the fault ready and tested</li>
+    <li>inject one fault per experiment</li>
+  </ul>
+  <p>
+    A report gives, for each experiment: the prediction (the row of the failure-mode table), the
+    steady state, the fault and how it was injected, what was observed during and after, the time to
+    recover, and the verdict against the scenario.
+  </p>
+
+  <h2 id="hands">13. Hands-on: the storm</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/resilience/resilience.py"><code>resilience.py</code></a> and run
+    <code>python3 resilience.py</code>. Part 5 of its output:
+<pre>Part 5: capacity 100/s, users send 50/s, timeout 100 ms; service is 3 times slower from second 20 to 25
+                  no retry          retry at once      retry within a budget
+  seconds     arrive  in time      arrive  in time      arrive  in time    (per second)
+  10 to 15        58       58         59       59         59       59
+  15 to 20        57       57         57       56         57       56
+  20 to 25        50        0        144        2         78        2
+  25 to 30        48       30        143        0         52        6
+  30 to 35        48       48        143        0         48       47
+  35 to 40        52       53        160        0         52       53
+  40 to 45        48       48        143        0         48       48
+  45 to 50        45       45        135        0         45       45
+  50 to 55        45       45        136        0         45       46
+  55 to 60        49       49        148        0         49       49
+  no retry               answered in time from second 20 on:  1594; back to normal in second 27
+  retry at once          answered in time from second 20 on:     8; never back to normal in this run
+  retry within a budget  answered in time from second 20 on:  1478; back to normal in second 30</pre>
+    Predict, then change the constants at the top of the file and run:
+    <ul>
+      <li>Raise <code>TIMEOUT_MS</code> from 100 to 2000. Does the retry-at-once policy now recover? Why?</li>
+      <li>Restore the timeout and lower <code>RATE</code> to 30. Three attempts at 30 per second are 90 per second, under the capacity of 100. Does the storm still persist?</li>
+      <li>Shorten the slow period to one second (<code>SLOW_TO = 21.0</code>). Is the trigger still large enough?</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">14. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: assuming independence</span>
+    The parallel rule gives six nines from three replicas at 99%. A shared deployment or
+    configuration brings the result back near the single-replica figure for that share of failures.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: testing only &ldquo;stopped&rdquo;</span>
+    Stopping a container tests the kindest mode. The slow and overloaded modes are the ones that
+    spread, and they need their own experiments.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: retries at every layer</span>
+    Each layer's retries multiply those of the layer below, and the storm of Section 9 needs only one.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: no steady state</span>
+    &ldquo;We stopped a service and the system survived&rdquo; has no measure, no range and no hypothesis.
+    It cannot be refuted, so it is not evidence.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: stopping the observation when the fault ends</span>
+    Recovery time, and whether the system recovers at all, appear only after the fault is removed.
+  </div>
+
+  <h2 id="reading">15. Reading</h2>
+  <ul>
+    <li>A. Basiri et al., &ldquo;Chaos Engineering&rdquo;, <em>IEEE Software</em>, 2016 (critique paper).</li>
+    <li>Optional: N. Bronson, A. Aghayev, A. Charapko and T. Zhu, &ldquo;Metastable Failures in Distributed Systems&rdquo;, HotOS, 2021.</li>
+    <li>Optional: B. Beyer et al. (eds.), <em>Site Reliability Engineering</em>, O'Reilly, 2016, chapters 21 (Handling Overload) and 22 (Addressing Cascading Failures).</li>
+  </ul>
+
+  <h2 id="ex">16. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      A service fails on average every 1,000 hours and takes 1 hour to repair. Compute its availability and its downtime per 30 days. Better alerting cuts the repair time to 15 minutes; recompute.
+      <details><summary>solution</summary>
+        \(1000 / 1001 = 99.900\%\), 43 minutes per 30 days. With 0.25 h: \(1000 / 1000.25 = 99.975\%\), 11 minutes.
+      </details>
+    </li>
+    <li>
+      Checkout needs six services, each 99.95% available and independent. What is the availability of checkout? What must each service achieve for checkout to reach 99.9%?
+      <details><summary>solution</summary>
+        \(0.9995^6 = 99.70\%\). For 99.9%: \(0.999^{1/6} = 99.983\%\) each.
+      </details>
+    </li>
+    <li>
+      A service that is 98% available is run as two replicas. Compute the availability if the replicas are independent, and if 20% of each replica's downtime has a cause shared by both.
+      <details><summary>solution</summary>
+        Independent: \(1 - 0.02^2 = 99.96\%\). With the shared cause:
+        \(1 - (0.2 \times 0.02 + 0.8 \times 0.02^2) = 99.568\%\). The shared fifth of the downtime accounts for nearly all that remains.
+      </details>
+    </li>
+    <li>
+      A service has a pool of 20 threads and receives 50 requests per second, each of which calls a dependency with a 10-second timeout. The dependency stops answering. How long until the pool is exhausted, and what is the service's capacity while the fault lasts? Repeat for a timeout of 200 ms.
+      <details><summary>solution</summary>
+        At 50 arrivals per second, 20 threads are taken in 0.4 s. Each thread is then held for 10 s, so
+        the service completes \(20 / 10 = 2\) requests per second, all of them failures, against 50
+        arriving. With 200 ms the capacity is \(20 / 0.2 = 100\) per second: the pool is half used, and
+        the service keeps answering (with an error or a fallback) within 200 ms.
+      </details>
+    </li>
+    <li>
+      Each attempt at a call fails independently with probability 0.3, and the client makes up to three attempts. Compute the probability of success and the mean number of attempts sent. If three layers of a system each make up to three attempts, how many attempts can one user request cause at the bottom layer?
+      <details><summary>solution</summary>
+        Success \(1 - 0.3^3 = 97.3\%\); mean attempts \((1 - 0.3^3) / 0.7 = 1.39\). Three layers: \(3^3 = 27\).
+      </details>
+    </li>
+    <li>
+      Name the test: (a) 300 requests per second for 24 hours on a system with a capacity of 500; (b) 100 per second, then 1,500 for 30 seconds, then 100; (c) 200, 400, 600, 800 per second in ten-minute steps, then 200.
+      <details><summary>solution</summary>
+        (a) soak; (b) spike; (c) stress, with the return to 200 testing recovery.
+      </details>
+    </li>
+    <li>
+      Write the steady state, hypothesis, fault and abort condition for an experiment on this claim: &ldquo;if the search service is unavailable, the home page still loads, without the search box.&rdquo;
+      <details><summary>solution</summary>
+        Steady state: home pages served within 500 ms, per second, at a load of 40 per second, observed
+        for five minutes (say 39 to 41). Hypothesis: with the search service stopped, the measure stays
+        within that range. Fault: stop the search service's container for two minutes, then start it.
+        Abort: stop the experiment (restart the service) if fewer than half the pages are served in
+        time for 30 seconds. A second experiment should make the search service slow instead of stopped.
+      </details>
+    </li>
+    <li>
+      A report says: &ldquo;We terminated one of three web instances during a load test. Throughput did not change, so the system is resilient.&rdquo; Evaluate the claim.
+      <details><summary>solution</summary>
+        The experiment supports one statement: at that load, losing one of three web instances in the
+        stopped mode does not reduce throughput. It says nothing of other components (the database, of
+        which there may be one), of other modes (slow, overloaded), of loads near capacity where two
+        instances would not suffice, or of response time, which the report does not give. No steady
+        state or range was defined. &ldquo;Resilient&rdquo; without a fault and a measure is not a testable claim.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>A. Basiri et al., &ldquo;Chaos Engineering&rdquo;, <em>IEEE Software</em> 33(3), 2016.</li>
+    <li>B. Beyer, C. Jones, J. Petoff and N. R. Murphy (eds.), <em>Site Reliability Engineering</em>, O'Reilly, 2016.</li>
+    <li>N. Bronson, A. Aghayev, A. Charapko and T. Zhu, &ldquo;Metastable Failures in Distributed Systems&rdquo;, HotOS, 2021.</li>
+    <li>J. Gray, &ldquo;Why Do Computers Stop and What Can Be Done About It?&rdquo;, Tandem Technical Report 85.7, 1985.</li>
+    <li>M. T. Nygard, <em>Release It!</em>, Pragmatic Bookshelf, 2007.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Resilience Experiments v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number in this chapter is printed by <code>resilience.py</code>.
+  </footer>
+</div>
+</body>
+</html>

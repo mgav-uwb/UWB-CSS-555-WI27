@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" width="880" height="370" role="img"><title>Service dependencies: imports and run-time calls</title>
+<rect width="880" height="370" fill="#fff"/>
+<defs><marker id="ahb3312c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3312c"/></marker></defs>
+<text x="210.0" y="26.0" font-size="14.5" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">from source imports</text>
+<rect x="156.0" y="48.0" width="108.0" height="36.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="210.0" y="70.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">webui</text>
+<rect x="26.0" y="144.0" width="108.0" height="36.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="80.0" y="166.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">auth</text>
+<rect x="156.0" y="144.0" width="108.0" height="36.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="210.0" y="166.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">image</text>
+<rect x="286.0" y="144.0" width="108.0" height="36.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="340.0" y="166.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">recommender</text>
+<rect x="156.0" y="240.0" width="108.0" height="36.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="210.0" y="262.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">persistence</text>
+<rect x="60.0" y="322.0" width="130.0" height="34.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="125.0" y="343.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">entities</text>
+<rect x="230.0" y="322.0" width="130.0" height="34.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="295.0" y="343.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">registryclient</text>
+<text x="210.0" y="306.0" font-size="11.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">every service compiles against both; none against another service</text>
+<text x="660.0" y="26.0" font-size="14.5" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">from run-time calls named in the code</text>
+<line x1="562.5" y1="182.0" x2="634.0" y2="238.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="598.2" y="204.0" font-size="12.5" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">5</text>
+<line x1="660.0" y1="182.0" x2="660.0" y2="238.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="672.0" y="214.0" font-size="12.5" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">5</text>
+<line x1="757.5" y1="182.0" x2="686.0" y2="238.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="721.8" y="204.0" font-size="12.5" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">6</text>
+<line x1="627.5" y1="86.0" x2="556.0" y2="142.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="591.8" y="108.0" font-size="12.5" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2</text>
+<line x1="660.0" y1="86.0" x2="660.0" y2="142.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="672.0" y="118.0" font-size="12.5" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">3</text>
+<line x1="604.0" y1="70.0" x2="470.0" y2="70.0" stroke="#b3312c" stroke-width="1.8"/>
+<line x1="470.0" y1="70.0" x2="470.0" y2="258.0" stroke="#b3312c" stroke-width="1.8"/>
+<line x1="470.0" y1="258.0" x2="602.0" y2="258.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="536.0" y="252.0" font-size="12.5" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">21</text>
+<line x1="692.5" y1="86.0" x2="764.0" y2="142.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="728.2" y="108.0" font-size="12.5" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">4</text>
+<rect x="606.0" y="48.0" width="108.0" height="36.0" rx="8" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="660.0" y="70.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">webui</text>
+<rect x="476.0" y="144.0" width="108.0" height="36.0" rx="8" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="530.0" y="166.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">auth</text>
+<rect x="606.0" y="144.0" width="108.0" height="36.0" rx="8" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="660.0" y="166.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">image</text>
+<rect x="736.0" y="144.0" width="108.0" height="36.0" rx="8" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="790.0" y="166.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">recommender</text>
+<rect x="606.0" y="240.0" width="108.0" height="36.0" rx="8" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="660.0" y="262.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">persistence</text>
+<line x1="440.0" y1="44.0" x2="440.0" y2="356.0" stroke="#c9ced8" stroke-width="1"/>
+</svg>

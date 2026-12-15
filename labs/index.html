@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · Labs</title>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design</p>
+  <h1>Labs</h1>
+  <p class="lead">Five labs. Four run on the reference application, a small online store of six services, on
+  your own laptop; one runs on your project system's repository. Each starts in class and ends with a short
+  report in which a prediction written beforehand is compared with what was measured.</p>
+
+  <table>
+    <tr><th style="width:9%">Lab</th><th>What you do</th><th style="width:16%">Starts</th><th style="width:19%">Report due</th></tr>
+    <tr><td><a href="setup.html">Setup</a></td><td>Install Docker, start the reference application, run the setup check</td><td>before Lecture 6</td><td>none</td></tr>
+    <tr><td><a href="lab1/LAB.html">Lab 1</a></td><td>Load-test the store; measure each service's demand; compare the response time with the model's prediction</td><td>Lecture 6, Mon Jan 25</td><td>Wed Jan 27, start of class</td></tr>
+    <tr><td><a href="lab2/LAB.html">Lab 2</a></td><td>Measure capacity against the number of instances; fit the Universal Scalability Law; say what limits the store</td><td>Lecture 7, Wed Jan 27</td><td>Mon Feb 1, start of class</td></tr>
+    <tr><td><a href="lab3/LAB.html">Lab 3</a></td><td>Inject faults under steady load: a dependency stopped, and the same dependency hung; test a failure-mode table</td><td>Lecture 8, Mon Feb 1</td><td>Wed Feb 3, start of class</td></tr>
+    <tr><td><a href="lab4/LAB.html">Lab 4</a></td><td>Mine your project system's version history: hotspots, change coupling, where fixes land</td><td>Lecture 10, Mon Feb 8</td><td>Wed Feb 10, start of class</td></tr>
+    <tr><td><a href="lab5/LAB.html">Lab 5</a></td><td>Verify the store's security against a checklist and with scanners; reconcile the findings with your threat model</td><td>Lecture 14, Wed Feb 24</td><td>Mon Mar 1, start of class</td></tr>
+  </table>
+
+  <h2>Rules for all labs</h2>
+  <ul>
+    <li>Load, faults and scans go only to the copy of the store running on your own laptop.</li>
+    <li>Predictions are written before measuring and handed in as first written. A wrong prediction with a good explanation earns full marks for that item.</li>
+    <li>Every report states the machine, its memory, the limits on the containers, and what else was running.</li>
+    <li>One PDF per team on Canvas. Each lab is worth 20 points.</li>
+  </ul>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

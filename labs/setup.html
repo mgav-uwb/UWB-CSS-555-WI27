@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · Setup: the Reference Application</title>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design · Setup</p>
+  <h1>Setup: Running the Reference Application</h1>
+  <p class="meta">Do this before Lecture 5 · about 30 minutes, most of it downloading · submit the setup check on Canvas</p>
+
+  <p class="lead">The labs measure TeaStore, a small online store built as six services and a database, published
+  by the Descartes Research group at the University of W&uuml;rzburg as a reference application for performance
+  studies. It runs on your laptop in containers.</p>
+
+  <h2>1. What you need</h2>
+  <table>
+    <tr><th>Item</th><th>Minimum</th></tr>
+    <tr><td>Memory</td><td>6 GB given to Docker for Labs 1, 3 and 5; 8 GB for Lab 2. The store alone grows to about 4 GB under load. On a laptop with 8 GB in all, close everything else, and do Lab 2 on a teammate's larger machine.</td></tr>
+    <tr><td>Disk</td><td>6 GB free</td></tr>
+    <tr><td>Docker</td><td>Docker Desktop (macOS, Windows) or Docker Engine with the Compose plugin (Linux)</td></tr>
+    <tr><td>Python</td><td>3.9 or newer, standard library only</td></tr>
+  </table>
+  <p>Nothing else is installed. The load generator (k6) also runs from a container.</p>
+  <div class="aside"><span class="tag">Apple silicon and ARM laptops</span>
+    The TeaStore images are built for Intel processors. Docker Desktop runs them under emulation, which works and
+    is slower. Your numbers will differ from the ones in the handouts; the method does not change.
+  </div>
+
+  <h2>2. Start the store</h2>
+  <ol>
+    <li>Install Docker and start it.</li>
+    <li>Download the lab files: <a href="teastore/docker-compose.yaml"><code>teastore/docker-compose.yaml</code></a>,
+      and for Lab 1 <a href="lab1/product-page.js"><code>lab1/product-page.js</code></a> and
+      <a href="lab1/run-test.py"><code>lab1/run-test.py</code></a>. Keep the two folder names.</li>
+    <li>In the <code>teastore</code> folder, run:
+<pre>docker compose up -d</pre>
+      The first start downloads about 3 GB of images.</li>
+    <li>Wait one to two minutes, then open
+      <a href="http://localhost:8080/tools.descartes.teastore.webui/">http://localhost:8080/tools.descartes.teastore.webui/</a>.
+      You should see the store's home page with five categories of tea.</li>
+    <li>Open the <strong>Status</strong> page (link at the bottom of the home page). Every service should read
+      <em>OK</em>, and the database and image generation should have finished.</li>
+  </ol>
+
+  <h2>3. The compose file</h2>
+  <p>Seven containers: <code>webui</code>, <code>auth</code>, <code>persistence</code>, <code>image</code>,
+  <code>recommender</code>, <code>registry</code>, and the database <code>db</code>. Each is limited to
+  <strong>one processor</strong> (<code>cpus: 1.0</code>). The limit makes each service close to the single
+  server of the performance model, and puts saturation within reach of a laptop.</p>
+
+  <h2>4. Setup check (submit on Canvas)</h2>
+  <ol>
+    <li>A screenshot of the Status page with every service OK.</li>
+    <li>The output of:
+<pre>docker compose ps</pre></li>
+    <li>From the <code>lab1</code> folder, the output of a 30-second test at 5 pages per second:
+<pre>python3 run-test.py --rate 5 --duration 30</pre>
+      The first run downloads the k6 image. Expect a table with one line per service. The numbers of a first run
+      are high: the services are cold.</li>
+  </ol>
+
+  <h2>5. Stopping, and starting again</h2>
+<pre>docker compose stop      # stop, keep the containers
+docker compose start     # start them again
+docker compose down      # stop and remove them; the next "up" regenerates the database</pre>
+
+  <h2>6. When something goes wrong</h2>
+  <table>
+    <tr><th>Symptom</th><th>Cause and remedy</th></tr>
+    <tr><td>The home page does not load</td><td>The services are still registering. Wait a minute and reload. Check <code>docker compose ps</code>: all seven should be running.</td></tr>
+    <tr><td>Port 8080 is already in use</td><td>Another program has it. Stop that program, or change the left side of <code>"8080:8080"</code> in the compose file, for example to <code>"8081:8080"</code>, and use that port in the browser.</td></tr>
+    <tr><td>A category page shows an error just after starting</td><td>The database is still being filled. Wait until the Status page reports it finished.</td></tr>
+    <tr><td>Containers exit, or the laptop becomes very slow</td><td>Docker has too little memory. Give it at least 6 GB in Docker Desktop's settings (Resources). <code>docker ps -a</code> showing a container &ldquo;Exited (137)&rdquo; confirms it.</td></tr>
+    <tr><td><code>run-test.py</code> reports "no usage_usec in cpu.stat"</td><td>Your Docker uses the older control-group layout. Tell the instructor; there is a variant of the script.</td></tr>
+    <tr><td><code>run-test.py</code> cannot find the network</td><td>The compose project must be named <code>teastore</code> (it is, in the file provided). Check with <code>docker network ls</code> for <code>teastore_default</code>.</td></tr>
+  </table>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

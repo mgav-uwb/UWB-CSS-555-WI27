@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img"><title>Ten runs of each configuration</title>
+<rect width="880" height="300" fill="#fff"/>
+<line x1="200.0" y1="40.0" x2="200.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="200.0" y="256.0" font-size="16.2" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">34</text>
+<line x1="330.0" y1="40.0" x2="330.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="330.0" y="256.0" font-size="16.2" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">36</text>
+<line x1="460.0" y1="40.0" x2="460.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="460.0" y="256.0" font-size="16.2" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">38</text>
+<line x1="590.0" y1="40.0" x2="590.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="590.0" y="256.0" font-size="16.2" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">40</text>
+<line x1="720.0" y1="40.0" x2="720.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="720.0" y="256.0" font-size="16.2" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">42</text>
+<line x1="850.0" y1="40.0" x2="850.0" y2="236.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="850.0" y="256.0" font-size="16.2" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">44</text>
+<text x="525.0" y="284.0" font-size="17.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">median response time of one run (ms)</text>
+<text x="14.0" y="88.0" font-size="17.6" fill="#1a1c22" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Configuration P</text>
+<text x="14.0" y="110.0" font-size="16.2" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">mean 39.38</text>
+<circle cx="616.8" cy="90.0" r="5" fill="#2a62a8" fill-opacity="0.75"/>
+<circle cx="662.2" cy="90.0" r="5" fill="#2a62a8" fill-opacity="0.75"/>
+<circle cx="319.3" cy="90.0" r="5" fill="#2a62a8" fill-opacity="0.75"/>
+<circle cx="480.4" cy="90.0" r="5" fill="#2a62a8" fill-opacity="0.75"/>
+<circle cx="666.4" cy="90.0" r="5" fill="#2a62a8" fill-opacity="0.75"/>
+<circle cx="700.0" cy="90.0" r="5" fill="#2a62a8" fill-opacity="0.75"/>
+<circle cx="382.6" cy="90.0" r="5" fill="#2a62a8" fill-opacity="0.75"/>
+<circle cx="525.1" cy="90.0" r="5" fill="#2a62a8" fill-opacity="0.75"/>
+<circle cx="569.1" cy="90.0" r="5" fill="#2a62a8" fill-opacity="0.75"/>
+<circle cx="574.9" cy="90.0" r="5" fill="#2a62a8" fill-opacity="0.75"/>
+<line x1="460.2" y1="120.0" x2="639.2" y2="120.0" stroke="#2a62a8" stroke-width="3"/>
+<line x1="460.2" y1="114.0" x2="460.2" y2="126.0" stroke="#2a62a8" stroke-width="3"/>
+<line x1="639.2" y1="114.0" x2="639.2" y2="126.0" stroke="#2a62a8" stroke-width="3"/>
+<circle cx="549.7" cy="120.0" r="6" fill="#2a62a8" fill-opacity="0.75"/>
+<line x1="590.0" y1="68.0" x2="590.0" y2="102.0" stroke="#b3312c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="14.0" y="178.0" font-size="17.6" fill="#1a1c22" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Configuration Q</text>
+<text x="14.0" y="200.0" font-size="16.2" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">mean 38.47</text>
+<circle cx="372.5" cy="180.0" r="5" fill="#0a7d4d" fill-opacity="0.75"/>
+<circle cx="649.5" cy="180.0" r="5" fill="#0a7d4d" fill-opacity="0.75"/>
+<circle cx="587.4" cy="180.0" r="5" fill="#0a7d4d" fill-opacity="0.75"/>
+<circle cx="619.6" cy="180.0" r="5" fill="#0a7d4d" fill-opacity="0.75"/>
+<circle cx="556.7" cy="180.0" r="5" fill="#0a7d4d" fill-opacity="0.75"/>
+<circle cx="405.9" cy="180.0" r="5" fill="#0a7d4d" fill-opacity="0.75"/>
+<circle cx="465.8" cy="180.0" r="5" fill="#0a7d4d" fill-opacity="0.75"/>
+<circle cx="361.9" cy="180.0" r="5" fill="#0a7d4d" fill-opacity="0.75"/>
+<circle cx="499.4" cy="180.0" r="5" fill="#0a7d4d" fill-opacity="0.75"/>
+<circle cx="384.0" cy="180.0" r="5" fill="#0a7d4d" fill-opacity="0.75"/>
+<line x1="412.9" y1="210.0" x2="567.7" y2="210.0" stroke="#0a7d4d" stroke-width="3"/>
+<line x1="412.9" y1="204.0" x2="412.9" y2="216.0" stroke="#0a7d4d" stroke-width="3"/>
+<line x1="567.7" y1="204.0" x2="567.7" y2="216.0" stroke="#0a7d4d" stroke-width="3"/>
+<circle cx="490.3" cy="210.0" r="6" fill="#0a7d4d" fill-opacity="0.75"/>
+<line x1="460.0" y1="158.0" x2="460.0" y2="192.0" stroke="#b3312c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="596.0" y="64.0" font-size="15.6" fill="#b3312c" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">true value</text>
+<text x="850.0" y="28.0" font-size="16.2" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">dots: runs; bar: mean and its 95% interval</text>
+</svg>

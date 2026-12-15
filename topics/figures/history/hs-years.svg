@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280" role="img"><title>Commits per year</title>
+<rect width="880" height="280" fill="#fff"/>
+<line x1="90.0" y1="210.0" x2="840.0" y2="210.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="82.0" y="215.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">0</text>
+<line x1="90.0" y1="156.7" x2="840.0" y2="156.7" stroke="#c9ced8" stroke-width="1"/>
+<text x="82.0" y="161.7" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">200</text>
+<line x1="90.0" y1="103.3" x2="840.0" y2="103.3" stroke="#c9ced8" stroke-width="1"/>
+<text x="82.0" y="108.3" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">400</text>
+<line x1="90.0" y1="50.0" x2="840.0" y2="50.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="82.0" y="55.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">600</text>
+<rect x="120.00" y="71.33" width="80.00" height="138.67" fill="#2a62a8"/>
+<text x="160.0" y="63.3" font-size="16.2" fill="#2a62a8" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">520</text>
+<text x="160.0" y="232.0" font-size="16.2" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2017</text>
+<rect x="242.00" y="64.67" width="80.00" height="145.33" fill="#2a62a8"/>
+<text x="282.0" y="56.7" font-size="16.2" fill="#2a62a8" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">545</text>
+<text x="282.0" y="232.0" font-size="16.2" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2018</text>
+<rect x="364.00" y="191.07" width="80.00" height="18.93" fill="#2a62a8"/>
+<text x="404.0" y="183.1" font-size="16.2" fill="#2a62a8" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">71</text>
+<text x="404.0" y="232.0" font-size="16.2" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2019</text>
+<rect x="486.00" y="167.87" width="80.00" height="42.13" fill="#2a62a8"/>
+<text x="526.0" y="159.9" font-size="16.2" fill="#2a62a8" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">158</text>
+<text x="526.0" y="232.0" font-size="16.2" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2020</text>
+<rect x="608.00" y="179.87" width="80.00" height="30.13" fill="#2a62a8"/>
+<text x="648.0" y="171.9" font-size="16.2" fill="#2a62a8" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">113</text>
+<text x="648.0" y="232.0" font-size="16.2" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2021</text>
+<rect x="730.00" y="195.33" width="80.00" height="14.67" fill="#2a62a8"/>
+<text x="770.0" y="187.3" font-size="16.2" fill="#2a62a8" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">55</text>
+<text x="770.0" y="232.0" font-size="16.2" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2022</text>
+<text x="16.0" y="26.0" font-size="15.6" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">commits (merges left out)</text>
+</svg>

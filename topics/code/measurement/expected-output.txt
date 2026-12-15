@@ -1,0 +1,37 @@
+True values: P 40.0 ms, Q 38.0 ms, difference -2.0 ms; run-to-run standard deviation 2.0 ms
+
+Part 1: one run of each
+  Q looks slower than P in 23.9% of 100,000 single-run comparisons
+
+Part 2: ten runs of each (ms)
+  P:  40.4  41.1  35.8  38.3  41.2  41.7  36.8  39.0  39.7  39.8
+     mean 39.38  sd 1.92  standard error 0.61  95% interval 38.00 to 40.76
+  Q:  36.7  40.9  40.0  40.5  39.5  37.2  38.1  36.5  38.6  36.8
+     mean 38.47  sd 1.66  standard error 0.53  95% interval 37.27 to 39.66
+  fastest P run 35.8, slowest Q run 40.9
+
+Part 3: the difference Q - P
+  runs each   difference   95% interval        Cohen's d   contains 0?
+          5        +0.12    -2.80 to  +3.05       +0.06   yes
+         10        -0.91    -2.60 to  +0.78       -0.51   yes
+         30        -1.78    -2.74 to  -0.81       -0.95   no
+  bootstrap, 10 runs each: -2.37 to +0.59
+  relative change at 10 runs: -2.3%
+
+Part 4: runs per configuration for a 95% interval of the difference within +/- w
+  w = 2.0 ms: 8 runs
+  w = 1.0 ms: 31 runs
+  w = 0.5 ms: 123 runs
+
+Part 5: 10,000 repeated experiments of 10 runs each
+  the 95% interval contains the true difference in 95.0% of them
+
+Part 6: P and Q identical at 40.0 ms; each later run is 0.4 ms faster
+  all P, then all Q    difference -3.40 ms, 95% interval -5.31 to -1.49
+  alternating P Q P Q  difference +0.29 ms, 95% interval -2.26 to +2.83
+  random order         difference +1.38 ms, 95% interval -1.08 to +3.83
+  random order used: QQQQPPQPPQQQQQPPPPPP
+
+Part 7: severity of the open defects in two modules (1 = cosmetic ... 5 = data loss)
+  module X: [1, 1, 1, 1, 5]  mean 1.8  median 1  worst 5
+  module Y: [2, 2, 2, 2, 2]  mean 2.0  median 2  worst 2

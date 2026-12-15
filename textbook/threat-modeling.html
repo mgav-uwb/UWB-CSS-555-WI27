@@ -1,0 +1,412 @@
+<!doctype html>
+<!-- CSS 555 course text: Threat Modeling.
+     Every count and cost comes from topics/code/security/threats.py (a bike-share service; ratings and costs illustrative);
+     figures from tools/gen-security-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threat Modeling - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Threat Modeling</h1>
+  <blockquote class="epigraph">
+    Fail-safe defaults: Base access decisions on permission rather than exclusion.
+    <cite>J. H. Saltzer and M. D. Schroeder, &ldquo;The Protection of Information in Computer Systems&rdquo;, <em>Proceedings of the IEEE</em>, 1975</cite>
+  </blockquote>
+
+  <p class="lead">
+    A threat model predicts, from a design, what an adversary could do and which controls stand in
+    the way. This chapter covers the vocabulary of security as a quality attribute, design
+    principles used as an inspection checklist, data-flow diagrams with trust boundaries, the STRIDE
+    enumeration, ranking and responses, and attack trees. The running example is a campus bike-share
+    service; every rating and cost in it is illustrative.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#quality">Security as a quality attribute</a></li>
+      <li><a href="#adversary">An adversary chooses</a></li>
+      <li><a href="#four">The four questions</a></li>
+      <li><a href="#principles">Design principles</a></li>
+      <li><a href="#dfd">Data-flow diagrams and trust boundaries</a></li>
+      <li><a href="#stride">STRIDE</a></li>
+      <li><a href="#element">STRIDE per element</a></li>
+      <li><a href="#writing">Writing a threat</a></li>
+      <li><a href="#ranking">Ranking</a></li>
+      <li><a href="#responses">Responses</a></li>
+      <li><a href="#trees">Attack trees</a></li>
+      <li><a href="#moves">Mitigations move the cheapest attack</a></li>
+      <li><a href="#hands">Hands-on</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="quality">1. Security as a quality attribute</h2>
+  <table>
+    <tr><th>Property</th><th>A violation</th></tr>
+    <tr><td>Confidentiality</td><td>someone reads what they should not</td></tr>
+    <tr><td>Integrity</td><td>someone changes what they should not</td></tr>
+    <tr><td>Availability</td><td>someone prevents legitimate use</td></tr>
+  </table>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>asset</td><td>what is worth protecting: data, money, a capability</td></tr>
+    <tr><td>threat</td><td>something that could go wrong, with someone who would cause it</td></tr>
+    <tr><td>vulnerability</td><td>a weakness that lets a threat succeed</td></tr>
+    <tr><td>risk</td><td>the likelihood of a threat succeeding, combined with its impact</td></tr>
+  </table>
+  <p>
+    A threat exists whether or not the system is weak; a vulnerability is the system's contribution.
+    A threat model lists threats from the design, before anyone knows which vulnerabilities the code
+    contains. A security requirement in scenario form:
+  </p>
+  <table>
+    <tr><th>Part</th><th>Example</th></tr>
+    <tr><td>Source</td><td>a person outside the organization, with a list of passwords leaked from another site</td></tr>
+    <tr><td>Stimulus</td><td>tries them against rider accounts</td></tr>
+    <tr><td>Artifact</td><td>the sign-in service</td></tr>
+    <tr><td>Environment</td><td>normal operation</td></tr>
+    <tr><td>Response</td><td>attempts are slowed and blocked; affected riders are told; the event is logged</td></tr>
+    <tr><td>Response measure</td><td>fewer than 1 in 10,000 targeted accounts entered; detected within 10 minutes</td></tr>
+  </table>
+  <p>
+    The source names a capability. An anonymous outsider, an insider and a state intelligence service
+    call for different designs, and a scenario that does not say which cannot be analyzed.
+  </p>
+
+  <h2 id="adversary">2. An adversary chooses</h2>
+  <table>
+    <tr><th></th><th>Reliability</th><th>Security</th></tr>
+    <tr><td>Cause</td><td>faults, at random</td><td>an adversary, on purpose</td></tr>
+    <tr><td>Where it strikes</td><td>anywhere, in proportion to exposure</td><td>the weakest point</td></tr>
+    <tr><td>A rare input</td><td>rarely matters</td><td>is the one sent, repeatedly</td></tr>
+    <tr><td>Average-case measures</td><td>informative</td><td>misleading</td></tr>
+    <tr><td>After a fix</td><td>the fault is gone</td><td>the adversary moves to the next weakness</td></tr>
+  </table>
+  <p>
+    The availability arithmetic of
+    <a href="resilience-experiments.html"><em>Resilience Experiments</em></a> multiplies independent
+    probabilities. An attacker makes failures correlated, and a system that is 99.99% available
+    against random failure may be stoppable by one person with a script. The security of a design is
+    set by its cheapest attack.
+  </p>
+
+  <h2 id="four">3. The four questions</h2>
+  <ol>
+    <li>What are we working on? (a diagram)</li>
+    <li>What can go wrong? (an enumeration of threats)</li>
+    <li>What are we going to do about it? (a response to each)</li>
+    <li>Did we do a good job? (a check of the model and, later, of the system)</li>
+  </ol>
+  <p>
+    The framing is Shostack's (2014). The first three produce the threat model; the fourth is
+    answered partly by review and partly by the verification of the next chapter.
+  </p>
+
+  <h2 id="principles">4. Design principles</h2>
+  <p>
+    Saltzer and Schroeder (1975) stated eight principles for the design of protection mechanisms.
+    Each can be put to a design as a question.
+  </p>
+  <table>
+    <tr><th>Principle</th><th>Ask of the design</th></tr>
+    <tr><td>Economy of mechanism</td><td>is the protection small and simple enough to be examined?</td></tr>
+    <tr><td>Fail-safe defaults</td><td>when nothing is said, or something breaks, is access denied?</td></tr>
+    <tr><td>Complete mediation</td><td>is every access checked, on every path?</td></tr>
+    <tr><td>Open design</td><td>does the protection depend on the design staying secret?</td></tr>
+    <tr><td>Separation of privilege</td><td>does a sensitive action need two independent conditions?</td></tr>
+    <tr><td>Least privilege</td><td>does each component have only the access its job needs?</td></tr>
+    <tr><td>Least common mechanism</td><td>what is shared between users of different trust?</td></tr>
+    <tr><td>Psychological acceptability</td><td>will people use the protection correctly, routinely?</td></tr>
+  </table>
+  <p>An inspection of the bike-share design against them:</p>
+  <table>
+    <tr><th>Finding</th><th>Principle</th></tr>
+    <tr><td>every lock holds the same secret key</td><td>least common mechanism</td></tr>
+    <tr><td>the ride service's database account can read and write all tables, including accounts</td><td>least privilege</td></tr>
+    <tr><td>an operator can issue a refund of any amount alone</td><td>separation of privilege</td></tr>
+    <tr><td>if the accounts store cannot be reached, the gateway accepts a cached token indefinitely</td><td>fail-safe defaults</td></tr>
+    <tr><td>the admin console reaches the ride service by a path that skips the gateway's checks</td><td>complete mediation</td></tr>
+  </table>
+  <p>
+    The principles are heuristics in the sense of
+    <a href="inspection-and-predictive-models.html#heuristic"><em>Inspection Methods</em></a>: prompts for
+    looking, with findings that depend on the inspector, better done by several people separately.
+    They do not say which finding matters, and they miss threats that violate no principle, such as
+    a flood of requests. A fail-open circuit breaker on an authorization service shows how a
+    resilience pattern can become a security finding under the second principle.
+  </p>
+
+  <h2 id="dfd">5. Data-flow diagrams and trust boundaries</h2>
+  <table>
+    <tr><th>Element</th><th>Drawn as</th><th>Is</th></tr>
+    <tr><td>external entity</td><td>rectangle</td><td>a person or system outside our control</td></tr>
+    <tr><td>process</td><td>rounded shape</td><td>code we run that transforms or routes data</td></tr>
+    <tr><td>data store</td><td>two parallel lines</td><td>data at rest: a database, a file, a queue, a log</td></tr>
+    <tr><td>data flow</td><td>arrow</td><td>data moving between two of the above</td></tr>
+    <tr><td>trust boundary</td><td>dashed line</td><td>where the level of trust changes</td></tr>
+  </table>
+  <figure>
+    <img src="../topics/figures/security/se-dfd.svg" alt="A data-flow diagram. Outside a dashed trust boundary labelled the service network: the Rider's phone app on the internet, the Operator on the staff network, the Bike lock among the devices, and the Payment provider, a third party. Inside: four processes, the API gateway, Ride service, Billing service and Admin console, and three data stores, the Accounts store, Rides store and Audit log. Eleven flows, F1 to F11. Five cross the boundary and are drawn in red: F1 rider to gateway, F4 ride service to lock, F5 lock to ride service, F8 billing to payment provider, F9 operator to admin console.">
+    <figcaption>The bike-share service: 4 external entities, 4 processes, 3 data stores, 11 flows, 5 trust zones.</figcaption>
+  </figure>
+  <p>
+    A trust boundary is where one side should not believe what the other says without checking: the
+    internet, a device in a user's hands, another organization, a network segment, a change of
+    privilege. A rider's phone and a bike lock are external entities because both are in someone
+    else's hands. Five of the eleven flows cross a boundary (F1, F4, F5, F8, F9), and the analysis
+    starts there, since that is where an adversary can reach the system. The useful level of detail
+    shows every boundary crossing and little more. A diagram the team cannot agree on has found its
+    first problem.
+  </p>
+
+  <h2 id="stride">6. STRIDE</h2>
+  <table>
+    <tr><th></th><th>Threat</th><th>Violates</th><th>Example</th></tr>
+    <tr><td>S</td><td>Spoofing</td><td>authentication</td><td>signing in as another rider</td></tr>
+    <tr><td>T</td><td>Tampering</td><td>integrity</td><td>changing an unlock command in transit</td></tr>
+    <tr><td>R</td><td>Repudiation</td><td>non-repudiation</td><td>an operator denies having issued a refund</td></tr>
+    <tr><td>I</td><td>Information disclosure</td><td>confidentiality</td><td>reading where riders have been</td></tr>
+    <tr><td>D</td><td>Denial of service</td><td>availability</td><td>flooding the ride service with requests</td></tr>
+    <tr><td>E</td><td>Elevation of privilege</td><td>authorization</td><td>a rider's token accepted for an operator's action</td></tr>
+  </table>
+  <p>
+    The list was written down at Microsoft by Kohnfelder and Garg in 1999. Each item negates a
+    property the system should have. Authentication establishes who someone is; authorization, what
+    they may do.
+  </p>
+
+  <h2 id="element">7. STRIDE per element</h2>
+  <figure>
+    <img src="../topics/figures/security/se-stride.svg" alt="A table of element types against the six STRIDE categories. External entity: spoofing and repudiation. Process: all six. Data store: tampering, information disclosure, denial of service, and repudiation if the store is a log. Data flow: tampering, information disclosure, denial of service.">
+    <figcaption>Which categories apply to which kind of element (after Shostack, 2014).</figcaption>
+  </figure>
+  <p>
+    For every element of the diagram, each category its row allows is put as a question. For the
+    bike-share diagram that gives \(4 \times 2 + 4 \times 6 + (3 \times 3 + 1) + 11 \times 3 = 75\)
+    candidate threats, of which 47 lie on the five boundary-crossing flows and the elements at their
+    ends. A candidate is a question (&ldquo;can the unlock command on F4 be tampered with?&rdquo;).
+    Most are answered quickly, and &ldquo;no, because &hellip;&rdquo; is worth recording: it names a
+    control the design depends on.
+  </p>
+
+  <h2 id="writing">8. Writing a threat</h2>
+  <table>
+    <tr><th>Weak</th><th>Strong</th></tr>
+    <tr><td>&ldquo;Tampering on F4.&rdquo;</td><td>&ldquo;Someone near a bike records the radio message that unlocks it and sends it again later: the lock opens with no ride started.&rdquo;</td></tr>
+    <tr><td>&ldquo;The database could be hacked.&rdquo;</td><td>&ldquo;A flaw in the ride service lets a request read other riders' rows in the rides store: the positions of all riders are exposed.&rdquo;</td></tr>
+  </table>
+  <p>
+    A threat states who, with what access or capability, does what to which element, with what
+    effect on which asset. In that form it can be tested against the running system. It does not yet
+    state the fix.
+  </p>
+
+  <h2 id="ranking">9. Ranking</h2>
+  <figure>
+    <img src="../topics/figures/security/se-risk.svg" alt="A three by three grid of likelihood against impact with eight threats placed in it. Highest: rider positions read from the rides store, likelihood 2 and impact 3; replayed unlock command and leaked passwords reused, both likelihood 3 and impact 2. Middle: a flood of unlock requests, 2 and 2; refunds denied afterwards, a rider token used for the override, and card details in logs, each likelihood 1 and impact 3. Lowest: a false position ends a ride, likelihood 2 and impact 1.">
+    <figcaption>Eight threats on a grid of likelihood against impact.</figcaption>
+  </figure>
+  <p>
+    Likelihood and impact are ordinal ratings, argued from what the attacker needs and what is lost.
+    Their product is a convention for sorting: three threats here score 6, and they are not equally
+    bad. Published scoring schemes such as the Common Vulnerability Scoring System (CVSS) rate
+    vulnerabilities in built software; for threats in a design a coarse grid, argued in the open, is
+    the honest instrument.
+  </p>
+
+  <h2 id="responses">10. Responses</h2>
+  <table>
+    <tr><th>Response</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td>mitigate</td><td>add a control</td><td>a counter in every unlock command</td></tr>
+    <tr><td>eliminate</td><td>remove the feature or the data</td><td>stop storing ride positions after billing</td></tr>
+    <tr><td>transfer</td><td>make it another party's responsibility, by contract</td><td>the payment provider holds the card numbers</td></tr>
+    <tr><td>accept</td><td>decide to live with it, on the record</td><td>a cut lock</td></tr>
+  </table>
+  <p>
+    Acceptance is legitimate when someone with authority makes it knowingly; an unexamined threat is
+    unknown, not accepted. The finished model is a list of predictions of two kinds: &ldquo;this can
+    go wrong here&rdquo; and &ldquo;this control stops it&rdquo;. Both can be checked.
+  </p>
+
+  <h2 id="trees">11. Attack trees</h2>
+  <div class="def"><span class="tag">Definition (attack tree)</span>
+    A tree whose root is the attacker's goal (Schneier, 1999). An OR node is achieved by any one of
+    its children; an AND node needs all of them; a leaf is a single action, annotated with a cost,
+    the skill required, or the chance of detection. With costs:
+    \[ \text{cost}(\text{OR}) = \min_{\text{children}} \text{cost}, \qquad \text{cost}(\text{AND}) = \sum_{\text{children}} \text{cost} \]
+  </div>
+  <figure>
+    <img src="../topics/figures/security/se-tree.svg" alt="An attack tree with the root goal ride without paying. Six branches: use another rider's account, by trying leaked passwords for 20 dollars or phishing for 50; replay an unlock command, by recording the radio message for 100 and sending it again for 5; forge an unlock command, by working out the format for 200 and extracting the shared key for 500; abuse the operator's override, by bribery for 300 or a stolen session for 400; sign up with a stolen card for 30; cut the lock for 40. The cheapest attack costs 20 dollars before mitigations and 40 after. After mitigations the account branch costs 600, the replay is impossible, and the stolen card costs 400.">
+    <figcaption>The goal &ldquo;ride without paying&rdquo;, with the cheapest cost through each node before and after three mitigations.</figcaption>
+  </figure>
+  <p>
+    STRIDE starts from the system's elements; a tree starts from what the adversary wants. The tree
+    is a fault tree with an opponent: where a fault tree's gates combine probabilities, the adversary
+    picks the minimum.
+  </p>
+
+  <h2 id="moves">12. Mitigations move the cheapest attack</h2>
+<pre>Part 4: attack tree, cost of the cheapest attack at each node
+  ride without paying (OR): $20
+    use another rider's account (OR): $20
+      try passwords leaked from other sites: $20
+      phish one rider's password: $50
+    replay an unlock command (AND): $105
+      record the radio message that unlocks a bike: $100
+      send it again (the command carries no counter): $5
+    forge an unlock command (AND): $700
+      work out the command format: $200
+      extract the key shared by all locks from one lock: $500
+    abuse the operator's override (OR): $300
+      bribe an operator: $300
+      steal an operator's session: $400
+    sign up with a stolen card number: $30
+    cut the lock: $40
+  cheapest attack: $20: try passwords leaked from other sites
+
+Part 5: after mitigations, applied one after another
+  + rate limiting and a second sign-in factor
+      cheapest attack: $30: sign up with a stolen card number
+  + a counter in every unlock command
+      cheapest attack: $30: sign up with a stolen card number
+  + card verification with the provider at sign-up
+      cheapest attack: $40: cut the lock</pre>
+  <p>
+    The first control moved the attacker by ten dollars, to the next-cheapest path. The second, the
+    counter that prevents replay, did nothing to the cheapest attack: it closed a path that was not
+    the cheapest. After three controls the cheapest attack is a pair of bolt cutters. Cost is not
+    the only annotation that matters: leaked passwords work against every account from anywhere and
+    are noticed only if someone looks, while a cut lock takes one bike, in person, visibly. For this
+    goal the software work is done when the cheapest remaining attack is no longer a software attack.
+  </p>
+  <p>
+    Leaf costs are estimates, and the tree is as good as its cheapest wrong leaf. Its reliable uses
+    are comparing designs and finding the path a mitigation leaves open.
+  </p>
+
+  <h2 id="hands">13. Hands-on</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/security/threats.py"><code>threats.py</code></a> and run
+    <code>python3 threats.py</code>. Predict, then run:
+    <ul>
+      <li>Add a flow F12 from the Admin console to the Accounts store. How do the candidate counts change?</li>
+      <li>Give each lock its own key: raise &ldquo;extract the key shared by all locks&rdquo; to 5,000. Does the cheapest attack change? Why was it still worth doing?</li>
+      <li>Apply the three mitigations in the opposite order. Which one first changes the cheapest attack?</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">14. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: the diagram of the system as intended</span>
+    A threat model of the architecture document misses the debug endpoint and the forgotten admin path. Draw what is deployed.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: categories in place of threats</span>
+    &ldquo;Spoofing: yes&rdquo; cannot be tested or mitigated. Write who does what to which element.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: arithmetic on ratings</span>
+    Likelihood times impact sorts a list. It is not an expected loss.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: hardening the strongest path</span>
+    Effort spent where the attack already costs the most leaves the cheapest attack unchanged.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: a model nobody checks</span>
+    Every mitigation in the model is a claim about the system. Unverified, it is a hope.
+  </div>
+
+  <h2 id="reading">15. Reading</h2>
+  <ul>
+    <li>J. H. Saltzer and M. D. Schroeder, &ldquo;The Protection of Information in Computer Systems&rdquo;, <em>Proceedings of the IEEE</em>, 63(9), 1975, Section I (critique paper).</li>
+    <li>Optional: B. Schneier, &ldquo;Attack Trees&rdquo;, <em>Dr. Dobb's Journal</em>, December 1999.</li>
+  </ul>
+
+  <h2 id="ex">16. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      Classify each by STRIDE: (a) a user edits the price in a hidden form field; (b) a support agent views any customer's messages by changing the number in a web address; (c) a script requests a costly report a thousand times a second; (d) a customer claims they never placed an order, and no record can show otherwise.
+      <details><summary>solution</summary>
+        (a) Tampering. (b) Elevation of privilege if agents should not see those messages at all, with
+        information disclosure as the effect; both answers are defensible when argued. (c) Denial of
+        service. (d) Repudiation.
+      </details>
+    </li>
+    <li>
+      A diagram has 3 external entities, 5 processes, 4 data stores (one of them an audit log) and 14 data flows. How many candidate threats does STRIDE per element give?
+      <details><summary>solution</summary>
+        \(3 \times 2 + 5 \times 6 + (4 \times 3 + 1) + 14 \times 3 = 6 + 30 + 13 + 42 = 91\).
+      </details>
+    </li>
+    <li>
+      For each finding name the principle broken: (a) a service keeps working with full access when the permission service times out; (b) one administrator password is shared by the team; (c) the mobile app hides the &ldquo;delete account&rdquo; button for ordinary users, and the server performs the deletion for whoever asks; (d) the encryption scheme is home-made and its description is confidential.
+      <details><summary>solution</summary>
+        (a) fail-safe defaults. (b) least common mechanism (also separation of privilege, and no
+        accountability: a repudiation threat). (c) complete mediation. (d) open design, and economy of mechanism.
+      </details>
+    </li>
+    <li>
+      Rewrite in the strong form: &ldquo;Information disclosure at the reporting service.&rdquo;
+      <details><summary>solution</summary>
+        For example: &ldquo;A signed-in customer changes the customer number in a report request and
+        receives another customer's invoice list, exposing names, addresses and amounts.&rdquo; The
+        answer must name who, the action, the element and the effect.
+      </details>
+    </li>
+    <li>
+      An attack tree: the root is an OR of (A) an AND of leaves costing 60 and 90, (B) a leaf costing 200, and (C) an OR of leaves costing 170 and 400. What is the cheapest attack? A mitigation raises the 60 leaf to 500; what is it now?
+      <details><summary>solution</summary>
+        A costs \(60 + 90 = 150\), B 200, C 170: the cheapest is A at 150. After the mitigation A
+        costs 590, and the cheapest is C at 170: the mitigation bought 20.
+      </details>
+    </li>
+    <li>
+      A team spends a quarter adding encryption between its internal services. The cheapest attack on its main asset was, and remains, a reused administrator password. Was the work wasted?
+      <details><summary>solution</summary>
+        For that goal it changed nothing, since it closed a path that was not the cheapest; the
+        administrator password should have come first. It is not wasted if it lowers other risks
+        (other goals, other trees) or will matter once the cheap path is closed, but the order was
+        wrong. The tree makes that argument visible before the quarter is spent.
+      </details>
+    </li>
+    <li>
+      Two threats are both rated likelihood 2, impact 3. One exposes every customer's address; the other lets one customer see their own deleted orders. What does this say about the grid?
+      <details><summary>solution</summary>
+        The ratings are ordinal and coarse, so different things share a cell. Either the impact
+        ratings were assigned carelessly (the second is hardly a 3), or the grid needs a finer or
+        better-defined impact scale. Rank within a cell by argument, and record the argument.
+      </details>
+    </li>
+    <li>
+      A threat model lists the mitigation &ldquo;all requests are authenticated at the gateway&rdquo;. State two observations of the running system that would test it.
+      <details><summary>solution</summary>
+        Send a request without credentials to every published address and port, including
+        administrative and health pages, and check each is refused. From inside the service network,
+        call a service directly, bypassing the gateway, and see whether it answers. Either can refute the claim.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>L. Kohnfelder and P. Garg, &ldquo;The Threats to Our Products&rdquo;, Microsoft, 1999.</li>
+    <li>J. H. Saltzer and M. D. Schroeder, &ldquo;The Protection of Information in Computer Systems&rdquo;, <em>Proceedings of the IEEE</em>, 63(9), 1975.</li>
+    <li>B. Schneier, &ldquo;Attack Trees&rdquo;, <em>Dr. Dobb's Journal</em>, December 1999.</li>
+    <li>A. Shostack, <em>Threat Modeling: Designing for Security</em>, Wiley, 2014.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Threat Modeling v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every count and cost in this chapter is printed by <code>threats.py</code>; the ratings and costs are illustrative.
+  </footer>
+</div>
+</body>
+</html>

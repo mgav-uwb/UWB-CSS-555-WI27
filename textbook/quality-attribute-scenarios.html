@@ -1,0 +1,377 @@
+<!doctype html>
+<!-- CSS 555 course text: Quality-Attribute Scenarios and Utility Trees.
+     Numbers from topics/code/service-levels/slo.py (part 2);
+     figures from tools/gen-requirements-figures.py. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quality-Attribute Scenarios and Utility Trees - Evaluating Software Design</title>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Quality-Attribute Scenarios and Utility Trees</h1>
+  <blockquote class="epigraph">
+    &ldquo;The hardest single part of building a software system is deciding precisely what to build.&rdquo;
+    <cite>F. P. Brooks, Jr., &ldquo;No Silver Bullet: Essence and Accidents of Software Engineering&rdquo;, IEEE Computer, 1987</cite>
+  </blockquote>
+
+  <p class="lead">
+    A quality model names what to ask about. This chapter turns a named quality into something a system
+    can be tested against: the six-part scenario. It then organizes scenarios into a utility tree that
+    says which to evaluate first, and derives the metrics for a scenario from a stated goal.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#wish">A wish is not a requirement</a></li>
+      <li><a href="#six">The six parts</a></li>
+      <li><a href="#test">A scenario is a test specification</a></li>
+      <li><a href="#each">One scenario per quality</a></li>
+      <li><a href="#env">The environment</a></li>
+      <li><a href="#faults">Four common faults</a></li>
+      <li><a href="#tree">Utility trees</a></li>
+      <li><a href="#gqm">From scenario to metric: Goal-Question-Metric</a></li>
+      <li><a href="#hands">Hands-on: decide a scenario</a></li>
+      <li><a href="#pitfalls">Pitfalls and limits</a></li>
+      <li><a href="#reading">Reading in the assigned books</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="wish">1. A wish is not a requirement</h2>
+  <p>
+    &ldquo;The product page shall be fast.&rdquo; Nobody can test a system against this sentence. It does
+    not say fast for whom (one shopper, or a hundred at once), fast when (an ordinary day, or a sale with
+    one service down), how fast and by which statistic, or where the time is measured (in the browser or
+    at the server). Two teams can each claim to have met it, with different tests, and both be honest.
+    These are the gaps listed at the end of
+    <a href="evaluation-as-evidence.html#models"><em>Evaluation as Evidence</em></a>: a measure, a
+    threshold and the conditions.
+  </p>
+
+  <h2 id="six">2. The six parts</h2>
+  <div class="def"><span class="tag">Definition (quality-attribute scenario)</span>
+    A <strong>quality-attribute scenario</strong> states one quality requirement as one event and its
+    judged outcome, in six parts:
+    <table>
+      <tr><th>Part</th><th>Question it answers</th><th>Product-page example</th></tr>
+      <tr><td><strong>Source</strong></td><td>Who or what acts?</td><td>100 shoppers</td></tr>
+      <tr><td><strong>Stimulus</strong></td><td>What do they do?</td><td>each requests a product page</td></tr>
+      <tr><td><strong>Artifact</strong></td><td>What receives the stimulus?</td><td>the WebUI service</td></tr>
+      <tr><td><strong>Environment</strong></td><td>Under what conditions?</td><td>normal operation, cache warm</td></tr>
+      <tr><td><strong>Response</strong></td><td>What does the system do?</td><td>returns the page</td></tr>
+      <tr><td><strong>Response measure</strong></td><td>How is the response judged?</td><td>99% within 50 ms</td></tr>
+    </table>
+  </div>
+  <figure>
+    <img src="../topics/figures/requirements/rq-scenario-parts.svg" alt="A scenario drawn left to right. Source: 100 shoppers. Stimulus: each requests a product page. Artifact: the WebUI service, in the environment normal operation. Response: the page is returned. Response measure: 99% within 50 ms.">
+    <figcaption>The six parts of the product-page scenario (schematic).</figcaption>
+  </figure>
+  <p>
+    The form comes from the Software Engineering Institute's work on architecture evaluation and is the
+    one used by Bass, Clements and Kazman (2022, Chapter 3). A <em>general</em> scenario leaves the
+    values open (&ldquo;a number of users request a page&rdquo;) and serves as a template for a quality; a
+    <em>concrete</em> scenario fills every part with values for one system. Only concrete scenarios can
+    be tested.
+  </p>
+
+  <h2 id="test">3. A scenario is a test specification</h2>
+  <table>
+    <tr><th>Scenario part</th><th>Becomes, in a test</th></tr>
+    <tr><td>Source and stimulus</td><td>the load script: how many clients, doing what</td></tr>
+    <tr><td>Artifact and environment</td><td>what is deployed, and in what state</td></tr>
+    <tr><td>Response and response measure</td><td>what is recorded, and the pass or fail rule</td></tr>
+  </table>
+  <p>
+    The product-page scenario can be decided against the two designs of
+    <em>Evaluation as Evidence</em> (design A reads the database on every request; design B puts a cache
+    in front). The pass rule is &ldquo;at least 99% of requests within 50 ms&rdquo;.
+  </p>
+  <table>
+    <tr><th>Design and environment</th><th class="num">requests within 50 ms</th><th>Verdict</th></tr>
+    <tr><td>A: database only</td><td class="num">96.69%</td><td>fails</td></tr>
+    <tr><td>B: cache, 90% hits (cache warm)</td><td class="num">99.64%</td><td>passes</td></tr>
+    <tr><td>B: cache, 50% hits</td><td class="num">98.15%</td><td>fails</td></tr>
+    <tr><td>B: cache, 0% hits (just restarted)</td><td class="num">96.26%</td><td>fails</td></tr>
+  </table>
+  <p>
+    The last three rows are one design in three environments, with three verdicts. A scenario that
+    omits the environment cannot be decided.
+  </p>
+
+  <h2 id="each">4. One scenario per quality</h2>
+  <table>
+    <tr><th>Quality</th><th>Source and stimulus</th><th>Artifact, environment</th><th>Response measure</th></tr>
+    <tr><td>Performance</td><td>100 shoppers request product pages</td><td>WebUI; normal operation</td><td>99% within 50 ms</td></tr>
+    <tr><td>Scalability</td><td>shoppers grow from 100 to 400</td><td>the deployed system; normal operation</td><td>the performance scenario still holds after adding WebUI instances only</td></tr>
+    <tr><td>Resilience</td><td>the Recommender process stops</td><td>WebUI; 100 shoppers active</td><td>pages still load within 1 s, without suggestions</td></tr>
+    <tr><td>Maintainability</td><td>a developer adds a payment provider</td><td>the code base; design time</td><td>done in 3 person-days, with 1 service changed</td></tr>
+    <tr><td>Usability</td><td>a new shopper places a first order</td><td>the web pages; a laptop browser</td><td>completed in 3 minutes, unaided</td></tr>
+    <tr><td>Security</td><td>a logged-in shopper requests another shopper's order</td><td>the order interface; normal operation</td><td>the request is refused and the attempt is logged</td></tr>
+  </table>
+  <p>
+    The source need not be a user and the artifact need not be running code. In the maintainability
+    scenario the source is a developer, the artifact is the code base and the environment is design
+    time; in the security scenario the source is an attacker who holds a valid account.
+  </p>
+
+  <h2 id="env">5. The environment</h2>
+  <p>One stimulus yields a different scenario in each environment that matters.</p>
+  <table>
+    <tr><th>Environment</th><th>Response measure for the product page</th></tr>
+    <tr><td>Normal operation</td><td>99% within 50 ms</td></tr>
+    <tr><td>The first minute after a deployment</td><td>99% within 100 ms</td></tr>
+    <tr><td>The Recommender is down</td><td>99% within 50 ms, without suggestions</td></tr>
+  </table>
+  <p>
+    A system is not required to behave equally well in every state. Writing the states down is how a
+    team agrees which ones matter, and what is tolerable in each. The second row accepts the cold cache
+    and bounds it: in the simulation, design B with 0% hits answers 99.91% of requests within 100 ms,
+    so the relaxed scenario passes where the 50 ms one failed.
+  </p>
+
+  <h2 id="faults">6. Four common faults</h2>
+  <table>
+    <tr><th>As written</th><th>Fault</th></tr>
+    <tr><td>&ldquo;Under peak load the checkout responds quickly.&rdquo;</td><td><strong>No response measure.</strong> &ldquo;Quickly&rdquo; cannot be tested, and &ldquo;peak load&rdquo; is not a number.</td></tr>
+    <tr><td>&ldquo;The store shall cache product data in Redis.&rdquo;</td><td><strong>A solution, not a requirement.</strong> It names a design decision and no quality. Ask what need the cache serves and write that.</td></tr>
+    <tr><td>&ldquo;A shopper requests a product page and receives it within 50 ms.&rdquo;</td><td><strong>No environment and no load.</strong> One shopper on an idle system, or a thousand?</td></tr>
+    <tr><td>&ldquo;Developers find the code easy to change.&rdquo;</td><td><strong>No stimulus and no measure.</strong> Which change, judged how?</td></tr>
+  </table>
+
+  <h2 id="tree">7. Utility trees</h2>
+  <p>
+    A system has more scenarios than anyone can evaluate. The utility tree, introduced with the
+    Architecture Tradeoff Analysis Method (Kazman, Klein and Clements, 2000), organizes them and says
+    which to analyze first. Its root is &ldquo;utility&rdquo;, the overall goodness of the system; under
+    it are the qualities that matter, each refined into more specific concerns, with concrete scenarios
+    at the leaves.
+  </p>
+  <figure>
+    <img src="../topics/figures/requirements/rq-utility-tree.svg" alt="A utility tree for TeaStore. Performance, page latency: product page 99% within 50 ms at 100 shoppers, H M. Scalability, growth: 4 times the shoppers by adding WebUI instances only, H H. Resilience, service failure: Recommender down, pages still load within 1 s, H M. Maintainability, new feature: add a payment provider in 3 person-days, 1 service, M H. Usability, first purchase: a new shopper completes an order in 3 minutes unaided, M L. Security, access control: no request can read another shopper's orders, H M.">
+    <figcaption>A utility tree for TeaStore, one path per quality (schematic). A working tree has two or three refinements under each quality.</figcaption>
+  </figure>
+  <div class="def"><span class="tag">Definition (utility-tree rating)</span>
+    Each leaf scenario carries a pair <strong>(importance, difficulty)</strong>, each High, Medium or Low.
+    <em>Importance</em> is how much the system's success depends on the scenario, rated by the
+    stakeholders. <em>Difficulty</em> is how hard the architecture makes it to achieve, rated by the
+    architects.
+  </div>
+  <p>
+    Scenarios rated (H, H) are analyzed first, then (H, M) and (M, H). In the example tree that order is:
+    scalability; then performance, resilience and security; then maintainability. Low-importance
+    scenarios stay in the tree as a record that someone asked.
+  </p>
+  <p>To build a tree:</p>
+  <ol>
+    <li>Start from what the system is for: its two or three business goals.</li>
+    <li>Under each quality that matters, name its refinements.</li>
+    <li>Write at least one concrete scenario per refinement, with all six parts.</li>
+    <li>Have the stakeholders rate importance and the architects rate difficulty.</li>
+    <li>Order the leaves by rating.</li>
+  </ol>
+  <p>
+    A quality from the checklist with no scenario under it is also a decision; record that nobody asked
+    for it.
+  </p>
+
+  <h2 id="gqm">8. From scenario to metric: Goal-Question-Metric</h2>
+  <p>
+    A response measure needs a metric, and metrics chosen because they are easy to collect (processor
+    use, lines of code, number of tests) answer no question anyone asked. The Goal-Question-Metric
+    approach (Basili, Caldiera and Rombach, 1994) works from the top down.
+  </p>
+  <div class="def"><span class="tag">Definition (Goal-Question-Metric, GQM)</span>
+    <ol>
+      <li>State a <strong>goal</strong>: analyze an <em>object</em>, for a <em>purpose</em>, with respect to a <em>quality focus</em>, from a <em>viewpoint</em>, in a <em>context</em>.</li>
+      <li>List the <strong>questions</strong> whose answers would show whether the goal is met.</li>
+      <li>For each question, define the <strong>metrics</strong> that answer it.</li>
+    </ol>
+    Nothing is measured that does not trace up to a question, and no question is asked that does not
+    trace up to a goal.
+  </div>
+  <div class="ex"><span class="tag">Worked example</span>
+    Scenario: a developer adds a payment provider in 3 person-days, with 1 service changed.<br>
+    <strong>Goal:</strong> analyze the <em>checkout code</em> to <em>evaluate</em> its
+    <em>modifiability</em> from the viewpoint of <em>its developers</em>, for <em>adding a payment provider</em>.
+    <table>
+      <tr><th>Question</th><th>Metric</th></tr>
+      <tr><td>How many services does a checkout change touch?</td><td>services changed per commit that touches checkout, last 12 months</td></tr>
+      <tr><td>How long does a checkout change take?</td><td>days from first commit to merge, median</td></tr>
+      <tr><td>Where do checkout changes go wrong?</td><td>bug-fix commits per module, last 12 months</td></tr>
+    </table>
+    All three metrics come from version history. The evaluation is empirical, of a change nobody has
+    made yet: past changes stand in for the future one.
+  </div>
+  <p>A metric is defined when every row of this table is filled.</p>
+  <table>
+    <tr><th></th><th>Services changed per checkout commit</th></tr>
+    <tr><td><strong>Counts</strong></td><td>distinct top-level service directories with a changed file</td></tr>
+    <tr><td><strong>Unit</strong></td><td>services</td></tr>
+    <tr><td><strong>Source</strong></td><td>the version history, main branch</td></tr>
+    <tr><td><strong>Population</strong></td><td>commits in the last 12 months that touch checkout</td></tr>
+    <tr><td><strong>Statistic</strong></td><td>median and 90th percentile</td></tr>
+    <tr><td><strong>Decision</strong></td><td>a median above 1 says the scenario's &ldquo;1 service&rdquo; is unlikely to hold</td></tr>
+  </table>
+  <p>
+    The last row is the test of a metric: name the value that would change what you do. A metric with
+    no such value does not belong in the plan.
+  </p>
+
+  <h2 id="hands">9. Hands-on: decide a scenario</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/service-levels/slo.py"><code>slo.py</code></a> and
+    <a href="../topics/code/evaluation-as-evidence/cache_claim.py"><code>cache_claim.py</code></a>, keep
+    the folder layout or put both files in one folder, and run
+    <code>python3 slo.py</code>. Part 2 of the output decides the product-page scenario:
+<pre>Part 2: indicator = fraction of product-page requests answered within 50 ms
+  A: database only       96.69%   misses the objective of 99%
+  B: cache, 90% hits     99.64%   meets the objective of 99%
+  B: cache, 50% hits     98.15%   misses the objective of 99%
+  B: cache,  0% hits     96.26%   misses the objective of 99%</pre>
+    Before changing <code>THRESHOLD_MS</code>, predict which rows pass at 40 ms and at 100 ms. Then run it:
+    <table>
+      <tr><th>Threshold</th><th class="num">A</th><th class="num">B, 90% hits</th><th class="num">B, 50% hits</th><th class="num">B, 0% hits</th></tr>
+      <tr><td>25 ms</td><td class="num">67.26%</td><td class="num">96.44%</td><td class="num">82.02%</td><td class="num">64.00%</td></tr>
+      <tr><td>40 ms</td><td class="num">91.80%</td><td class="num">99.14%</td><td class="num">95.49%</td><td class="num">90.77%</td></tr>
+      <tr><td>50 ms</td><td class="num">96.69%</td><td class="num">99.64%</td><td class="num">98.15%</td><td class="num">96.26%</td></tr>
+      <tr><td>100 ms</td><td class="num">99.94%</td><td class="num">99.99%</td><td class="num">99.97%</td><td class="num">99.91%</td></tr>
+    </table>
+    At 100 ms every row passes, including the design without a cache. The threshold decides whether the
+    cache is needed at all, which is why it has to come from what shoppers need and not from what the
+    design happens to achieve.
+  </div>
+
+  <h2 id="pitfalls">10. Pitfalls and limits</h2>
+  <div class="aside"><span class="tag">Pitfall: the threshold copied from the system</span>
+    A team measures 38.6 ms and writes &ldquo;99% within 40 ms&rdquo; as the requirement. The scenario
+    then passes by construction and says nothing about need.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the missing stakeholder</span>
+    Utility-tree ratings are votes, and they reflect who was in the room. A tree built by developers
+    alone rates maintainability High and usability Low.
+  </div>
+  <div class="aside"><span class="tag">Limit: scenarios are a sample</span>
+    Fifteen scenarios leave most situations unstated. A system can pass every scenario and fail on the
+    first event nobody wrote down. A scenario set is evidence about the listed cases and about nothing else.
+  </div>
+  <div class="aside"><span class="tag">Limit: no interactions</span>
+    A scenario judges one quality, and a utility tree puts each on its own branch. A design decision
+    that serves the speed scenario and hurts the security scenario is visible only when the two are
+    evaluated together, which is the business of
+    <em>Scenario-Based Evaluation</em>.
+  </div>
+  <div class="aside"><span class="tag">Limit: availability drives the questions</span>
+    Under GQM the metrics that are already available still win: version history is there, so the
+    questions drift toward what it can answer. Whether a metric measures what it claims is a separate
+    matter, validity, and once a metric is reported people work to move it.
+  </div>
+
+  <h2 id="reading">11. Reading in the assigned books</h2>
+  <ul>
+    <li>Fenton and Bieman, <em>Software Metrics</em>, 3rd edition, the chapter &ldquo;A Goal-Based Framework for Software Measurement&rdquo;: Goal-Question-Metric in full, with the classification of what can be measured (processes, products, resources; internal and external attributes).</li>
+    <li>Optional: Bass, Clements and Kazman, <em>Software Architecture in Practice</em>, 4th edition, Chapter 3: general scenarios for each quality attribute.</li>
+  </ul>
+
+  <h2 id="ex">12. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      Label the six parts: &ldquo;While the nightly backup runs, an operator restarts the Auth service;
+      logged-in shoppers stay logged in and no request fails for longer than 5 seconds.&rdquo;
+      <details><summary>solution</summary>
+        Source: an operator. Stimulus: restarts the Auth service. Artifact: the Auth service (and the
+        sessions it holds). Environment: while the nightly backup runs. Response: shoppers stay logged
+        in and requests are served. Response measure: no request fails for longer than 5 seconds.
+      </details>
+    </li>
+    <li>
+      Rewrite as a concrete scenario: &ldquo;The store must handle Black Friday.&rdquo; Mark every number you had to assume.
+      <details><summary>solution</summary>
+        One answer: source, 2 000* concurrent shoppers; stimulus, the browse-and-buy mix at 10* times
+        the ordinary request rate, sustained for 4* hours; artifact, the deployed system; environment,
+        all services healthy, the catalog cache warm; response, pages are served and orders accepted;
+        response measure, 99%* of page requests within 500* ms and no order lost. Every starred number
+        is an assumption to confirm with whoever owns the business goal.
+      </details>
+    </li>
+    <li>
+      Using the table in Section 9: a client asks for &ldquo;99% within 40 ms&rdquo;. Which designs and
+      environments pass? What does the answer say about deployments?
+      <details><summary>solution</summary>
+        Only design B at 90% hits passes (99.14%). At 50% hits it reaches 95.49% and at 0% hits
+        90.77%. The scenario therefore fails for some time after every restart, until the cache
+        warms; either the environment must exclude that period, with a second scenario bounding it, or
+        the design must warm the cache before taking traffic.
+      </details>
+    </li>
+    <li>
+      A utility tree has leaves rated (H, L), (M, H), (H, H), (L, H) and (H, M). In what order are they analyzed, and what happens to (L, H)?
+      <details><summary>solution</summary>
+        (H, H); then (H, M) and (M, H); (H, L) if time remains, since it matters but is expected to be
+        easy. (L, H) is hard and unimportant: it stays in the tree unanalyzed, as a record. If the
+        architects are worried about it, the right move is to ask the stakeholders whether its
+        importance was rated correctly.
+      </details>
+    </li>
+    <li>
+      Why is &ldquo;the system shall use a message queue between checkout and email&rdquo; not a scenario? Write the scenario it probably stands for.
+      <details><summary>solution</summary>
+        It states a design decision and no quality, stimulus or measure. A likely need: source, the
+        mail provider; stimulus, it fails to answer for 10 minutes; artifact, checkout; environment,
+        20 orders per second; response, orders are still accepted and the emails are sent when the
+        provider returns; response measure, no order rejected, every email sent within 1 hour.
+      </details>
+    </li>
+    <li>
+      Write a goal in the five-part form, two questions and one fully defined metric for the usability scenario of Section 4.
+      <details><summary>solution</summary>
+        Goal: analyze the <em>ordering pages</em> to <em>evaluate</em> their <em>learnability</em> from
+        the viewpoint of <em>first-time shoppers</em>, in the context of <em>a laptop browser</em>.
+        Questions: do first-time shoppers finish an order unaided; how long does it take them?
+        Metric: time from opening the home page to the confirmation page; unit, seconds; source, a
+        moderated test with a stopwatch or screen recording; population, 5 participants who have never
+        used the store; statistic, each time and the count who finish unaided; decision, fewer than 4
+        of 5 finishing within 3 minutes fails the scenario.
+      </details>
+    </li>
+    <li>
+      A metrics dashboard shows test coverage per service. Using Goal-Question-Metric in reverse, name a goal and a question that would justify it, and a decision value. If you cannot, say what that means.
+      <details><summary>solution</summary>
+        Possible goal: analyze each service to evaluate its testability from the developers'
+        viewpoint. Question: can a change to this service be checked without deploying the whole
+        store? Coverage answers it only weakly (it says lines were executed, not that behaviour was
+        checked). A decision value might be: a service under 50% is not changed without a manual
+        test plan. If no goal, question or decision value can be named, the metric is being collected
+        because it is available, and should be dropped or replaced.
+      </details>
+    </li>
+    <li>
+      The resilience scenario says &ldquo;pages still load within 1 s, without suggestions&rdquo;. Which two different tests could both claim to check it, and which is the stronger evidence?
+      <details><summary>solution</summary>
+        (1) Stop the Recommender while no shopper is active, then load a page. (2) Stop it while 100
+        shoppers are active and measure every page during the next minutes. Test 2 is stronger: the
+        scenario's environment says shoppers are active, and the failure of interest (requests already
+        waiting on the Recommender when it stops, and those arriving before the failure is detected)
+        occurs only under load.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>L. Bass, P. Clements and R. Kazman, <em>Software Architecture in Practice</em>, 4th edition, Addison-Wesley, 2022.</li>
+    <li>V. R. Basili, G. Caldiera and H. D. Rombach, &ldquo;The Goal Question Metric Approach&rdquo;, in <em>Encyclopedia of Software Engineering</em>, Wiley, 1994.</li>
+    <li>R. Kazman, M. Klein and P. Clements, <em>ATAM: Method for Architecture Evaluation</em>, Software Engineering Institute, CMU/SEI-2000-TR-004, 2000.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Quality-Attribute Scenarios and Utility Trees v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    The percentages are printed by <code>slo.py</code>.
+  </footer>
+</div>
+</body>
+</html>

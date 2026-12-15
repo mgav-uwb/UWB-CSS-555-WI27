@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" width="880" height="310" role="img"><title>Four changes, two decompositions</title>
+<rect width="880" height="310" fill="#fff"/>
+<text x="330.0" y="30.0" font-size="13.5" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">decomposition 1: by processing step</text>
+<text x="330.0" y="48.0" font-size="11.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">5 modules</text>
+<text x="690.0" y="30.0" font-size="13.5" fill="#0a7d4d" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">decomposition 2: by hidden decision</text>
+<text x="690.0" y="48.0" font-size="11.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">6 modules</text>
+<text x="24.0" y="48.0" font-size="12.5" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">change</text>
+<line x1="20.0" y1="64.0" x2="860.0" y2="64.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="24.0" y="96.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">the input format</text>
+<rect x="229.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="271.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="313.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="355.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="397.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<text x="445.0" y="95.0" font-size="14" fill="#5c6270" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1</text>
+<rect x="568.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<rect x="610.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="652.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="694.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="736.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="778.0" y="76.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<text x="826.0" y="95.0" font-size="14" fill="#5c6270" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1</text>
+<line x1="20.0" y1="120.0" x2="860.0" y2="120.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="24.0" y="152.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">how lines are stored in memory</text>
+<rect x="229.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="271.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="313.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="355.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="397.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="445.0" y="151.0" font-size="14" fill="#b3312c" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">5</text>
+<rect x="568.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<rect x="610.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="652.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="694.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="736.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="778.0" y="132.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<text x="826.0" y="151.0" font-size="14" fill="#5c6270" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1</text>
+<line x1="20.0" y1="176.0" x2="860.0" y2="176.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="24.0" y="208.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">how characters are packed</text>
+<rect x="229.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="271.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="313.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="355.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="397.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="445.0" y="207.0" font-size="14" fill="#b3312c" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">5</text>
+<rect x="568.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<rect x="610.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="652.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="694.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="736.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="778.0" y="188.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<text x="826.0" y="207.0" font-size="14" fill="#5c6270" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1</text>
+<line x1="20.0" y1="232.0" x2="860.0" y2="232.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="24.0" y="264.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">shifts stored, or indexed</text>
+<rect x="229.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="271.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="313.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<rect x="355.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="397.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<text x="445.0" y="263.0" font-size="14" fill="#b3312c" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">3</text>
+<rect x="568.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<rect x="610.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="652.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="694.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="736.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<rect x="778.0" y="244.0" width="34.0" height="28.0" rx="5" fill="#ffffff" stroke="#5c6270" stroke-width="1.6"/>
+<text x="826.0" y="263.0" font-size="14" fill="#5c6270" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1</text>
+<text x="440.0" y="300.0" font-size="11.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">filled boxes: modules that must change</text>
+</svg>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · In-Class Activity 11: Inspect and Predict</title>
+  <link rel="stylesheet" href="../../../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design · In-Class Activity 11</p>
+  <h1>Inspect a Form; Predict a Task Time</h1>
+  <p class="meta">Teams of 3 or 4 · 30 minutes in class; Parts 4 and 5 may be finished afterwards · one submission per team on Canvas by 11:59 PM today · graded on completion and good-faith effort</p>
+
+  <p>A city's parking office lets residents renew a permit online. The user is a resident who renews once a
+  year, at home, on a laptop. They are signed in. The page below is what they see after pressing Submit with
+  one field left empty.</p>
+
+  <figure>
+    <img src="permit-form.svg" alt="A web form. Header: PPS Portal v2.3, signed in as R. Alvarez. Title: Form R-17. A red banner: Error 4012: validation failed. Fields: Permit No., empty, with the hint e.g. 00012345-A; Plate, empty, with the hint UPPERCASE, NO SPACES; Zone, a list showing Z3A; Date (MM-DD-YY), empty. Duration: three options, 1 month, 3 months, 12 months, none selected. Two buttons of the same style side by side: Reset, then Submit. A note: after Submit, the page shows Request queued.">
+  </figure>
+
+  <h2>Part 1: inspect, alone (8 minutes)</h2>
+  <p>Without talking, each team member lists every usability problem they can find. For each: where it is,
+  what happens to the user, and which heuristic it breaks.</p>
+  <table>
+    <tr><th style="width:5%">1</th><td style="width:45%">visibility of system status</td><th style="width:5%">6</th><td>recognition rather than recall</td></tr>
+    <tr><th>2</th><td>match between system and the real world</td><th>7</th><td>flexibility and efficiency of use</td></tr>
+    <tr><th>3</th><td>user control and freedom</td><th>8</th><td>aesthetic and minimalist design</td></tr>
+    <tr><th>4</th><td>consistency and standards</td><th>9</th><td>help users recognize, diagnose and recover from errors</td></tr>
+    <tr><th>5</th><td>error prevention</td><th>10</th><td>help and documentation</td></tr>
+  </table>
+
+  <h2>Part 2: merge (10 minutes)</h2>
+  <p>Combine the lists into one, with duplicates merged. Then fill in:</p>
+  <table>
+    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <tr><td>Problems in the merged list</td><td class="fill"></td></tr>
+    <tr><td>Problems each member found alone, as a count and as a share of the merged list</td><td class="fill" style="height:4.5em"></td></tr>
+    <tr><td>The mean of those shares: your team's estimate of <em>p</em></td><td class="fill"></td></tr>
+    <tr><td>With that <em>p</em>, the formula 1 − (1 − <em>p</em>)<sup><em>n</em></sup> for your team size <em>n</em>. Why is it below 100% although your merged list is, by construction, 100% of itself?</td><td class="fill" style="height:5em"></td></tr>
+    <tr><td>Problems found by exactly one member</td><td class="fill"></td></tr>
+  </table>
+
+  <h2>Part 3: severity (7 minutes)</h2>
+  <p>Each member rates the five problems the team thinks most important, alone, on the scale 0 (not a
+  problem) to 4 (catastrophe). Then record the ratings side by side.</p>
+  <table>
+    <tr><th style="width:46%">Problem</th><th>Heuristic</th><th>Each member's rating</th><th class="num">Mean</th></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+  <p>On which problem did the ratings differ most, and why?</p>
+  <table><tr><td class="fill" style="height:4.5em"></td></tr></table>
+
+  <h2>Part 4: predict the task time (12 minutes)</h2>
+  <p>Task: renew the permit for 3 months. Predict the time for a practiced user who makes no errors, with the
+  keystroke-level model.</p>
+  <table>
+    <tr><th>Operator</th><th>K, a key</th><th>P, point</th><th>B, button down or up</th><th>H, hands move</th><th>M, think</th><th>R, wait</th></tr>
+    <tr><td>Seconds</td><td class="num">0.28</td><td class="num">1.10</td><td class="num">0.10</td><td class="num">0.40</td><td class="num">1.35</td><td class="num">as stated</td></tr>
+  </table>
+  <p><strong>Design A</strong>, the form as drawn. The permit number has 10 characters, the plate 7, the date 8.
+  The Tab key moves from the permit number to the plate. The system answers in 1.0 s.</p>
+  <p><strong>Design B.</strong> The page lists the resident's permits, each with a Renew button. Renew opens
+  a page (0.5 s) showing the permit, the three durations, and the new dates and price; Confirm completes it (1.0 s).</p>
+  <table>
+    <tr><th style="width:20%">Design</th><th>Operator sequence, step by step</th><th style="width:14%">Predicted time</th></tr>
+    <tr><td>A</td><td class="fill" style="height:9em"></td><td class="fill"></td></tr>
+    <tr><td>B</td><td class="fill" style="height:5em"></td><td class="fill"></td></tr>
+  </table>
+  <table>
+    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <tr><td>Where did you place an M, and by what rule?</td><td class="fill" style="height:4em"></td></tr>
+    <tr><td>Which of the model's assumptions does this user (once a year) violate? What does that do to the prediction for A, and for B?</td><td class="fill" style="height:5em"></td></tr>
+  </table>
+
+  <h2>Part 5: one sentence</h2>
+  <p>Which of your Part 2 problems would a keystroke-level model never reveal, and which evaluation would confirm it?</p>
+  <table><tr><td class="fill" style="height:4.5em"></td></tr></table>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+Part 1: attack surface (damage potential / effort, summed)
+  version   entry points  value    channels  value    untrusted data  value
+  1                   11   29.0           5    8.0                 3    9.5
+  2                   10   20.2           4    3.8                 3    5.8
+  entry points open to anyone: 6 in version 1, 4 in version 2
+  largest contributions in version 1: GET /debug/config (5.0); POST /admin/import (5.0); POST /signin (3.0)
+
+Part 2: dependencies of the ride service
+  direct: 5   all, including transitive: 14   transitive only: 9
+  components with a known vulnerability: 4
+    10.0  log-lib 2.14       ADV-2021-001  fixed in 2.17  (direct)  ride-service -> log-lib 2.14
+     9.8  yaml-parser 1.26   ADV-2022-031  fixed in 2.0  (transitive)  ride-service -> log-lib 2.14 -> config-loader 1.2 -> yaml-parser 1.26
+     7.5  xml-parser 2.7     ADV-2022-014  fixed in 2.9  (transitive)  ride-service -> geo-utils 1.4 -> xml-parser 2.7
+     5.3  codec 1.9          ADV-2020-007  fixed in 1.13  (transitive)  ride-service -> web-framework 5.2 -> http-core 4.4 -> codec 1.9
+  of these, declared by the team itself: 1
+
+Part 3: verification checklist
+  pass: 4, fail: 4, not checked: 1, not applicable: 1
+  applicable 9; checked 8 (89% coverage); passed 4 of 8 checked
+    FAIL  passwords are checked against a list of breached passwords: 'password1' was accepted at sign-up
+    FAIL  repeated failed sign-ins are slowed or blocked: 200 failed attempts in 60 s, none refused
+    FAIL  sessions end on sign-out, at the server: old token still accepted after sign-out
+    FAIL  every request for a ride record checks that the rider owns it: rider A read rider B's ride by changing the number
+
+Part 4: predicted threats against measured findings
+  predicted 8; findings 6
+  predicted and found (3): leaked passwords reused; replayed unlock command; rider positions read
+  predicted, tested, not found (3): flood of unlock requests; rider token used for override; false position ends ride
+  predicted, not tested (2): card details in logs (needs access to the logs); refunds denied afterwards (needs an operator account)
+  found, not predicted (3): session survives sign-out; debug endpoint publishes configuration; log library with a critical known vulnerability

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img"><title>Benefit by scenario</title>
+<rect width="900" height="360" fill="#fff"/>
+<line x1="70.0" y1="297.5" x2="880.0" y2="297.5" stroke="#c9ced8" stroke-width="1"/>
+<text x="62.0" y="301.5" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">-500</text>
+<line x1="70.0" y1="250.0" x2="880.0" y2="250.0" stroke="#5c6270" stroke-width="1.3"/>
+<text x="62.0" y="254.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">0</text>
+<line x1="70.0" y1="202.5" x2="880.0" y2="202.5" stroke="#c9ced8" stroke-width="1"/>
+<text x="62.0" y="206.5" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">500</text>
+<line x1="70.0" y1="155.0" x2="880.0" y2="155.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="62.0" y="159.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1000</text>
+<line x1="70.0" y1="107.5" x2="880.0" y2="107.5" stroke="#c9ced8" stroke-width="1"/>
+<text x="62.0" y="111.5" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1500</text>
+<line x1="70.0" y1="60.0" x2="880.0" y2="60.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="62.0" y="64.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2000</text>
+<rect x="100.00" y="103.70" width="70.00" height="146.30" fill="#2a62a8"/>
+<rect x="100.00" y="250.00" width="70.00" height="45.12" fill="#b26a00"/>
+<text x="135.0" y="95.7" font-size="16.9" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">net 1065</text>
+<text x="135.0" y="318.0" font-size="19.5" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">A</text>
+<text x="135.0" y="334.0" font-size="14.3" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">cache</text>
+<rect x="235.00" y="122.64" width="70.00" height="127.36" fill="#0a7d4d"/>
+<rect x="235.00" y="82.74" width="70.00" height="39.90" fill="#2a62a8"/>
+<text x="270.0" y="74.7" font-size="16.9" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">net 1761</text>
+<text x="270.0" y="318.0" font-size="19.5" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">B</text>
+<text x="270.0" y="334.0" font-size="14.3" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">second region</text>
+<rect x="370.00" y="130.30" width="70.00" height="119.70" fill="#2a62a8"/>
+<text x="405.0" y="122.3" font-size="16.9" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">net 1260</text>
+<text x="405.0" y="318.0" font-size="19.5" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">C</text>
+<text x="405.0" y="334.0" font-size="14.3" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">precompute</text>
+<rect x="505.00" y="182.82" width="70.00" height="67.18" fill="#6b40d8"/>
+<text x="540.0" y="174.8" font-size="16.9" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">net 707</text>
+<text x="540.0" y="318.0" font-size="19.5" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">D</text>
+<text x="540.0" y="334.0" font-size="14.3" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">adapter layer</text>
+<rect x="640.00" y="168.57" width="70.00" height="81.43" fill="#0a7d4d"/>
+<text x="675.0" y="160.6" font-size="16.9" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">net 857</text>
+<text x="675.0" y="318.0" font-size="19.5" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">E</text>
+<text x="675.0" y="334.0" font-size="14.3" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">health checks</text>
+<rect x="775.00" y="77.10" width="70.00" height="172.90" fill="#2a62a8"/>
+<rect x="775.00" y="250.00" width="70.00" height="14.25" fill="#6b40d8"/>
+<text x="810.0" y="69.1" font-size="16.9" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">net 1670</text>
+<text x="810.0" y="318.0" font-size="19.5" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">F</text>
+<text x="810.0" y="334.0" font-size="14.3" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">rewrite</text>
+<rect x="80.0" y="14.0" width="14.0" height="14.0" rx="2" fill="#2a62a8" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="100.0" y="26.0" font-size="16.2" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">latency</text>
+<rect x="230.0" y="14.0" width="14.0" height="14.0" rx="2" fill="#0a7d4d" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="250.0" y="26.0" font-size="16.2" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">availability</text>
+<rect x="380.0" y="14.0" width="14.0" height="14.0" rx="2" fill="#b26a00" stroke="#b26a00" stroke-width="1.6"/>
+<text x="400.0" y="26.0" font-size="16.2" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">freshness</text>
+<rect x="530.0" y="14.0" width="14.0" height="14.0" rx="2" fill="#6b40d8" stroke="#6b40d8" stroke-width="1.6"/>
+<text x="550.0" y="26.0" font-size="16.2" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">modifiability</text>
+</svg>

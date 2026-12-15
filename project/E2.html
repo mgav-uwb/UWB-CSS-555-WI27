@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · E2: Maintainability</title>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design · Evaluation Project</p>
+  <h1>E2: Maintainability</h1>
+  <p class="meta">Teams of 3 or 4 · due Sun Feb 21, 11:59 PM · 35 of the project's 200 points · one PDF per team on Canvas, plus your scripts and data as a zip</p>
+
+  <p class="lead">E2 evaluates how costly your system is to change, from two sources of evidence: its structure
+  as it stands, and its history. The two are then set against each other: where they agree, where they do not,
+  and what that says about the modifiability scenarios in your E0 plan.</p>
+
+  <h2>1. What to do</h2>
+  <table>
+    <tr><th style="width:18%">Part</th><th>Content</th><th style="width:10%" class="num">Points</th></tr>
+    <tr><td><strong>A. Structure</strong></td>
+      <td>The module and package dependency graph, as a dependency structure matrix. Coupling per package (afferent, efferent, instability). Cycles. Propagation cost. Size and decision points per class or file, as distributions, with the five largest named. State what your extractor cannot see.</td>
+      <td class="num">9</td></tr>
+    <tr><td><strong>B. Smells</strong></td>
+      <td>Three design smells found by inspection guided by the metrics (for example a cyclic dependency, a hub, an unstable interface, a god class). For each: where, the evidence, and the change scenario it makes expensive.</td>
+      <td class="num">5</td></tr>
+    <tr><td><strong>C. History</strong></td>
+      <td>From the version history: churn and change frequency per file; hotspots (change frequency against size or complexity); co-change between files with no structural dependency; ownership per hotspot. State the period mined and how many commits it holds. No author names in the report.</td>
+      <td class="num">8</td></tr>
+    <tr><td><strong>D. Defects and debt</strong></td>
+      <td>Which files attract fix commits, how you decided a commit was a fix, and how reliable that rule is (check a sample of 20 by hand and report the error). One architectural-debt item: a group of files that change together, the root cause in the structure, and an estimate of its yearly cost in changes.</td>
+      <td class="num">7</td></tr>
+    <tr><td><strong>E. Against the scenarios</strong></td>
+      <td>For each modifiability scenario in E0: predict from structure which files the change would touch; then find in the history a past change of that kind and report what it touched. Predicted against observed, and the gap explained.</td>
+      <td class="num">6</td></tr>
+  </table>
+  <p>Teams on the house system, which has a short history, replace the co-change and defect parts of C and D
+  with a deeper structural analysis: the service-level call graph compared with the documented architecture,
+  and contract coupling between services. Agree the substitution with the instructor by Feb 14.</p>
+
+  <h2>2. Report</h2>
+  <ul>
+    <li>At most 10 pages, figures included.</li>
+    <li>The commit evaluated, the tools and their versions, and the commands, so the analysis can be repeated.</li>
+    <li>Every metric with its definition and its scale type; no arithmetic the scale does not allow.</li>
+    <li>For each E0 modifiability scenario: pass, fail, or not decided, with the evidence.</li>
+    <li>Threats to validity, one under each of construct, internal and external, specific to what you did.</li>
+    <li>A statement of who contributed what.</li>
+  </ul>
+
+  <h2>3. Rubric notes</h2>
+  <table>
+    <tr><th style="width:30%">Loses points</th><th>Because</th></tr>
+    <tr><td>A table of metrics with no finding drawn from it</td><td>a number is not a result until it bears on a scenario</td></tr>
+    <tr><td>A composite index reported as the measure of maintainability</td><td>its construct validity is not established (Maintainability from Structure)</td></tr>
+    <tr><td>A mean of a heavily skewed distribution</td><td>it describes no file in the system</td></tr>
+    <tr><td>Fix commits identified by keyword with no check</td><td>the misclassification rate is unknown (Maintainability from History)</td></tr>
+    <tr><td>Hotspots listed without size or age taken into account</td><td>large old files change more for that reason alone</td></tr>
+    <tr><td>People named or ranked</td><td>the unit of analysis is the code; see the project page</td></tr>
+  </table>
+
+  <h2>4. Where the material is</h2>
+  <ul>
+    <li><a href="../textbook/maintainability-from-structure.html">Maintainability from Structure</a>; <code><a href="../topics/code/structure/structure.py">structure.py</a></code> works on Java sources and shows the method for other languages</li>
+    <li><a href="../textbook/maintainability-from-history.html">Maintainability from History</a>; <a href="../labs/lab4/LAB.html">Lab 4</a>; <code><a href="../topics/code/history/history.py">history.py</a></code> works on any git repository</li>
+    <li><a href="../textbook/measurement-as-evidence.html">Measurement as Evidence</a>, for scales and validity</li>
+  </ul>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

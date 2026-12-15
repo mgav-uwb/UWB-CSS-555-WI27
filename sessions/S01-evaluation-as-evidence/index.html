@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  CSS 555 · Winter 2027 · Lecture 1.
+  A lecture page carries the logistics; the teaching is in TOPIC decks
+  (../../topics/*.md), mounted below in order. To rearrange a lecture, reorder,
+  add or remove <section data-markdown> blocks. See ../../topics/README.md.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 555 · L01: Evaluation as Evidence</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../lib/deck.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <!-- opening: title, the course, how it runs (session logistics) -->
+      <section data-markdown="L01-open.md"
+        data-separator="^\r?\n---\r?\n$" data-separator-vertical="^\r?\n--\r?\n$" data-separator-notes="^Note:"></section>
+
+      <!-- topics, in teaching order -->
+      <section data-markdown="../../topics/design-levels.md"
+        data-separator="^\r?\n---\r?\n$" data-separator-vertical="^\r?\n--\r?\n$" data-separator-notes="^Note:"></section>
+      <section data-markdown="../../topics/evaluation-as-evidence.md"
+        data-separator="^\r?\n---\r?\n$" data-separator-vertical="^\r?\n--\r?\n$" data-separator-notes="^Note:"></section>
+
+      <section>
+        <h3>Break</h3>
+        <small>(5 min)</small>
+      </section>
+
+      <section data-markdown="../../topics/quality-models.md"
+        data-separator="^\r?\n---\r?\n$" data-separator-vertical="^\r?\n--\r?\n$" data-separator-notes="^Note:"></section>
+      <section data-markdown="../../topics/predict-then-measure.md"
+        data-separator="^\r?\n---\r?\n$" data-separator-vertical="^\r?\n--\r?\n$" data-separator-notes="^Note:"></section>
+
+      <!-- closing: in-class activity, recap, this week (session logistics) -->
+      <section data-markdown="L01-close.md"
+        data-separator="^\r?\n---\r?\n$" data-separator-vertical="^\r?\n--\r?\n$" data-separator-notes="^Note:"></section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/markdown/markdown.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      navigationMode: "linear",   // next/previous step through every slide; no up/down arrows
+      slideNumber: "c/t",
+      transition: "slide",
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX],
+    });
+  </script>
+  <!-- Presenter companion: press N for a synced notes tab (see lib/presenter.js) -->
+  <script src="../../lib/presenter.js"></script>
+  <!-- Grid review: press G for a zoomable, linearized grid of all slides -->
+  <script src="../../lib/grid-review.js"></script>
+  <!-- Navigation: Shift + next / previous jumps to the next / previous section -->
+  <script src="../../lib/deck-nav.js"></script>
+</body>
+</html>

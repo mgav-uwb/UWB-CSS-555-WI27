@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · Final Exam: Study Guide</title>
+  <link rel="stylesheet" href="../../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design</p>
+  <h1>Final Exam: Study Guide</h1>
+  <p class="meta">Finals week, Mar 15 to 19, date and time per the UW finals schedule · 120 minutes · individual · 25% of the course grade</p>
+
+  <p class="lead">The exam gives you a short design document for a system you have not seen, with the team's own
+  measurements, and asks you to evaluate it: write a requirement that can be tested, predict, compare
+  predictions with the data, judge which claims the data support, and report a finding.</p>
+
+  <h2>Format</h2>
+  <ul>
+    <li>Closed book. One double-sided handwritten reference sheet, and a calculator that is not a phone.</li>
+    <li>100 points in seven questions. All questions refer to one system and its seven exhibits.</li>
+    <li>Arithmetic is shown: a number without its working earns half.</li>
+    <li>Judgment questions are graded on the evidence named and the reasoning from it, not on length.</li>
+  </ul>
+
+  <h2>Practice exam</h2>
+  <p><a href="practice-final.html">Practice final</a> and its <a href="practice-final-key.html">key</a>. The practice
+  exam has the same seven questions, exhibit for exhibit, on a different system with different numbers. Work it in
+  120 minutes with your reference sheet before opening the key.</p>
+
+  <h2>What each question draws on</h2>
+  <table>
+    <tr><th style="width:5%" class="num">Q</th><th style="width:27%">Subject</th><th>Be able to</th><th style="width:26%">Course text</th></tr>
+    <tr><td class="num">1</td><td>Requirements and service levels</td><td>Write a six-part scenario with a testable response measure; compute an error budget and say what its state implies</td><td><a href="../../textbook/quality-attribute-scenarios.html">Scenarios</a>; <a href="../../textbook/service-levels.html">Service levels</a></td></tr>
+    <tr><td class="num">2</td><td>Performance</td><td>Find the bottleneck and the throughput bound from demands; predict a response time; compare with a measurement; name what a load test's report leaves out</td><td><a href="../../textbook/predicting-performance.html">Predicting performance</a>; <a href="../../textbook/measuring-performance.html">Measuring performance</a></td></tr>
+    <tr><td class="num">3</td><td>Scalability and availability</td><td>Compute scaling efficiency; explain a capacity peak two ways and say what would tell them apart; compute availability in series and with redundancy, with its assumption</td><td><a href="../../textbook/scalability-models.html">Scalability</a>; <a href="../../textbook/resilience-experiments.html">Resilience</a></td></tr>
+    <tr><td class="num">4</td><td>Maintainability</td><td>Compute instability from a dependency matrix; find a cycle; rank hotspots; read change coupling and say what to check</td><td><a href="../../textbook/maintainability-from-structure.html">Structure</a>; <a href="../../textbook/maintainability-from-history.html">History</a></td></tr>
+    <tr><td class="num">5</td><td>Usability</td><td>Score the System Usability Scale; put an interval on a completion rate from a small sample; choose a summary for task times; say what a small test can and cannot show</td><td><a href="../../textbook/inspection-and-predictive-models.html">Inspection and models</a>; <a href="../../textbook/usability-testing.html">Testing</a></td></tr>
+    <tr><td class="num">6</td><td>Security</td><td>Count STRIDE-per-element candidates; write threats in the strong form; read an attack tree before and after a control; say what a scan supports</td><td><a href="../../textbook/threat-modeling.html">Threat modeling</a>; <a href="../../textbook/security-verification.html">Verification</a></td></tr>
+    <tr><td class="num">7</td><td>Tradeoffs and reporting</td><td>Compute benefit and return for candidate strategies; find an unpriced side effect; write a five-part finding; write a fitness function</td><td><a href="../../textbook/tradeoffs-and-reporting.html">Tradeoffs and reporting</a>; <a href="../../textbook/continuous-evaluation.html">Continuous evaluation</a></td></tr>
+  </table>
+  <p>Throughout: the vocabulary of evidence and validity from <a href="../../textbook/evaluation-as-evidence.html">Evaluation as evidence</a> and
+  <a href="../../textbook/measurement-as-evidence.html">Measurement as evidence</a>.</p>
+
+  <h2>Formulas worth having on the sheet</h2>
+  <ul>
+    <li>Utilization law, throughput bound, and the single-server response time, with the assumptions behind it.</li>
+    <li>Error budget from an objective and a window.</li>
+    <li>Availability in series; of redundant independent instances.</li>
+    <li>The Universal Scalability Law and what each of its terms stands for.</li>
+    <li>Instability; hotspot score; coupling as a share of commits.</li>
+    <li>System Usability Scale scoring; the adjusted Wald interval.</li>
+    <li>STRIDE per element: which categories apply to which kind of element.</li>
+    <li>Benefit as a weighted change in utility; return as benefit over cost.</li>
+    <li>The parts of a scenario, of a strong threat, of a finding, of a fitness function.</li>
+  </ul>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

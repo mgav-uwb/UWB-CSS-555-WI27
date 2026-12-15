@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img"><title>The six parts of a quality-attribute scenario</title>
+<rect width="880" height="300" fill="#fff"/>
+<defs><marker id="ahb3312c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3312c"/></marker></defs>
+<defs><marker id="ah1a1c22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a1c22"/></marker></defs>
+<rect x="20.0" y="95.0" width="150.0" height="80.0" rx="8" fill="#f4f5f8" stroke="#5c6270" stroke-width="1.6"/>
+<text x="95.0" y="132.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Source</text>
+<text x="95.0" y="151.5" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">100 shoppers</text>
+<rect x="365.0" y="60.0" width="190.0" height="150.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="460.0" y="140.2" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif"></text>
+<text x="460.0" y="88.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Artifact</text>
+<text x="460.0" y="108.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">the WebUI service</text>
+<rect x="385.0" y="125.0" width="150.0" height="60.0" rx="8" fill="#fff5e6" stroke="#b26a00" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="460.0" y="150.0" font-size="14" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Environment</text>
+<text x="460.0" y="169.0" font-size="12" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">normal operation</text>
+<rect x="710.0" y="95.0" width="150.0" height="80.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="785.0" y="132.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Response</text>
+<text x="785.0" y="151.5" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">the page is returned</text>
+<line x1="170.0" y1="135.0" x2="363.0" y2="135.0" stroke="#1a1c22" stroke-width="1.6" marker-end="url(#ah1a1c22)"/>
+<text x="267.0" y="120.0" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Stimulus</text>
+<text x="267.0" y="157.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">each requests a</text>
+<text x="267.0" y="173.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">product page</text>
+<line x1="555.0" y1="135.0" x2="708.0" y2="135.0" stroke="#1a1c22" stroke-width="1.6" marker-end="url(#ah1a1c22)"/>
+<rect x="660.0" y="225.0" width="200.0" height="55.0" rx="8" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="760.0" y="249.5" font-size="15" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Response measure</text>
+<text x="760.0" y="269.0" font-size="11.700000000000001" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">99% within 50 ms</text>
+<line x1="785.0" y1="177.0" x2="772.0" y2="223.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="330.0" y="270.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">who or what acts, what it does, to what, under which conditions,</text>
+<text x="330.0" y="287.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">what happens, and how it is judged</text>
+</svg>

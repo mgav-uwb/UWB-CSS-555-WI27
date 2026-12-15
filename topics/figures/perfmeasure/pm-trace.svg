@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img"><title>A trace of one product page</title>
+<rect width="880" height="300" fill="#fff"/>
+<line x1="190.0" y1="34.0" x2="190.0" y2="262.0" stroke="#c9ced8" stroke-width="1"/>
+<line x1="322.0" y1="34.0" x2="322.0" y2="262.0" stroke="#c9ced8" stroke-width="1"/>
+<line x1="454.0" y1="34.0" x2="454.0" y2="262.0" stroke="#c9ced8" stroke-width="1"/>
+<line x1="586.0" y1="34.0" x2="586.0" y2="262.0" stroke="#c9ced8" stroke-width="1"/>
+<line x1="718.0" y1="34.0" x2="718.0" y2="262.0" stroke="#c9ced8" stroke-width="1"/>
+<line x1="850.0" y1="34.0" x2="850.0" y2="262.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="190.0" y="24.0" font-size="12.5" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">start of the request</text>
+<text x="850.0" y="24.0" font-size="12.5" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">answer sent</text>
+<text x="20.0" y="60.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">WebUI</text>
+<rect x="190.0" y="44" width="660.0" height="22" rx="4" fill="#2a62a8" fill-opacity="0.82"/>
+<text x="36.0" y="91.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Auth</text>
+<rect x="216.4" y="75" width="52.8" height="22" rx="4" fill="#0a7d4d" fill-opacity="0.82"/>
+<text x="36.0" y="122.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Persistence</text>
+<rect x="295.6" y="106" width="158.4" height="22" rx="4" fill="#b26a00" fill-opacity="0.82"/>
+<text x="52.0" y="153.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Database</text>
+<rect x="322.0" y="137" width="105.6" height="22" rx="4" fill="#b3312c" fill-opacity="0.82"/>
+<text x="36.0" y="184.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Persistence</text>
+<rect x="480.4" y="168" width="118.8" height="22" rx="4" fill="#b26a00" fill-opacity="0.82"/>
+<text x="52.0" y="215.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Database</text>
+<rect x="500.2" y="199" width="79.2" height="22" rx="4" fill="#b3312c" fill-opacity="0.82"/>
+<text x="36.0" y="246.0" font-size="13.5" fill="#1a1c22" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Image Provider</text>
+<rect x="625.6" y="230" width="158.4" height="22" rx="4" fill="#6b40d8" fill-opacity="0.82"/>
+<text x="520.0" y="286.0" font-size="12.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">time; each bar is one span, indented under the span that made the call</text>
+</svg>

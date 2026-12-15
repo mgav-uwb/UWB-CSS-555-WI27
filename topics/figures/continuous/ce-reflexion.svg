@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img"><title>Reflexion model of the reference store</title>
+<rect width="900" height="440" fill="#fff"/>
+<defs><marker id="ahb26a00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b26a00"/></marker></defs>
+<defs><marker id="ahb3312c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3312c"/></marker></defs>
+<defs><marker id="ah0a7d4d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a7d4d"/></marker></defs>
+<line x1="221.3" y1="192.0" x2="398.7" y2="268.0" stroke="#0a7d4d" stroke-width="1.6" marker-end="url(#ah0a7d4d)"/>
+<text x="310.0" y="224.0" font-size="11" fill="#0a7d4d" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">5</text>
+<line x1="376.5" y1="192.0" x2="433.5" y2="268.0" stroke="#0a7d4d" stroke-width="1.6" marker-end="url(#ah0a7d4d)"/>
+<text x="405.0" y="224.0" font-size="11" fill="#0a7d4d" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">5</text>
+<line x1="539.8" y1="192.0" x2="470.2" y2="268.0" stroke="#0a7d4d" stroke-width="1.6" marker-end="url(#ah0a7d4d)"/>
+<text x="505.0" y="224.0" font-size="11" fill="#0a7d4d" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">6</text>
+<line x1="398.7" y1="72.0" x2="221.3" y2="148.0" stroke="#0a7d4d" stroke-width="1.6" marker-end="url(#ah0a7d4d)"/>
+<text x="310.0" y="104.0" font-size="11" fill="#0a7d4d" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">2</text>
+<line x1="433.5" y1="72.0" x2="376.5" y2="148.0" stroke="#0a7d4d" stroke-width="1.6" marker-end="url(#ah0a7d4d)"/>
+<text x="405.0" y="104.0" font-size="11" fill="#0a7d4d" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">3</text>
+<line x1="450.0" y1="72.0" x2="450.0" y2="268.0" stroke="#0a7d4d" stroke-width="1.6" marker-end="url(#ah0a7d4d)"/>
+<text x="450.0" y="164.0" font-size="11" fill="#0a7d4d" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">21</text>
+<line x1="470.2" y1="72.0" x2="539.8" y2="148.0" stroke="#0a7d4d" stroke-width="1.6" marker-end="url(#ah0a7d4d)"/>
+<text x="505.0" y="104.0" font-size="11" fill="#0a7d4d" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">4</text>
+<line x1="695.0" y1="275.0" x2="245.0" y2="185.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="470.0" y="224.0" font-size="11" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">8</text>
+<line x1="695.0" y1="268.0" x2="435.0" y2="192.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="565.0" y="224.0" font-size="11" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">3</text>
+<line x1="731.5" y1="268.0" x2="598.5" y2="192.0" stroke="#b3312c" stroke-width="1.6" marker-end="url(#ahb3312c)"/>
+<text x="665.0" y="224.0" font-size="11" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1</text>
+<line x1="150.0" y1="192.0" x2="150.0" y2="366.0" stroke="#b26a00" stroke-width="1.6" marker-end="url(#ahb26a00)" stroke-dasharray="5 4"/>
+<line x1="330.0" y1="192.0" x2="330.0" y2="366.0" stroke="#b26a00" stroke-width="1.6" marker-end="url(#ahb26a00)" stroke-dasharray="5 4"/>
+<line x1="450.0" y1="312.0" x2="450.0" y2="366.0" stroke="#b26a00" stroke-width="1.6" marker-end="url(#ahb26a00)" stroke-dasharray="5 4"/>
+<line x1="600.0" y1="192.0" x2="600.0" y2="366.0" stroke="#b26a00" stroke-width="1.6" marker-end="url(#ahb26a00)" stroke-dasharray="5 4"/>
+<line x1="375.0" y1="50.0" x2="70.0" y2="50.0" stroke="#b26a00" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="70.0" y1="50.0" x2="70.0" y2="366.0" stroke="#b26a00" stroke-width="1.6" marker-end="url(#ahb26a00)" stroke-dasharray="5 4"/>
+<rect x="40.0" y="366.0" width="600.0" height="40.0" rx="8" fill="#f4f5f8" stroke="#5c6270" stroke-width="1.6"/>
+<text x="340.0" y="391.0" font-size="13.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Registry</text>
+<rect x="375.0" y="28.0" width="150.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="450.0" y="55.0" font-size="13.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">WebUI</text>
+<rect x="95.0" y="148.0" width="150.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="170.0" y="175.0" font-size="13.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Auth</text>
+<rect x="285.0" y="148.0" width="150.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="360.0" y="175.0" font-size="13.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Image</text>
+<rect x="485.0" y="148.0" width="150.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="560.0" y="175.0" font-size="13.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Recommender</text>
+<rect x="375.0" y="268.0" width="150.0" height="44.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="450.0" y="295.0" font-size="13.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Persistence</text>
+<rect x="695.0" y="268.0" width="150.0" height="44.0" rx="8" fill="#f3efff" stroke="#6b40d8" stroke-width="1.6"/>
+<text x="770.0" y="295.0" font-size="13.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Shared library</text>
+<text x="770.0" y="336.0" font-size="11.5" fill="#0a7d4d" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">used by all five services</text>
+<text x="770.0" y="352.0" font-size="11.5" fill="#0a7d4d" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">(5 convergences, not drawn)</text>
+<text x="20.0" y="432.0" font-size="12" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">green: convergence (12)    red: divergence (3)    amber, dashed: absence (5)    numbers: uses found in the source</text>
+</svg>

@@ -1,0 +1,36 @@
+Part 1: Amdahl's law, speedup on N processors
+  parallel part      N=2     N=4     N=8    N=16    N=64  N=1024    limit
+          50%     1.33    1.60    1.78    1.88    1.97    2.00      2.0
+          90%     1.82    3.08    4.71    6.40    8.77    9.91     10.0
+          95%     1.90    3.48    5.93    9.14   15.42   19.64     20.0
+          99%     1.98    3.88    7.48   13.91   39.26   91.18    100.0
+
+Part 2: Gustafson's view, serial share 5% of the time on the big machine
+  N =    8: scaled speedup     7.7   (Amdahl, fixed problem, 95% parallel:  5.93)
+  N =   64: scaled speedup    60.9   (Amdahl, fixed problem, 95% parallel: 15.42)
+  N = 1024: scaled speedup   972.9   (Amdahl, fixed problem, 95% parallel: 19.64)
+
+Part 3: Universal Scalability Law, one worker serves 100 per second
+  system                      sigma   kappa     N=1     N=4     N=8    N=16    N=32    N=64   peak at
+  no shared cost              0.00   0.000     100     400     800    1600    3200    6400   none
+  contention only             0.05   0.000     100     348     593     914    1255    1542   ceiling 2000
+  contention and coherency    0.05   0.002     100     341     547     717     706     524   N = 21.8
+
+Part 4: fit to noisy measurements of the third system (true sigma 0.05, kappa 0.002; noise 3%)
+  one worker: 100.6 per second;  sigma = 0.0515;  kappa = 0.00209
+  throughput peaks at N = 21.3, at 727 per second
+     N   measured     fitted
+     1      100.6      100.6
+     2      192.9      190.6
+     4      319.4      341.2
+     8      533.4      545.0
+    12      673.2      655.7
+    16      735.7      708.4
+    24      702.3      724.0
+    32      695.2      690.2
+
+Part 5: the same system measured only up to N = 4, 200 times over (noise 3%)
+  true peak: N = 21.8
+  fits with no peak at all (kappa not positive): 92 of 200
+  predicted peak, where there is one: median N = 9.9, middle 80% from 6.7 to 22.1
+  measured up to N = 32 instead: median N = 22.0, middle 80% from 20.2 to 24.3

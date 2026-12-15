@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · Lab 4: Mine the History</title>
+  <link rel="stylesheet" href="../../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design · Lab 4</p>
+  <h1>Mine Your System's History</h1>
+  <p class="meta">Project teams · starts in Lecture 10 · report due before Lecture 11 (Wed Feb 10, start of class) · one PDF per team on Canvas · 20 points</p>
+
+  <p class="lead">Labs 1 to 3 used the shared reference app. This lab runs on <strong>your project system's</strong>
+  repository, and its results go into milestone E2. You predict where the cost of change concentrates, measure
+  it from the version history, and explain the difference.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>A full clone of your project system (<code>git clone</code> without <code>--depth</code>; a shallow clone has no history).</li>
+    <li>Python 3 and <a href="../../topics/code/history/history.py"><code>history.py</code></a>. It reads <code>git log</code> and installs nothing.</li>
+    <li>For a Java system, also <a href="../../topics/code/structure/structure.py"><code>structure.py</code></a>.</li>
+  </ul>
+
+  <h2>Part 1: predict (10 minutes, before running anything)</h2>
+  <p>From what you know of the system's structure (your E0 diagrams, its directory layout, anything you have read):</p>
+  <table>
+    <tr><th style="width:55%">Prediction</th><th>Your answer, and why</th></tr>
+    <tr><td>The three files you expect to be the top hotspots</td><td class="fill" style="height:5em"></td></tr>
+    <tr><td>Two modules you expect to change together often</td><td class="fill" style="height:3.5em"></td></tr>
+    <tr><td>The module you expect to have the most fixes for its size</td><td class="fill" style="height:3.5em"></td></tr>
+  </table>
+  <p>Hand these in as written. A wrong prediction that is explained earns full marks.</p>
+
+  <h2>Part 2: run the analysis (15 minutes)</h2>
+  <p>The program's defaults fit the reference app. Set four options for your system:</p>
+  <table>
+    <tr><th style="width:18%">Option</th><th>Meaning</th><th style="width:30%">Example</th></tr>
+    <tr><td><code>--ext</code></td><td>the extension of the source files to count</td><td><code>--ext .ts</code></td></tr>
+    <tr><td><code>--under</code></td><td>count only files whose path contains this text; use it to leave out tests, generated and vendored code</td><td><code>--under /src/</code></td></tr>
+    <tr><td><code>--depth</code></td><td>how many leading directories make a module</td><td><code>--depth 2</code> for <code>services/billing</code></td></tr>
+    <tr><td><code>--strip</code></td><td>text to remove from printed names</td><td><code>--strip ""</code></td></tr>
+  </table>
+<pre>python3 history.py path/to/your/system --ext .ts --under /src/ --depth 2 --strip "" &gt; history.txt</pre>
+  <p>Check the data before reading the results:</p>
+  <table>
+    <tr><th style="width:55%">Check</th><th>Your answer</th></tr>
+    <tr><td>Commits in the repository, and commits the analysis used (Part 1 of the output)</td><td class="fill"></td></tr>
+    <tr><td>If the two differ widely, what are the other commits? (<code>git log --stat</code> on a few)</td><td class="fill" style="height:3.5em"></td></tr>
+    <tr><td>Is anything counted that should not be: tests, generated files, vendored libraries? Adjust <code>--under</code> and rerun.</td><td class="fill" style="height:3.5em"></td></tr>
+    <tr><td>Do the modules the program prints match the system's real modules? Adjust <code>--depth</code>.</td><td class="fill"></td></tr>
+  </table>
+  <p>A system written in several languages needs one run per extension.</p>
+
+  <h2>Part 3: read the results (25 minutes)</h2>
+  <table>
+    <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+    <tr><td><strong>Skew.</strong> What share of the files takes half of the changes?</td><td class="fill"></td></tr>
+    <tr><td><strong>Hotspots.</strong> The top five, with commits and lines. Which did you predict?</td><td class="fill" style="height:6em"></td></tr>
+    <tr><td><strong>Why is the top one hot?</strong> Read ten of its commits (<code>git log --oneline -- FILE</code>, then <code>git show</code>). Do they share one reason or several?</td><td class="fill" style="height:6em"></td></tr>
+    <tr><td><strong>Change coupling.</strong> What share of commits touches more than one module? Which pair of modules is most coupled?</td><td class="fill" style="height:3.5em"></td></tr>
+    <tr><td><strong>Unexpected coupling.</strong> A pair of files in different modules that change together. Is there a dependency between them in the code? If not, what decision do they share?</td><td class="fill" style="height:6em"></td></tr>
+    <tr><td><strong>Fixes.</strong> Which module has the most fix commits per 1,000 lines? Do the most-fixed files overlap the hotspots?</td><td class="fill" style="height:3.5em"></td></tr>
+    <tr><td><strong>Validate the label.</strong> Read twenty commits the program counted as fixes (<code>git log -i --grep=fix --oneline</code>). How many repair a defect?</td><td class="fill"></td></tr>
+  </table>
+
+  <h2>Part 4: one debt item</h2>
+  <p>Write up the most important finding in the reporting form of the lecture:</p>
+  <table>
+    <tr><th style="width:22%">Field</th><th>Content</th></tr>
+    <tr><td>Where</td><td class="fill"></td></tr>
+    <tr><td>Structure</td><td class="fill" style="height:3em"></td></tr>
+    <tr><td>History</td><td class="fill" style="height:3em"></td></tr>
+    <tr><td>Scenario</td><td class="fill" style="height:3em"></td></tr>
+    <tr><td>Interest</td><td class="fill" style="height:3em"></td></tr>
+    <tr><td>Principal</td><td class="fill" style="height:3em"></td></tr>
+    <tr><td>Threats</td><td class="fill" style="height:3em"></td></tr>
+  </table>
+
+  <h2>Report</h2>
+  <p>At most four pages: your predictions as first written; the command you ran, the period covered and the
+  number of commits used; the answers to Parts 2 and 3; the debt item; and one paragraph on the gap between
+  prediction and measurement. Attach <code>history.txt</code>.</p>
+
+  <h2>Grading (20 points)</h2>
+  <table>
+    <tr><th>Criterion</th><th class="num" style="width:12%">Points</th></tr>
+    <tr><td>Predictions written first, with reasons</td><td class="num">3</td></tr>
+    <tr><td>Data checked: commits used, exclusions, modules</td><td class="num">4</td></tr>
+    <tr><td>Results read correctly, with numbers; ten commits of the top hotspot read</td><td class="num">6</td></tr>
+    <tr><td>Fix label validated on a sample</td><td class="num">2</td></tr>
+    <tr><td>Debt item complete, with a scenario and threats</td><td class="num">3</td></tr>
+    <tr><td>Gap between prediction and measurement explained</td><td class="num">2</td></tr>
+  </table>
+
+  <div class="aside"><span class="tag">Privacy</span>
+    The program prints no author names, and your report should not either. Findings are about code. Teams on the
+    house system: its authors are pseudonymized; do not try to identify them.
+  </div>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

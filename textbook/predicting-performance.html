@@ -1,0 +1,456 @@
+<!doctype html>
+<!-- CSS 555 course text: Predicting Performance.
+     Every number comes from topics/code/performance/queueing.py;
+     figures from tools/gen-performance-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting Performance - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Predicting Performance: Laws, Queues, and the Tail</h1>
+  <blockquote class="epigraph fact">
+    Agner Krarup Erlang, an engineer at the Copenhagen Telephone Company, published the first paper
+    of queueing theory in 1909. He wanted to know how many circuits an exchange needed.
+    <cite>A. K. Erlang, &ldquo;The Theory of Probabilities and Telephone Conversations&rdquo;, Nyt Tidsskrift for Matematik B, 1909</cite>
+  </blockquote>
+
+  <p class="lead">
+    Three laws and one formula predict, from a handful of estimates, how a design's response time
+    changes with load and where its capacity ends. This chapter states each, checks it against a
+    simulation, applies them to a page of the reference application, and lists what the resulting
+    prediction leaves out.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#two">Latency and throughput</a></li>
+      <li><a href="#queue">A service as a queue</a></li>
+      <li><a href="#dist">Latency is a distribution</a></li>
+      <li><a href="#util">The utilization law</a></li>
+      <li><a href="#little">Little's Law</a></li>
+      <li><a href="#bound">Demand, the bottleneck, and the throughput bound</a></li>
+      <li><a href="#wait">Why requests wait: R = S / (1 &minus; U)</a></li>
+      <li><a href="#var">Variability of service time</a></li>
+      <li><a href="#servers">Several servers behind one line</a></li>
+      <li><a href="#tail">Fan-out and the tail</a></li>
+      <li><a href="#page">A page predicted</a></li>
+      <li><a href="#omits">What the model leaves out</a></li>
+      <li><a href="#hands">Hands-on: the program and the queue lab</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="two">1. Latency and throughput</h2>
+  <p>
+    Performance has two measures. <strong>Latency</strong>, or response time, is how long one request
+    takes, in milliseconds; it is what the waiting user experiences. <strong>Throughput</strong> is
+    how many requests are completed per unit time; it is what the owner of the servers pays for.
+    They are different attributes, linked through load: as throughput approaches capacity, latency
+    rises. A performance scenario therefore states both, a response measure <em>under</em> a stated load.
+  </p>
+  <p>
+    Where the thresholds come from: Nielsen (1993), following Miller (1968), gives about 0.1 second
+    as the limit for a response to feel instantaneous, about 1 second for the user's flow of thought
+    to stay unbroken, and about 10 seconds for keeping attention. These are properties of people,
+    which is why they have not moved with hardware.
+  </p>
+
+  <h2 id="queue">2. A service as a queue</h2>
+  <figure>
+    <img src="../topics/figures/performance/pf-queue.svg" alt="Requests arrive at X per second, wait in a line, are served by a server taking S seconds per request, and depart at X per second. R is the response time, waiting plus service. N is the number of requests inside, waiting or in service. U is the fraction of time the server is busy.">
+    <figcaption>A service as a queue, with the five quantities (schematic).</figcaption>
+  </figure>
+  <table>
+    <tr><th>Symbol</th><th>Name</th><th>Meaning</th></tr>
+    <tr><td>\(X\)</td><td>throughput</td><td>completions per second; in steady state, equal to the arrival rate</td></tr>
+    <tr><td>\(S\)</td><td>service time</td><td>the work one request needs, with no waiting</td></tr>
+    <tr><td>\(R\)</td><td>response time</td><td>waiting plus service</td></tr>
+    <tr><td>\(N\)</td><td>number in the system</td><td>requests present, waiting or in service</td></tr>
+    <tr><td>\(U\)</td><td>utilization</td><td>the fraction of time the server is busy</td></tr>
+  </table>
+
+  <h2 id="dist">3. Latency is a distribution</h2>
+  <p>One server with a 10 ms service time receives 80 requests per second (simulated, 200,000 requests).</p>
+  <table>
+    <tr><th>Summary</th><th class="num">Response time</th></tr>
+    <tr><td>median (50th percentile)</td><td class="num">34.1 ms</td></tr>
+    <tr><td>mean</td><td class="num">48.6 ms</td></tr>
+    <tr><td>90th percentile</td><td class="num">111.8 ms</td></tr>
+    <tr><td>99th percentile</td><td class="num">220.7 ms</td></tr>
+  </table>
+  <p>
+    The mean lies above the median because a few long waits pull it up, and one request in a hundred
+    takes more than four times the mean. A user who loads 20 pages meets a 99th-percentile response
+    on about one visit in five, since \(1 - 0.99^{20} = 18\%\). No single number describes a skewed
+    distribution; scenarios name a percentile because the slow requests are the ones users remember.
+  </p>
+
+  <h2 id="util">4. The utilization law</h2>
+  <div class="thm"><span class="tag">Law (utilization)</span>
+    \[ U = X \times S \]
+    The fraction of time a server is busy is its throughput times the service time per request.
+  </div>
+  <p>
+    A database that handles 100 queries per second, each needing 6 ms of its processor, is busy
+    \(100 \times 0.006 = 0.60\) of the time. The law is most useful read backwards: utilization comes
+    from the operating system and throughput from the load generator, and their quotient is the
+    service time, which is hard to measure directly.
+  </p>
+  <p>
+    This law and the next are called <em>operational</em> (Denning and Buzen, 1978): they hold for
+    any measured interval in which arrivals and completions balance, with no assumption about randomness.
+  </p>
+
+  <h2 id="little">5. Little's Law</h2>
+  <div class="thm"><span class="tag">Law (Little, 1961)</span>
+    \[ N = X \times R \]
+    The average number of requests in a system is its throughput times the average time each spends there.
+  </div>
+  <p>
+    The law holds for any system in steady state, whatever is drawn inside the boundary: one queue, a
+    connection pool, a whole data centre. In the simulation of Section 3:
+  </p>
+  <table>
+    <tr><th>Quantity</th><th>How obtained</th><th class="num">Value</th></tr>
+    <tr><td>throughput \(X\)</td><td>completions divided by elapsed time</td><td class="num">80.0 per second</td></tr>
+    <tr><td>response time \(R\)</td><td>mean over all requests</td><td class="num">48.6 ms</td></tr>
+    <tr><td>\(X \times R\)</td><td>the law</td><td class="num">3.89 requests</td></tr>
+    <tr><td>\(N\)</td><td>counted at 20,000 random instants</td><td class="num">3.92 requests</td></tr>
+  </table>
+  <p>
+    The count and the product are separate measurements of one run, and they agree to within the
+    sampling error of the count. In practice the law is used to obtain whichever of the three
+    quantities is hardest to measure, and to check that latency and throughput figures describe the
+    same system.
+  </p>
+  <div class="ex"><span class="tag">Example: a connection pool</span>
+    A pool has 20 connections and each request holds one for 40 ms on average. Take the pool as the
+    system: \(N \le 20\), \(R = 0.040\) s, so \(X \le 20 / 0.040 = 500\) requests per second. Above
+    that rate requests wait for a connection, whatever the database could do.
+  </div>
+
+  <h2 id="bound">6. Demand, the bottleneck, and the throughput bound</h2>
+  <p>
+    A request usually visits several services. Its <strong>demand</strong> \(D\) at a service is the
+    total service time it needs there. By the utilization law each service's utilization is
+    \(X \times D\), so the service with the largest demand reaches 100% first. It is the
+    <strong>bottleneck</strong>.
+  </p>
+  <div class="thm"><span class="tag">Law (bottleneck bound)</span>
+    \[ X \le \frac{1}{D_{\max}} \qquad\qquad \text{with } m \text{ servers at the bottleneck:}\quad X \le \frac{m}{D_{\max}} \]
+  </div>
+  <p>
+    For the product page of Section 11 the largest demand is the database's 6 ms, so throughput
+    cannot exceed \(1 / 0.006 = 167\) pages per second. Speeding up any other service does not move
+    the bound. This is the most useful rough result in performance work, and it needs one number per service.
+  </p>
+
+  <h2 id="wait">7. Why requests wait: R = S / (1 &minus; U)</h2>
+  <p>
+    A server that is busy 80% of the time still has a line. Arrivals are not evenly spaced, service
+    times differ, and the idle 20% falls at moments when nobody is there to use it. Waiting comes
+    from <strong>variability</strong>: with perfectly regular arrivals and identical service times
+    there would be no line until the server was 100% busy.
+  </p>
+  <div class="thm"><span class="tag">Formula (one server, random arrivals, exponential service times)</span>
+    \[ R = \frac{S}{1 - U} \]
+  </div>
+  <table>
+    <tr><th class="num">\(U\)</th><th class="num">Predicted \(R\)</th><th class="num">Simulated \(R\)</th><th class="num">Simulated 99th percentile</th></tr>
+    <tr><td class="num">0.10</td><td class="num">11.1 ms</td><td class="num">11.1 ms</td><td class="num">50.9 ms</td></tr>
+    <tr><td class="num">0.30</td><td class="num">14.3 ms</td><td class="num">14.2 ms</td><td class="num">65.7 ms</td></tr>
+    <tr><td class="num">0.50</td><td class="num">20.0 ms</td><td class="num">19.8 ms</td><td class="num">91.9 ms</td></tr>
+    <tr><td class="num">0.70</td><td class="num">33.3 ms</td><td class="num">32.7 ms</td><td class="num">147.4 ms</td></tr>
+    <tr><td class="num">0.80</td><td class="num">50.0 ms</td><td class="num">48.6 ms</td><td class="num">220.7 ms</td></tr>
+    <tr><td class="num">0.90</td><td class="num">100.0 ms</td><td class="num">96.4 ms</td><td class="num">452.0 ms</td></tr>
+    <tr><td class="num">0.95</td><td class="num">200.0 ms</td><td class="num">187.9 ms</td><td class="num">936.8 ms</td></tr>
+  </table>
+  <figure>
+    <img src="../topics/figures/performance/pf-curve.svg" alt="Mean and 99th-percentile response time against utilization for one server with a 10 ms service time. Both stay nearly flat to about 50 percent utilization and then rise steeply. Simulated points lie on the predicted lines.">
+    <figcaption>Response time against utilization, service time 10 ms (computed by <code>queueing.py</code>).</figcaption>
+  </figure>
+  <p>
+    The curve is nearly flat until the server is about half busy. After that each step costs more
+    than the last: going from 80% to 90% doubles the response time, and from 90% to 95% doubles it
+    again. The tail leaves first; in this model the response time is exponentially distributed, so
+    the 99th percentile is \(\ln 100 = 4.6\) times the mean at every load, and it passes 100 ms at
+    about 54% utilization where the mean does so at 90%. The simulated means fall slightly below the
+    formula at high utilization because 200,000 requests is a short run there: long queues are rare,
+    and each one weighs heavily in the average.
+  </p>
+  <p>In queueing notation this model is the M/M/1 queue. Its assumptions, and how each fails:</p>
+  <table>
+    <tr><th>Assumption</th><th>When it fails</th></tr>
+    <tr><td>arrivals are random and independent</td><td>traffic arrives in bursts; retries make arrivals depend on delay</td></tr>
+    <tr><td>service times are exponential</td><td>a mix of cache hits and misses; long-tailed requests</td></tr>
+    <tr><td>one request at a time, first come first served</td><td>thread pools, priorities, timeouts</td></tr>
+    <tr><td>load comes from outside and does not slow when the system does</td><td>a fixed number of users who wait for each answer</td></tr>
+    <tr><td>steady state</td><td>just after start, or during a spike</td></tr>
+  </table>
+
+  <h2 id="var">8. Variability of service time</h2>
+  <p>The same 10 ms mean service time, with exponential and with constant service:</p>
+  <table>
+    <tr><th class="num">\(U\)</th><th class="num">Exponential: predicted</th><th class="num">simulated</th><th class="num">Constant: predicted</th><th class="num">simulated</th></tr>
+    <tr><td class="num">0.50</td><td class="num">20.0 ms</td><td class="num">19.8 ms</td><td class="num">15.0 ms</td><td class="num">15.1 ms</td></tr>
+    <tr><td class="num">0.80</td><td class="num">50.0 ms</td><td class="num">48.6 ms</td><td class="num">30.0 ms</td><td class="num">30.3 ms</td></tr>
+    <tr><td class="num">0.90</td><td class="num">100.0 ms</td><td class="num">96.4 ms</td><td class="num">55.0 ms</td><td class="num">58.1 ms</td></tr>
+  </table>
+  <p>
+    With constant service times the waiting is halved. The general result is the
+    Pollaczek-Khinchine formula, in which the mean wait is proportional to \(1 + C^2\), where \(C\)
+    is the standard deviation of the service time divided by its mean (0 for constant service, 1 for
+    exponential):
+  </p>
+  \[ R = S + \frac{U \times S}{1 - U} \times \frac{1 + C^2}{2} \]
+  <p>
+    A service with a few very slow requests among fast ones has \(C\) above 1 and waits longer than
+    the simple formula predicts. Making service times more uniform improves response time even when
+    the mean service time does not change.
+  </p>
+
+  <h2 id="servers">9. Several servers behind one line</h2>
+  <table>
+    <tr><th class="num">Servers</th><th class="num">Arrivals</th><th class="num">Predicted \(R\)</th><th class="num">Simulated \(R\)</th></tr>
+    <tr><td class="num">1</td><td class="num">80 per second</td><td class="num">50.0 ms</td><td class="num">48.6 ms</td></tr>
+    <tr><td class="num">2</td><td class="num">160 per second</td><td class="num">27.8 ms</td><td class="num">27.1 ms</td></tr>
+    <tr><td class="num">4</td><td class="num">320 per second</td><td class="num">17.5 ms</td><td class="num">17.1 ms</td></tr>
+    <tr><td class="num">8</td><td class="num">640 per second</td><td class="num">12.9 ms</td><td class="num">12.7 ms</td></tr>
+  </table>
+  <p>
+    Every row has each server 80% busy, yet the response time falls as the pool grows: an arriving
+    request needs only one of the servers to be free. The predictions come from Erlang's formula for
+    several servers (the M/M/c queue). Two consequences for design: a large pool can be run at higher
+    utilization than a small one for the same response time, and the benefit belongs to a shared
+    line. A load balancer that assigns each request to a server on arrival, to queue there, behaves
+    more like separate lines and gives much of it up.
+  </p>
+
+  <h2 id="tail">10. Fan-out and the tail</h2>
+  <figure>
+    <img src="../topics/figures/performance/pf-fanout.svg" alt="Bar chart: the percentage of pages with at least one slow call, when each call is slow 1 percent of the time. 1 call: 1.0 percent. 5 calls: 4.9 percent. 10 calls: 9.6 percent. 50 calls: 39.5 percent. 100 calls: 63.4 percent.">
+    <figcaption>The chance that a page meets at least one slow call, \(1 - 0.99^n\).</figcaption>
+  </figure>
+  <p>
+    A page that waits for all of its calls is as slow as the slowest one. If each call is slow 1% of
+    the time, independently, a page making \(n\) calls meets at least one slow call with probability
+    \(1 - 0.99^n\): 9.6% for ten calls and 63.4% for a hundred. This is the example of Dean and
+    Barroso (2013). At scale, the rare slow response stops being rare, and the percentile that
+    matters for a service is set by how many of its calls one page makes.
+  </p>
+  <p>
+    Slow calls come from queues, from other programs on a shared machine, from background work such
+    as garbage collection, from cache misses, and from one slow replica among healthy ones. Most are
+    temporary and local: the same request sent elsewhere would be fast. A <strong>hedged
+    request</strong> uses this. The call goes to one replica; if no answer arrives within a short
+    delay it is sent to a second, and the first answer wins. A call is then slow only if both copies
+    are, 0.01% of calls in the model, and a page of 100 calls meets a slow one 1.0% of the time
+    instead of 63.4%, for about 1% more requests. The conditions: the replicas must be slow
+    independently, and the request must be safe to perform twice. Dean and Barroso report a Google
+    system where hedging after 10 ms cut the 99.9th-percentile latency of a 1,000-key read from
+    1,800 ms to 74 ms for 2% more requests.
+  </p>
+
+  <h2 id="page">11. A page predicted</h2>
+  <p>The method, for one kind of request:</p>
+  <ol>
+    <li>List the services the request passes through.</li>
+    <li>Estimate each service's demand \(D\) per request.</li>
+    <li>Choose the load \(X\) and compute each utilization \(U = X \times D\).</li>
+    <li>Compute each service's response time \(R = D / (1 - U)\).</li>
+    <li>Add them. The largest \(D\) gives the throughput bound.</li>
+  </ol>
+  <p>
+    Demands come from a measurement of a similar system, from the utilization law run backwards on
+    one light test, or from a count of operations times a known cost each. The demands below for the
+    TeaStore product page are assumptions of that kind, made before measuring.
+  </p>
+  <figure>
+    <img src="../topics/figures/performance/pf-chain.svg" alt="The product page as a chain: WebUI with demand 4 ms, Auth 1 ms, Persistence 3 ms, Database 6 ms, Image Provider 2 ms. At 50 pages per second the predicted response time is 20.4 ms. At 100 pages per second it is 29.6 ms, with the database 60 percent busy. At 150 pages per second it is 79.5 ms, with the database 90 percent busy and contributing 60.0 ms.">
+    <figcaption>The product page at three loads (computed by <code>queueing.py</code>, assumed demands).</figcaption>
+  </figure>
+  <table>
+    <tr><th class="num">Load</th><th class="num">Predicted response time</th><th class="num">Change</th></tr>
+    <tr><td class="num">no waiting</td><td class="num">16.0 ms</td><td></td></tr>
+    <tr><td class="num">50 pages per second</td><td class="num">20.4 ms</td><td></td></tr>
+    <tr><td class="num">100 pages per second</td><td class="num">29.6 ms</td><td class="num">+45%</td></tr>
+    <tr><td class="num">150 pages per second</td><td class="num">79.5 ms</td><td class="num">+169% over 100</td></tr>
+    <tr><td class="num">167 pages per second</td><td class="num">unbounded</td><td>the database is 100% busy</td></tr>
+  </table>
+  <p>
+    Doubling the load does not double the response time, and the factor depends on where one starts:
+    the same 50 extra pages per second cost 9 ms the first time and 50 ms the second. At 150 pages
+    per second the database alone accounts for 60 of the 79.5 ms. Capacity is decided by the
+    bottleneck's utilization; the average utilization across services says little.
+  </p>
+
+  <h2 id="omits">12. What the model leaves out</h2>
+  <table>
+    <tr><th>Left out</th><th>Pushes the real number</th></tr>
+    <tr><td>network time between services</td><td>up</td></tr>
+    <tr><td>calls made in parallel</td><td>down: the page waits for the slowest call, not the sum</td></tr>
+    <tr><td>several threads or instances per service</td><td>down at high load</td></tr>
+    <tr><td>service times that are not exponential</td><td>either way (Section 8)</td></tr>
+    <tr><td>a load generator with a fixed number of users</td><td>down at high load: slow answers slow the arrivals</td></tr>
+    <tr><td>caches warming, garbage collection</td><td>up in the tail</td></tr>
+  </table>
+  <p>
+    A prediction is recorded before measuring: the load, the predicted value, the model, and its
+    assumptions. A prediction that misses in a direction the table foresaw has measured the size of
+    a known effect. One that misses the other way has found something not yet understood.
+  </p>
+
+  <h2 id="hands">13. Hands-on: the program and the queue lab</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/performance/queueing.py"><code>queueing.py</code></a> and run
+    <code>python3 queueing.py</code>. Part of its output:
+<pre>Part 1: Little's Law. One server, mean service time 10 ms, 80 requests/s arriving
+  measured throughput X = 80.0/s, mean response time R = 48.6 ms
+  X * R = 3.89 requests; counted at 20,000 random instants: N = 3.92
+
+Part 5: c servers behind one queue, each at 80% utilization (S = 10 ms)
+  servers  arrivals/s   R predicted   R simulated
+        1          80          50.0          48.6
+        2         160          27.8          27.1
+        4         320          17.5          17.1
+        8         640          12.9          12.7
+
+Part 7: a product page as a chain of single-server services (assumed demands)
+  total demand 16.0 ms; largest demand 6.0 ms; throughput bound 1000 / 6.0 = 167 pages/s
+  at 50 pages/s: predicted response time 20.4 ms
+  at 100 pages/s: predicted response time 29.6 ms
+  at 150 pages/s: predicted response time 79.5 ms</pre>
+    (Part 7 also prints each service's utilization and response time.) Predict, then run:
+    <ul>
+      <li>Halve the database's demand in <code>DEMANDS</code> to 3.0 ms. What is the new bottleneck, the new bound, and the response time at 150 pages per second?</li>
+      <li>In part 5, what does the response time of 16 servers at 80% look like? Add 16 to the list.</li>
+    </ul>
+    The <a href="../lib/demos/queue-lab.html">queue lab</a> runs the same queue in the browser. Set
+    80 arrivals per second and one server, and press <em>Skip 60 s</em> until the measured row meets
+    the predicted one. Raise arrivals to 95, then to 105, and watch the line.
+  </div>
+
+  <h2 id="pitfalls">14. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: &ldquo;80% busy leaves 20% spare&rdquo;</span>
+    At 80% utilization a request already spends four fifths of its response time waiting, and the
+    next ten points of utilization double the response time. Headroom has to be read from the curve.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: averaging utilization across services</span>
+    A chain at 150 pages per second with utilizations 0.60, 0.15, 0.45, 0.90 and 0.30 averages 48%
+    and is one step from saturation. Only the bottleneck's utilization predicts capacity.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: units</span>
+    \(X\) in requests per second with \(S\) in milliseconds gives a utilization a thousand times too
+    large. Convert to seconds first.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: reporting the mean of a skewed distribution</span>
+    A mean of 48.6 ms hides a 99th percentile of 220.7 ms. State the percentile the scenario names.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: taking the model for the system</span>
+    The formulas describe one server with random arrivals. Section 12 lists what a real service
+    adds. The prediction is a hypothesis for the measurement to test.
+  </div>
+
+  <h2 id="reading">15. Reading</h2>
+  <ul>
+    <li>J. Dean and L. A. Barroso, &ldquo;The Tail at Scale&rdquo;, <em>Communications of the ACM</em>, 2013 (critique paper).</li>
+    <li>Optional: P. J. Denning and J. P. Buzen, &ldquo;The Operational Analysis of Queueing Network Models&rdquo;, <em>ACM Computing Surveys</em>, 1978, for the operational laws and their derivations.</li>
+  </ul>
+
+  <h2 id="ex">16. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      A web server completes 400 requests per second and its processor is 72% busy. What is the service time per request?
+      <details><summary>solution</summary>
+        \(S = U / X = 0.72 / 400 = 0.0018\) s, or 1.8 ms.
+      </details>
+    </li>
+    <li>
+      A message broker holds 1,200 messages on average and delivers 300 per second. How long does a message spend in the broker?
+      <details><summary>solution</summary>
+        Little's Law: \(R = N / X = 1200 / 300 = 4\) seconds.
+      </details>
+    </li>
+    <li>
+      One server with random arrivals has a 5 ms service time. Predict the mean response time at 100 and at 180 requests per second. What arrival rate gives a mean response time of 20 ms?
+      <details><summary>solution</summary>
+        At 100 per second \(U = 0.5\), \(R = 5 / 0.5 = 10\) ms. At 180 per second \(U = 0.9\),
+        \(R = 5 / 0.1 = 50\) ms. For \(R = 20\): \(1 - U = 5/20\), so \(U = 0.75\) and the rate is
+        150 per second.
+      </details>
+    </li>
+    <li>
+      A search request needs 3 ms at the gateway, 15 ms at the search service and 5 ms at the catalog database, each a single server. (a) What is the throughput bound? (b) Predict the mean response time at 40 requests per second. (c) The search service is given three servers behind one line; what is the new bound?
+      <details><summary>solution</summary>
+        (a) \(1 / 0.015 = 66.7\) per second. (b) Utilizations 0.12, 0.60, 0.20; response times
+        \(3 / 0.88 = 3.4\), \(15 / 0.40 = 37.5\), \(5 / 0.80 = 6.25\); total 47.2 ms. (c) The search
+        service's bound becomes \(3 / 0.015 = 200\) per second, which equals the database's
+        \(1 / 0.005 = 200\); the gateway allows 333. The new bound is 200 per second, shared by the
+        search service and the database.
+      </details>
+    </li>
+    <li>
+      A page calls 30 services in parallel and waits for all. Each is slower than 200 ms on 0.5% of calls, independently. What fraction of pages take more than 200 ms? What must the per-call fraction be for at most 1% of pages to be that slow?
+      <details><summary>solution</summary>
+        \(1 - 0.995^{30} = 14.0\%\). For 1%: \(1 - (1 - p)^{30} \le 0.01\) gives
+        \(p \le 1 - 0.99^{1/30} = 0.0335\%\), about 1 call in 3,000. The service must meet 200 ms at
+        its 99.97th percentile for the page to meet it at its 99th.
+      </details>
+    </li>
+    <li>
+      Using the Pollaczek-Khinchine formula, predict the mean response time of a server with \(S = 10\) ms at \(U = 0.8\) when the service time's standard deviation is 20 ms.
+      <details><summary>solution</summary>
+        \(C = 20 / 10 = 2\), so \((1 + C^2)/2 = 2.5\). \(R = 10 + (0.8 \times 10 / 0.2) \times 2.5 = 10 + 100 = 110\) ms,
+        against 50 ms for exponential service and 30 ms for constant service.
+      </details>
+    </li>
+    <li>
+      A team load-tests with 50 virtual users, each of whom sends a request, waits for the answer, and immediately sends the next. They report that response time &ldquo;levels off&rdquo; as the server saturates, contradicting \(R = S / (1 - U)\). Explain.
+      <details><summary>solution</summary>
+        The load is closed: at most 50 requests can be in the system, so by Little's Law
+        \(R = N / X \le 50 / X\). When the server slows, the users send less, and the queue cannot
+        grow past 50. The formula assumes arrivals that do not slow down. Real users on the open
+        internet keep arriving, so the test understates the response time near saturation.
+      </details>
+    </li>
+    <li>
+      For the product page of Section 11, the team can either halve the database's demand (to 3 ms) or halve WebUI's (to 2 ms). Using the model, compare the two at 150 pages per second.
+      <details><summary>solution</summary>
+        Baseline 79.5 ms. Halving the database's demand: its utilization falls to 0.45 and its
+        response time from 60.0 to \(3 / 0.55 = 5.5\) ms, giving 24.9 ms in total, and the bound
+        rises to \(1 / 0.004 = 250\) per second with WebUI as the new bottleneck. Halving WebUI's:
+        its response time falls from 10.0 to \(2 / 0.70 = 2.9\) ms, giving 72.3 ms, and the bound
+        stays at 167. Work on the bottleneck.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>J. Dean and L. A. Barroso, &ldquo;The Tail at Scale&rdquo;, <em>Communications of the ACM</em> 56(2), 2013.</li>
+    <li>P. J. Denning and J. P. Buzen, &ldquo;The Operational Analysis of Queueing Network Models&rdquo;, <em>ACM Computing Surveys</em> 10(3), 1978.</li>
+    <li>A. K. Erlang, &ldquo;The Theory of Probabilities and Telephone Conversations&rdquo;, <em>Nyt Tidsskrift for Matematik B</em> 20, 1909.</li>
+    <li>J. D. C. Little, &ldquo;A Proof for the Queuing Formula: L = &lambda;W&rdquo;, <em>Operations Research</em> 9(3), 1961.</li>
+    <li>R. B. Miller, &ldquo;Response Time in Man-Computer Conversational Transactions&rdquo;, AFIPS Fall Joint Computer Conference, 1968.</li>
+    <li>J. Nielsen, <em>Usability Engineering</em>, Academic Press, 1993.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Predicting Performance v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number in this chapter is printed by <code>queueing.py</code>.
+  </footer>
+</div>
+</body>
+</html>

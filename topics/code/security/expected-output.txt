@@ -1,0 +1,73 @@
+Part 1: the data-flow diagram
+  4 external entities: Rider (phone app), Bike lock, Payment provider, Operator
+  4 processes: API gateway, Ride service, Billing service, Admin console
+  3 data stores: Accounts store, Rides store, Audit log
+  11 data flows; 5 trust zones: devices, internet, service, staff, third party
+  flows that cross a trust boundary: 5
+    F1   Rider (phone app) -> API gateway: sign in; unlock and end-ride requests  [internet | service]
+    F4   Ride service -> Bike lock: unlock command  [service | devices]
+    F5   Bike lock -> Ride service: lock status and position  [devices | service]
+    F8   Billing service -> Payment provider: charge the rider's card  [service | third party]
+    F9   Operator -> Admin console: sign in; overrides and refunds  [staff | service]
+
+Part 2: STRIDE per element
+  external entities 8, processes 24, data stores 10, data flows 33: 75 candidate threats
+    S  Spoofing                 violates authentication     8 candidates
+    T  Tampering                violates integrity         18 candidates
+    R  Repudiation              violates non-repudiation    9 candidates
+    I  Information disclosure   violates confidentiality   18 candidates
+    D  Denial of service        violates availability      18 candidates
+    E  Elevation of privilege   violates authorization      4 candidates
+  candidates on boundary-crossing flows and the elements at their ends: 47 of 75
+
+Part 3: threats ranked by likelihood x impact (each rated 1 to 3)
+  6  (L2 I3)  Information disclosure  Rides store      rider positions read from the rides store
+  6  (L3 I2)  Tampering               F4               replay of a captured unlock command
+  6  (L3 I2)  Spoofing                F1               sign-in with passwords leaked from another site
+  4  (L2 I2)  Denial of service       Ride service     flood of unlock requests exhausts the ride service
+  3  (L1 I3)  Elevation of privilege  Admin console    a rider's token accepted for the admin console's override
+  3  (L1 I3)  Information disclosure  Billing service  card details exposed in the billing service's logs
+  3  (L1 I3)  Repudiation             Operator         operator issues refunds to an accomplice and denies it
+  2  (L2 I1)  Tampering               F5               lock reports a false position to end a ride early
+
+Part 4: attack tree, cost of the cheapest attack at each node
+  ride without paying (OR): $20
+    use another rider's account (OR): $20
+      try passwords leaked from other sites: $20
+      phish one rider's password: $50
+    replay an unlock command (AND): $105
+      record the radio message that unlocks a bike: $100
+      send it again (the command carries no counter): $5
+    forge an unlock command (AND): $700
+      work out the command format: $200
+      extract the key shared by all locks from one lock: $500
+    abuse the operator's override (OR): $300
+      bribe an operator: $300
+      steal an operator's session: $400
+    sign up with a stolen card number: $30
+    cut the lock: $40
+  cheapest attack: $20: try passwords leaked from other sites
+
+Part 5: after mitigations, applied one after another
+  + rate limiting and a second sign-in factor
+      cheapest attack: $30: sign up with a stolen card number
+  + a counter in every unlock command
+      cheapest attack: $30: sign up with a stolen card number
+  + card verification with the provider at sign-up
+      cheapest attack: $40: cut the lock
+  the tree after all three:
+  ride without paying (OR): $40
+    use another rider's account (OR): $600
+      try passwords leaked from other sites: $2000
+      phish one rider's password: $600
+    replay an unlock command (AND): impossible
+      record the radio message that unlocks a bike: $100
+      send it again (the command carries no counter): impossible
+    forge an unlock command (AND): $700
+      work out the command format: $200
+      extract the key shared by all locks from one lock: $500
+    abuse the operator's override (OR): $300
+      bribe an operator: $300
+      steal an operator's session: $400
+    sign up with a stolen card number: $400
+    cut the lock: $40

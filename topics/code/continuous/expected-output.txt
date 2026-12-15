@@ -1,0 +1,56 @@
+Part 1: reflexion model of the reference store
+  architect's model: 7 boxes, 17 expected dependencies
+  source model: 22 module-level dependencies; 15 between boxes after mapping; unmapped modules: dockermemoryconfigurator, kieker.probes, kieker.rabbitmq
+  convergences 12, divergences 3, absences 5
+    convergence  Auth            -> Persistence       5 uses
+    convergence  Auth            -> Shared library   25 uses
+    convergence  Image           -> Persistence       5 uses
+    convergence  Image           -> Shared library   30 uses
+    convergence  Persistence     -> Shared library   33 uses
+    convergence  Recommender     -> Persistence       6 uses
+    convergence  Recommender     -> Shared library   36 uses
+    convergence  WebUI           -> Auth              2 uses
+    convergence  WebUI           -> Image             3 uses
+    convergence  WebUI           -> Persistence      21 uses
+    convergence  WebUI           -> Recommender       4 uses
+    convergence  WebUI           -> Shared library  103 uses
+    DIVERGENCE   Shared library  -> Auth              8 uses
+    DIVERGENCE   Shared library  -> Image             3 uses
+    DIVERGENCE   Shared library  -> Recommender       1 uses
+    ABSENCE      Auth            -> Registry          0 uses
+    ABSENCE      Image           -> Registry          0 uses
+    ABSENCE      Persistence     -> Registry          0 uses
+    ABSENCE      Recommender     -> Registry          0 uses
+    ABSENCE      WebUI           -> Registry          0 uses
+
+Part 2: architecture rules
+  first run, no baseline (every violation fails):
+    FAIL   4 violation(s)  no cycles among packages
+    pass   0 violation(s)  service modules do not depend on each other
+    pass   0 violation(s)  nothing depends on a service's rest package
+    FAIL   1 violation(s)  persistence.domain does not use persistence.repository
+    FAIL   2 violation(s)  no class longer than 300 lines
+  the counts are frozen as the baseline; a build now fails only if a count rises
+  change A: a WebUI servlet imports a Persistence domain class
+    FAIL   1 (baseline 0)  service modules do not depend on each other
+  change B: persistence.domain stops using persistence.repository
+    pass   3 (baseline 4; lower the baseline to 3)  no cycles among packages
+    pass   0 (baseline 1; lower the baseline to 0)  persistence.domain does not use persistence.repository
+
+Part 3: a gate on p95 (baseline 200 ms, run-to-run standard deviation 12 ms; 100,000 simulated builds each)
+  gate fails the build when p95 exceeds the baseline by more than the threshold
+  threshold   decide on        false alarms    10% regression caught    20% regression caught
+  + 5%        one run            20.2%            79.9%                    99.4%
+  + 5%        median of 5         5.9%            94.0%                   100.0%
+  +10%        one run             4.8%            49.9%                    95.2%
+  +10%        median of 5         0.1%            50.1%                    99.9%
+  +15%        one run             0.6%            20.3%                    79.7%
+  +15%        median of 5         0.0%             6.0%                    93.9%
+  noise as a share of the baseline: 6%; standard deviation of a median of 5: 6.4 ms
+
+Part 4: cadence (8 commits a day, 5 days a week)
+  check runs          runs per week   commits per run   mean days to detection   extra runs to find the commit
+  every commit              40.00               1                  0.0                    0
+  nightly                    5.00               8                  0.5                    3
+  weekly                     1.00              40                  2.5                    6
+  each release (4 weeks)     0.25             160                 10.0                    8

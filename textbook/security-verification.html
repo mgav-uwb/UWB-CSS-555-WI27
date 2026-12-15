@@ -1,0 +1,434 @@
+<!doctype html>
+<!-- CSS 555 course text: Security Verification.
+     Every number comes from topics/code/security/surface.py (a bike-share service; all values illustrative);
+     figures from tools/gen-security-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Verification - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Security Verification</h1>
+  <blockquote class="epigraph">
+    Program testing can be used to show the presence of bugs, but never to show their absence!
+    <cite>E. W. Dijkstra, &ldquo;Notes on Structured Programming&rdquo;, in <em>Structured Programming</em>, Academic Press, 1972</cite>
+  </blockquote>
+
+  <p class="lead">
+    <a href="threat-modeling.html"><em>Threat Modeling</em></a> predicted what could go wrong from a
+    design. This chapter measures a built system: a review against a verification standard, the
+    attack surface, a scan of the components the system is made of, and a dynamic scan of the
+    running system. It ends by setting the measurements beside the predictions. The running example
+    is the same bike-share service; all values are illustrative.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#standard">A verification standard</a></li>
+      <li><a href="#review">A review is a measurement</a></li>
+      <li><a href="#checklist">A checklist, filled in</a></li>
+      <li><a href="#surface">The attack surface</a></li>
+      <li><a href="#weights">Damage potential and effort</a></li>
+      <li><a href="#versions">Two versions compared</a></li>
+      <li><a href="#deps">What the system is made of</a></li>
+      <li><a href="#sbom">The bill of materials and known vulnerabilities</a></li>
+      <li><a href="#scan">Reading a dependency scan</a></li>
+      <li><a href="#dynamic">Static and dynamic analysis</a></li>
+      <li><a href="#dast">What a dynamic scanner finds</a></li>
+      <li><a href="#authorization">Authorization</a></li>
+      <li><a href="#reconcile">Predictions against findings</a></li>
+      <li><a href="#report">Reporting a finding</a></li>
+      <li><a href="#hands">Hands-on</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="standard">1. A verification standard</h2>
+  <p>
+    A verification standard is a list of security requirements, each written so that it can be
+    checked on a built system. The Application Security Verification Standard (ASVS) of the OWASP
+    Foundation is free and widely used. It groups requirements by area (authentication, session
+    management, access control, input handling, cryptography, logging, configuration and others)
+    and defines three levels: Level 1 for every application, Level 2 for applications that hold
+    sensitive data, Level 3 for the most critical. A requirement in its style:
+  </p>
+  <blockquote>Verify that the application ends the session at the server when the user signs out.</blockquote>
+  <p>
+    A principle such as complete mediation guides an inspector. A requirement can be failed by an
+    observation. A threat model asks what can go wrong in this system; a standard asks whether this
+    system does what careful systems are known to need. A report states which version of the
+    standard it used, since versions differ in numbering and content.
+  </p>
+
+  <h2 id="review">2. A review is a measurement</h2>
+  <table>
+    <tr><th>Verdict</th><th>Means</th></tr>
+    <tr><td>pass</td><td>checked, with evidence that the system does it</td></tr>
+    <tr><td>fail</td><td>checked, with evidence that it does not</td></tr>
+    <tr><td>not applicable</td><td>the system has no such feature</td></tr>
+    <tr><td>not checked</td><td>applicable, and the review did not get to it</td></tr>
+  </table>
+  <p>
+    Evidence is an observation another person can repeat: a request and its response, a line of
+    source, a configuration value. &ldquo;Not checked&rdquo; is a result. A review with thirty passes
+    and seventy rows left blank reads as a clean bill of health unless the count of unchecked rows is
+    stated.
+  </p>
+
+  <h2 id="checklist">3. A checklist, filled in</h2>
+  <p>Ten requirements on the sign-in and sessions of the bike-share service:</p>
+<pre>Part 3: verification checklist
+  pass: 4, fail: 4, not checked: 1, not applicable: 1
+  applicable 9; checked 8 (89% coverage); passed 4 of 8 checked
+    FAIL  passwords are checked against a list of breached passwords: 'password1' was accepted at sign-up
+    FAIL  repeated failed sign-ins are slowed or blocked: 200 failed attempts in 60 s, none refused
+    FAIL  sessions end on sign-out, at the server: old token still accepted after sign-out
+    FAIL  every request for a ride record checks that the rider owns it: rider A read rider B's ride by changing the number</pre>
+  <table>
+    <tr><th>Quantity</th><th>Value</th></tr>
+    <tr><td>applicable</td><td>9 of 10</td></tr>
+    <tr><td>checked (coverage)</td><td>8 of 9, 89%</td></tr>
+    <tr><td>passed</td><td>4 of the 8 checked</td></tr>
+  </table>
+  <p>
+    Each failure's evidence is a small experiment. The fourth failure, one rider reading another's
+    rides by changing a number, is a broken access control; no automated scanner would have found
+    it. &ldquo;50% compliant&rdquo; is not a measure of security: that one failure outweighs the four
+    passes. Failures are findings, ranked by the threat each enables. Coverage bounds every
+    conclusion, and nothing is known about the unchecked row. A full pass means that the listed
+    requirements are met; it says nothing about threats the standard does not list.
+  </p>
+
+  <h2 id="surface">4. The attack surface</h2>
+  <p>
+    Manadhata and Wing (2011) define a system's attack surface as the resources an attacker can use
+    against it:
+  </p>
+  <table>
+    <tr><th>Resource</th><th>Is</th><th>In the bike-share service</th></tr>
+    <tr><td>entry and exit points</td><td>methods through which data enters or leaves</td><td>every endpoint of the gateway and the admin console; the lock's status report</td></tr>
+    <tr><td>channels</td><td>the means of connecting</td><td>open ports; the radio link to the locks</td></tr>
+    <tr><td>untrusted data</td><td>persistent data an attacker can write and the system reads</td><td>profile fields; an uploaded import file</td></tr>
+  </table>
+  <p>
+    A resource is on the surface if someone outside can reach it. Exit points count: an endpoint
+    that returns configuration is on the surface even if it accepts no input. The boundary crossings
+    of the data-flow diagram show where to look.
+  </p>
+
+  <h2 id="weights">5. Damage potential and effort</h2>
+  <div class="def"><span class="tag">Definition (contribution of a resource)</span>
+    \[ \text{contribution} = \frac{\text{damage potential}}{\text{effort}} \]
+    Damage potential rises with the privilege of the code behind the resource. Effort rises with the
+    access rights an attacker needs to reach it. The surface is reported as three sums, one per kind
+    of resource.
+  </div>
+  <table>
+    <tr><th>Entry point</th><th>Privilege (damage)</th><th>Access needed (effort)</th><th class="num">Contribution</th></tr>
+    <tr><td><code>GET /debug/config</code></td><td>admin: 5</td><td>anonymous: 1</td><td class="num">5.0</td></tr>
+    <tr><td><code>POST /signin</code></td><td>service: 3</td><td>anonymous: 1</td><td class="num">3.0</td></tr>
+    <tr><td><code>POST /admin/refund</code></td><td>admin: 5</td><td>operator: 4</td><td class="num">1.25</td></tr>
+  </table>
+  <p>
+    The numbers given to privilege and access levels are ordinal judgments turned into numbers so
+    that they can be summed. An administrative endpoint open to anonymous callers is the worst case
+    on both counts.
+  </p>
+
+  <h2 id="versions">6. Two versions compared</h2>
+  <figure>
+    <img src="../topics/figures/security/sv-surface.svg" alt="Attack surface of two versions in three parts. Entry points: 11 with a value of 29.0 in version 1, 10 with 20.2 in version 2. Channels: 5 with 8.0, then 4 with 3.8. Untrusted data: 3 with 9.5, then 3 with 5.8.">
+    <figcaption>Version 2 removes the debug endpoint and its port, requires an operator for the import, and makes the admin console and the database reachable from inside only.</figcaption>
+  </figure>
+<pre>Part 1: attack surface (damage potential / effort, summed)
+  version   entry points  value    channels  value    untrusted data  value
+  1                   11   29.0           5    8.0                 3    9.5
+  2                   10   20.2           4    3.8                 3    5.8
+  entry points open to anyone: 6 in version 1, 4 in version 2
+  largest contributions in version 1: GET /debug/config (5.0); POST /admin/import (5.0); POST /signin (3.0)</pre>
+  <p>
+    The count of entry points fell by one and their value by about a third, because the changes
+    removed or restricted the high-privilege, low-effort resources. The measure is a triple,
+    compared part by part between versions of one system; the sum of the three has no meaning, and
+    neither does a comparison across systems. A smaller surface is fewer places to defend. It says
+    nothing about how well they are defended.
+  </p>
+  <p>Counts that need no weights and can be taken from a running system:</p>
+  <table>
+    <tr><th>Count</th><th>How</th></tr>
+    <tr><td>ports published to the outside</td><td>the deployment's configuration; a port scan of your own host</td></tr>
+    <tr><td>endpoints that answer without sign-in</td><td>request each one in a fresh session</td></tr>
+    <tr><td>endpoints that change state without sign-in</td><td>the subset that accepts a state-changing request</td></tr>
+    <tr><td>administrative functions reachable from outside</td><td>as above, for administrative paths</td></tr>
+  </table>
+
+  <h2 id="deps">7. What the system is made of</h2>
+  <figure>
+    <img src="../topics/figures/security/sv-deps.svg" alt="A dependency graph. The ride service declares five packages: a web framework, a JSON library, a logging library, a database driver and a geography utility. These bring in nine more: an HTTP core, a TLS library, a template engine, a configuration loader, a mathematics library, an XML parser, a codec, an expression language and a YAML parser. Four carry a known vulnerability: the logging library with score 10.0, the YAML parser with 9.8, the XML parser with 7.5 and the codec with 5.3.">
+    <figcaption>The ride service's dependencies: 5 declared, 14 in all.</figcaption>
+  </figure>
+  <p>
+    A direct dependency is one the team names in its build file. A transitive dependency arrives
+    because another dependency needs it. The ride service's team declared 5 components and ships 14;
+    of the 4 with a known vulnerability, it chose 1.
+  </p>
+  <p>
+    On 9 December 2021 a flaw in the Java logging library Log4j was disclosed (CVE-2021-44228,
+    &ldquo;Log4Shell&rdquo;): a logged string could make a server fetch and run remote code. Its
+    severity score was 10.0, the maximum. The first question for every organization was where it was
+    running the library, and that is a question about transitive dependencies.
+  </p>
+
+  <h2 id="sbom">8. The bill of materials and known vulnerabilities</h2>
+  <div class="def"><span class="tag">Definition (software bill of materials, SBOM)</span>
+    A machine-readable list of every component in a piece of software: name, version, supplier, and
+    how the components depend on each other. The standard formats are CycloneDX and SPDX.
+  </div>
+  <p>
+    A bill of materials is produced by a tool from the build or from the built artifact, such as a
+    container image. Known vulnerabilities are catalogued publicly: a CVE (Common Vulnerabilities
+    and Exposures) identifier names one vulnerability in one product, and a CVSS (Common
+    Vulnerability Scoring System) score from 0 to 10 rates its severity, with 9.0 and above called
+    critical. A scanner lists the components, looks each one up, and reports the matches:
+  </p>
+<pre>Part 2: dependencies of the ride service
+  direct: 5   all, including transitive: 14   transitive only: 9
+  components with a known vulnerability: 4
+    10.0  log-lib 2.14       ADV-2021-001  fixed in 2.17  (direct)  ride-service -&gt; log-lib 2.14
+     9.8  yaml-parser 1.26   ADV-2022-031  fixed in 2.0  (transitive)  ride-service -&gt; log-lib 2.14 -&gt; config-loader 1.2 -&gt; yaml-parser 1.26
+     7.5  xml-parser 2.7     ADV-2022-014  fixed in 2.9  (transitive)  ride-service -&gt; geo-utils 1.4 -&gt; xml-parser 2.7
+     5.3  codec 1.9          ADV-2020-007  fixed in 1.13  (transitive)  ride-service -&gt; web-framework 5.2 -&gt; http-core 4.4 -&gt; codec 1.9
+  of these, declared by the team itself: 1</pre>
+  <p>
+    The chain on the right of each line shows which of the team's own choices brings the component
+    in, which is what the team needs in order to act.
+  </p>
+
+  <h2 id="scan">9. Reading a dependency scan</h2>
+  <table>
+    <tr><th>Question</th><th>Why it matters</th></tr>
+    <tr><td>is the vulnerable code reachable in this system?</td><td>many matches are in functions never called</td></tr>
+    <tr><td>is there a fixed version, and does upgrading break anything?</td><td>a finding with no fix needs a different response</td></tr>
+    <tr><td>is the match right?</td><td>name collisions give false positives</td></tr>
+    <tr><td>how old are the components overall?</td><td>age predicts both findings and the cost of upgrading</td></tr>
+  </table>
+  <p>
+    The severity score rates the vulnerability in general. A critical flaw in a code path the system
+    never executes is a lower risk than a moderate one on the sign-in page. A scan reports known
+    vulnerabilities in listed components, so a clean scan is a floor. Two scanners consult different
+    databases and match names differently, and give two lists. A measure worth tracking: the number
+    of components with a critical finding and an available fix, and how long each has been open.
+  </p>
+
+  <h2 id="dynamic">10. Static and dynamic analysis</h2>
+  <table>
+    <tr><th></th><th>Static analysis</th><th>Dynamic analysis</th></tr>
+    <tr><td>Examines</td><td>the source or the built artifact</td><td>the running system, from outside</td></tr>
+    <tr><td>Sees</td><td>all code paths, including unreachable ones</td><td>only what it manages to reach</td></tr>
+    <tr><td>Typical findings</td><td>dangerous calls, hard-coded secrets, vulnerable components</td><td>missing protections in responses, inputs that are reflected or executed</td></tr>
+    <tr><td>Typical error</td><td>reports problems that cannot happen</td><td>misses pages it never found</td></tr>
+  </table>
+  <p>
+    A dynamic scanner works in three steps. It crawls, following links and forms to discover pages.
+    It scans passively, reading every response for problems visible without attacking. It may then
+    scan actively, sending crafted inputs and watching for a reaction.
+  </p>
+  <table>
+    <tr><th></th><th>Passive</th><th>Active</th></tr>
+    <tr><td>Sends</td><td>ordinary requests</td><td>attack patterns</td></tr>
+    <tr><td>Finds</td><td>missing security headers, cookies without flags, version banners</td><td>injection, cross-site scripting, path traversal</td></tr>
+    <tr><td>Risk to the target</td><td>that of a visitor</td><td>may change or destroy data</td></tr>
+    <tr><td>Time</td><td>minutes</td><td>hours</td></tr>
+  </table>
+
+  <h2 id="dast">11. What a dynamic scanner finds</h2>
+  <table>
+    <tr><th>Finds well</th><th>Finds poorly or not at all</th></tr>
+    <tr><td>a cookie without the Secure or HttpOnly flag</td><td>one rider reading another rider's rides</td></tr>
+    <tr><td>missing headers that restrict framing and scripts</td><td>a refund without a second approval</td></tr>
+    <tr><td>a directory listing or a backup file</td><td>a session that survives sign-out</td></tr>
+    <tr><td>input reflected into a page unescaped</td><td>anything behind a sign-in it could not perform</td></tr>
+  </table>
+  <p>
+    A scanner does not know what a user should be allowed to do, so authorization and business rules
+    are invisible to it. Its false positives include headers reported missing where they are not
+    needed; its false negatives include every page the crawler never reached. A scan's report states
+    what was scanned: which addresses, signed in or not, passive or active.
+  </p>
+
+  <h2 id="authorization">12. Authorization</h2>
+  <p>
+    Scanning sends attacks. It is done only against a system you own, running on your own machine,
+    or a system whose owner has given written permission with a scope and a time. An active scan
+    against a system you do not control is unauthorized access under computer-misuse law, whatever
+    the intent. In this course the targets are the reference store on your own laptop and, with the
+    owner's written permission, a test instance of your project system.
+  </p>
+
+  <h2 id="reconcile">13. Predictions against findings</h2>
+  <figure>
+    <img src="../topics/figures/security/sv-reconcile.svg" alt="Four boxes. Predicted and found, 3: leaked passwords reused, replayed unlock command, rider positions read; the model was right, fix. Found, not predicted, 3: session survives sign-out, debug endpoint publishes configuration, log library with a critical known vulnerability; the model has a gap, revise it. Predicted, tested, not found, 3: flood of unlock requests, rider token used for override, false position ends ride; a control works, or the test was weak. Predicted, not tested, 2: card details in logs, refunds denied afterwards; unknown, say so.">
+    <figcaption>The eight threats of the threat model against six findings from the review and the scans.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Outcome</th><th>What it says</th><th>What to do</th></tr>
+    <tr><td>predicted and found</td><td>the model was right</td><td>fix by rank</td></tr>
+    <tr><td>found, not predicted</td><td>the model has a gap</td><td>fix, then ask why the model missed it</td></tr>
+    <tr><td>predicted, tested, not found</td><td>a control works, or the test was too weak to show otherwise</td><td>state which test, and how hard it tried</td></tr>
+    <tr><td>predicted, not tested</td><td>unknown</td><td>report as unknown</td></tr>
+  </table>
+  <p>
+    Each surprise says something about the method. The debug endpoint was not on the diagram: the
+    model described the intended system. The vulnerable library is a kind of threat that STRIDE on a
+    data-flow diagram does not raise. The session flaw sits inside a process the diagram drew as one
+    box. &ldquo;Not found&rdquo; is the outcome most often over-read: one failed attempt to use a
+    rider's token for an operator's action is not evidence that authorization is sound.
+  </p>
+
+  <h2 id="report">14. Reporting a finding</h2>
+  <table>
+    <tr><th>Field</th><th>Content</th></tr>
+    <tr><td>asset and effect</td><td>what is exposed or changed, for whom</td></tr>
+    <tr><td>evidence</td><td>the request and response, or the line of source</td></tr>
+    <tr><td>reproduction</td><td>steps another person can follow</td></tr>
+    <tr><td>severity</td><td>likelihood and impact, with the argument</td></tr>
+    <tr><td>response</td><td>mitigate, eliminate, transfer or accept, and who decides</td></tr>
+  </table>
+  <table>
+    <tr><th>Claim</th><th>Support</th></tr>
+    <tr><td>&ldquo;these weaknesses exist&rdquo;</td><td>strong: each has evidence</td></tr>
+    <tr><td>&ldquo;these controls held against these tests&rdquo;</td><td>as strong as the tests</td></tr>
+    <tr><td>&ldquo;the system is secure&rdquo;</td><td>not supported by any amount of testing</td></tr>
+  </table>
+  <p>
+    A security evaluation concludes with a list of findings, a list of controls that held, a
+    statement of coverage, and the assumptions under which the rest is believed. Findings about a
+    real system go to its owner and to nobody else.
+  </p>
+
+  <h2 id="hands">15. Hands-on</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/security/surface.py"><code>surface.py</code></a> and run
+    <code>python3 surface.py</code>. Predict, then run:
+    <ul>
+      <li>In version 2, make <code>GET /health</code> reachable from inside only. Which of the three values changes, and by how much?</li>
+      <li>Upgrade <code>log-lib</code> to a version without the configuration loader (remove its dependency). How many components remain, and how many findings?</li>
+      <li>Mark the unchecked requirement as failed. What happens to coverage and to the pass count?</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">16. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: the pass rate as a score</span>
+    A percentage of requirements passed rewards checking the easy rows and hides the one failure that matters.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: blank rows</span>
+    An unchecked requirement left out of the report is read as a pass.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the clean scan</span>
+    A scanner reports what it knows about what it reached. The pages behind the sign-in and the rules of the business are outside both.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: severity without context</span>
+    A list sorted by the published score alone puts unreachable code above the reachable flaw on the sign-in page.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: scanning without permission</span>
+    Good intent is no defense. Scope and permission are written down before the first request.
+  </div>
+
+  <h2 id="reading">17. Reading</h2>
+  <ul>
+    <li>P. K. Manadhata and J. M. Wing, &ldquo;An Attack Surface Metric&rdquo;, <em>IEEE Transactions on Software Engineering</em>, 37(3), 2011 (critique paper).</li>
+    <li>OWASP Foundation, <em>Application Security Verification Standard</em>: the Level 1 requirements for authentication and session management.</li>
+  </ul>
+
+  <h2 id="ex">18. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      A review covers 60 requirements: 6 are not applicable, 30 pass, 9 fail, and the rest were not reached. Report applicable, coverage, and the pass count in a form that cannot be misread.
+      <details><summary>solution</summary>
+        Applicable: \(60 - 6 = 54\). Checked: \(30 + 9 = 39\), coverage \(39/54 = 72\%\). Not checked: 15.
+        &ldquo;30 of the 39 requirements checked passed; 9 failed; 15 applicable requirements were not checked.&rdquo;
+      </details>
+    </li>
+    <li>
+      With privilege values user 1, service 3, admin 5 and access values anonymous 1, user 2, operator 4, compute the entry-point value of: an anonymous service endpoint, two user-level service endpoints, and one operator-only admin endpoint. The team then opens the admin endpoint to anonymous callers by mistake. What is the new value?
+      <details><summary>solution</summary>
+        \(3/1 + 2 \times 3/2 + 5/4 = 3 + 3 + 1.25 = 7.25\). After the mistake the admin endpoint contributes
+        \(5/1 = 5\): the total is \(11\), a rise of about half with no change in the count of endpoints.
+      </details>
+    </li>
+    <li>
+      Why is it wrong to say that system A, with an entry-point value of 12, is more secure than system B, with 30?
+      <details><summary>solution</summary>
+        The values depend on how each team enumerated its resources and assigned the ordinal numbers,
+        so they are not on a common scale. The measure says nothing about how well each entry point is
+        defended. It supports comparing versions of one system measured the same way.
+      </details>
+    </li>
+    <li>
+      A service declares 8 dependencies; its bill of materials lists 131 components. A scan reports 2 critical findings, both in transitive components. Name two things the team needs to know before deciding what to do.
+      <details><summary>solution</summary>
+        Which declared dependency brings each component in (so it knows what to upgrade or replace),
+        and whether the vulnerable code is reachable in this service. Also: whether a fixed version
+        exists and whether the upgrade is compatible.
+      </details>
+    </li>
+    <li>
+      Classify each as better found by a dependency scan, a passive dynamic scan, an active dynamic scan, or a manual check against a requirement: (a) the session cookie lacks HttpOnly; (b) a search field's input is returned unescaped in the page; (c) an old XML library with a published flaw; (d) a user can cancel another user's order.
+      <details><summary>solution</summary>
+        (a) passive dynamic scan. (b) active dynamic scan (a passive scan may notice reflection, but
+        confirming it needs crafted input). (c) dependency scan. (d) a manual check: no scanner knows
+        whose order it is.
+      </details>
+    </li>
+    <li>
+      A team's report says: &ldquo;The scanner found no high-severity issues, so the application is secure.&rdquo; Rewrite the sentence so that it claims what the evidence supports.
+      <details><summary>solution</summary>
+        For example: &ldquo;A passive scan of the 14 pages reachable without sign-in, run on 3 March with
+        version X of the scanner, reported no high-severity alerts. Pages behind sign-in were not
+        scanned, and no active scan was run.&rdquo;
+      </details>
+    </li>
+    <li>
+      A threat model predicted 10 threats. Testing confirmed 4, tested 3 others without finding them, and did not test 3. Testing also produced 5 findings nobody predicted. Give the four counts, and say which is the strongest evidence about the quality of the threat model.
+      <details><summary>solution</summary>
+        Predicted and found 4; predicted, tested, not found 3; predicted, not tested 3; found, not
+        predicted 5. The last: more surprises than confirmations says the model missed whole areas,
+        and the kinds of surprise show which.
+      </details>
+    </li>
+    <li>
+      A classmate wants to run an active scan against the university's course-registration site &ldquo;to practice&rdquo;. What do you tell them?
+      <details><summary>solution</summary>
+        No. They do not own it and have no written permission; an active scan sends attacks that can
+        change data or degrade service, and doing so is unauthorized access whatever the intent.
+        Practice on a system running on their own machine.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>E. W. Dijkstra, &ldquo;Notes on Structured Programming&rdquo;, in O.-J. Dahl, E. W. Dijkstra and C. A. R. Hoare, <em>Structured Programming</em>, Academic Press, 1972.</li>
+    <li>P. K. Manadhata and J. M. Wing, &ldquo;An Attack Surface Metric&rdquo;, <em>IEEE Transactions on Software Engineering</em>, 37(3), 2011.</li>
+    <li>National Vulnerability Database, CVE-2021-44228.</li>
+    <li>OWASP Foundation, <em>Application Security Verification Standard</em>.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Security Verification v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number in this chapter is printed by <code>surface.py</code>; all values are illustrative.
+  </footer>
+</div>
+</body>
+</html>

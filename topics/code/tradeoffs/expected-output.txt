@@ -1,0 +1,46 @@
+Part 1: scenarios
+  scenario        weight   worst -> best (utility 0 -> 100)            current   utility now
+  latency            35   4000:0, 1800:40, 800:80, 300:100              1800         40
+                           (ms, p95 of a trip plan at peak)
+  availability       30   240:0, 90:45, 20:85, 4:100                      90         45
+                           (minutes of downtime a month)
+  freshness          20   300:0, 60:60, 30:80, 10:100                     30         80
+                           (s, age of vehicle positions shown)
+  modifiability      15   60:0, 25:35, 10:75, 3:100                       25         35
+                           (days to add a transit agency's feed)
+  weighted utility of the system today: 4875 of 10000
+
+Part 2: strategies and their benefit (weight x change in utility)
+  A cache trip plans for 60 s          benefit   1065   (latency 1800 -> 700: +1540; freshness 30 -> 75: -475)
+  B second region with failover        benefit   1761   (availability 90 -> 15: +1341; latency 1800 -> 1500: +420)
+  C precompute the transfer graph      benefit   1260   (latency 1800 -> 900: +1260)
+  D adapter layer for agency feeds     benefit    707   (modifiability 25 -> 8: +707)
+  E health checks, automatic restart   benefit    857   (availability 90 -> 40: +857)
+  F rewrite the planner's core         benefit   1670   (latency 1800 -> 500: +1820; modifiability 25 -> 35: -150)
+
+Part 3: return on investment (benefit per thousand dollars)
+  strategy                               cost   benefit   return   rank by benefit   rank by return
+  A cache trip plans for 60 s              30      1065     35.5                 4                1
+  B second region with failover           220      1761      8.0                 1                5
+  C precompute the transfer graph          90      1260     14.0                 3                3
+  D adapter layer for agency feeds         70       707     10.1                 6                4
+  E health checks, automatic restart       25       857     34.3                 5                2
+  F rewrite the planner's core            400      1670      4.2                 2                6
+
+Part 4: a budget of 250 thousand dollars
+  taken in order of return:  benefit 3889, cost 215: A; E; C; D
+  best subset (all 64 tried): benefit 3889, cost 215: A; C; D; E
+  best subset if A is ruled out: benefit 2824, cost 185: C; D; E
+  A and C together: both act on latency; their benefits do not add (see the text)
+    if A and C together reach 500 ms: latency benefit 1820, against 1540 + 1260 = 2800 when added
+    C's benefit once A is in place: 280 for 90 thousand dollars, a return of 3.1
+    the chosen set's benefit, corrected: 2909, not 3889; without C: 2629 for 125 thousand dollars
+
+Part 5: the estimates as ranges (improvement and side effect within 40% either way, cost within 25%; 10,000 draws)
+  strategy                               first by return   in the top three   in the best subset   benefit below zero
+  A cache trip plans for 60 s                      51%               100%                  99%                  0%
+  B second region with failover                     0%                 4%                   9%                  0%
+  C precompute the transfer graph                   0%                75%                  91%                  0%
+  D adapter layer for agency feeds                  0%                22%                  90%                  0%
+  E health checks, automatic restart               49%               100%                  99%                  0%
+  F rewrite the planner's core                      0%                 0%                   0%                  0%

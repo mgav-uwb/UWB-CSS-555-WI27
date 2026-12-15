@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img"><title>A utility-response curve</title>
+<rect width="880" height="340" fill="#fff"/>
+<line x1="80.0" y1="280.0" x2="840.0" y2="280.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="70.0" y="284.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">0</text>
+<line x1="80.0" y1="232.0" x2="840.0" y2="232.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="70.0" y="236.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">20</text>
+<line x1="80.0" y1="184.0" x2="840.0" y2="184.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="70.0" y="188.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">40</text>
+<line x1="80.0" y1="136.0" x2="840.0" y2="136.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="70.0" y="140.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">60</text>
+<line x1="80.0" y1="88.0" x2="840.0" y2="88.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="70.0" y="92.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">80</text>
+<line x1="80.0" y1="40.0" x2="840.0" y2="40.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="70.0" y="44.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">100</text>
+<text x="22.0" y="28.0" font-size="16.2" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">utility</text>
+<polyline points="80.0,280.0 531.9,184.0 737.3,88.0 840.0,40.0" fill="none" stroke="#2a62a8" stroke-width="2.6"/>
+<circle cx="80.0" cy="280.0" r="4.5" fill="#2a62a8" fill-opacity="0.8"/>
+<text x="80.0" y="300.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">4000</text>
+<circle cx="531.9" cy="184.0" r="4.5" fill="#2a62a8" fill-opacity="0.8"/>
+<text x="531.9" y="300.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">1800</text>
+<circle cx="737.3" cy="88.0" r="4.5" fill="#2a62a8" fill-opacity="0.8"/>
+<text x="737.3" y="300.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">800</text>
+<circle cx="840.0" cy="40.0" r="4.5" fill="#2a62a8" fill-opacity="0.8"/>
+<text x="840.0" y="300.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">300</text>
+<text x="460.0" y="324.0" font-size="16.2" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">p95 of a trip plan at peak (ms): worst case at the left, best at the right</text>
+<line x1="531.9" y1="280.0" x2="531.9" y2="184.0" stroke="#5c6270" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="531.9" cy="184.0" r="5.5" fill="#5c6270" fill-opacity="0.8"/>
+<text x="519.9" y="172.0" font-size="16.2" fill="#5c6270" text-anchor="end" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">today: 1800 ms, utility 40</text>
+<line x1="716.8" y1="280.0" x2="716.8" y2="97.6" stroke="#0a7d4d" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="716.8" cy="97.6" r="5.5" fill="#0a7d4d" fill-opacity="0.8"/>
+<text x="704.8" y="81.6" font-size="16.2" fill="#0a7d4d" text-anchor="end" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">C: precompute: 900 ms, utility 76</text>
+<line x1="757.8" y1="280.0" x2="757.8" y2="78.4" stroke="#b3312c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="757.8" cy="78.4" r="5.5" fill="#b3312c" fill-opacity="0.8"/>
+<text x="745.8" y="66.4" font-size="16.2" fill="#b3312c" text-anchor="end" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">A: cache: 700 ms, utility 84</text>
+</svg>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · In-Class Activity 12: A Three-Participant Pilot Test</title>
+  <link rel="stylesheet" href="../../../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design · In-Class Activity 12</p>
+  <h1>Run a Three-Participant Pilot Test</h1>
+  <p class="meta">Project teams, in pairs of teams · 40 minutes · one submission per team on Canvas before you leave · graded on completion and good-faith effort</p>
+
+  <p>Your team tests one task on your project system with three members of your partner team, then supplies
+  three participants for theirs. A team whose system cannot be shown in class uses the reference store with
+  this task: <em>&ldquo;Order one black tea and one green tea, to be delivered to Pat Morgan, 18 Harbor Lane, Bothell.&rdquo;</em></p>
+
+  <h2>Part 1: prepare (5 minutes, before any participant arrives)</h2>
+  <table>
+    <tr><th style="width:34%">Item</th><th>Your entry</th></tr>
+    <tr><td>The task, as a goal in the user's words, with any data the participant needs</td><td class="fill" style="height:4.5em"></td></tr>
+    <tr><td>Success rule: what the observer must see to record a success</td><td class="fill" style="height:3.5em"></td></tr>
+    <tr><td>Time limit after which the facilitator helps (record as success with help)</td><td class="fill"></td></tr>
+    <tr><td><strong>Prediction:</strong> how many of the three will succeed unaided</td><td class="fill"></td></tr>
+    <tr><td><strong>Prediction:</strong> the typical time, in seconds</td><td class="fill"></td></tr>
+    <tr><td><strong>Prediction:</strong> the one place participants will have the most trouble</td><td class="fill" style="height:3.5em"></td></tr>
+  </table>
+  <p>Roles in your team: one <strong>facilitator</strong> (reads the script, does not help), one or two
+  <strong>observers</strong> (one keeps the time and the event log).</p>
+
+  <h2>Part 2: three sessions (13 minutes)</h2>
+  <p>One participant at a time; the other two wait out of sight of the screen. The facilitator reads:</p>
+  <blockquote>&ldquo;We are testing the system, not you. Please say aloud what you are looking at, what you are
+  trying to do and what you expect. I cannot answer questions about the system while you work. You may stop at
+  any time. Here is the task.&rdquo;</blockquote>
+  <p>Allowed prompts: &ldquo;Please keep talking.&rdquo; &ldquo;What are you looking for?&rdquo; &ldquo;What did you expect to happen?&rdquo;</p>
+  <table>
+    <tr><th style="width:14%">Participant</th><th style="width:22%">Outcome (success / with help / failure)</th><th style="width:12%">Time (s)</th><th>Event log: what they did and said, with times</th></tr>
+    <tr><td>1</td><td class="fill"></td><td class="fill"></td><td class="fill" style="height:7em"></td></tr>
+    <tr><td>2</td><td class="fill"></td><td class="fill"></td><td class="fill" style="height:7em"></td></tr>
+    <tr><td>3</td><td class="fill"></td><td class="fill"></td><td class="fill" style="height:7em"></td></tr>
+  </table>
+  <p>After the task, each participant answers the ten statements, from 1 (strongly disagree) to 5 (strongly agree):</p>
+  <table>
+    <tr><th style="width:4%"></th><th>Statement</th><th style="width:8%">P1</th><th style="width:8%">P2</th><th style="width:8%">P3</th></tr>
+    <tr><td>1</td><td>I think that I would like to use this system frequently.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>2</td><td>I found the system unnecessarily complex.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>3</td><td>I thought the system was easy to use.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>4</td><td>I think that I would need the support of a technical person to be able to use this system.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>5</td><td>I found the various functions in this system were well integrated.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>6</td><td>I thought there was too much inconsistency in this system.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>7</td><td>I would imagine that most people would learn to use this system very quickly.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>8</td><td>I found the system very cumbersome to use.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>9</td><td>I felt very confident using the system.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>10</td><td>I needed to learn a lot of things before I could get going with this system.</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+  <p>Then swap: your team supplies three participants for the partner team (15 minutes).</p>
+
+  <h2>Part 3: compute and compare (10 minutes)</h2>
+  <p>The 95% interval for a success rate from three participants (adjusted Wald):</p>
+  <table>
+    <tr><th>Unaided successes of 3</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th></tr>
+    <tr><td>Interval for the true rate</td><td class="num">0% to 62%</td><td class="num">6% to 80%</td><td class="num">20% to 94%</td><td class="num">38% to 100%</td></tr>
+  </table>
+  <p>Questionnaire score per participant: odd items, answer − 1; even items, 5 − answer; add the ten; multiply by 2.5.</p>
+  <table>
+    <tr><th style="width:44%">Result</th><th style="width:20%">Predicted</th><th>Measured</th></tr>
+    <tr><td>Unaided successes of 3, with the interval</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>Time, successes only: each time, and the median</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>The place of most trouble</td><td class="fill"></td><td class="fill" style="height:3.5em"></td></tr>
+    <tr><td>Questionnaire scores, three values</td><td>not predicted</td><td class="fill"></td></tr>
+  </table>
+  <table>
+    <tr><th style="width:44%">Question</th><th>Your answer</th></tr>
+    <tr><td>The two most important problems, each with its evidence: how many participants, what they did and said</td><td class="fill" style="height:7em"></td></tr>
+    <tr><td>Was either on a list your team could have made by inspection? Was anything a surprise?</td><td class="fill" style="height:4.5em"></td></tr>
+    <tr><td>Who do your three participants stand for, and who not?</td><td class="fill" style="height:3.5em"></td></tr>
+    <tr><td>What would you change in the task or the script before a real test? (This is what a pilot is for.)</td><td class="fill" style="height:4.5em"></td></tr>
+  </table>
+
+  <div class="aside"><span class="tag">Rules</span>
+    Record no names: participants are P1, P2, P3. The data is for this course only.
+  </div>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!doctype html>
+<!-- CSS 555 course text: Maintainability from History.
+     Every number about TeaStore comes from topics/code/history/history.py run on release 1.4.2;
+     figures from tools/gen-history-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintainability from History - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Maintainability from History: Hotspots, Change Coupling, Debt</h1>
+  <blockquote class="epigraph">
+    Shipping first time code is like going into debt. A little debt speeds development so long as it
+    is paid back promptly with a rewrite.
+    <cite>W. Cunningham, &ldquo;The WyCash Portfolio Management System&rdquo;, OOPSLA Experience Report, 1992</cite>
+  </blockquote>
+
+  <p class="lead">
+    The previous chapter predicted where change would be costly. A version history records where
+    change happened. This chapter measures change frequency, hotspots, change coupling and the
+    location of fixes from that record, sets them against the structural predictions, and combines
+    the two into debt items that can be ranked. The example is again TeaStore, release 1.4.2.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#data">The repository as data</a></li>
+      <li><a href="#clean">Cleaning the data</a></li>
+      <li><a href="#frequency">Change frequency</a></li>
+      <li><a href="#hotspots">Hotspots</a></li>
+      <li><a href="#coupling">Change coupling</a></li>
+      <li><a href="#unexpected">Expected and unexpected coupling</a></li>
+      <li><a href="#defects">Defect clustering</a></li>
+      <li><a href="#debt">Architectural debt</a></li>
+      <li><a href="#cases">Three cases</a></li>
+      <li><a href="#rank">Ranking and reporting debt</a></li>
+      <li><a href="#scores">Single-number scores</a></li>
+      <li><a href="#hands">Hands-on: mine a history</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="data">1. The repository as data</h2>
+  <p>
+    A commit records which files changed and by how many lines, when, by whom, and a message. It does
+    not record why those files had to change together, how long the work took, or what was tried and
+    abandoned. The history is a by-product of everyday work: free of the observer effects of a
+    survey, and full of noise.
+  </p>
+  <figure>
+    <img src="../topics/figures/history/hs-years.svg" alt="Commits per year for TeaStore up to release 1.4.2: 520 in 2017, 545 in 2018, 71 in 2019, 158 in 2020, 113 in 2021 and 55 in 2022.">
+    <figcaption>TeaStore's commits per year, merges left out.</figcaption>
+  </figure>
+  <p>
+    Up to release 1.4.2 the repository holds 1,462 commits by 24 authors. Of these, 459 change a Java
+    source file that still exists; the rest touch build files, configuration, documentation, tests,
+    or code since deleted. Most of the activity is in 2017 and 2018, so statements about the history
+    are mostly statements about those years.
+  </p>
+
+  <h2 id="clean">2. Cleaning the data</h2>
+  <table>
+    <tr><th>Problem</th><th>Effect if ignored</th><th>Treatment</th></tr>
+    <tr><td>renames and moves</td><td>a file's history stops at the move</td><td>follow renames</td></tr>
+    <tr><td>mass commits (license headers, reformatting)</td><td>every file appears coupled to every other</td><td>drop commits over a size limit</td></tr>
+    <tr><td>merge commits</td><td>changes counted twice</td><td>leave merges out</td></tr>
+    <tr><td>deleted files</td><td>noise from code that no longer exists</td><td>count only files alive at the revision</td></tr>
+    <tr><td>generated and vendored code</td><td>large and churning, and not designed</td><td>exclude by path</td></tr>
+  </table>
+  <p>
+    TeaStore's code was moved to new package names in 2018. Without following renames the analysis
+    finds 167 commits that change a current Java file; with it, 459. An analysis that skipped this
+    step would report a quiet system. Always compare the number of commits used with the number in
+    the repository.
+  </p>
+  <p>The threats to validity, in the terms of <a href="measurement-as-evidence.html#validity"><em>Measurement as Evidence</em></a>:</p>
+  <table>
+    <tr><th>Threat</th><th>Kind</th></tr>
+    <tr><td>commit size is a team habit: hourly commits, or a week squashed into one</td><td>construct</td></tr>
+    <tr><td>&ldquo;fix&rdquo; in a message is a free-text label</td><td>construct</td></tr>
+    <tr><td>activity follows the roadmap: a file may be busy because that is where the product grew</td><td>internal</td></tr>
+    <tr><td>the history describes past changes; next year's may differ</td><td>external</td></tr>
+  </table>
+  <p>
+    Rankings of files within one repository, where habits are shared, survive most of these.
+    Comparisons between repositories mostly do not.
+  </p>
+
+  <h2 id="frequency">3. Change frequency</h2>
+  <figure>
+    <img src="../topics/figures/history/hs-share.svg" alt="A cumulative curve for TeaStore: share of all file changes against share of files, most changed first. Half of all changes fall on 23 percent of the files.">
+    <figcaption>How unevenly changes fall on TeaStore's 160 files.</figcaption>
+  </figure>
+  <p>
+    Commits per file have a median of 7, a 90th percentile of 23 and a maximum of 68. Half of all
+    changes fall on 37 of the 160 files. Most code is written and then left alone; the cost of change
+    is paid in a minority of files, which is why finding that minority is worth the effort.
+  </p>
+
+  <h2 id="hotspots">4. Hotspots</h2>
+  <div class="def"><span class="tag">Definition (hotspot)</span>
+    A file that is both large or complex and changed often. A simple score is
+    \(\text{commits} \times \text{lines of code}\), used only to rank the files of one system.
+  </div>
+  <figure>
+    <img src="../topics/figures/history/hs-hotspots.svg" alt="A scatter of TeaStore's 160 files: lines of code against commits. Most are small and changed fewer than 20 times. SetupController stands alone at 548 lines and 68 commits. TrackingFilter has 116 lines and 43 commits. DataGenerator has 304 lines and 24. PersistenceOrder has 166 lines and 5.">
+    <figcaption>Size against change frequency, per file. Dot color shows fix commits.</figcaption>
+  </figure>
+  <table>
+    <tr><th>File</th><th class="num">Commits</th><th class="num">Lines</th><th class="num">Fix commits</th><th>Reading</th></tr>
+    <tr><td>SetupController (image)</td><td class="num">68</td><td class="num">548</td><td class="num">9</td><td>the top hotspot by a factor of five</td></tr>
+    <tr><td>DataGenerator (persistence)</td><td class="num">24</td><td class="num">304</td><td class="num">3</td><td>large, moderately busy</td></tr>
+    <tr><td>TrackingFilter (registryclient)</td><td class="num">43</td><td class="num">116</td><td class="num">3</td><td>small but very busy</td></tr>
+    <tr><td>PersistenceOrder (persistence)</td><td class="num">5</td><td class="num">166</td><td class="num">0</td><td>large and quiet: no finding</td></tr>
+  </table>
+  <p>
+    The structural hypothesis of the previous chapter, that <code>SetupController</code> is where
+    image changes meet, is confirmed: it changes three times as often as the 90th-percentile file,
+    and 60% of all commits to the <code>image</code> module edit it. The module's mean of 59 lines
+    per class gives no hint of this.
+  </p>
+  <p>
+    A hotspot shows where change concentrates on code that is hard to change, and so where an
+    improvement would be used most. It does not show why. A file may be hot because it is badly
+    structured or because it is where the product is being built. Reading ten of its commits usually
+    settles which.
+  </p>
+
+  <h2 id="coupling">5. Change coupling</h2>
+  <div class="def"><span class="tag">Definition (change coupling)</span>
+    Two files are change-coupled when they are changed in the same commits more often than chance
+    would give. Its degree:
+    \[ \text{degree}(A, B) = \frac{\text{commits changing both}}{\text{commits changing the less-changed of the two}} \]
+  </div>
+  <p>
+    Also called logical or temporal coupling (Gall, Hajek and Jazayeri, 1998). Two choices belong to
+    the measurement procedure and are stated with the results: a minimum number of shared commits
+    (here 5), without which two files changed once together score 100%, and a size limit on commits
+    (here 30 files). The same computation over modules asks how often a module can be changed alone.
+  </p>
+  <table>
+    <tr><th>Modules</th><th class="num">Commits together</th><th class="num">Share of the less-changed module's commits</th></tr>
+    <tr><td>auth and webui</td><td class="num">13</td><td class="num">59%</td></tr>
+    <tr><td>auth and persistence</td><td class="num">11</td><td class="num">50%</td></tr>
+    <tr><td>entities and webui</td><td class="num">5</td><td class="num">45%</td></tr>
+    <tr><td>entities and image</td><td class="num">5</td><td class="num">45%</td></tr>
+  </table>
+  <p>
+    Sixteen percent of TeaStore's commits touch more than one module. More than half of the commits
+    to <code>auth</code> also change <code>webui</code>: whatever the build files say, that service
+    is seldom changed alone.
+  </p>
+
+  <h2 id="unexpected">6. Expected and unexpected coupling</h2>
+  <table>
+    <tr><th></th><th>Structure says coupled</th><th>Structure says independent</th></tr>
+    <tr><td><strong>History says coupled</strong></td><td>expected: a class and its helper</td><td><strong>unexpected: the finding</strong></td></tr>
+    <tr><td><strong>History says independent</strong></td><td>a dependency on something stable</td><td>expected</td></tr>
+  </table>
+  <p>
+    Change coupling inside a module is cohesion. Across modules it is the cost the decomposition was
+    meant to avoid. With no dependency in the code at all, it marks a decision that both files embody
+    and neither hides. TeaStore has 146 file pairs with five or more shared commits inside one module
+    and 16 across modules. The strongest of the 16:
+  </p>
+  <table>
+    <tr><th>Files, in different services</th><th class="num">Changed together</th><th class="num">Degree</th></tr>
+    <tr><td>AuthStartup and WebuiStartup</td><td class="num">10 times</td><td class="num">59%</td></tr>
+    <tr><td>AuthStartup and RecommenderStartup</td><td class="num">10 times</td><td class="num">59%</td></tr>
+    <tr><td>RecommenderStartup and WebuiStartup</td><td class="num">8 times</td><td class="num">44%</td></tr>
+  </table>
+  <p>
+    No service imports another, and the module matrix of the previous chapter showed them
+    independent. Yet each service has its own start-up class, and these are edited together: the same
+    start-up logic exists in several copies. Duplication is coupling that an import graph cannot
+    see.
+  </p>
+  <p>
+    The partners of a hotspot distinguish two problems. <code>SetupController</code>'s most frequent
+    partner shares only 18% of its commits: it mostly changes alone, for its own several reasons,
+    which is a cohesion problem and calls for splitting it. A hotspot that always changes with the
+    same other files has a coupling problem, and the remedy is to hide the decision they share.
+  </p>
+
+  <h2 id="defects">7. Defect clustering</h2>
+  <p>
+    Fix commits are found through an issue tracker, where commits link to issues labelled as defects,
+    or through the commit message. By message (fix, bug, defect, fault, broken, crash, repair), 62 of
+    TeaStore's 459 commits are fixes, 14%. The label needs validating: Herzig, Just and Zeller (2013)
+    found about a third of the issue reports filed as bugs in five projects were not bugs, and
+    free-text messages are looser still. Read a sample and report how many were right.
+  </p>
+  <table>
+    <tr><th>Module</th><th class="num">Lines</th><th class="num">Commits</th><th class="num">Fix commits</th><th class="num">Fixes per 1,000 lines</th></tr>
+    <tr><td>registryclient</td><td class="num">1,650</td><td class="num">157</td><td class="num">29</td><td class="num">17.6</td></tr>
+    <tr><td>recommender</td><td class="num">875</td><td class="num">71</td><td class="num">10</td><td class="num">11.4</td></tr>
+    <tr><td>webui</td><td class="num">1,065</td><td class="num">87</td><td class="num">9</td><td class="num">8.5</td></tr>
+    <tr><td>image</td><td class="num">2,249</td><td class="num">113</td><td class="num">16</td><td class="num">7.1</td></tr>
+    <tr><td>entities</td><td class="num">572</td><td class="num">14</td><td class="num">3</td><td class="num">5.2</td></tr>
+    <tr><td>persistence</td><td class="num">2,075</td><td class="num">53</td><td class="num">7</td><td class="num">3.4</td></tr>
+  </table>
+  <p>
+    Fixes are normalized by size, since a large module has more of everything, and modules under 400
+    lines are omitted because a ratio over a small base is noise. The shared client library has five
+    times the fix density of the persistence service. Fixes also concentrate by file: the ten files
+    with the most fixes, 6% of the files, receive 31% of all fix changes, and six of those ten are
+    among the ten hotspots.
+  </p>
+  <p>
+    A cluster is a symptom. Fixes in one large class suggest responsibilities interfering; fixes in a
+    module and its dependents together suggest an interface that leaks; fixes in a shared library
+    suggest that every user exercises it differently. The cause is found by reading the fix commits.
+  </p>
+
+  <h2 id="debt">8. Architectural debt</h2>
+  <figure>
+    <img src="../topics/figures/history/hs-debt.svg" alt="Three boxes. Principal: the cost of fixing the structure, once; from structure. Interest: the extra cost of each change until fixed; from structure and history. Change rate: how often the interest is paid; from history.">
+    <figcaption>The debt metaphor with its three quantities.</figcaption>
+  </figure>
+  <div class="def"><span class="tag">Definition (architectural debt)</span>
+    A structure that makes changes cost more than they would under a known alternative. The extra
+    cost, the interest, is paid each time a change passes through it; the cost of restructuring is
+    the principal.
+  </div>
+  <p>
+    Debt that is not serviced costs nothing: a flawed structure in code nobody changes pays no
+    interest. Structure gives the principal and part of the interest; history gives the rate at
+    which interest is paid. Xiao and colleagues (2016) identify debts as groups of architecturally
+    connected files that keep changing together and accumulating fixes, and quantify each by the
+    maintenance effort its history shows.
+  </p>
+
+  <h2 id="cases">9. Three cases</h2>
+  <figure>
+    <img src="../topics/figures/history/hs-quadrant.svg" alt="TeaStore's packages plotted by the number of classes that depend on each against commits per file. The entities package has 56 dependents and 2.0 commits per file, in the region marked many dependents, rarely changes: harmless. The registryclient packages have 18 to 30 dependents and 5.4 to 9.1 commits per file, in or at the edge of the region marked many dependents, changes often: costly.">
+    <figcaption>Structure against history: dependents (from <code>structure.py</code>) against commits per file (from <code>history.py</code>).</figcaption>
+  </figure>
+  <table>
+    <tr><th>Package</th><th>Structure</th><th>History</th><th>Verdict</th></tr>
+    <tr><td><code>entities</code></td><td>56 dependents, concrete, \(D = 1.00\)</td><td>2.0 commits per file against a median of 5.5; last changed in 2018</td><td>non-risk</td></tr>
+    <tr><td><code>registryclient</code> and its sub-packages</td><td>18 to 30 dependents each, concrete</td><td>5.4 to 9.1 commits per file; 29 fix commits in the module; changed up to 2021</td><td>debt: every service is exposed to its changes</td></tr>
+    <tr><td><code>image.setup</code></td><td>few dependents; holds the largest class</td><td>8.7 commits per file; 11 fix commits</td><td>debt, local to one service</td></tr>
+  </table>
+  <p>
+    The packages that sat together in the zone of pain now separate. <code>entities</code> is this
+    system's string class and is recorded as a non-risk. The registry client is the opposite case:
+    the code that every service compiles against is among the most changed and the most repaired.
+  </p>
+
+  <h2 id="rank">10. Ranking and reporting debt</h2>
+  <table>
+    <tr><th>Item</th><th>Principal</th><th>Interest per change</th><th>Rate</th></tr>
+    <tr><td>split SetupController by concern</td><td>days; one service; no interface change</td><td>each image change edits a 548-line class</td><td>highest in the system</td></tr>
+    <tr><td>stabilize the registry client's interface</td><td>weeks; all services rebuild</td><td>each change risks every service</td><td>high</td></tr>
+    <tr><td>break the <code>persistence</code> package cycle</td><td>hours: move five classes</td><td>small</td><td>moderate</td></tr>
+    <tr><td>make <code>entities</code> abstract</td><td>weeks</td><td>none observed</td><td>near zero</td></tr>
+  </table>
+  <p>
+    Pay down a debt when interest times change rate, over the planning horizon, exceeds the
+    principal. The principal column holds estimates and is labelled as such. A cleanup driven by
+    structural metrics alone would have started with the last row.
+  </p>
+  <p>A debt item is reported with:</p>
+  <table>
+    <tr><th>Field</th><th>Content</th></tr>
+    <tr><td>Where</td><td>the files or packages, as a group</td></tr>
+    <tr><td>Structure</td><td>the smell and its numbers</td></tr>
+    <tr><td>History</td><td>commits, fix commits, what it changes with; the period covered</td></tr>
+    <tr><td>Scenario</td><td>the change it makes costly</td></tr>
+    <tr><td>Interest</td><td>the observed extra cost: files touched per change, fixes</td></tr>
+    <tr><td>Principal</td><td>what the fix involves, as an estimate</td></tr>
+    <tr><td>Threats</td><td>what the data cannot show</td></tr>
+  </table>
+
+  <h2 id="scores">11. Single-number scores</h2>
+  <p>
+    Tools summarize a code base with an index or a letter grade. The maintainability index (Oman and
+    Hagemeister, 1992) is typical:
+  </p>
+  \[ MI = 171 - 5.2 \ln V - 0.23\, G - 16.2 \ln L \]
+  <p>
+    with \(V\) the Halstead volume, \(G\) the cyclomatic complexity and \(L\) the lines of code of a
+    module, averaged over modules. Such scores have four defects. They average a skewed distribution:
+    TeaStore's <code>image</code> module has a mean of 59 lines per class and one class that takes
+    60% of its changes. They do arithmetic on ordinal ratings. Their weights are hidden, and were
+    fitted to other systems. And they name no scenario: the score is the same whether the tangled
+    code is the busiest in the system or dead. Once a score is a target it is also gamed (Goodhart's
+    law): splitting a class in two improves every average and no change scenario.
+  </p>
+  <p>
+    Report instead the few places where change is both costly and frequent, the distributions with
+    their named outliers, and each finding with its scenario and evidence. A single number is useful
+    in one role: the trend of one well-defined measure on one system, such as propagation cost or the
+    share of commits that cross modules.
+  </p>
+
+  <h2 id="hands">12. Hands-on: mine a history</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/history/history.py"><code>history.py</code></a>, then:
+<pre>git clone https://github.com/DescartesResearch/TeaStore.git
+python3 history.py TeaStore --rev v1.4.2</pre>
+    Parts 3 and 6 of its output:
+<pre>Part 3: hotspots (commits x lines of code)
+  file                               module           commits  lines   score
+  SetupController                    image                 68    548   37264
+  DataGenerator                      persistence           24    304    7296
+  RegistryClient                     registryclient        25    202    5050
+  ServiceLoadBalancer                registryclient        25    202    5050
+  TrackingFilter                     registryclient        43    116    4988
+  TrainingSynchronizer               recommender           27    173    4671
+  AbstractUIServlet                  webui                 24    175    4200
+  AbstractCache                      image                 17    236    4012
+  of the 10 largest files, 4 are also among the 10 most changed
+  large but quiet (among the 10 largest, changed no more than the median file): PersistenceOrder (166 lines, 5 commits)
+
+Part 6: packages that many depend on: do they stay still?
+  commits per file, median over all packages: 5.5
+    entities                         7 files,   14 commits,   2.0 per file,  3 fix commits, last changed 2018
+    registryclient                   5 files,   32 commits,   6.4 per file,  9 fix commits, last changed 2021
+    registryclient.loadbalancers     5 files,   27 commits,   5.4 per file,  3 fix commits, last changed 2021
+    persistence.repository           5 files,   30 commits,   6.0 per file,  4 fix commits, last changed 2021
+    webui.servlet                   15 files,   76 commits,   5.1 per file,  7 fix commits, last changed 2021
+    image.setup                     10 files,   87 commits,   8.7 per file, 11 fix commits, last changed 2021</pre>
+    Predict, then run:
+    <ul>
+      <li>Run it without <code>--rev</code>, on the latest commit. Is SetupController still the top hotspot? Has <code>entities</code> changed since 2018?</li>
+      <li>In the program, raise <code>MAX_FILES</code> from 30 to 500. What happens to the number of file pairs coupled across modules, and why?</li>
+      <li>Run it on another repository with <code>--ext</code>, <code>--under</code>, <code>--depth</code> and <code>--strip ""</code> set for that system.</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">13. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: an uncleaned history</span>
+    One reformatting commit couples every file to every other; one directory move erases years of
+    history. Report the commits used and the filters.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: a hotspot as a verdict</span>
+    A file can be hot because the product is growing there. The hotspot ranks where to look; the
+    commits say why.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: comparing repositories</span>
+    Commit habits differ between teams. A file with 68 commits means one thing here and another in a
+    repository where every commit is a squashed pull request.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: measuring people</span>
+    The same data can rank authors. That is a different use with different consequences, it changes
+    how people commit, and it is outside what a design evaluation needs.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: debt without interest</span>
+    A list of every structural flaw, unranked by how often each is paid for, sends effort to code
+    nobody changes.
+  </div>
+
+  <h2 id="reading">14. Reading</h2>
+  <ul>
+    <li>L. Xiao, Y. Cai, R. Kazman, R. Mo and Q. Feng, &ldquo;Identifying and Quantifying Architectural Debt&rdquo;, International Conference on Software Engineering, 2016 (critique paper).</li>
+    <li>A. Tornhill, <em>Your Code as a Crime Scene</em>, 2nd ed., Pragmatic Bookshelf, 2024: the chapters on hotspots and on change coupling.</li>
+    <li>Optional: L. Bass, P. Clements and R. Kazman, <em>Software Architecture in Practice</em>, 4th ed., Addison-Wesley, 2021, chapter 23 (Managing Architecture Debt).</li>
+  </ul>
+
+  <h2 id="ex">15. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      Rank these four files as hotspots, by commits times lines: P (1,200 lines, 3 commits), Q (300 lines, 40 commits), R (80 lines, 90 commits), S (600 lines, 15 commits). Which ranking would size alone give, and what would it get wrong?
+      <details><summary>solution</summary>
+        Scores: Q 12,000; S 9,000; R 7,200; P 3,600. Size alone ranks P first, a file changed three
+        times: the least effort is being spent there. R is small but changed 90 times and deserves a
+        look for a different reason (what keeps changing in it?).
+      </details>
+    </li>
+    <li>
+      File A was changed in 40 commits and file B in 16; 10 commits changed both. Compute the degree of change coupling. A and B are in different modules and neither imports the other. What should be examined?
+      <details><summary>solution</summary>
+        \(10 / 16 = 62.5\%\). With no dependency in the code, the two share a decision that neither
+        hides: duplicated logic, a common data format, a protocol both implement, or a configuration
+        both read. Read the ten shared commits to find which.
+      </details>
+    </li>
+    <li>
+      An analysis reports that every file in a repository is coupled to more than 200 others with a degree near 100%. What most likely went wrong?
+      <details><summary>solution</summary>
+        Mass commits were not filtered (a reformatting or license-header commit touching every file),
+        or no minimum number of shared commits was required, so files changed once, in the same
+        commit, score 100%.
+      </details>
+    </li>
+    <li>
+      A structure costs an estimated 10 person-days to fix. Each change that passes through it costs about half a day more than it should, and three such changes arrive per month. After how many months does the fix pay for itself? What if changes arrive once a quarter?
+      <details><summary>solution</summary>
+        Interest is \(3 \times 0.5 = 1.5\) days per month, so \(10 / 1.5 = 6.7\) months. At one change
+        per quarter the interest is 0.5 days per quarter, and the fix takes 20 quarters, five years,
+        to pay back: not worth doing unless the roadmap says the rate will rise.
+      </details>
+    </li>
+    <li>
+      A package has 40 dependents, is fully concrete, and its files average 0.5 commits each over four years, the last in the first year. Classify it and say what to write in a report.
+      <details><summary>solution</summary>
+        A non-risk. By structure it sits in the zone of pain; by history it does not change, so the
+        cost that position predicts is not being paid. Report it as a non-risk with both pieces of
+        evidence, and note the condition that would change the verdict: a planned change to those types.
+      </details>
+    </li>
+    <li>
+      A team reports 180 fix commits out of 1,000 by searching messages for &ldquo;fix&rdquo;. A sample of 20 of them contains 6 that are not defect repairs (typos, formatting, &ldquo;fix build&rdquo;). Estimate the number of real fixes found, and name one kind the search misses.
+      <details><summary>solution</summary>
+        14 of 20 are real, 70%, so about \(0.7 \times 180 = 126\) of those found. The search misses
+        fixes whose message does not use the word (&ldquo;handle null customer&rdquo;, &ldquo;correct rounding&rdquo;),
+        so the true count may be higher or lower than 126; the sample measures only the false positives.
+      </details>
+    </li>
+    <li>
+      Two services, <code>orders</code> and <code>billing</code>, are owned by different teams. 55% of the commits to <code>billing</code> also change <code>orders</code>. State the finding as a risk tied to a scenario.
+      <details><summary>solution</summary>
+        For example: &ldquo;Billing is not independently changeable: 55% of its commits also change
+        orders (period and commit counts stated). This threatens the scenario &lsquo;a billing change
+        is released by the billing team alone within one sprint&rsquo;, since most billing changes
+        need work and a coordinated release from the orders team. Further evidence: which files
+        co-change, and what decision they share.&rdquo;
+      </details>
+    </li>
+    <li>
+      A dashboard shows &ldquo;Maintainability: A&rdquo; for a module whose largest class receives 60% of the module's commits and most of its fixes. Explain how both can be true, and what the dashboard should show instead.
+      <details><summary>solution</summary>
+        The grade averages rule violations or an index over all classes; many small clean classes
+        outweigh one large one. The average of a skewed distribution hides its tail, and the grade
+        takes no account of where changes happen. Show instead the distribution with the named
+        outlier, its share of commits and fixes, and the change scenario it threatens.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>W. Cunningham, &ldquo;The WyCash Portfolio Management System&rdquo;, OOPSLA Experience Report, 1992.</li>
+    <li>H. Gall, K. Hajek and M. Jazayeri, &ldquo;Detection of Logical Coupling Based on Product Release History&rdquo;, International Conference on Software Maintenance, 1998.</li>
+    <li>K. Herzig, S. Just and A. Zeller, &ldquo;It's Not a Bug, It's a Feature: How Misclassification Impacts Bug Prediction&rdquo;, International Conference on Software Engineering, 2013.</li>
+    <li>P. Oman and J. Hagemeister, &ldquo;Metrics for Assessing a Software System's Maintainability&rdquo;, Conference on Software Maintenance, 1992.</li>
+    <li>A. Tornhill, <em>Your Code as a Crime Scene</em>, 2nd ed., Pragmatic Bookshelf, 2024.</li>
+    <li>L. Xiao, Y. Cai, R. Kazman, R. Mo and Q. Feng, &ldquo;Identifying and Quantifying Architectural Debt&rdquo;, International Conference on Software Engineering, 2016.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Maintainability from History v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number about TeaStore in this chapter is printed by <code>history.py</code> or <code>structure.py</code>.
+  </footer>
+</div>
+</body>
+</html>

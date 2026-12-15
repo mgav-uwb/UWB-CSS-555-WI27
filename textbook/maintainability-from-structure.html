@@ -1,0 +1,492 @@
+<!doctype html>
+<!-- CSS 555 course text: Maintainability from Structure.
+     Every number about TeaStore comes from topics/code/structure/structure.py run on release 1.4.2;
+     figures from tools/gen-structure-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintainability from Structure - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Maintainability from Structure: Modules, Coupling, Dependencies</h1>
+  <blockquote class="epigraph">
+    We propose instead that one begins with a list of difficult design decisions or design decisions
+    which are likely to change. Each module is then designed to hide such a decision from the others.
+    <cite>D. L. Parnas, &ldquo;On the Criteria To Be Used in Decomposing Systems into Modules&rdquo;, <em>Communications of the ACM</em>, 1972</cite>
+  </blockquote>
+
+  <p class="lead">
+    Maintainability is the cost of change. This chapter predicts that cost from the structure of the
+    code: what each module hides, which classes and packages depend on which, where the dependencies
+    form cycles, and how far a change can spread. The predictions are checked against the history of
+    actual changes in the next chapter. The running example is the source of TeaStore, release 1.4.2.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#scenario">Maintainability as a scenario</a></li>
+      <li><a href="#hiding">Information hiding</a></li>
+      <li><a href="#depth">Deep and shallow modules</a></li>
+      <li><a href="#coupling">Coupling and cohesion</a></li>
+      <li><a href="#class">Class metrics</a></li>
+      <li><a href="#evidence">What the evidence says</a></li>
+      <li><a href="#package">Package metrics</a></li>
+      <li><a href="#dsm">The dependency structure matrix</a></li>
+      <li><a href="#cycles">Cycles</a></li>
+      <li><a href="#propagation">Propagation cost</a></li>
+      <li><a href="#runtime">What imports do not show</a></li>
+      <li><a href="#smells">Design smells and findings</a></li>
+      <li><a href="#hands">Hands-on: analyze the store</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="scenario">1. Maintainability as a scenario</h2>
+  <div class="def"><span class="tag">Definition (maintainability)</span>
+    The cost of making a change: understanding what to change, changing it, and confirming that
+    nothing else broke.
+  </div>
+  <p>
+    A maintainability scenario names the change as its stimulus: &ldquo;a developer new to the code
+    (source) adds a second payment provider (stimulus) to the order service (artifact) in the current
+    release (environment); the change is made, tested and deployed (response), touching at most three
+    modules in two person-days (response measure).&rdquo; Without a named change, &ldquo;maintainable&rdquo;
+    cannot fail. A design is maintainable with respect to some changes and not others.
+  </p>
+
+  <h2 id="hiding">2. Information hiding</h2>
+  <p>
+    Parnas compared two decompositions of one small program, which produces an index of every
+    rotation of every line of a text, sorted. The first divides the program by processing step:
+    input, circular shift, alphabetize, output, and a control module. The second gives each module
+    one design decision to hide: how lines are stored, how shifts are represented, how sorting is
+    done. Both work. He then walked a list of likely changes through each.
+  </p>
+  <figure>
+    <img src="../topics/figures/structure/st-kwic.svg" alt="Four changes against two decompositions. Changing the input format touches one module in both. Changing how lines are stored touches all five modules of the first decomposition and one of the second. Changing how characters are packed touches all five of the first and one of the second. Changing whether circular shifts are stored or indexed touches three modules of the first and one of the second.">
+    <figcaption>Modules that must change, for four of Parnas's changes.</figcaption>
+  </figure>
+  <p>
+    In the first decomposition the layout of the data in memory is known to every module, so a change
+    to it reaches every module. In the second it is known to one.
+  </p>
+  <div class="def"><span class="tag">Definition (information hiding)</span>
+    Each module hides one design decision that is likely to change; its interface reveals as little
+    as possible about how the decision was made.
+  </div>
+  <p>
+    The hidden decision is the module's <strong>secret</strong>: a data representation, an algorithm,
+    the identity of an external service or device, a file or message format. To evaluate a module,
+    ask what its secret is and whether its interface keeps it. The method generalizes to any design:
+    list the likely changes, walk each through the design, count the modules it touches. A change
+    that touches many marks a decision that is not hidden; if those modules belong to different
+    teams, the cost includes coordination.
+  </p>
+
+  <h2 id="depth">3. Deep and shallow modules</h2>
+  <figure>
+    <img src="../topics/figures/structure/st-deep.svg" alt="Two modules drawn as rectangles, the top edge being the interface and the area the functionality. The deep module has a short top edge and a large area. The shallow module has a long top edge and a small area.">
+    <figcaption>Depth compares what a module does with what its users must know (schematic, after Ousterhout).</figcaption>
+  </figure>
+  <p>
+    A module's interface is everything a user must know to use it: operations, parameters, the order
+    of calls, the errors. The interface is a cost paid by every user; the functionality behind it is
+    the benefit. A <strong>deep</strong> module hides much behind a small interface. Ousterhout's
+    example is file input and output on Unix: five calls in front of file systems, device drivers,
+    caching and permissions. A <strong>shallow</strong> module has an interface nearly as large as
+    its implementation, and so hides little.
+  </p>
+
+  <h2 id="coupling">4. Coupling and cohesion</h2>
+  <div class="def"><span class="tag">Definition (coupling)</span>
+    Two modules are coupled when a change to one can require a change to the other.
+  </div>
+  <div class="def"><span class="tag">Definition (cohesion)</span>
+    A module is cohesive when its parts change together, for the same reasons.
+  </div>
+  <p>
+    Defined by change, both are observable: coupling predicts that two modules will be edited in the
+    same commits, cohesion that the edits of a commit will fall inside one module. Both restate
+    information hiding. The source code gives a first approximation, <strong>structural</strong>
+    coupling: a class depends on another when it names it.
+  </p>
+  <table>
+    <tr><th>Count</th><th>Meaning</th><th>Reading</th></tr>
+    <tr><td>fan-out</td><td>classes this one depends on</td><td>how much it must know; how many changes can reach it</td></tr>
+    <tr><td>fan-in</td><td>classes that depend on this one</td><td>how many a change to it can reach</td></tr>
+    <tr><td>lines of code</td><td>size</td><td>effort to understand</td></tr>
+    <tr><td>decision points</td><td>branches and loops</td><td>paths to test</td></tr>
+  </table>
+  <p>
+    High fan-in is good in something that does not change and dangerous in something that does. High
+    fan-out together with large size is the usual profile of a class that does too much.
+  </p>
+
+  <h2 id="class">5. Class metrics</h2>
+  <p>The suite of Chidamber and Kemerer (1994) is the origin of most class-level metrics in tools:</p>
+  <table>
+    <tr><th>Metric</th><th>Counts</th><th>Attribute intended</th></tr>
+    <tr><td>WMC, weighted methods per class</td><td>methods, weighted by complexity</td><td>effort to understand the class</td></tr>
+    <tr><td>DIT, depth of inheritance tree</td><td>ancestors</td><td>how much is inherited</td></tr>
+    <tr><td>NOC, number of children</td><td>direct subclasses</td><td>reach of a change to the class</td></tr>
+    <tr><td>CBO, coupling between objects</td><td>other classes used or using</td><td>coupling</td></tr>
+    <tr><td>RFC, response for a class</td><td>methods that can run in response to a message</td><td>testing effort</td></tr>
+    <tr><td>LCOM, lack of cohesion in methods</td><td>pairs of methods sharing no field</td><td>cohesion</td></tr>
+  </table>
+  <p>
+    Each is a count, on a ratio scale as a count and an indirect measure of the attribute named in
+    the last column. The questions of <a href="measurement-as-evidence.html"><em>Measurement as Evidence</em></a>
+    apply to each row.
+  </p>
+  <figure>
+    <img src="../topics/figures/structure/st-sizes.svg" alt="A histogram of lines of code per class for TeaStore's 160 classes. The median is 42 lines and the 90th percentile 131. A long tail reaches one class of 548 lines, SetupController.">
+    <figcaption>Lines of code per class in TeaStore 1.4.2: 160 classes outside tests, 9,685 lines without comments.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Class</th><th>Module</th><th class="num">Lines</th><th class="num">Methods</th><th class="num">Decisions</th><th class="num">Fan-in</th><th class="num">Fan-out</th></tr>
+    <tr><td>SetupController</td><td>image</td><td class="num">548</td><td class="num">27</td><td class="num">84</td><td class="num">3</td><td class="num">33</td></tr>
+    <tr><td>DataGenerator</td><td>persistence</td><td class="num">304</td><td class="num">15</td><td class="num">20</td><td class="num">7</td><td class="num">16</td></tr>
+    <tr><td>Service</td><td>registryclient</td><td class="num">15</td><td class="num">1</td><td class="num">0</td><td class="num">32</td><td class="num">0</td></tr>
+  </table>
+  <p>
+    The distribution is skewed, like response times: report the median and the tail. The eight
+    largest classes hold 21% of the code. The outliers are the findings.
+  </p>
+
+  <h2 id="evidence">6. What the evidence says</h2>
+  <p>
+    Basili, Briand and Melo (1996) found several of the six metrics to be predictors of fault-prone
+    classes. El Emam and colleagues (2001) then showed that much of the association weakens once
+    class size is controlled for: large classes have more of everything, including coupling and
+    faults.
+  </p>
+  <table>
+    <tr><th>Claim</th><th>Supported?</th></tr>
+    <tr><td>classes with high coupling have more faults</td><td>yes, as an association</td></tr>
+    <tr><td>coupling causes faults, beyond what size explains</td><td>weakly</td></tr>
+    <tr><td>a class above a threshold is defective</td><td>no</td></tr>
+    <tr><td>the largest, most coupled classes deserve a look first</td><td>yes</td></tr>
+  </table>
+  <p>
+    So a class metric is used to <strong>rank</strong>, within one system, where to look. An outlier
+    is a hypothesis. For <code>SetupController</code> (the largest class, 84 decision points, 33
+    dependencies): &ldquo;changes to image storage, caching or generation all pass through this
+    class.&rdquo; Reading the class tests the first half of that; whether it matters depends on how often
+    those changes happen.
+  </p>
+
+  <h2 id="package">7. Package metrics</h2>
+  <div class="def"><span class="tag">Definition</span>
+    <strong>Afferent coupling</strong> \(C_a\): the classes outside a package that depend on classes inside it.
+    <strong>Efferent coupling</strong> \(C_e\): the classes inside the package that depend on classes outside it.
+  </div>
+  <div class="thm"><span class="tag">Formulas (Martin)</span>
+    \[ I = \frac{C_e}{C_a + C_e} \qquad A = \frac{\text{abstract classes and interfaces}}{\text{types in the package}} \qquad D = |A + I - 1| \]
+  </div>
+  <p>
+    <strong>Instability</strong> \(I\) runs from 0 (many depend on the package and it depends on
+    nothing: hard to change) to 1 (it depends on others and nothing depends on it: easy to change).
+    &ldquo;Stable&rdquo; here means costly to change because of the dependents; it does not mean the
+    package stays the same. The <strong>stable-dependencies principle</strong>: a package should
+    depend only on packages more stable than itself. A stable package should also be abstract, so
+    that it can be extended without being modified; the line \(A + I = 1\) is the <strong>main
+    sequence</strong>, and \(D\) is the distance from it. The corner \(I = 0, A = 0\) is Martin's
+    <strong>zone of pain</strong>: concrete, with many dependents.
+  </p>
+  <figure>
+    <img src="../topics/figures/structure/st-mainseq.svg" alt="TeaStore's packages plotted with instability on the horizontal axis and abstractness on the vertical, with the main sequence as a diagonal. Most packages are concrete, along the bottom. The entities package sits at instability 0 and abstractness 0 with 56 classes depending on it, in the zone of pain, near registryclient and its loadbalancers package. The webui.servlet and persistence.rest packages sit at instability 1, on the main sequence.">
+    <figcaption>TeaStore's packages. Dot area shows the number of classes that depend on the package.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Package</th><th class="num">Types</th><th class="num">\(C_a\)</th><th class="num">\(C_e\)</th><th class="num">\(I\)</th><th class="num">\(A\)</th><th class="num">\(D\)</th></tr>
+    <tr><td>entities</td><td class="num">7</td><td class="num">56</td><td class="num">0</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">1.00</td></tr>
+    <tr><td>registryclient</td><td class="num">5</td><td class="num">30</td><td class="num">1</td><td class="num">0.03</td><td class="num">0.20</td><td class="num">0.77</td></tr>
+    <tr><td>persistence.repository</td><td class="num">5</td><td class="num">18</td><td class="num">2</td><td class="num">0.10</td><td class="num">0.20</td><td class="num">0.70</td></tr>
+    <tr><td>webui.servlet</td><td class="num">15</td><td class="num">0</td><td class="num">15</td><td class="num">1.00</td><td class="num">0.07</td><td class="num">0.07</td></tr>
+    <tr><td>persistence.rest</td><td class="num">7</td><td class="num">0</td><td class="num">7</td><td class="num">1.00</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+  </table>
+  <p>
+    The servlet and REST packages are at the edge of the system, concrete and unstable, on the main
+    sequence. <code>entities</code> has \(D = 1.00\): fifty-six classes in seven other modules depend
+    on seven concrete data classes. Whether that is a defect the metric cannot say. It measures how
+    costly a change to <code>entities</code> would be, and nothing about how often one occurs. A
+    package of data types that never changes is harmless in that corner, as a language's string
+    class is. One that changes monthly is the most expensive package in the system. \(D\) is one
+    factor of a product; the other comes from the history.
+  </p>
+
+  <h2 id="dsm">8. The dependency structure matrix</h2>
+  <p>
+    A dependency structure matrix has one row and one column per module, and a mark in row \(r\),
+    column \(c\) when \(r\) depends on \(c\). With the rows ordered so that each module follows those
+    it depends on, a layered design has all its marks below the diagonal. The matrix carries the same
+    information as a box-and-arrow diagram and remains readable at sizes where the diagram does not.
+  </p>
+  <figure>
+    <img src="../topics/figures/structure/st-dsm.svg" alt="The dependency structure matrix of TeaStore's eleven modules. All marks are below the diagonal. Every service module depends on the entities module and on the registryclient module, and on nothing else. The webui module uses registryclient classes 70 times and entities 33 times.">
+    <figcaption>TeaStore's modules. A number counts the class-to-class uses from the row's module to the column's.</figcaption>
+  </figure>
+  <p>
+    The matrix is triangular: no cycles among modules. Every service depends on two shared modules,
+    <code>entities</code> and <code>registryclient</code>, and on no other service.
+  </p>
+
+  <h2 id="cycles">9. Cycles</h2>
+  <div class="def"><span class="tag">Definition (dependency cycle)</span>
+    A set of modules each of which depends, directly or through others, on every other one in the set.
+  </div>
+  <p>
+    Modules in a cycle cannot be understood, tested, released or reused one at a time; for those
+    purposes a cycle of five packages is one package with five names. Cycles are the strongly
+    connected components of the dependency graph, and in a matrix they are the marks that no
+    ordering can move below the diagonal. One level below TeaStore's clean module matrix, 14 of its
+    41 packages are in a cycle. Two of the four cycles:
+  </p>
+  <table>
+    <tr><th>Cycle</th><th>Cause, found by reading</th><th>Fix</th></tr>
+    <tr><td><code>persistence.domain</code> and <code>persistence.repository</code> (10 uses one way, 8 the other)</td><td>the concrete repositories sit in <code>domain</code> and extend a base class in <code>repository</code>, which in turn uses the domain classes</td><td>move five classes</td></tr>
+    <tr><td><code>recommender.algorithm</code> and its <code>impl</code> packages</td><td>a selector class in the interface package names every implementation</td><td>move one class, or have implementations register themselves</td></tr>
+  </table>
+  <p>
+    A tool finds a cycle; its cause is found by reading. The edge of the cycle with the fewest uses
+    is usually the place to cut.
+  </p>
+
+  <h2 id="propagation">10. Propagation cost</h2>
+  <div class="def"><span class="tag">Definition (propagation cost)</span>
+    The share of all pairs of classes (A, B) such that A depends on B directly or through other
+    classes (MacCormack, Rusnak and Baldwin, 2006).
+  </div>
+  <table>
+    <tr><th>TeaStore 1.4.2</th><th class="num">Share of pairs</th></tr>
+    <tr><td>direct dependencies only</td><td class="num">2.5%</td></tr>
+    <tr><td>with indirect dependencies (propagation cost)</td><td class="num">7.4%</td></tr>
+    <tr><td>inside <code>webui</code> alone</td><td class="num">6.2%</td></tr>
+    <tr><td>inside <code>image</code> alone</td><td class="num">15.0%</td></tr>
+    <tr><td>inside <code>persistence</code> alone</td><td class="num">39.8%</td></tr>
+  </table>
+  <p>
+    A change to an average class can reach 7.4% of the system. Within <code>persistence</code> 40% of
+    pairs are connected, which is the cycle of Section 9 seen as a number. Propagation cost is most
+    useful compared between releases of one system: a rising value says the structure is tightening.
+  </p>
+
+  <h2 id="runtime">11. What imports do not show</h2>
+  <figure>
+    <img src="../topics/figures/structure/st-services.svg" alt="Two graphs of TeaStore's services. In the first, built from source imports, no service depends on another; each depends only on the shared entities and registryclient modules. In the second, built from the places in the code that name a remote service, WebUI calls Persistence, Auth, Image and Recommender, and Auth, Image and Recommender each call Persistence.">
+    <figcaption>Service dependencies from imports, and from the places in the code that name a remote service.</figcaption>
+  </figure>
+  <p>
+    By the module matrix the six services are independent. At run time they call each other over
+    the network: 21 places in WebUI name the Persistence service. A matrix of services has to be
+    built from calls, taken from client code, configuration, or traces
+    (<em>Measuring Performance</em>). Two further kinds of coupling escape import analysis: services that
+    read and write the same data, and services that must agree on a message format. The first graph
+    shows one more thing: every service compiles against the same <code>entities</code> module, so a
+    change to an entity means rebuilding and redeploying all of them together.
+  </p>
+
+  <h2 id="smells">12. Design smells and findings</h2>
+  <div class="def"><span class="tag">Definition (design smell)</span>
+    A structure that suggests some changes will be costly. It is evidence to follow up.
+  </div>
+  <table>
+    <tr><th>Smell</th><th>Detected by</th><th>Predicts</th></tr>
+    <tr><td>god class</td><td>size, decisions and fan-out all among the highest</td><td>many unrelated changes meet in one file</td></tr>
+    <tr><td>cyclic dependency</td><td>a strongly connected component</td><td>parts cannot change or be tested separately</td></tr>
+    <tr><td>hub</td><td>very high fan-in and fan-out</td><td>everything passes through it</td></tr>
+    <tr><td>unstable dependency</td><td>a package depends on one less stable than itself</td><td>changes to volatile code force changes to stable code</td></tr>
+    <tr><td>shallow module</td><td>an interface as large as the implementation</td><td>users pay for an abstraction that hides nothing</td></tr>
+  </table>
+  <p>
+    Thresholds (&ldquo;over 500 lines&rdquo;) are conventions. Prefer position within the system (the top
+    5%), several measures agreeing, and the trend between releases; when a tool's threshold is used,
+    say which. A smell becomes a <strong>finding</strong> when it states a cost:
+  </p>
+  <div class="ex"><span class="tag">Example</span>
+    Weak: &ldquo;SetupController is a god class (548 lines).&rdquo;<br>
+    Strong: &ldquo;Any change to image storage, caching or generation edits SetupController: 548 lines,
+    84 decision points, 33 dependencies, all three concerns in one class. This threatens the scenario
+    &lsquo;add a second image store within two person-days&rsquo;. Still needed: how often the class
+    changes, and with which others.&rdquo;
+  </div>
+  <table>
+    <tr><th>Question</th><th>Structure answers it?</th></tr>
+    <tr><td>Where would a change be costly?</td><td>yes</td></tr>
+    <tr><td>Where do changes happen?</td><td>no: history</td></tr>
+    <tr><td>Which costly places are changed often?</td><td>no: both</td></tr>
+    <tr><td>Are two services coupled through data or timing?</td><td>no: run-time evidence</td></tr>
+  </table>
+
+  <h2 id="hands">13. Hands-on: analyze the store</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/structure/structure.py"><code>structure.py</code></a>, then:
+<pre>git clone https://github.com/DescartesResearch/TeaStore.git
+git -C TeaStore checkout v1.4.2
+python3 structure.py TeaStore</pre>
+    Parts 3 and 6 of its output:
+<pre>Part 3: packages (Ca = classes outside that depend on the package; Ce = classes inside that depend on other packages)
+  I = Ce / (Ca + Ce); A = abstract types / types; D = |A + I - 1|
+  package                                  types   Ca   Ce      I      A      D
+  entities                                     7   56    0   0.00   0.00   1.00
+  registryclient                               5   30    1   0.03   0.20   0.77
+  registryclient.loadbalancers                 5   30    4   0.12   0.00   0.88
+  registryclient.util                          4   23    0   0.00   0.25   0.75
+  persistence.repository                       5   18    2   0.10   0.20   0.70
+  registryclient.rest                         10   18    8   0.31   0.00   0.69
+  image.cache.entry                            6   15    0   0.00   0.50   0.50
+  entities.message                             1   13    1   0.07   0.00   0.93
+  (the eight packages with the most classes depending on them)
+  entities: its 56 dependents are in 7 other modules
+  registryclient: its 30 dependents are in 5 other modules
+  most outgoing, nothing incoming: webui.servlet (Ce 15, D 0.07), persistence.rest (Ce 7, D 0.00), recommender.rest (Ce 3, D 0.00)
+  stable and concrete (I &lt;= 0.3, A &lt;= 0.3, Ca >= 5): entities (D 1.00), registryclient.tracing (D 1.00), entities.message (D 0.93), registryclient.loadbalancers (D 0.88), image.cache.rules (D 0.88), registryclient (D 0.77), registryclient.util (D 0.75), persistence.repository (D 0.70)
+
+Part 6: propagation cost (share of all classes that depend, directly or through others, on a class; averaged)
+  direct dependencies only: 2.5% of all pairs of classes
+  with indirect dependencies (propagation cost): 7.4%
+  the class that depends on the most others: ImageProviderEndpoint, on 49 of 159
+  the class the most others depend on: Service, 59 of 159
+  inside webui alone: 6.2%
+  inside image alone: 15.0%
+  inside persistence alone: 39.8%</pre>
+    The program reads <code>package</code> and <code>import</code> lines and compiles nothing, so
+    it misses dependencies written with a fully qualified name and those made by reflection.
+    Predict, then run:
+    <ul>
+      <li>Check out the latest version (<code>git -C TeaStore checkout master</code>) and run again. Has the propagation cost risen or fallen since 1.4.2?</li>
+      <li>Run it on a Java system of your own with <code>--prefix</code> set to its base package. Which package is farthest from the main sequence, and is that a problem?</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">14. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: a metric as a grade</span>
+    &ldquo;Maintainability index 71&rdquo; and letter grades from tools combine ordinal judgments into one
+    number with no stated change scenario. They cannot be checked against anything.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: universal thresholds</span>
+    Generated code, data classes and test fixtures are large for good reasons. Compare a class with
+    its own system.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: re-measuring size</span>
+    Most class metrics correlate with lines of code. Before reporting that a metric predicts faults
+    or effort, check what it adds beyond size.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: stable means unchanging</span>
+    Martin's stability is about dependents. A package with \(I = 0\) can change every week, and that
+    is the worst case.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the import graph as the architecture</span>
+    Services with no imports between them can be tightly coupled through calls, shared data, and
+    shared libraries.
+  </div>
+
+  <h2 id="reading">15. Reading</h2>
+  <ul>
+    <li>D. L. Parnas, &ldquo;On the Criteria To Be Used in Decomposing Systems into Modules&rdquo;, <em>Communications of the ACM</em>, 1972 (critique paper).</li>
+    <li>Optional: J. Ousterhout, <em>A Philosophy of Software Design</em>, 2nd ed., Yaknyam Press, 2021, chapters 4 and 5.</li>
+    <li>Optional: V. Khononov, <em>Balancing Coupling in Software Design</em>, Addison-Wesley, 2024.</li>
+  </ul>
+
+  <h2 id="ex">16. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      Rewrite as a maintainability scenario: &ldquo;the billing code should be easy to extend.&rdquo;
+      <details><summary>solution</summary>
+        For example: a developer on the billing team (source) adds a new tax rule for one country
+        (stimulus) to the billing service (artifact) in the current release (environment); the rule
+        is implemented and tested (response) by editing one module, within one person-day (response
+        measure). Any answer that names a change and a cost that could be exceeded is acceptable.
+      </details>
+    </li>
+    <li>
+      A module <code>Config</code> offers <code>getString(key)</code>, <code>getInt(key)</code> and <code>reload()</code>, and hides whether settings come from a file, environment variables or a remote service. A module <code>UserRecord</code> has twelve fields and a getter and setter for each. What is each module's secret? Which is deeper?
+      <details><summary>solution</summary>
+        <code>Config</code> hides the source and format of the configuration: three operations in
+        front of parsing, caching and retrieval. <code>UserRecord</code> has no secret: its
+        representation is its interface, 24 operations that do nothing a public field would not. The
+        first is deep, the second shallow.
+      </details>
+    </li>
+    <li>
+      A package has 9 classes outside it that depend on it and 3 classes inside that depend on other packages. Two of its eight types are interfaces. Compute \(I\), \(A\) and \(D\).
+      <details><summary>solution</summary>
+        \(I = 3 / 12 = 0.25\); \(A = 2 / 8 = 0.25\); \(D = |0.25 + 0.25 - 1| = 0.50\).
+      </details>
+    </li>
+    <li>
+      Package P has \(I = 0.2\) and depends on package Q with \(I = 0.8\). Which principle does this violate, and what is the practical consequence?
+      <details><summary>solution</summary>
+        Stable dependencies: P, which many depend on, depends on Q, which is easy and likely to
+        change. A change to Q can force a change to P, and through P reach everything that depends on
+        P. The usual fix is for P to depend on an interface that it owns and Q implements.
+      </details>
+    </li>
+    <li>
+      Four classes: A depends on B, B on C, C on D. Compute the share of pairs connected directly (counting each class with itself) and the propagation cost. Then add a dependency from D to A and recompute.
+      <details><summary>solution</summary>
+        Direct: 3 dependencies plus 4 self-pairs, \(7 / 16 = 43.75\%\). With indirect: A reaches 4
+        classes including itself, B 3, C 2, D 1: \(10 / 16 = 62.5\%\). With D depending on A the four
+        form a cycle and every class reaches every other: \(16 / 16 = 100\%\). One added dependency
+        moved the propagation cost from 62.5% to 100%.
+      </details>
+    </li>
+    <li>
+      A matrix for modules ordered <code>ui</code>, <code>logic</code>, <code>data</code>, <code>util</code> has marks: ui to logic, ui to util, logic to data, logic to util, data to util, util to logic. Is the design layered? If not, name the cycle and the dependency you would examine first.
+      <details><summary>solution</summary>
+        Not layered: logic depends on util and util on logic, a cycle that no ordering removes (and
+        data is in it as well: logic to data, data to util, util to logic). Examine util to logic
+        first: a utility module depending on business logic is the unexpected direction, and removing
+        that one edge breaks both cycles.
+      </details>
+    </li>
+    <li>
+      A class has 40 lines, no branches, a fan-in of 85 and a fan-out of 0. A tool flags it for &ldquo;excessive coupling&rdquo;. Evaluate the flag.
+      <details><summary>solution</summary>
+        The profile is that of a small shared type or constant, like TeaStore's <code>Service</code>.
+        High fan-in alone is a cost only if the class changes: every change would reach 85 classes.
+        The flag is a hypothesis; the evidence that decides it is how often the class has changed.
+        If rarely, it is a non-risk worth recording as such.
+      </details>
+    </li>
+    <li>
+      Two services share no code. Service A writes rows to an <code>orders</code> table; service B reads them to produce invoices. Is there coupling? How would you find it, and what change would reveal its cost?
+      <details><summary>solution</summary>
+        Yes: both depend on the layout and meaning of the table. No import shows it. It is found by
+        listing which services connect to which tables (configuration, database credentials, query
+        logs or traces). The revealing change: rename or split a column of <code>orders</code>; both
+        services must change and be deployed in step.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>V. R. Basili, L. C. Briand and W. L. Melo, &ldquo;A Validation of Object-Oriented Design Metrics as Quality Indicators&rdquo;, <em>IEEE Transactions on Software Engineering</em> 22(10), 1996.</li>
+    <li>S. R. Chidamber and C. F. Kemerer, &ldquo;A Metrics Suite for Object Oriented Design&rdquo;, <em>IEEE Transactions on Software Engineering</em> 20(6), 1994.</li>
+    <li>K. El Emam, S. Benlarbi, N. Goel and S. N. Rai, &ldquo;The Confounding Effect of Class Size on the Validity of Object-Oriented Metrics&rdquo;, <em>IEEE Transactions on Software Engineering</em> 27(7), 2001.</li>
+    <li>M. Fowler, <em>Refactoring: Improving the Design of Existing Code</em>, Addison-Wesley, 1999.</li>
+    <li>A. MacCormack, J. Rusnak and C. Y. Baldwin, &ldquo;Exploring the Structure of Complex Software Designs: An Empirical Study of Open Source and Proprietary Code&rdquo;, <em>Management Science</em> 52(7), 2006.</li>
+    <li>R. C. Martin, <em>Agile Software Development: Principles, Patterns, and Practices</em>, Prentice Hall, 2002.</li>
+    <li>J. Ousterhout, <em>A Philosophy of Software Design</em>, 2nd ed., Yaknyam Press, 2021.</li>
+    <li>D. L. Parnas, &ldquo;On the Criteria To Be Used in Decomposing Systems into Modules&rdquo;, <em>Communications of the ACM</em> 15(12), 1972.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Maintainability from Structure v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number about TeaStore in this chapter is printed by <code>structure.py</code>.
+  </footer>
+</div>
+</body>
+</html>

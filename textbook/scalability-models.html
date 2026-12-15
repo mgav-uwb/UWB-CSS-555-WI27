@@ -1,0 +1,421 @@
+<!doctype html>
+<!-- CSS 555 course text: Scalability Models.
+     Every number comes from topics/code/scalability/usl.py;
+     figures from tools/gen-scalability-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scalability Models - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Scalability Models: Amdahl, the Universal Scalability Law, the Scale Cube</h1>
+  <blockquote class="epigraph fact">
+    Amdahl's 1967 paper contains no formula. The law that carries his name was written down by others
+    from its argument: the part of a computation that must run sequentially limits what parallel
+    hardware can gain.
+    <cite>G. M. Amdahl, &ldquo;Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities&rdquo;, AFIPS Spring Joint Computer Conference, 1967</cite>
+  </blockquote>
+
+  <p class="lead">
+    &ldquo;It scales&rdquo; is a claim about how capacity changes as resources are added. This chapter gives
+    the claim a testable form, presents two models that predict it (Amdahl's law and the Universal
+    Scalability Law), fits the second to measurements, shows how far such a fit can be trusted, and
+    classifies the design decisions that change a system's scalability.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#what">What scalability is</a></li>
+      <li><a href="#speedup">Speedup and efficiency</a></li>
+      <li><a href="#amdahl">Amdahl's law</a></li>
+      <li><a href="#serial">The serial part of a service</a></li>
+      <li><a href="#gustafson">Gustafson's reply</a></li>
+      <li><a href="#usl">The Universal Scalability Law</a></li>
+      <li><a href="#fit">Fitting the law to measurements</a></li>
+      <li><a href="#trust">How far to trust a fit</a></li>
+      <li><a href="#cube">The scale cube</a></li>
+      <li><a href="#partition">Partitioning data</a></li>
+      <li><a href="#hands">Hands-on: fit your own</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="what">1. What scalability is</h2>
+  <div class="def"><span class="tag">Definition (scalability)</span>
+    How a system's capacity changes as resources are added, with the response-time requirement held fixed.
+  </div>
+  <p>
+    Performance asks how fast a system is at one size; scalability asks what happens to that as the
+    size changes. A tuned single server is fast and does not scale; a system can also be slow and
+    scale well. The clause about the response-time requirement matters: capacity reached by letting
+    response time triple is a different claim.
+  </p>
+  <table>
+    <tr><th></th><th>Scale up (vertical)</th><th>Scale out (horizontal)</th></tr>
+    <tr><td>How</td><td>a bigger machine</td><td>more machines</td></tr>
+    <tr><td>Design needs</td><td>nothing</td><td>work that can be divided; no state tied to one machine</td></tr>
+    <tr><td>Limit</td><td>the largest machine sold</td><td>coordination among the machines</td></tr>
+    <tr><td>Failure</td><td>one machine, all or nothing</td><td>one of many</td></tr>
+  </table>
+  <p>
+    A scalability claim that can be tested states what is added (processors, instances, partitions),
+    what is held fixed (the response measure, the workload mix), and over what range it was tested.
+    Bondi (2000) further separates load, space, space-time and structural scalability; this chapter
+    concerns the first.
+  </p>
+
+  <h2 id="speedup">2. Speedup and efficiency</h2>
+  <div class="def"><span class="tag">Definition</span>
+    With \(X(N)\) the throughput on \(N\) workers (processors, instances, nodes):
+    \[ \text{speedup}(N) = \frac{X(N)}{X(1)} \qquad\qquad \text{efficiency}(N) = \frac{\text{speedup}(N)}{N} \]
+  </div>
+  <p>
+    Linear scaling is a speedup of \(N\) and an efficiency of 100%. Efficiency is what the budget
+    sees: at 50% efficiency a system needs twice the machines the linear estimate promised. Scaling
+    is <strong>retrograde</strong> when adding workers reduces throughput.
+  </p>
+
+  <h2 id="amdahl">3. Amdahl's law</h2>
+  <div class="thm"><span class="tag">Law (Amdahl)</span>
+    If a fraction \(p\) of the work can be divided among \(N\) processors and the rest cannot:
+    \[ \text{speedup}(N) = \frac{1}{(1 - p) + \dfrac{p}{N}} \qquad\qquad \lim_{N \to \infty} \text{speedup}(N) = \frac{1}{1 - p} \]
+  </div>
+  <p>
+    Take the single-processor time as 1. The serial part still takes \(1 - p\) however many
+    processors there are; the parallel part takes \(p / N\). Speedup is the old time over the new.
+  </p>
+  <table>
+    <tr><th class="num">Parallel part</th><th class="num">\(N = 2\)</th><th class="num">\(N = 8\)</th><th class="num">\(N = 64\)</th><th class="num">\(N = 1024\)</th><th class="num">Limit</th></tr>
+    <tr><td class="num">50%</td><td class="num">1.33</td><td class="num">1.78</td><td class="num">1.97</td><td class="num">2.00</td><td class="num">2</td></tr>
+    <tr><td class="num">90%</td><td class="num">1.82</td><td class="num">4.71</td><td class="num">8.77</td><td class="num">9.91</td><td class="num">10</td></tr>
+    <tr><td class="num">95%</td><td class="num">1.90</td><td class="num">5.93</td><td class="num">15.42</td><td class="num">19.64</td><td class="num">20</td></tr>
+    <tr><td class="num">99%</td><td class="num">1.98</td><td class="num">7.48</td><td class="num">39.26</td><td class="num">91.18</td><td class="num">100</td></tr>
+  </table>
+  <figure>
+    <img src="../topics/figures/scalability/sc-amdahl.svg" alt="Amdahl's law: speedup against the number of processors on a doubling axis, for parallel fractions of 50, 90, 95 and 99 percent. Each curve flattens toward its limit: 2, 10, 20 and 100.">
+    <figcaption>Amdahl's law on a doubling axis (computed by <code>usl.py</code>).</figcaption>
+  </figure>
+  <p>
+    With 95% of the work parallel, 64 processors give a speedup of 15.4, an efficiency of 24%. Moving
+    from 95% to 99% parallel at 64 processors (15.4 to 39.3) is worth more than moving from 64 to
+    1,024 processors at 95% (15.4 to 19.6). Past a modest \(N\), effort is better spent on the
+    serial part than on hardware.
+  </p>
+
+  <h2 id="serial">4. The serial part of a service</h2>
+  <p>
+    In a system of services, the serial part is the work every request must queue for, one at a
+    time: a single database that every request writes to, a lock around shared state, a single
+    coordinator or leader, a single-threaded stage in a pipeline. The finding of
+    <a href="scenario-based-evaluation.html#worked"><em>Scenario-Based Evaluation</em></a>, that
+    adding WebUI instances does not relieve the database, is Amdahl's law applied by inspection.
+  </p>
+  <div class="ex"><span class="tag">Example</span>
+    A request spends 2 ms of its 40 ms in a step that only one request at a time may execute. The
+    serial fraction is \(2 / 40 = 5\%\), so the largest speedup from adding instances is
+    \(1 / 0.05 = 20\). The bottleneck bound of
+    <a href="predicting-performance.html#bound"><em>Predicting Performance</em></a> gives the same
+    answer: the serial step completes at most \(1 / 0.002 = 500\) requests per second, one instance
+    completes \(1 / 0.040 = 25\), and the ratio is 20. The two are one fact stated two ways.
+  </div>
+
+  <h2 id="gustafson">5. Gustafson's reply</h2>
+  <p>
+    Amdahl's law fixes the problem and adds processors. In practice a bigger machine is given a
+    bigger problem. Gustafson (1988) measured the serial part as a fraction \(s\) of the time on the
+    \(N\)-processor machine, and asked how long the same work would take on one processor:
+  </p>
+  <div class="thm"><span class="tag">Law (Gustafson)</span>
+    \[ \text{scaled speedup}(N) = N - s \times (N - 1) \]
+  </div>
+  <table>
+    <tr><th class="num">\(N\)</th><th class="num">Amdahl, 95% parallel, fixed problem</th><th class="num">Gustafson, 5% serial, scaled problem</th></tr>
+    <tr><td class="num">8</td><td class="num">5.93</td><td class="num">7.7</td></tr>
+    <tr><td class="num">64</td><td class="num">15.42</td><td class="num">60.9</td></tr>
+    <tr><td class="num">1024</td><td class="num">19.64</td><td class="num">972.9</td></tr>
+  </table>
+  <p>
+    The laws do not conflict; they answer different questions, and the &ldquo;5%&rdquo; in the two columns
+    is 5% of different things. For a service the relevant reading is often Gustafson's: more users
+    bring more independent work, so the serial fraction shrinks as load grows, provided nothing
+    shared grows with it.
+  </p>
+
+  <h2 id="usl">6. The Universal Scalability Law</h2>
+  <p>
+    Amdahl's law has a ceiling and cannot describe throughput that falls as workers are added, which
+    real systems do. Gunther's Universal Scalability Law adds a second cost.
+  </p>
+  <table>
+    <tr><th></th><th>Contention</th><th>Coherency</th></tr>
+    <tr><td>Symbol</td><td>&sigma; (sigma)</td><td>&kappa; (kappa)</td></tr>
+    <tr><td>What happens</td><td>workers queue for something shared</td><td>workers must agree with each other</td></tr>
+    <tr><td>Grows with</td><td>\(N\)</td><td>\(N^2\): every pair of workers</td></tr>
+    <tr><td>Examples</td><td>one database, a lock, a single-threaded stage</td><td>cache invalidation across instances, replicas confirming a write, cluster membership messages</td></tr>
+    <tr><td>Effect alone</td><td>a ceiling</td><td>a peak, then decline</td></tr>
+  </table>
+  <div class="thm"><span class="tag">Law (Universal Scalability Law)</span>
+    \[ X(N) = \frac{\lambda N}{1 + \sigma (N - 1) + \kappa N (N - 1)} \qquad\qquad N^* = \sqrt{\frac{1 - \sigma}{\kappa}} \]
+    &lambda; (lambda) is the throughput of one worker; \(N^*\) is the number of workers at which throughput peaks.
+  </div>
+  <p>
+    With both parameters zero the law is linear. With \(\kappa = 0\) it is Amdahl's law with serial
+    fraction &sigma; and ceiling \(\lambda / \sigma\). With \(\kappa &gt; 0\), each worker added past
+    \(N^*\) costs more in coordination than it contributes.
+  </p>
+  <figure>
+    <img src="../topics/figures/scalability/sc-usl.svg" alt="Throughput against workers for three systems, each with 100 per second from one worker. With no shared cost throughput rises linearly. With contention 0.05 it bends toward a ceiling of 2000. With contention 0.05 and coherency 0.002 it peaks at 21.8 workers near 727 per second and declines to 524 at 64. Eight noisy measurements lie along the third curve.">
+    <figcaption>Three systems under the law, one worker serving 100 per second (computed by <code>usl.py</code>).</figcaption>
+  </figure>
+  <table>
+    <tr><th>System</th><th class="num">\(N = 4\)</th><th class="num">\(N = 8\)</th><th class="num">\(N = 16\)</th><th class="num">\(N = 32\)</th><th class="num">\(N = 64\)</th><th></th></tr>
+    <tr><td>no shared cost</td><td class="num">400</td><td class="num">800</td><td class="num">1600</td><td class="num">3200</td><td class="num">6400</td><td>linear</td></tr>
+    <tr><td>&sigma; = 0.05</td><td class="num">348</td><td class="num">593</td><td class="num">914</td><td class="num">1255</td><td class="num">1542</td><td>ceiling 2000</td></tr>
+    <tr><td>&sigma; = 0.05, &kappa; = 0.002</td><td class="num">341</td><td class="num">547</td><td class="num">717</td><td class="num">706</td><td class="num">524</td><td>peak at \(N = 21.8\)</td></tr>
+  </table>
+  <p>
+    At 8 workers the second and third systems are nearly indistinguishable (593 against 547); at 64
+    they differ by a factor of three. A coherency cost of 0.2% per pair is enough to make 64 workers
+    slower than 12, and doubling from 32 to 64 loses a quarter of the throughput. The parameter that
+    decides the system's fate is the one that is invisible at small \(N\).
+  </p>
+
+  <h2 id="fit">7. Fitting the law to measurements</h2>
+  <p>
+    Measure throughput at several values of \(N\), each at the same response-time requirement.
+    Dividing by the one-worker throughput gives the relative capacity \(C(N) = X(N) / X(1)\), and the
+    law rearranges to a form that is linear in the two unknowns:
+  </p>
+  \[ \frac{N}{C(N)} - 1 = \sigma (N - 1) + \kappa N (N - 1) \]
+  <p>
+    Ordinary least squares then gives &sigma; and &kappa;. Eight simulated measurements of the third
+    system, with 3% noise:
+  </p>
+  <table>
+    <tr><th class="num">\(N\)</th><th class="num">Measured</th><th class="num">Fitted</th></tr>
+    <tr><td class="num">1</td><td class="num">100.6</td><td class="num">100.6</td></tr>
+    <tr><td class="num">2</td><td class="num">192.9</td><td class="num">190.6</td></tr>
+    <tr><td class="num">4</td><td class="num">319.4</td><td class="num">341.2</td></tr>
+    <tr><td class="num">8</td><td class="num">533.4</td><td class="num">545.0</td></tr>
+    <tr><td class="num">12</td><td class="num">673.2</td><td class="num">655.7</td></tr>
+    <tr><td class="num">16</td><td class="num">735.7</td><td class="num">708.4</td></tr>
+    <tr><td class="num">24</td><td class="num">702.3</td><td class="num">724.0</td></tr>
+    <tr><td class="num">32</td><td class="num">695.2</td><td class="num">690.2</td></tr>
+  </table>
+  <p>
+    The fit returns &sigma; = 0.0515 and &kappa; = 0.00209 (true values 0.05 and 0.002), and a peak at
+    \(N = 21.3\) with 727 per second (true peak 21.8). A fit summarizes; it does not say what is
+    contended or what is being kept coherent. That is found with the resource view of
+    <em>Measuring Performance</em>: which resource has a queue as \(N\) grows.
+  </p>
+
+  <h2 id="trust">8. How far to trust a fit</h2>
+  <p>
+    The same system, fitted from measurements at \(N = 1, 2, 3, 4\) only, repeated 200 times with
+    fresh 3% noise:
+  </p>
+  <table>
+    <tr><th></th><th>Result</th></tr>
+    <tr><td>true peak</td><td>\(N = 21.8\)</td></tr>
+    <tr><td>fits that find no peak at all (&kappa; not positive)</td><td>92 of 200</td></tr>
+    <tr><td>predicted peak, where there is one</td><td>median 9.9; middle 80% from 6.7 to 22.1</td></tr>
+    <tr><td>measured up to \(N = 32\) instead</td><td>median 22.0; middle 80% from 20.2 to 24.3</td></tr>
+  </table>
+  <p>
+    Almost half of the small-range fits report a system with no peak. &kappa; is estimated from
+    curvature that barely exists at small \(N\), so noise decides its sign. A model fitted on one to
+    four workers is a statement about one to four workers; to predict a peak, measure near it, or
+    have a physical reason to believe the parameters. This is the external-validity question of
+    <a href="measurement-as-evidence.html#validity"><em>Measurement as Evidence</em></a> with numbers attached.
+  </p>
+
+  <h2 id="cube">9. The scale cube</h2>
+  <figure>
+    <img src="../topics/figures/scalability/sc-cube.svg" alt="Three axes from one origin, which is one instance holding all functions and all data. X axis, clone: identical copies behind a load balancer. Y axis, split by function: a service per kind of work. Z axis, split by data: each copy owns part of the data.">
+    <figcaption>The scale cube of Abbott and Fisher (schematic).</figcaption>
+  </figure>
+  <table>
+    <tr><th>Axis</th><th>Needs</th><th>Costs</th><th>Leaves shared</th></tr>
+    <tr><td><strong>X: clone</strong></td><td>no state tied to one instance</td><td>a load balancer; state moved elsewhere</td><td>the data store behind the clones</td></tr>
+    <tr><td><strong>Y: split by function</strong></td><td>functions that can be separated</td><td>calls over the network; a failure mode per call</td><td>data that two functions both need</td></tr>
+    <tr><td><strong>Z: split by data</strong></td><td>a key that divides the data</td><td>routing by key; queries that span partitions</td><td>whatever cannot be divided by that key</td></tr>
+  </table>
+  <p>
+    What an axis leaves shared is the contention term. The X axis is the cheapest and stops at the
+    first thing the clones share. The Z axis is the only one that divides the data, and the hardest
+    to add later. TeaStore is split by function into six services and can be cloned along X; it has
+    one database, so nothing along Z.
+  </p>
+  <table>
+    <tr><th>Decision</th><th>Effect in the scalability law</th></tr>
+    <tr><td>clone a stateless service</td><td>raises \(N\); &sigma; is set by what the clones share</td></tr>
+    <tr><td>partition the shared store</td><td>lowers &sigma;</td></tr>
+    <tr><td>replicate, with every write confirmed by all replicas</td><td>raises &kappa;</td></tr>
+    <tr><td>cache per instance, invalidated by broadcast</td><td>raises &kappa;</td></tr>
+  </table>
+
+  <h2 id="partition">10. Partitioning data</h2>
+  <p>
+    A <strong>partition</strong> (or shard) holds the rows for some values of a key. A good key
+    spreads the load evenly (which is different from spreading the rows evenly), keeps rows that are
+    read together in one partition, and does not need to change as the system grows.
+  </p>
+  <table>
+    <tr><th>Key for an order table</th><th>Problem</th></tr>
+    <tr><td>customer identifier</td><td>one very large customer makes a hot partition</td></tr>
+    <tr><td>order date</td><td>all of today's writes go to one partition</td></tr>
+    <tr><td>hash of the order identifier</td><td>even load; &ldquo;all orders of a customer&rdquo; now asks every partition</td></tr>
+  </table>
+  <p>
+    No key is free of cost: the choice decides which queries stay cheap, and it is expensive to
+    reverse because changing the key means moving the data. In review terms it is a tradeoff point.
+    Two further costs follow. Adding a partition moves data: with a plain
+    <code>hash(key) mod N</code>, changing \(N\) moves almost every row, where consistent hashing
+    moves about \(1/N\) of them. And a query that touches every partition is a fan-out, to which the
+    tail arithmetic of <a href="predicting-performance.html#tail"><em>Predicting Performance</em></a> applies.
+  </p>
+
+  <h2 id="hands">11. Hands-on: fit your own</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/scalability/usl.py"><code>usl.py</code></a> and run
+    <code>python3 usl.py</code>. Parts 3 and 5 of its output:
+<pre>Part 3: Universal Scalability Law, one worker serves 100 per second
+  system                      sigma   kappa     N=1     N=4     N=8    N=16    N=32    N=64   peak at
+  no shared cost              0.00   0.000     100     400     800    1600    3200    6400   none
+  contention only             0.05   0.000     100     348     593     914    1255    1542   ceiling 2000
+  contention and coherency    0.05   0.002     100     341     547     717     706     524   N = 21.8
+
+Part 5: the same system measured only up to N = 4, 200 times over (noise 3%)
+  true peak: N = 21.8
+  fits with no peak at all (kappa not positive): 92 of 200
+  predicted peak, where there is one: median N = 9.9, middle 80% from 6.7 to 22.1
+  measured up to N = 32 instead: median N = 22.0, middle 80% from 20.2 to 24.3</pre>
+    To fit measurements of your own, put them in a file with two columns, \(N\) and throughput, and
+    run <code>python3 usl.py data.csv</code>. Predict, then run:
+    <ul>
+      <li>In part 5, change the noise from 3% to 1%. How many of the 200 small-range fits now find no peak?</li>
+      <li>Make a file with the measurements 1, 100; 2, 180; 4, 300; 8, 420. What ceiling or peak does the fit report?</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">12. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: &ldquo;scales linearly&rdquo; from two points</span>
+    Any two measurements lie on a line. Both models are nearly linear at small \(N\); the claim needs
+    a range wide enough for the curve to show.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: extrapolating a fit</span>
+    Section 8: a fit from one to four workers put the peak anywhere from 7 to 22, or nowhere. State
+    the measured range with every fitted parameter.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: throughput at any response time</span>
+    Measurements at different \(N\) are comparable only at the same response-time requirement. A
+    larger configuration that reaches its throughput with a longer tail has not scaled.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: scaling the tier that is not the bottleneck</span>
+    Cloning a service whose utilization is low moves nothing. Find the bottleneck first, with the
+    utilization law.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: a load generator that saturates first</span>
+    If the generator, or the machine it shares with the system, runs out of processor, the measured
+    curve bends for a reason that has nothing to do with the design. Watch the generator's own utilization.
+  </div>
+
+  <h2 id="reading">13. Reading</h2>
+  <ul>
+    <li>G. M. Amdahl, &ldquo;Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities&rdquo;, AFIPS Spring Joint Computer Conference, 1967 (critique paper).</li>
+    <li>Optional: J. L. Gustafson, &ldquo;Reevaluating Amdahl's Law&rdquo;, <em>Communications of the ACM</em>, 1988.</li>
+    <li>Resource: N. J. Gunther, <em>Guerrilla Capacity Planning</em>, Springer, 2007, for the Universal Scalability Law and its fitting.</li>
+  </ul>
+
+  <h2 id="ex">14. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      A service handles 150 requests per second on one instance and 780 on eight. Compute the speedup and the efficiency at eight.
+      <details><summary>solution</summary>
+        Speedup \(780 / 150 = 5.2\); efficiency \(5.2 / 8 = 65\%\).
+      </details>
+    </li>
+    <li>
+      A batch job is 85% parallel. What speedup does Amdahl's law give on 16 processors, and what is the limit? How parallel must the job be for a speedup of 12 on 16 processors?
+      <details><summary>solution</summary>
+        \(1 / (0.15 + 0.85/16) = 4.92\); limit \(1 / 0.15 = 6.67\). For 12 on 16:
+        \((1 - p) + p/16 = 1/12\), so \(1 - \tfrac{15}{16} p = 0.0833\) and \(p = 0.978\): 97.8% parallel.
+      </details>
+    </li>
+    <li>
+      On a 32-processor machine a simulation spends 10% of its time in serial code. What scaled speedup does Gustafson's law give? Why is it so much larger than Amdahl's law with \(p = 0.9\) (which gives 7.8)?
+      <details><summary>solution</summary>
+        \(32 - 0.1 \times 31 = 28.9\). The 10% is of the time on the 32-processor machine, running a
+        problem sized for it. On one processor that problem's parallel part would take 32 times
+        longer, so its serial part is a far smaller share of the single-processor time (about 0.35%)
+        than the 10% Amdahl's reading assumes.
+      </details>
+    </li>
+    <li>
+      A system has &lambda; = 200 per second, &sigma; = 0.08 and &kappa; = 0.0005. Compute its throughput at 10 and at 40 workers, and the number of workers at which it peaks.
+      <details><summary>solution</summary>
+        At 10: \(2000 / (1 + 0.72 + 0.045) = 1133\). At 40: \(8000 / (1 + 3.12 + 0.78) = 1633\).
+        Peak at \(\sqrt{0.92 / 0.0005} = 42.9\) workers.
+      </details>
+    </li>
+    <li>
+      For the system of exercise 4, the team considers removing the coherency cost entirely (by dropping a broadcast cache invalidation). What is the throughput at 40 workers then, and what is the ceiling?
+      <details><summary>solution</summary>
+        With \(\kappa = 0\): \(8000 / (1 + 3.12) = 1942\) at 40 workers, and the ceiling is
+        \(\lambda / \sigma = 200 / 0.08 = 2500\). At 40 workers the gain is 19%; the larger effect is
+        beyond 43 workers, where the original system declines and this one keeps rising.
+      </details>
+    </li>
+    <li>
+      Classify each change by scale-cube axis: (a) running four copies of the checkout service behind a load balancer; (b) moving image resizing out of the web tier into its own service; (c) storing European customers' data in one database and American customers' in another.
+      <details><summary>solution</summary>
+        (a) X, cloning. (b) Y, split by function. (c) Z, split by data, with region as the key.
+      </details>
+    </li>
+    <li>
+      A chat system partitions messages by conversation identifier. Name one query this makes cheap, one it makes expensive, and one way a hot partition could arise.
+      <details><summary>solution</summary>
+        Cheap: all messages of one conversation, in one partition. Expensive: all messages sent by one
+        user, or a search across conversations, which asks every partition. Hot partition: one very
+        active conversation, such as a company-wide channel, concentrates writes on a single partition.
+      </details>
+    </li>
+    <li>
+      A report says: &ldquo;We tested with 1, 2 and 4 instances and throughput was 95, 186 and 362 per second. The service scales linearly, so 40 instances will serve 3,800 per second.&rdquo; Evaluate the claim.
+      <details><summary>solution</summary>
+        The efficiencies are 98% at two instances and 95% at four: already below linear, and falling.
+        Fitting the law to three points gives parameters with large uncertainty (Section 8), and
+        nothing was measured near 40. The data support &ldquo;scales well to four instances&rdquo;. To say
+        anything about 40, measure at larger sizes, and identify what the instances share: if they
+        share one database, the bottleneck bound on that database caps throughput whatever the fit says.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>M. L. Abbott and M. T. Fisher, <em>The Art of Scalability</em>, Addison-Wesley, 2009.</li>
+    <li>G. M. Amdahl, &ldquo;Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities&rdquo;, AFIPS Spring Joint Computer Conference, 1967.</li>
+    <li>A. B. Bondi, &ldquo;Characteristics of Scalability and Their Impact on Performance&rdquo;, Workshop on Software and Performance (WOSP), 2000.</li>
+    <li>N. J. Gunther, <em>Guerrilla Capacity Planning</em>, Springer, 2007.</li>
+    <li>J. L. Gustafson, &ldquo;Reevaluating Amdahl's Law&rdquo;, <em>Communications of the ACM</em> 31(5), 1988.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Scalability Models v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number in this chapter is printed by <code>usl.py</code>.
+  </footer>
+</div>
+</body>
+</html>

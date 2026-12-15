@@ -1,0 +1,330 @@
+<!doctype html>
+<!-- CSS 555 course text: Service Levels.
+     Every number comes from topics/code/service-levels/slo.py;
+     the figure from tools/gen-requirements-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Levels - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Service Levels: Indicators, Objectives, Error Budgets</h1>
+  <blockquote class="epigraph">
+    &ldquo;100% is the wrong reliability target for basically everything.&rdquo;
+    <cite>B. Treynor Sloss, in B. Beyer et al. (eds.), Site Reliability Engineering, O'Reilly, 2016, Introduction</cite>
+  </blockquote>
+
+  <p class="lead">
+    A scenario is judged once, in a test. A service-level objective judges the same response measure
+    continuously, in production, over every state the system passes through. This chapter defines the
+    indicator, the objective and the error budget, computes each on an example, and lists the ways an
+    objective can be met while users are badly served.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#terms">Indicator, objective, agreement</a></li>
+      <li><a href="#scenario">From a scenario to an objective</a></li>
+      <li><a href="#designs">The indicator on two designs</a></li>
+      <li><a href="#budget">The error budget</a></li>
+      <li><a href="#month">A month with one incident</a></li>
+      <li><a href="#burn">Burn rate</a></li>
+      <li><a href="#target">Choosing the target</a></li>
+      <li><a href="#hands">Hands-on: spend a budget</a></li>
+      <li><a href="#pitfalls">Pitfalls: how an objective misleads</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="terms">1. Indicator, objective, agreement</h2>
+  <div class="def"><span class="tag">Definition (service-level indicator, SLI)</span>
+    A measured ratio of good events to valid events:
+    \[ \text{SLI} = \frac{\text{good events}}{\text{valid events}} \]
+  </div>
+  <div class="def"><span class="tag">Definition (service-level objective, SLO)</span>
+    A target for an indicator over a window, such as &ldquo;SLI at least 99% over a rolling 30 days&rdquo;.
+  </div>
+  <div class="def"><span class="tag">Definition (service-level agreement, SLA)</span>
+    A contract that attaches a consequence, such as a refund, to missing a stated level.
+  </div>
+  <p>
+    An event is usually one request. &ldquo;Good&rdquo; needs a rule that can be applied to each event,
+    such as <em>answered correctly within 50 ms</em>. &ldquo;Valid&rdquo; excludes what should not count,
+    such as requests the client cancelled. Engineers work with indicators and objectives; an agreement
+    is a business document whose level is set looser than the internal objective, so that the objective
+    is missed, and acted on, first.
+  </p>
+
+  <h2 id="scenario">2. From a scenario to an objective</h2>
+  <p>
+    Take the product-page scenario of
+    <a href="quality-attribute-scenarios.html"><em>Quality-Attribute Scenarios and Utility Trees</em></a>:
+    100 shoppers request product pages in normal operation, and 99% receive the page within 50 ms.
+  </p>
+  <table>
+    <tr><th>A scenario</th><th>A service-level objective</th></tr>
+    <tr><td>is judged once, in a test</td><td>is judged continuously, in production</td></tr>
+    <tr><td>under a stated load</td><td>under whatever load arrives</td></tr>
+    <tr><td>in a stated environment</td><td>across every state the system passes through</td></tr>
+    <tr><td>and passes or fails</td><td>and reports how much of its allowance is left</td></tr>
+  </table>
+  <p>
+    The scenario's response measure becomes the rule for a good event. Two things are added that a test
+    does not have, a window and a measuring point:
+  </p>
+  <p><strong>99% of product-page requests are answered correctly within 50 ms, over a rolling 30 days, measured at the load balancer.</strong></p>
+
+  <h2 id="designs">3. The indicator on two designs</h2>
+  <p>
+    The two designs are those of <a href="evaluation-as-evidence.html#claim"><em>Evaluation as Evidence</em></a>:
+    A reads the database on every request, B looks in a cache first. Each row is 100 000 simulated requests.
+  </p>
+  <table>
+    <tr><th>Design</th><th class="num">SLI: within 50 ms</th><th>Against 99%</th></tr>
+    <tr><td>A: database only</td><td class="num">96.69%</td><td>misses</td></tr>
+    <tr><td>B: cache, 90% hits</td><td class="num">99.64%</td><td>meets</td></tr>
+    <tr><td>B: cache, 50% hits</td><td class="num">98.15%</td><td>misses</td></tr>
+    <tr><td>B: cache, 0% hits</td><td class="num">96.26%</td><td>misses</td></tr>
+  </table>
+  <p>
+    In production the system spends time in each of design B's states: mostly warm, cold after every
+    restart. The objective is met or missed by the mix of states over the window, in proportion to the
+    requests served in each, which no single test reproduces.
+  </p>
+
+  <h2 id="budget">4. The error budget</h2>
+  <div class="def"><span class="tag">Definition (error budget)</span>
+    \[ \text{error budget} = (1 - \text{SLO}) \times \text{valid events in the window} \]
+    The number of bad events the objective allows.
+  </div>
+  <p>
+    For an availability objective, with events counted as minutes of a 30-day window
+    (\(30 \times 24 \times 60 = 43\,200\) minutes):
+  </p>
+  <table>
+    <tr><th class="num">Objective</th><th class="num">Allowed bad</th><th class="num">Budget per 30 days</th></tr>
+    <tr><td class="num">99%</td><td class="num">1%</td><td class="num">432 minutes (7.2 hours)</td></tr>
+    <tr><td class="num">99.5%</td><td class="num">0.5%</td><td class="num">216 minutes (3.6 hours)</td></tr>
+    <tr><td class="num">99.9%</td><td class="num">0.1%</td><td class="num">43.2 minutes</td></tr>
+    <tr><td class="num">99.95%</td><td class="num">0.05%</td><td class="num">21.6 minutes</td></tr>
+    <tr><td class="num">99.99%</td><td class="num">0.01%</td><td class="num">4.3 minutes</td></tr>
+  </table>
+  <p>
+    Each added nine divides the budget by ten. At 99.99% the month's allowance is shorter than the time
+    a person needs to notice an alert and log in, so an objective at that level can only be met by a
+    design that recovers without a person.
+  </p>
+
+  <h2 id="month">5. A month with one incident</h2>
+  <p>
+    A service receives one million requests a day. Its objective is 99.9% of requests good over 30 days,
+    so its budget is \(0.001 \times 30\,000\,000 = 30\,000\) bad requests. On ordinary days 0.04% of
+    requests fail. On day 12, a fault makes 2% of requests fail for the whole day.
+  </p>
+  <figure>
+    <img src="../topics/figures/requirements/rq-budget-burn.svg" alt="Error budget remaining over 30 days. It falls slowly from 100% to 85% by day 11, drops to 19% on day 12, then falls slowly and crosses zero on day 27. A dashed line shows even spending from 100% to 0%.">
+    <figcaption>Error budget remaining, day by day (computed by <code>slo.py</code>).</figcaption>
+  </figure>
+  <table>
+    <tr><th class="num">Day</th><th class="num">Bad requests</th><th class="num">Burn rate</th><th class="num">Budget spent so far</th></tr>
+    <tr><td class="num">1</td><td class="num">404</td><td class="num">0.40</td><td class="num">1.3%</td></tr>
+    <tr><td class="num">11</td><td class="num">404</td><td class="num">0.40</td><td class="num">14.5%</td></tr>
+    <tr><td class="num">12</td><td class="num">20 027</td><td class="num">20.03</td><td class="num">81.2%</td></tr>
+    <tr><td class="num">13</td><td class="num">394</td><td class="num">0.39</td><td class="num">82.5%</td></tr>
+    <tr><td class="num">26</td><td class="num">369</td><td class="num">0.37</td><td class="num">99.8%</td></tr>
+    <tr><td class="num">27</td><td class="num">427</td><td class="num">0.43</td><td class="num">101.2%</td></tr>
+    <tr><td class="num">30</td><td class="num">416</td><td class="num">0.42</td><td class="num">105.3%</td></tr>
+  </table>
+  <p>
+    The month ends with 31 587 bad requests, an indicator of 99.8947%, and a missed objective. Day 12
+    alone spent two thirds of the budget (20 027 of 30 000). Without the incident the month would have
+    spent 39.9% of it. A complete outage of 29 minutes would have cost the same as the day-long 2%
+    failure (2% of 1 440 minutes is 28.8 minutes), provided requests arrive evenly.
+  </p>
+
+  <h2 id="burn">6. Burn rate</h2>
+  <div class="def"><span class="tag">Definition (burn rate)</span>
+    \[ \text{burn rate} = \frac{\text{bad fraction now}}{1 - \text{SLO}} \]
+    At burn rate 1 the budget lasts exactly the window; at burn rate \(r\) it lasts the window divided by \(r\).
+  </div>
+  <table>
+    <tr><th></th><th class="num">Bad fraction</th><th class="num">Burn rate</th><th class="num">A 30-day budget lasts</th></tr>
+    <tr><td>Ordinary day</td><td class="num">0.04%</td><td class="num">0.40</td><td class="num">75 days</td></tr>
+    <tr><td>Day 12</td><td class="num">2%</td><td class="num">20.03</td><td class="num">1.5 days</td></tr>
+  </table>
+  <p>
+    Alerts are set on the burn rate because it says how soon the budget runs out: a high rate needs a
+    person now, a rate slightly above 1 needs a ticket this week. The budget also carries a policy,
+    agreed in advance. While budget remains, it is spent on change: deployments, migrations,
+    experiments. When it is gone, risky change stops until the window recovers. The policy turns a
+    standing argument between those who ship features and those who keep the service up into a number
+    both accepted beforehand.
+  </p>
+
+  <h2 id="target">7. Choosing the target</h2>
+  <p>The target is not 100%, for three reasons.</p>
+  <ul>
+    <li>Users cannot tell the difference: their own network and device fail more often than 0.01% of the time.</li>
+    <li>Each added nine costs more than the one before, in redundancy, slower releases and people on call.</li>
+    <li>A 100% target has an error budget of zero. The first failed request is a violation, and no change is ever safe to make.</li>
+  </ul>
+  <p>
+    Choose the target from what users need and what the design can reach, then watch for either
+    mismatch. If users complain while the objective is met, it is too loose or measures the wrong
+    thing. If the objective is missed while nobody complains, it is too tight. An objective is a
+    hypothesis about what users need, and it is revised like one.
+  </p>
+
+  <h2 id="hands">8. Hands-on: spend a budget</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/service-levels/slo.py"><code>slo.py</code></a> and
+    <a href="../topics/code/evaluation-as-evidence/cache_claim.py"><code>cache_claim.py</code></a> (keep
+    the folder layout or put both files in one folder) and run <code>python3 slo.py</code>. Parts 1 and 3
+    of the output:
+<pre>Part 1: error budget of an availability objective, 30-day window (43 200 minutes)
+ objective  allowed bad   minutes   as time
+    99.00%        1.00%     432.0   7.2 hours
+    99.50%        0.50%     216.0   3.6 hours
+    99.90%        0.10%      43.2   43.2 minutes
+    99.95%        0.05%      21.6   21.6 minutes
+    99.99%        0.01%       4.3   4.3 minutes
+
+Part 3: objective 99.9% of requests good over 30 days; 30,000,000 requests; budget 30,000 bad requests
+ day     bad  burn rate  budget spent
+   1     404       0.40         1.3%
+   2     411       0.41         2.7%
+  11     404       0.40        14.5%
+  12  20,027      20.03        81.2%
+  13     394       0.39        82.5%
+  20     384       0.38        91.9%
+  26     369       0.37        99.8%
+  27     427       0.43       101.2%
+  28     411       0.41       102.6%
+  29     403       0.40       103.9%
+  30     416       0.42       105.3%
+total bad 31,587; indicator over the window 99.8947%
+budget exhausted on day 27
+without the incident: 11,960 bad, 39.9% of the budget</pre>
+    Predict, then run:
+    <ul>
+      <li>With <code>INCIDENT_BAD = 0.01</code>, does the month meet its objective?</li>
+      <li>With <code>OBJECTIVE = 0.9995</code> and no change to the traffic, on which day is the budget gone?</li>
+      <li>How large can <code>BASE_BAD</code> be before an incident-free month misses 99.9%?</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">9. Pitfalls: how an objective misleads</h2>
+  <div class="aside"><span class="tag">Pitfall: averaged over users</span>
+    One customer is unable to log in all month. They are 0.05% of requests, and the indicator reads
+    99.95%. A ratio over all requests says nothing about how failures are distributed among users.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: measured at the server</span>
+    Requests that never arrive are not valid events. When the network in front of the service fails,
+    the server sees a quiet period and its indicator stays perfect. Measure as close to the user as
+    possible, and say where.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: a lenient rule for &ldquo;good&rdquo;</span>
+    An error page returned in 5 ms with a success status counts as a good event under &ldquo;answered
+    within 50 ms&rdquo;. The rule has to include correctness.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the window</span>
+    A rolling 30 days forgets the incident on day 31. A service that fails badly once every five weeks
+    can meet its objective most of the time.
+  </div>
+  <p>
+    Each is a choice made when the indicator was defined. Read the definition before trusting the number.
+  </p>
+
+  <h2 id="reading">10. Reading</h2>
+  <ul>
+    <li>B. Beyer, C. Jones, J. Petoff and N. R. Murphy (eds.), <em>Site Reliability Engineering</em>, O'Reilly, 2016, <a href="https://sre.google/sre-book/service-level-objectives/">Chapter 4, &ldquo;Service Level Objectives&rdquo;</a>: choosing indicators and targets. Chapter 3, &ldquo;Embracing Risk&rdquo;, gives the argument for error budgets.</li>
+  </ul>
+
+  <h2 id="ex">11. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      An availability objective of 99.9% is judged over 7 days. What is its error budget in minutes?
+      <details><summary>solution</summary>
+        7 days is 10 080 minutes; 0.1% of that is 10.08 minutes.
+      </details>
+    </li>
+    <li>
+      A service handles 250 000 requests a day with an objective of 99.5% good over 30 days. How many bad requests does the budget allow? A deployment causes 1% of requests to fail for 6 hours; what fraction of the budget does it spend, assuming even traffic?
+      <details><summary>solution</summary>
+        Valid events: 7 500 000. Budget: 0.5% of that, 37 500 bad requests. Six hours is a quarter of
+        a day, 62 500 requests; 1% fail, 625 bad requests, which is 1.7% of the budget.
+      </details>
+    </li>
+    <li>
+      In the month of Section 5, what is the burn rate on day 12, and how long would the whole budget last at that rate? Check against the table.
+      <details><summary>solution</summary>
+        \(0.020027 / 0.001 = 20.03\). The budget would last \(30 / 20.03 = 1.5\) days. The table agrees:
+        one day at that rate spent 20 027 / 30 000 = 66.8% of the budget.
+      </details>
+    </li>
+    <li>
+      Using the model of the month (0.04% bad on ordinary days, one million requests a day, objective 99.9%), what is the largest bad fraction on a single incident day that still lets the month meet its objective?
+      <details><summary>solution</summary>
+        The other 29 days spend \(29 \times 400 = 11\,600\) bad requests, leaving 18 400 for the
+        incident day: 1.84% of that day's requests. Day 12's 2% was just over.
+      </details>
+    </li>
+    <li>
+      The product-page objective is 99% within 50 ms. From the table in Section 3, suppose the system serves 95% of a month's requests in the &ldquo;90% hits&rdquo; state and 5% in the &ldquo;0% hits&rdquo; state. Is the objective met?
+      <details><summary>solution</summary>
+        \(0.95 \times 99.64\% + 0.05 \times 96.26\% = 99.47\%\). Met. At 85% and 15% the indicator is
+        \(0.85 \times 99.64 + 0.15 \times 96.26 = 99.13\%\), still met; the break-even is where
+        \(99.64 - 3.38 x = 99\), that is \(x = 19\%\) of requests served cold.
+      </details>
+    </li>
+    <li>
+      A team defines its indicator as &ldquo;requests answered with a success status within 200 ms, measured in the service's own log&rdquo;. Name two failures users would notice that this indicator would not.
+      <details><summary>solution</summary>
+        (1) Anything in front of the service: a failed load balancer or name lookup produces no log
+        lines, so no bad events. (2) Wrong answers with a success status, such as an empty product
+        list or an error page served with status 200. Also acceptable: a slow page whose slowness is
+        in the browser or in another service called afterwards.
+      </details>
+    </li>
+    <li>
+      An agreement with customers promises 99.9% availability per month with a refund below that. What internal objective would you set, and why not 99.9%?
+      <details><summary>solution</summary>
+        Tighter, for example 99.95%: its 21.6-minute budget is exhausted while half of the
+        agreement's 43.2 minutes remains, so the team is alerted and stops risky change before a
+        refund is owed. With the same number for both, the first signal of trouble is the breach.
+      </details>
+    </li>
+    <li>
+      Why might a team deliberately spend its remaining error budget near the end of a window?
+      <details><summary>solution</summary>
+        Unspent budget means the service was more reliable than users were promised, at some cost in
+        changes not made. Spending it on a risky migration, a failure-injection experiment or a faster
+        release pace buys something for reliability users would not have noticed. The published
+        account in <em>Site Reliability Engineering</em> also notes that a service that never fails
+        lets its clients grow to depend on that, so a later ordinary failure hurts them more.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>B. Beyer, C. Jones, J. Petoff and N. R. Murphy (eds.), <em>Site Reliability Engineering: How Google Runs Production Systems</em>, O'Reilly, 2016.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Service Levels v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number in this chapter is printed by <code>slo.py</code>.
+  </footer>
+</div>
+</body>
+</html>

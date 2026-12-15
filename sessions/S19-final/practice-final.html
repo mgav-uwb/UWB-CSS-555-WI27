@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · Practice Final Exam</title>
+  <link rel="stylesheet" href="../../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design · Winter 2027</p>
+  <h1>Practice Final Exam</h1>
+  <table style="width:70%"><tr><th style="width:30%">Name</th><td class="fill" style="height:2em"></td></tr></table>
+  <div class="aside"><span class="tag">Rules</span>
+    120 minutes. Individual. Closed book; one double-sided handwritten reference sheet and a calculator that
+    is not a phone. 100 points in seven questions. Show the arithmetic: a number without its working earns
+    half. Where a question asks for judgment, a short answer that names its evidence earns more than a long one that does not.
+  </div>
+  <table style="width:80%"><tr><th>Question</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">Total</th></tr>
+  <tr><td>Points</td><td class="num">12</td><td class="num">18</td><td class="num">12</td><td class="num">16</td><td class="num">12</td><td class="num">14</td><td class="num">16</td><td class="num">100</td></tr></table>
+
+  <h2>The system</h2>
+  <p><strong>Shelfmark</strong> lets patrons of a county library system (41 branches, about 300,000
+        patrons) place holds on items and be told when an item is ready to pick up. Patrons use a web page on
+        a phone or computer. The page calls an <em>API gateway</em>, which checks the patron's session and
+        passes the request to the <em>hold service</em>. The hold service reads and writes the <em>catalog
+        database</em> and asks the <em>notification service</em> to send an email or text; the notification
+        service keeps messages in a <em>notification queue</em> and sends texts through an outside text-message
+        provider. Branch staff use a <em>staff console</em> to see and release holds. Everything except the
+        text-message provider runs in the county's data center, one instance of each service.</p>
+  <p>On a release evening the team expects up to 60 holds a second for about an hour; a normal evening peaks near 20.</p>
+  <p>The team has evaluated its own design and wants your judgment of it. The exhibits are everything the team gave you.</p>
+
+  <h2>Exhibit A: the place a hold request</h2>
+  <p>Processor time used per request by each service it passes through, measured at a light load. Each service has one processor.</p>
+  <table style="width:55%"><tr><th>Service</th><th class="num">Demand (ms)</th></tr><tr><td>gateway</td><td class='num'>2</td></tr><tr><td>hold service</td><td class='num'>8</td></tr><tr><td>catalog database</td><td class='num'>12.5</td></tr><tr><td>notification service</td><td class='num'>4</td></tr></table>
+  <p>The team's load test (the report does not say how load was generated):</p>
+  <table style="width:75%"><tr><th class="num">Load (requests a second)</th><th class="num">Mean (ms)</th><th class="num">95th percentile (ms)</th><th class="num">Runs</th></tr><tr><td class='num'>20</td><td class='num'>33</td><td class='num'>70</td><td class='num'>1</td></tr><tr><td class='num'>40</td><td class='num'>52</td><td class='num'>140</td><td class='num'>1</td></tr><tr><td class='num'>60</td><td class='num'>96</td><td class='num'>410</td><td class='num'>1</td></tr><tr><td class='num'>72</td><td class='num'>310</td><td class='num'>2,900</td><td class='num'>1</td></tr></table>
+
+  <h2>Exhibit B: service levels and availability</h2>
+  <p>The objective for place a hold: 99.5% of requests succeed, over 30 days. In the last 30 days there were
+  three outages, of 45, 62, 30 minutes. The team's estimates of each service's availability:</p>
+  <table style="width:45%"><tr><th>Service</th><th class="num">Availability</th></tr><tr><td>gateway</td><td class='num'>99.95%</td></tr><tr><td>hold service</td><td class='num'>99.90%</td></tr><tr><td>catalog database</td><td class='num'>99.80%</td></tr></table>
+
+  <h2>Exhibit C: capacity against instances of the bottleneck service</h2>
+  <table style="width:45%"><tr><th class="num">Instances</th><th class="num">Capacity (requests a second)</th></tr><tr><td class='num'>1</td><td class='num'>78</td></tr><tr><td class='num'>2</td><td class='num'>141</td></tr><tr><td class='num'>3</td><td class='num'>176</td></tr><tr><td class='num'>4</td><td class='num'>181</td></tr><tr><td class='num'>6</td><td class='num'>163</td></tr></table>
+
+  <h2>Exhibit D: structure and history</h2>
+  <p>Dependencies between the five modules; a row uses a column.</p>
+  <table style="width:70%"><tr><th></th><th class='num'>web</th><th class='num'>holds</th><th class='num'>catalog</th><th class='num'>notify</th><th class='num'>common</th></tr><tr><td>web</td><td class='num'></td><td class='num'>x</td><td class='num'>x</td><td class='num'>&middot;</td><td class='num'>x</td></tr><tr><td>holds</td><td class='num'>&middot;</td><td class='num'></td><td class='num'>x</td><td class='num'>x</td><td class='num'>x</td></tr><tr><td>catalog</td><td class='num'>&middot;</td><td class='num'>x</td><td class='num'></td><td class='num'>&middot;</td><td class='num'>x</td></tr><tr><td>notify</td><td class='num'>&middot;</td><td class='num'>&middot;</td><td class='num'>&middot;</td><td class='num'></td><td class='num'>x</td></tr><tr><td>common</td><td class='num'>&middot;</td><td class='num'>&middot;</td><td class='num'>&middot;</td><td class='num'>&middot;</td><td class='num'></td></tr></table>
+  <p>Five files, over the last year:</p>
+  <table style="width:70%"><tr><th>File</th><th class="num">Lines</th><th class="num">Commits</th><th class="num">Of which fixes</th></tr><tr><td><code>HoldService</code></td><td class='num'>1,450</td><td class='num'>62</td><td class='num'>21</td></tr><tr><td><code>CatalogSearch</code></td><td class='num'>2,200</td><td class='num'>18</td><td class='num'>4</td></tr><tr><td><code>NoticeTemplates</code></td><td class='num'>300</td><td class='num'>55</td><td class='num'>3</td></tr><tr><td><code>BranchHours</code></td><td class='num'>180</td><td class='num'>6</td><td class='num'>0</td></tr><tr><td><code>PatronAccount</code></td><td class='num'>900</td><td class='num'>31</td><td class='num'>12</td></tr></table>
+  <p><code>HoldService</code> and <code>NoticeTemplates</code> appear together in 38 commits.</p>
+
+  <h2>Exhibit E: a usability test</h2>
+  <p>Five participants each tried to place a hold on their own phone, thinking aloud. 4 completed it without help.
+  Times of the five, in seconds: 14, 31, 12, 58, 19. The keystroke-level model gives 9.5 s for an expert.
+  System Usability Scale scores: 72.5, 45, 80, 62.5, 55. One participant's ten answers, in order (1 = strongly disagree, 5 = strongly agree):
+  4, 2, 4, 1, 3, 2, 5, 2, 4, 3.</p>
+
+  <h2>Exhibit F: the team's threat model</h2>
+  <p>The data-flow diagram has 3 external entities (the patron's browser, branch staff, the text-message provider), 4 processes (the gateway, the hold service, the notification service, the staff console),
+  2 data stores (the catalog database, the notification queue; none is a log) and 10 data flows. Trust boundaries lie between the patron's browser and the gateway; the notification service and the text-message provider; branch staff and the staff console.</p>
+  <p>The team's attack tree for the goal &ldquo;place or cancel a hold in another patron's name&rdquo;. The root is an OR of four branches; costs are the attacker's, in dollars; a branch written as a sum needs both steps.</p>
+  <table style="width:75%"><tr><th>Branch</th><th class="num">Cost</th></tr><tr><td>guess a library-card number and PIN</td><td class='num'>60</td></tr><tr><td>phish a patron</td><td class='num'>90</td></tr><tr><td>steal a staff session</td><td class='num'>150 + 40</td></tr><tr><td>read the notification queue</td><td class='num'>400</td></tr></table>
+
+  <h2>Exhibit G: candidate strategies</h2>
+  <p>Stakeholders' weights: latency 40, availability 35, modifiability 25. For each strategy, the utility (0 to 100) of each scenario it affects, now and expected, and its cost in thousands of dollars.</p>
+  <table><tr><th>Strategy</th><th>Utility now &rarr; expected</th><th class="num">Cost</th></tr><tr><td>add a read replica</td><td>latency: 45 &rarr; 75; availability: 50 &rarr; 60</td><td class='num'>80</td></tr><tr><td>cache catalog lookups</td><td>latency: 45 &rarr; 70; modifiability: 60 &rarr; 50</td><td class='num'>20</td></tr><tr><td>split the hold service</td><td>modifiability: 60 &rarr; 90; latency: 45 &rarr; 40</td><td class='num'>150</td></tr></table>
+
+
+  <h2>Question 1: requirements and service levels (12 points)</h2>
+  <ol type="a">
+    <li>(6) &ldquo;Placing a hold should feel instant, even on the evening a popular title is released.&rdquo; (the head of public services) Rewrite this as a quality-attribute scenario with all six parts and a response measure that can be tested.<table><tr><td class="fill" style="height:9em"></td></tr></table></li>
+    <li>(4) From Exhibit B: the error budget in minutes, and how much of it remains after the three outages.<table><tr><td class="fill" style="height:4em"></td></tr></table></li>
+    <li>(2) What does that state of the budget say the team should do next?<table><tr><td class="fill" style="height:3em"></td></tr></table></li>
+  </ol>
+
+  <h2>Question 2: performance (18 points)</h2>
+  <ol type="a">
+    <li>(4) From Exhibit A: the bottleneck service and the bound on throughput.<table><tr><td class="fill" style="height:3em"></td></tr></table></li>
+    <li>(6) Predict the mean response time at 40 requests a second, treating each service as a single server with random arrivals. Show the utilization and the response time of each service.<table><tr><td class="fill" style="height:8em"></td></tr></table></li>
+    <li>(4) The same model gives the predictions below. At which loads does it agree with the measurements, and what are two assumptions of the model that could explain the gap at the highest load?
+      <table style="width:70%"><tr><th class="num">Load</th><th class="num">Predicted mean (ms)</th><th class="num">Measured mean (ms)</th><th class="num">Difference</th></tr><tr><td class='num'>20</td><td class='num'>32.6</td><td class='num'>33</td><td class='fill' style='height:1.6em'></td></tr><tr><td class='num'>40</td><td class='num'>from (b)</td><td class='num'>52</td><td class='fill' style='height:1.6em'></td></tr><tr><td class='num'>60</td><td class='num'>72.9</td><td class='num'>96</td><td class='fill' style='height:1.6em'></td></tr><tr><td class='num'>72</td><td class='num'>151.8</td><td class='num'>310</td><td class='fill' style='height:1.6em'></td></tr></table><table><tr><td class="fill" style="height:5em"></td></tr></table></li>
+    <li>(4) The team's report says: &ldquo;Load testing shows the system handles 72 requests a second with a mean response time of 310 ms.&rdquo; Name three things about the evidence in Exhibit A that weaken this claim or are missing from it.<table><tr><td class="fill" style="height:6em"></td></tr></table></li>
+  </ol>
+
+  <h2>Question 3: scalability and availability (12 points)</h2>
+  <ol type="a">
+    <li>(6) From Exhibit C: the efficiency (capacity relative to perfect scaling) at four instances; the size at which capacity peaks; and two different explanations for the fall after the peak, with the measurement that would tell them apart.<table><tr><td class="fill" style="height:8em"></td></tr></table></li>
+    <li>(6) From Exhibit B: the availability of the three services in series, and the downtime that implies in a 30-day month. Then the same with two independent instances of the catalog database. State the assumption the second calculation depends on.<table><tr><td class="fill" style="height:8em"></td></tr></table></li>
+  </ol>
+
+  <h2>Question 4: maintainability (16 points)</h2>
+  <ol type="a">
+    <li>(4) From Exhibit D: the instability of <code>holds</code> and of <code>common</code>. Which of the two is the safer place for a frequently changing rule, and why?<table><tr><td class="fill" style="height:5em"></td></tr></table></li>
+    <li>(3) Find the dependency cycle in the matrix and say what it costs.<table><tr><td class="fill" style="height:4em"></td></tr></table></li>
+    <li>(5) Rank the five files as hotspots by commits &times; lines. Which file would you examine first, and does the fix column agree?<table><tr><td class="fill" style="height:7em"></td></tr></table></li>
+    <li>(4) <code>HoldService</code> and <code>NoticeTemplates</code> change together in 38 commits. Express that as a share of each file's commits, say what it suggests, and what you would check before calling it a design problem.<table><tr><td class="fill" style="height:6em"></td></tr></table></li>
+  </ol>
+
+  <h2>Question 5: usability (12 points)</h2>
+  <ol type="a">
+    <li>(3) Score the one participant's System Usability Scale answers.<table><tr><td class="fill" style="height:4em"></td></tr></table></li>
+    <li>(4) 4 of 5 participants completed the task. Give a 95% interval for the completion rate (adjusted Wald). The team's scenario says &ldquo;90% of patrons complete it without help.&rdquo; What can be said?<table><tr><td class="fill" style="height:6em"></td></tr></table></li>
+    <li>(3) Which single number would you report for the task time, and why? What does the ratio of that number to the model's prediction tell the team?<table><tr><td class="fill" style="height:5em"></td></tr></table></li>
+    <li>(2) Name one thing a five-person think-aloud test is good evidence for, and one thing it is not.<table><tr><td class="fill" style="height:3em"></td></tr></table></li>
+  </ol>
+
+  <h2>Question 6: security (14 points)</h2>
+  <ol type="a">
+    <li>(3) How many candidate threats does STRIDE per element give for the diagram in Exhibit F?<table><tr><td class="fill" style="height:3em"></td></tr></table></li>
+    <li>(5) Write two threats at trust boundaries of this system, in different STRIDE categories, in the strong form.<table><tr><td class="fill" style="height:8em"></td></tr></table></li>
+    <li>(4) From the attack tree: the cheapest attack and its cost. The team proposes a control that raises &ldquo;guess a library-card number and PIN&rdquo; to 700 dollars. What is the cheapest attack then, and what does that say about the control's value?<table><tr><td class="fill" style="height:5em"></td></tr></table></li>
+    <li>(2) The team adds: &ldquo;A scan of the site found no high-severity issues, so the design is secure.&rdquo; What does the scan support?<table><tr><td class="fill" style="height:3em"></td></tr></table></li>
+  </ol>
+
+  <h2>Question 7: tradeoffs and reporting (16 points)</h2>
+  <ol type="a">
+    <li>(6) From Exhibit G: the benefit and the return on investment of each strategy, and the ranking by each.<table><tr><td class="fill" style="height:8em"></td></tr></table></li>
+    <li>(2) The strategy &ldquo;cache catalog lookups&rdquo; has a side effect that Exhibit G does not price. What is it?<table><tr><td class="fill" style="height:3em"></td></tr></table></li>
+    <li>(5) Write the most important finding of this evaluation for the person who decides, in the five-part form: statement, evidence, consequence, confidence, recommendation. Use numbers from the exhibits.<table><tr><td class="fill" style="height:11em"></td></tr></table></li>
+    <li>(3) Write one fitness function that would keep that finding from recurring: measure, threshold, trigger, action.<table><tr><td class="fill" style="height:5em"></td></tr></table></li>
+  </ol>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

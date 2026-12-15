@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" role="img"><title>Time on task, six participants</title>
+<rect width="880" height="250" fill="#fff"/>
+<line x1="70.0" y1="120.0" x2="840.0" y2="120.0" stroke="#5c6270" stroke-width="1.4"/>
+<line x1="70.0" y1="115.0" x2="70.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="70.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">0</text>
+<line x1="166.2" y1="115.0" x2="166.2" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="166.2" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">20</text>
+<line x1="262.5" y1="115.0" x2="262.5" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="262.5" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">40</text>
+<line x1="358.8" y1="115.0" x2="358.8" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="358.8" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">60</text>
+<line x1="455.0" y1="115.0" x2="455.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="455.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">80</text>
+<line x1="551.2" y1="115.0" x2="551.2" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="551.2" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">100</text>
+<line x1="647.5" y1="115.0" x2="647.5" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="647.5" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">120</text>
+<line x1="743.8" y1="115.0" x2="743.8" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="743.8" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">140</text>
+<line x1="840.0" y1="115.0" x2="840.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="840.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">160</text>
+<text x="455.0" y="172.0" font-size="16.2" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">seconds to complete the checkout</text>
+<circle cx="349.1" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="411.7" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="378.0" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="753.4" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="305.8" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="532.0" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<line x1="275.0" y1="72.0" x2="275.0" y2="108.0" stroke="#6b40d8" stroke-width="2"/>
+<text x="269.0" y="80.0" font-size="15.6" fill="#6b40d8" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">model: 42.6</text>
+<line x1="394.8" y1="50.0" x2="394.8" y2="108.0" stroke="#0a7d4d" stroke-width="2"/>
+<text x="388.8" y="58.0" font-size="15.6" fill="#0a7d4d" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">median 67.5</text>
+<line x1="430.3" y1="38.0" x2="430.3" y2="108.0" stroke="#b26a00" stroke-width="2"/>
+<text x="430.3" y="32.0" font-size="15.6" fill="#b26a00" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">geometric mean 74.9</text>
+<line x1="455.0" y1="50.0" x2="455.0" y2="108.0" stroke="#b3312c" stroke-width="2"/>
+<text x="461.0" y="58.0" font-size="15.6" fill="#b3312c" text-anchor="start" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">mean 80.0</text>
+</svg>

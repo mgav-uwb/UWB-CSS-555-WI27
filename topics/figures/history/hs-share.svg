@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img"><title>How unevenly changes fall on files</title>
+<rect width="880" height="360" fill="#fff"/>
+<line x1="100.0" y1="290.0" x2="700.0" y2="290.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="90.0" y="295.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">0%</text>
+<text x="100.0" y="312.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">0%</text>
+<line x1="100.0" y1="227.5" x2="700.0" y2="227.5" stroke="#c9ced8" stroke-width="1"/>
+<text x="90.0" y="232.5" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">25%</text>
+<text x="250.0" y="312.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">25%</text>
+<line x1="100.0" y1="165.0" x2="700.0" y2="165.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="90.0" y="170.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">50%</text>
+<text x="400.0" y="312.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">50%</text>
+<line x1="100.0" y1="102.5" x2="700.0" y2="102.5" stroke="#c9ced8" stroke-width="1"/>
+<text x="90.0" y="107.5" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">75%</text>
+<text x="550.0" y="312.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">75%</text>
+<line x1="100.0" y1="40.0" x2="700.0" y2="40.0" stroke="#c9ced8" stroke-width="1"/>
+<text x="90.0" y="45.0" font-size="15.6" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">100%</text>
+<text x="700.0" y="312.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">100%</text>
+<text x="400.0" y="340.0" font-size="16.9" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">share of files, most changed first</text>
+<text x="16.0" y="26.0" font-size="15.6" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">share of all file changes</text>
+<line x1="100.0" y1="290.0" x2="700.0" y2="40.0" stroke="#5c6270" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polyline points="100.0,290.0 103.8,280.0 107.5,273.7 111.2,269.6 115.0,265.5 118.8,261.6 122.5,257.8 126.2,254.1 130.0,250.4 133.8,246.8 137.5,243.1 141.2,239.4 145.0,235.9 148.8,232.4 152.5,228.9 156.2,225.5 160.0,222.2 163.8,218.9 167.5,215.7 171.2,212.5 175.0,209.3 178.8,206.0 182.5,203.0 186.2,199.9 190.0,196.9 193.8,194.0 197.5,191.2 201.2,188.6 205.0,186.0 208.8,183.3 212.5,180.7 216.2,178.2 220.0,175.7 223.8,173.2 227.5,170.7 231.2,168.2 235.0,165.7 238.8,163.4 242.5,161.0 246.2,158.7 250.0,156.4 253.8,154.2 257.5,152.0 261.2,149.9 265.0,148.0 268.8,146.1 272.5,144.3 276.2,142.6 280.0,140.8 283.8,139.1 287.5,137.3 291.2,135.7 295.0,134.1 298.8,132.5 302.5,130.9 306.2,129.2 310.0,127.6 313.8,126.2 317.5,124.7 321.2,123.2 325.0,121.9 328.8,120.6 332.5,119.3 336.2,118.0 340.0,116.6 343.8,115.3 347.5,114.2 351.2,113.0 355.0,111.8 358.8,110.6 362.5,109.5 366.2,108.3 370.0,107.1 373.8,105.9 377.5,104.8 381.2,103.6 385.0,102.4 388.8,101.4 392.5,100.4 396.2,99.3 400.0,98.3 403.8,97.3 407.5,96.3 411.2,95.2 415.0,94.2 418.8,93.2 422.5,92.2 426.2,91.1 430.0,90.1 433.8,89.1 437.5,88.1 441.2,87.0 445.0,86.0 448.8,85.0 452.5,84.0 456.2,83.1 460.0,82.2 463.8,81.3 467.5,80.4 471.2,79.6 475.0,78.7 478.8,77.8 482.5,76.9 486.2,76.0 490.0,75.2 493.8,74.3 497.5,73.4 501.2,72.5 505.0,71.7 508.8,70.8 512.5,70.0 516.2,69.3 520.0,68.6 523.8,67.8 527.5,67.1 531.2,66.4 535.0,65.6 538.8,64.9 542.5,64.2 546.2,63.4 550.0,62.7 553.8,62.0 557.5,61.2 561.2,60.5 565.0,59.8 568.8,59.1 572.5,58.3 576.2,57.6 580.0,56.9 583.8,56.1 587.5,55.4 591.2,54.7 595.0,53.9 598.8,53.2 602.5,52.5 606.2,51.7 610.0,51.0 613.8,50.4 617.5,49.8 621.2,49.2 625.0,48.6 628.8,48.1 632.5,47.5 636.2,46.9 640.0,46.3 643.8,45.9 647.5,45.4 651.2,45.0 655.0,44.5 658.8,44.1 662.5,43.7 666.2,43.2 670.0,42.8 673.8,42.3 677.5,41.9 681.2,41.5 685.0,41.0 688.8,40.7 692.5,40.4 696.2,40.1 700.0,40.0" fill="none" stroke="#2a62a8" stroke-width="3"/>
+<line x1="238.8" y1="290.0" x2="238.8" y2="165.0" stroke="#b3312c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="100.0" y1="165.0" x2="238.8" y2="165.0" stroke="#b3312c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="238.8" cy="165.0" r="5" fill="#b3312c" fill-opacity="0.8"/>
+<text x="250.8" y="260.0" font-size="15.6" fill="#b3312c" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">half of the changes fall on 23% of the files</text>
+<text x="472.0" y="150.0" font-size="14.3" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">if every file changed equally</text>
+</svg>

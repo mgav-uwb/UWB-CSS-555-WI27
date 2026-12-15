@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" width="880" height="270" role="img"><title>Deep and shallow modules</title>
+<rect width="880" height="270" fill="#fff"/>
+<text x="230.0" y="30.0" font-size="16" fill="#0a7d4d" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">deep module</text>
+<rect x="160.0" y="56.0" width="140.0" height="170.0" rx="4" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<line x1="160.0" y1="56.0" x2="300.0" y2="56.0" stroke="#0a7d4d" stroke-width="6"/>
+<text x="230.0" y="48.0" font-size="12" fill="#0a7d4d" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">interface: small</text>
+<text x="230.0" y="146.0" font-size="13" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">functionality:</text>
+<text x="230.0" y="166.0" font-size="13" fill="#1a1c22" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">large</text>
+<text x="640.0" y="30.0" font-size="16" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">shallow module</text>
+<rect x="470.0" y="56.0" width="340.0" height="54.0" rx="4" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<line x1="470.0" y1="56.0" x2="810.0" y2="56.0" stroke="#b3312c" stroke-width="6"/>
+<text x="640.0" y="48.0" font-size="12" fill="#b3312c" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">interface: large</text>
+<text x="640.0" y="89.0" font-size="13" fill="#1a1c22" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">functionality: small</text>
+<text x="440.0" y="256.0" font-size="12" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">top edge: what a user of the module must know; area: what the module does for them</text>
+</svg>

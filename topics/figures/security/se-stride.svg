@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img"><title>STRIDE per element</title>
+<rect width="880" height="300" fill="#fff"/>
+<text x="254.0" y="44.0" font-size="11.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Spoofing</text>
+<text x="254.0" y="60.0" font-size="10.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">authentication</text>
+<text x="362.0" y="44.0" font-size="11.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Tampering</text>
+<text x="362.0" y="60.0" font-size="10.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">integrity</text>
+<text x="470.0" y="44.0" font-size="11.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Repudiation</text>
+<text x="470.0" y="60.0" font-size="10.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">non-repudiation</text>
+<text x="578.0" y="44.0" font-size="11.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Info. disclosure</text>
+<text x="578.0" y="60.0" font-size="10.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">confidentiality</text>
+<text x="686.0" y="44.0" font-size="11.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Denial of service</text>
+<text x="686.0" y="60.0" font-size="10.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">availability</text>
+<text x="794.0" y="44.0" font-size="11.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Elevation of priv.</text>
+<text x="794.0" y="60.0" font-size="10.5" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">authorization</text>
+<text x="186.0" y="98.0" font-size="13.5" fill="#1a1c22" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">external entity</text>
+<rect x="204.0" y="74.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="254.0" y="99.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">S</text>
+<rect x="312.0" y="74.0" width="100.0" height="38.0" rx="6" fill="#ffffff" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="420.0" y="74.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="470.0" y="99.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">R</text>
+<rect x="528.0" y="74.0" width="100.0" height="38.0" rx="6" fill="#ffffff" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="636.0" y="74.0" width="100.0" height="38.0" rx="6" fill="#ffffff" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="744.0" y="74.0" width="100.0" height="38.0" rx="6" fill="#ffffff" stroke="#c9ced8" stroke-width="1.6"/>
+<text x="186.0" y="144.0" font-size="13.5" fill="#1a1c22" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">process</text>
+<rect x="204.0" y="120.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="254.0" y="145.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">S</text>
+<rect x="312.0" y="120.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="362.0" y="145.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">T</text>
+<rect x="420.0" y="120.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="470.0" y="145.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">R</text>
+<rect x="528.0" y="120.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="578.0" y="145.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">I</text>
+<rect x="636.0" y="120.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="686.0" y="145.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">D</text>
+<rect x="744.0" y="120.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="794.0" y="145.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">E</text>
+<text x="186.0" y="190.0" font-size="13.5" fill="#1a1c22" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">data store</text>
+<rect x="204.0" y="166.0" width="100.0" height="38.0" rx="6" fill="#ffffff" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="312.0" y="166.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="362.0" y="191.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">T</text>
+<rect x="420.0" y="166.0" width="100.0" height="38.0" rx="6" fill="#fff5e6" stroke="#b26a00" stroke-width="1.6"/>
+<text x="470.0" y="190.0" font-size="11.5" fill="#b26a00" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">if a log</text>
+<rect x="528.0" y="166.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="578.0" y="191.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">I</text>
+<rect x="636.0" y="166.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="686.0" y="191.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">D</text>
+<rect x="744.0" y="166.0" width="100.0" height="38.0" rx="6" fill="#ffffff" stroke="#c9ced8" stroke-width="1.6"/>
+<text x="186.0" y="236.0" font-size="13.5" fill="#1a1c22" text-anchor="end" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">data flow</text>
+<rect x="204.0" y="212.0" width="100.0" height="38.0" rx="6" fill="#ffffff" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="312.0" y="212.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="362.0" y="237.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">T</text>
+<rect x="420.0" y="212.0" width="100.0" height="38.0" rx="6" fill="#ffffff" stroke="#c9ced8" stroke-width="1.6"/>
+<rect x="528.0" y="212.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="578.0" y="237.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">I</text>
+<rect x="636.0" y="212.0" width="100.0" height="38.0" rx="6" fill="#fdecea" stroke="#b3312c" stroke-width="1.6"/>
+<text x="686.0" y="237.0" font-size="17" fill="#b3312c" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">D</text>
+<rect x="744.0" y="212.0" width="100.0" height="38.0" rx="6" fill="#ffffff" stroke="#c9ced8" stroke-width="1.6"/>
+<text x="200.0" y="280.0" font-size="11.5" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">second line of each heading: the property the threat violates</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="880" height="240" role="img"><title>System Usability Scale scores, eight participants</title>
+<rect width="880" height="240" fill="#fff"/>
+<line x1="70.0" y1="120.0" x2="840.0" y2="120.0" stroke="#5c6270" stroke-width="1.4"/>
+<line x1="70.0" y1="115.0" x2="70.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="70.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">0</text>
+<line x1="147.0" y1="115.0" x2="147.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="147.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">10</text>
+<line x1="224.0" y1="115.0" x2="224.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="224.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">20</text>
+<line x1="301.0" y1="115.0" x2="301.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="301.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">30</text>
+<line x1="378.0" y1="115.0" x2="378.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="378.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">40</text>
+<line x1="455.0" y1="115.0" x2="455.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="455.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">50</text>
+<line x1="532.0" y1="115.0" x2="532.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="532.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">60</text>
+<line x1="609.0" y1="115.0" x2="609.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="609.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">70</text>
+<line x1="686.0" y1="115.0" x2="686.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="686.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">80</text>
+<line x1="763.0" y1="115.0" x2="763.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="763.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">90</text>
+<line x1="840.0" y1="115.0" x2="840.0" y2="125.0" stroke="#5c6270" stroke-width="1.2"/>
+<text x="840.0" y="146.0" font-size="15.6" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">100</text>
+<text x="455.0" y="172.0" font-size="16.2" fill="#5c6270" text-anchor="middle" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">score, 0 to 100 (not a percentage)</text>
+<circle cx="666.8" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="493.5" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="281.8" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="801.5" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="589.8" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="532.0" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="301.0" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<circle cx="647.5" cy="120.0" r="8" fill="#2a62a8" fill-opacity="0.8"/>
+<line x1="389.5" y1="86.0" x2="689.0" y2="86.0" stroke="#b26a00" stroke-width="5"/>
+<circle cx="539.2" cy="86.0" r="7" fill="#b26a00" fill-opacity="0.8"/>
+<text x="539.2" y="72.0" font-size="15.6" fill="#b26a00" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">mean 60.9, 95% interval 41.5 to 80.4</text>
+<line x1="593.6" y1="100.0" x2="593.6" y2="130.0" stroke="#0a7d4d" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="593.6" y="40.0" font-size="15.6" fill="#0a7d4d" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">68: the average across published studies</text>
+<line x1="593.6" y1="48.0" x2="593.6" y2="100.0" stroke="#0a7d4d" stroke-width="1.2" stroke-dasharray="5 4"/>
+</svg>

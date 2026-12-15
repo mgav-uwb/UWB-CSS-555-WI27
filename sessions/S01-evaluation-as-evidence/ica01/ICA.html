@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · In-Class Activity 1: Rank Two Designs</title>
+  <link rel="stylesheet" href="../../../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design · In-Class Activity 1</p>
+  <h1>Rank Two Designs, Then Say What Would Change Your Ranking</h1>
+  <p class="meta">Teams of 3 or 4 · 35 minutes · one submission per team on Canvas before you leave · graded on completion and good-faith effort</p>
+
+  <h2>The decision</h2>
+  <p>An online store sends a confirmation email after every order. The team is choosing between two designs.</p>
+  <div class="def"><span class="tag">Design A: inline</span>
+    The checkout request handler saves the order, calls the mail provider's HTTP interface, waits for its
+    answer, and then responds to the shopper. If the mail call fails, the handler retries once and then
+    shows the shopper an error.
+  </div>
+  <div class="thm"><span class="tag">Design B: queued</span>
+    The checkout request handler saves the order, puts an "order placed" message on a message queue, and
+    responds to the shopper. A separate worker process reads the queue and calls the mail provider,
+    retrying a failed call for up to one hour.
+  </div>
+
+  <h3>What is known</h3>
+  <ul>
+    <li>The mail provider answers in about 250 ms most of the time. A few calls each day take 10 seconds and then fail.</li>
+    <li>The store takes 2 orders per second at its daily peak and expects 20 per second during a sale next quarter.</li>
+    <li>The system has no message queue today. The team is three developers.</li>
+    <li>Saving an order takes about 30 ms.</li>
+  </ul>
+
+  <h2>Part 1: rank (10 minutes)</h2>
+  <p>For each quality, decide which design is better, say how confident you are, and give your reason in one sentence. Do this before Part 2.</p>
+  <table>
+    <tr><th style="width:17%">Quality</th><th style="width:11%">Better: A or B</th><th style="width:14%">Confidence: low, medium, high</th><th>Reason, in one sentence</th></tr>
+    <tr><td>Performance</td><td class="fill"></td><td></td><td></td></tr>
+    <tr><td>Scalability</td><td class="fill"></td><td></td><td></td></tr>
+    <tr><td>Maintainability</td><td class="fill"></td><td></td><td></td></tr>
+    <tr><td>Usability</td><td class="fill"></td><td></td><td></td></tr>
+    <tr><td>Security</td><td class="fill"></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Part 2: what would change your ranking (15 minutes)</h2>
+  <p>For each row above, name one observation that would <strong>reverse</strong> your ranking, and say how you would get it.
+  Mark the method <strong>analytical</strong> (a model, the structure, a review, without running anything) or
+  <strong>empirical</strong> (a measurement of the running system, or its history).</p>
+  <table>
+    <tr><th style="width:17%">Quality</th><th>The observation that would reverse the ranking</th><th style="width:28%">How you would get it</th><th style="width:13%">Analytical or empirical</th></tr>
+    <tr><td>Performance</td><td class="fill"></td><td></td><td></td></tr>
+    <tr><td>Scalability</td><td class="fill"></td><td></td><td></td></tr>
+    <tr><td>Maintainability</td><td class="fill"></td><td></td><td></td></tr>
+    <tr><td>Usability</td><td class="fill"></td><td></td><td></td></tr>
+    <tr><td>Security</td><td class="fill"></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Part 3: one claim, written to be checked (5 minutes)</h2>
+  <p>Pick the ranking your team is <strong>least</strong> confident in. Write it as an evaluation claim with all four parts:
+  the quality, the measure and its statistic, the conditions, and the comparison.</p>
+  <div class="ex"><span class="tag">Example of the form</span>
+    "At 20 orders per second, with the mail provider failing 1 call in 500, the 99th-percentile time from
+    pressing Place Order to seeing the confirmation page is under 500 ms for B and over 10 seconds for A."
+  </div>
+
+  <h2>Report (5 minutes)</h2>
+  <p>Be ready to read one row of Part 2 to the class: your ranking, and the observation that would reverse it.</p>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

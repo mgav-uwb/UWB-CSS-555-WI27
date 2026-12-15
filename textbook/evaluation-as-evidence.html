@@ -1,0 +1,515 @@
+<!doctype html>
+<!-- CSS 555 course text: Evaluation as Evidence.
+     Every number comes from topics/code/evaluation-as-evidence/cache_claim.py;
+     figures from tools/gen-evidence-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation as Evidence - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Evaluation as Evidence</h1>
+  <blockquote class="epigraph">
+    &ldquo;It is wrong always, everywhere, and for anyone, to believe anything upon insufficient evidence.&rdquo;
+    <cite>W. K. Clifford, &ldquo;The Ethics of Belief&rdquo;, Contemporary Review, 1877</cite>
+  </blockquote>
+
+  <p class="lead">
+    To evaluate a software design is to make claims about it and to support them. This chapter fixes
+    what is being evaluated (decisions, at three levels), takes one claim apart to show what a
+    checkable claim contains, lists the kinds of evidence and how each fails, introduces the standard
+    vocabulary of qualities, and states the method used in every later chapter: predict, measure,
+    explain the gap.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#decisions">Designs, decisions and levels</a></li>
+      <li><a href="#need">Good against a stated need</a></li>
+      <li><a href="#claim">One claim, taken apart</a></li>
+      <li><a href="#parts">The parts of an evaluation claim</a></li>
+      <li><a href="#kinds">Kinds of evidence</a></li>
+      <li><a href="#models">Quality models</a></li>
+      <li><a href="#method">Analytical and empirical evaluation</a></li>
+      <li><a href="#hands">Hands-on: run the claim</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading in the assigned books</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="decisions">1. Designs, decisions and levels</h2>
+  <div class="def"><span class="tag">Definition (design decision)</span>
+    A <strong>design decision</strong> selects one option where several would have met the functional
+    requirements. A <strong>design</strong> is the set of such decisions; the
+    <strong>implementation</strong> is what was built from them.
+  </div>
+  <p>
+    An evaluation judges the decisions. It uses whatever they produced as evidence: the documents that
+    record them, the code and its structure, the running system, and the history of changes and defects.
+    Two teams can implement one decision with different skill, so an evaluator separates the decision
+    from the workmanship where possible and says so where it is not.
+  </p>
+  <p>The examples in this text use one system.</p>
+  <figure>
+    <img src="../topics/figures/evidence/ev-teastore.svg" alt="TeaStore. A browser calls WebUI over HTTP. WebUI calls Auth, Image Provider, Recommender and Persistence over REST. Auth, Image Provider and Recommender call Persistence. Persistence reads and writes MariaDB. Every service registers with the Registry.">
+    <figcaption>TeaStore, the reference application: five services, a registry and one database (schematic, after von Kistowski et al., 2018).</figcaption>
+  </figure>
+  <p>
+    TeaStore is a web store for tea, written as a benchmark for research on performance and resource
+    management (von Kistowski et al., 2018). The WebUI service renders pages and calls the others over
+    HTTP; Persistence is the only service that talks to the database; each service registers with the
+    Registry and finds the others through it.
+  </p>
+  <p>Design decisions are made at three levels.</p>
+  <table>
+    <tr><th>Level</th><th>What is decided</th><th>A decision in TeaStore</th><th>Who meets its consequences</th></tr>
+    <tr><td><strong>Architecture</strong></td><td>the major parts, how they communicate, where data lives</td><td>five services that call each other over HTTP</td><td>operators, every team</td></tr>
+    <tr><td><strong>Module and interface</strong></td><td>what each part hides and what it exposes</td><td>all data access goes through Persistence's interface</td><td>developers of the calling services</td></tr>
+    <tr><td><strong>Code structure</strong></td><td>classes and functions inside a part, and their dependencies</td><td>how the Recommender's classes depend on each other</td><td>developers inside that service</td></tr>
+  </table>
+  <p>
+    A decision at one level limits the choices below it. The levels are a convenience: an interface
+    between two services is an architecture decision and a module decision at once.
+  </p>
+  <p>
+    Two things are outside the scope. Whether the code does what was specified is
+    <em>correctness</em>, and finding out is testing. How the team planned and estimated is
+    <em>process</em>. Defects still appear in later chapters, as data about the design: where bug
+    fixes cluster says something about the modules they touch.
+  </p>
+
+  <h2 id="need">2. Good against a stated need</h2>
+  <p>The same decision earns opposite verdicts under different needs.</p>
+  <table>
+    <tr><th>The need</th><th>Verdict on &ldquo;five services over HTTP&rdquo;</th></tr>
+    <tr><td>Scale image serving without scaling login</td><td>Good: each service is deployed and scaled alone.</td></tr>
+    <tr><td>Show a product page in under 100 ms</td><td>Costly: one page needs several network calls.</td></tr>
+  </table>
+  <p>
+    A design has no quality in isolation. It has a quality against a stated need, and an evaluation
+    that names no need cannot be checked. The first task in any evaluation is therefore to find out
+    what the system is supposed to be good at; the chapter
+    <em>Quality-Attribute Scenarios and Utility Trees</em> gives the standard form for writing that down.
+  </p>
+
+  <h2 id="claim">3. One claim, taken apart</h2>
+  <p>
+    A product page reads one product record. In design A the page reads the database on every
+    request. Design B puts a cache in front: the page looks in the cache, and reads the database only
+    on a miss.
+  </p>
+  <figure>
+    <img src="../topics/figures/evidence/ev-cache-designs.svg" alt="Design A: the product page reads the database on every request, median 20 ms. Design B: the product page looks in a cache first, median 1 ms, and reads the database only on a miss; 9 requests in 10 stop at the cache.">
+    <figcaption>The two designs. Times are medians; 90% of lookups in design B find the product in the cache.</figcaption>
+  </figure>
+  <p>
+    The claim: <strong>&ldquo;Design B makes the product page faster.&rdquo;</strong> Almost everyone
+    agrees. Asked <em>how many times</em> faster, people answer &ldquo;ten&rdquo; (nine requests in ten
+    skip the database) or &ldquo;twenty&rdquo; (20 ms against 1 ms).
+  </p>
+  <p>
+    The table is a simulation of 100 000 requests per design
+    (<a href="../topics/code/evaluation-as-evidence/cache_claim.py"><code>cache_claim.py</code></a>).
+    Read times are log-normal: most are near the median and a few are several times slower, which is
+    how real read times behave. <strong>p99</strong> is the 99th percentile, the time that 99% of
+    requests finish at or under; p99.9 is exceeded by one request in a thousand.
+  </p>
+  <table>
+    <tr><th>Design</th><th class="num">mean (ms)</th><th class="num">median</th><th class="num">p99</th><th class="num">p99.9</th></tr>
+    <tr><td>A: database only</td><td class="num">22.7</td><td class="num">20.0</td><td class="num">63.7</td><td class="num">92.7</td></tr>
+    <tr><td>B: cache, 90% hits</td><td class="num">3.3</td><td class="num">1.0</td><td class="num">38.6</td><td class="num">64.4</td></tr>
+    <tr><td><strong>A &divide; B</strong></td><td class="num"><strong>6.9&times;</strong></td><td class="num"><strong>19&times;</strong></td><td class="num"><strong>1.7&times;</strong></td><td class="num"><strong>1.4&times;</strong></td></tr>
+  </table>
+  <p>
+    One system and one run give four answers, from 1.4 to 19. None is wrong. Each answers a
+    different question, and the claim did not say which question it was asking.
+  </p>
+  <figure>
+    <img src="../topics/figures/evidence/ev-cache-hist.svg" alt="Two histograms of response time from 0 to 100 ms. A: one hump around 16 ms with a long right tail; mean 22.7 ms, p99 63.7 ms. B: 89% of requests under 2 ms and a small copy of A's hump for the misses; mean 3.3 ms, p99 38.6 ms.">
+    <figcaption>Response-time distributions from the same run (computed). Design B is two populations.</figcaption>
+  </figure>
+  <p>
+    The histogram shows why. Design B's requests are two populations: the hits, under 2 ms, and the
+    misses, which still pay for the database. The median sits among the hits, the upper percentiles
+    sit among the misses, and the mean is pulled between them. A shopper who loads ten product pages
+    meets at least one miss with probability \(1 - 0.9^{10} = 0.65\), so the slow population is what
+    most shoppers experience at least once per visit.
+  </p>
+  <h3>The assumption under the claim</h3>
+  <table>
+    <tr><th>Design B with</th><th class="num">mean (ms)</th><th class="num">p99</th></tr>
+    <tr><td>99% hits</td><td class="num">1.3</td><td class="num">2.8</td></tr>
+    <tr><td>90% hits</td><td class="num">3.3</td><td class="num">38.6</td></tr>
+    <tr><td>50% hits</td><td class="num">12.4</td><td class="num">57.0</td></tr>
+    <tr><td>0% hits</td><td class="num">23.8</td><td class="num">65.6</td></tr>
+    <tr><td><em>Design A, for comparison</em></td><td class="num">22.7</td><td class="num">63.7</td></tr>
+  </table>
+  <p>
+    The result belongs to the <strong>hit ratio</strong> as much as to the design. At 0% hits design B
+    is slower than design A: it pays for the lookup and gets nothing. That case occurs after every
+    restart and every deployment, when the cache is empty. The hit ratio itself depends on the
+    workload: how many distinct products shoppers ask for, and how often the catalog changes.
+  </p>
+
+  <h2 id="parts">4. The parts of an evaluation claim</h2>
+  <div class="def"><span class="tag">Definition (evaluation claim)</span>
+    A statement about a design that names
+    <ul>
+      <li>the <strong>quality</strong> (response time of the product page),</li>
+      <li>the <strong>measure</strong> and its statistic (the 99th percentile, in milliseconds),</li>
+      <li>the <strong>conditions</strong> (the workload, the hit ratio, the hardware), and</li>
+      <li>the <strong>comparison</strong> (against another design, or against a required value).</li>
+    </ul>
+  </div>
+  <p>
+    &ldquo;B is faster&rdquo; becomes: <em>at 90% hits, B's p99 is 38.6 ms against A's 63.7 ms; at 0%
+    hits it is 65.6 ms.</em> Each of the four parts is a place where two honest evaluators can
+    disagree while both say &ldquo;faster&rdquo;.
+  </p>
+  <p>
+    A claim is supported by evidence when its author can name the observation that would refute it.
+  </p>
+  <table>
+    <tr><th>Claim</th><th>Refuted by</th></tr>
+    <tr><td>&ldquo;B's mean is under 5 ms&rdquo;</td><td>a production hit ratio under about 83% (Section 7 derives the figure)</td></tr>
+    <tr><td>&ldquo;B never does worse than A&rdquo;</td><td>the first minute after any restart</td></tr>
+    <tr><td>&ldquo;Users will find B faster&rdquo;</td><td>most page loads touching a product that is not cached</td></tr>
+  </table>
+  <p>A claim that no observation could refute carries no information about the design.</p>
+
+  <h2 id="kinds">5. Kinds of evidence</h2>
+  <table>
+    <tr><th>Kind</th><th>Example</th><th>What can go wrong</th></tr>
+    <tr><td><strong>Argument</strong> from a principle</td><td>&ldquo;A cache avoids repeated work.&rdquo;</td><td>The principle does not apply to this workload.</td></tr>
+    <tr><td><strong>Model</strong></td><td>mean = lookup + miss ratio &times; read</td><td>An input is wrong, or the model omits something.</td></tr>
+    <tr><td><strong>Inspection</strong></td><td>Reviewers read the design.</td><td>The reviewers share a blind spot.</td></tr>
+    <tr><td><strong>Measurement</strong></td><td>Time 100 000 requests.</td><td>The test is not the real workload.</td></tr>
+    <tr><td><strong>History</strong></td><td>Last year's incidents and changes.</td><td>The past system is not this one.</td></tr>
+  </table>
+  <p>
+    The rows are roughly in order of cost and of how late in a project each becomes available. No
+    kind is free of error. They fail in different ways, which is why an evaluation uses several and
+    checks one against another.
+  </p>
+  <div class="aside"><span class="tag">A number without its conditions</span>
+    For decades software texts have repeated that a defect costs 100 times more to fix after delivery
+    than during requirements. Boehm and Basili (2001) give the figure as &ldquo;often 100 times&rdquo;
+    for large projects and report a ratio nearer 5 to 1 for smaller, non-critical systems. Both figures
+    come with conditions; the repeated version dropped them. It is the cache claim again: a number
+    without its conditions is not yet evidence.
+  </div>
+
+  <h2 id="models">6. Quality models</h2>
+  <p>
+    People in one organization use the word &ldquo;quality&rdquo; in different senses. Garvin (1984)
+    found five definitions in use: transcendent, product-based, user-based, manufacturing-based and
+    value-based.
+  </p>
+  <div class="def"><span class="tag">Definition (quality model)</span>
+    A fixed list of quality <strong>characteristics</strong>, each divided into
+    <strong>sub-characteristics</strong>, that together are meant to cover every way a product can be
+    good or bad.
+  </div>
+  <p>
+    A quality model serves as a checklist (which qualities has nobody asked about?) and as a
+    vocabulary (so that &ldquo;availability&rdquo; means the same thing in two teams' reports). The
+    current standard is ISO/IEC 25010, from the International Organization for Standardization (ISO)
+    and the International Electrotechnical Commission (IEC). Its 2011 edition lists eight
+    characteristics of product quality with 31 sub-characteristics.
+  </p>
+  <table>
+    <tr><th>Characteristic</th><th>Sub-characteristics (ISO/IEC 25010:2011)</th></tr>
+    <tr><td>Functional suitability</td><td>functional completeness, correctness, appropriateness</td></tr>
+    <tr><td><strong>Performance efficiency</strong></td><td>time behaviour, resource utilization, capacity</td></tr>
+    <tr><td>Compatibility</td><td>co-existence, interoperability</td></tr>
+    <tr><td><strong>Usability</strong></td><td>appropriateness recognizability, learnability, operability, user error protection, user interface aesthetics, accessibility</td></tr>
+    <tr><td><strong>Reliability</strong></td><td>maturity, availability, fault tolerance, recoverability</td></tr>
+    <tr><td><strong>Security</strong></td><td>confidentiality, integrity, non-repudiation, accountability, authenticity</td></tr>
+    <tr><td><strong>Maintainability</strong></td><td>modularity, reusability, analysability, modifiability, testability</td></tr>
+    <tr><td>Portability</td><td>adaptability, installability, replaceability</td></tr>
+  </table>
+  <p>
+    The standard has a second model, <em>quality in use</em>, for the outcome when real users work
+    with the product: effectiveness, efficiency, satisfaction, freedom from risk and context coverage.
+  </p>
+  <p>
+    The five dimensions this course evaluates sit in the model as follows. Performance is performance
+    efficiency (time behaviour, resource utilization); scalability is its capacity sub-characteristic;
+    maintainability, usability and security are characteristics of their own; resilience, treated with
+    performance, is reliability (availability, fault tolerance, recoverability).
+  </p>
+  <p>
+    The 2023 revision has nine characteristics. Usability is renamed <em>interaction capability</em>;
+    portability is renamed <em>flexibility</em> and gains scalability as a sub-characteristic; safety
+    is added. Papers and tools written before 2023 use the 2011 names. The list descends from McCall,
+    Richards and Walters (1977), who proposed 11 quality factors, through ISO/IEC 9126 (1991), which
+    had six characteristics.
+  </p>
+  <h3>What a quality model leaves out</h3>
+  <p>&ldquo;The system shall be modifiable&rdquo; passes the checklist and still lacks</p>
+  <ul>
+    <li>a <strong>measure</strong>: modifiable how? Hours to add a payment provider?</li>
+    <li>a <strong>threshold</strong>: how many hours is good enough?</li>
+    <li>a <strong>condition</strong>: which change, made by whom?</li>
+    <li>a <strong>priority</strong>: against response time, when the two conflict?</li>
+  </ul>
+  <p>
+    The first three are the parts of an evaluation claim from Section 4. A quality model names what to
+    ask about; the answers come from scenarios and measurements.
+  </p>
+
+  <h2 id="method">7. Analytical and empirical evaluation</h2>
+  <div class="def"><span class="tag">Definition (analytical and empirical evaluation)</span>
+    <strong>Analytical</strong> evaluation reasons about the design without running it, using models,
+    structure and reviews. <strong>Empirical</strong> evaluation observes the system, by measuring it
+    while it runs or by mining its history.
+  </div>
+  <p>
+    The course catalog calls the two approaches <em>prescriptive</em> and <em>agile</em>: a
+    prescriptive process evaluates a design at a gate before building on it, and an agile process
+    evaluates continuously on what has been built. The mapping is loose (agile teams hold design
+    reviews, plan-driven teams run load tests); what matters is whether the evidence comes from
+    reasoning about the design or from observing the system.
+  </p>
+  <table>
+    <tr><th>Dimension</th><th>Analytical</th><th>Empirical</th></tr>
+    <tr><td>Performance</td><td>queueing model</td><td>load test</td></tr>
+    <tr><td>Scalability</td><td>scalability law, predicted</td><td>the same law, fitted to measurements</td></tr>
+    <tr><td>Resilience</td><td>failure-mode analysis</td><td>fault injection</td></tr>
+    <tr><td>Maintainability</td><td>coupling and dependency structure</td><td>change and defect history</td></tr>
+    <tr><td>Usability</td><td>heuristic evaluation</td><td>user test</td></tr>
+    <tr><td>Security</td><td>threat model</td><td>scans and verification</td></tr>
+  </table>
+  <table>
+    <tr><th></th><th>Analytical</th><th>Empirical</th></tr>
+    <tr><td>Available</td><td>before anything runs</td><td>once something runs</td></tr>
+    <tr><td>Cost</td><td>hours</td><td>days, plus the test environment</td></tr>
+    <tr><td>Covers</td><td>cases nobody has built or dares to run</td><td>only the cases that were run</td></tr>
+    <tr><td>Fails when</td><td>an assumption is wrong</td><td>the test differs from real use</td></tr>
+    <tr><td>Surprises</td><td>none: it returns what was assumed</td><td>whatever the system does</td></tr>
+  </table>
+  <p>Each covers the other's weak row, so the course pairs them.</p>
+  <div class="def"><span class="tag">Method (predict, then measure)</span>
+    <ol>
+      <li><strong>Predict.</strong> Write the expected result and the reasoning behind it.</li>
+      <li><strong>Measure.</strong></li>
+      <li><strong>Explain the gap</strong> between the two.</li>
+    </ol>
+  </div>
+  <p>
+    The prediction is written first because, after seeing a result, people recall having expected it
+    (Fischhoff, 1975). A prediction made afterwards always agrees and teaches nothing.
+  </p>
+  <h3>Worked example: predicting the cache</h3>
+  <div class="thm"><span class="tag">Model (mean response time of design B)</span>
+    \[ \text{mean}_B = \text{lookup} + (1 - h) \times \text{read} \]
+    where \(h\) is the hit ratio, <em>lookup</em> is the mean cache lookup time and <em>read</em> the
+    mean database read time. Every request pays for the lookup; a miss also pays for the read.
+  </div>
+  <p>
+    The inputs are means, which lie above the medians because a few slow requests pull a mean up: the
+    mean lookup is 1.05 ms and the mean read 22.66 ms. At 90% hits,
+  </p>
+  \[ \text{mean}_B = 1.05 + 0.10 \times 22.66 = 3.31 \text{ ms}. \]
+  <table>
+    <tr><th>Quantity</th><th class="num">predicted (ms)</th><th class="num">simulated (ms)</th></tr>
+    <tr><td>mean of B, 99% hits</td><td class="num">1.27</td><td class="num">1.3</td></tr>
+    <tr><td>mean of B, 90% hits</td><td class="num">3.31</td><td class="num">3.3</td></tr>
+    <tr><td>mean of B, 50% hits</td><td class="num">12.38</td><td class="num">12.4</td></tr>
+    <tr><td>mean of B, 0% hits</td><td class="num">23.71</td><td class="num">23.8</td></tr>
+    <tr><td>p99 of B, 90% hits</td><td class="num">no prediction</td><td class="num">38.6</td></tr>
+  </table>
+  <p>
+    The model matches every mean and is silent about the 99th percentile, which is the number a
+    shopper notices. It also answers the question from Section 4: the mean stays under 5 ms while
+    \(1.05 + (1 - h) \times 22.66 &lt; 5\), that is, while \(h &gt; 0.826\).
+  </p>
+  <p>A gap between prediction and measurement has one of three sources.</p>
+  <ul>
+    <li>The <strong>model</strong> leaves something out. The cache model has no term for a cold start.</li>
+    <li>An <strong>input</strong> is wrong. The hit ratio was assumed, never measured.</li>
+    <li>The <strong>measurement</strong> is wrong. A test that asks for the same 10 products makes every request a hit.</li>
+  </ul>
+  <p>The third is as common as the first two. A measurement is not correct because it is a measurement.</p>
+
+  <h2 id="hands">8. Hands-on: run the claim</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/evaluation-as-evidence/cache_claim.py"><code>cache_claim.py</code></a>
+    (Python 3, standard library only) and run <code>python3 cache_claim.py</code>. The seed is fixed, so
+    your output matches this, digit for digit:
+<pre>100000 requests per row, times in milliseconds
+design                     mean   median      p99    p99.9
+A: database only           22.7     20.0     63.7     92.7
+B: cache, 90% hits          3.3      1.0     38.6     64.4
+B: cache, 99% hits          1.3      1.0      2.8     39.9
+B: cache, 50% hits         12.4      6.0     57.0     85.6
+B: cache,  0% hits         23.8     21.0     65.6     97.7
+
+predicted means (model: cache + miss ratio * database)
+  database read 22.66   cache lookup 1.05
+  B at  90% hits   3.31
+  B at  99% hits   1.27
+  B at  50% hits  12.38
+  B at   0% hits  23.71
+
+A / B at 90% hits (how many times faster B is, by each statistic)
+  mean      6.9x
+  median   19.2x
+  p99       1.7x
+  p99.9     1.4x</pre>
+    Then change one thing at a time and predict the new table before you run it:
+    <ul>
+      <li>set <code>DB_SIGMA</code> to 1.0 (a database with a heavier tail);</li>
+      <li>set <code>CACHE_MEDIAN_MS</code> to 5.0 (a cache on another machine);</li>
+      <li>change <code>SEED</code> and see which digits move.</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">9. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: a claim with no statistic</span>
+    &ldquo;Faster&rdquo; by the median and &ldquo;faster&rdquo; by the 99th percentile differed by a
+    factor of eleven in one run (19 against 1.7). A report that gives one number for a distribution
+    has chosen a statistic; it should say which, and why that one matters to the user.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the conditions are the result</span>
+    The cache's benefit ranged from 17 times (99% hits, by the mean) to a small loss (0% hits). A
+    measurement taken with a warm cache and a narrow set of products reports the best case as if it
+    were the design.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the prediction written afterwards</span>
+    A prediction recorded after the measurement cannot be wrong, so its agreement means nothing.
+    Record the prediction, with a time stamp, before the test runs.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: a quality named is not a quality specified</span>
+    &ldquo;Scalable&rdquo;, &ldquo;secure&rdquo; and &ldquo;maintainable&rdquo; pass a quality-model
+    checklist and cannot be checked against a system until each has a measure, a threshold and conditions.
+  </div>
+
+  <h2 id="reading">10. Reading in the assigned books</h2>
+  <ul>
+    <li>Fenton and Bieman, <em>Software Metrics</em>, 3rd edition, Chapter 1, &ldquo;Measurement: What Is It and Why Do It?&rdquo;: what measurement is, and what it is for in software engineering. Read it for the distinction between an attribute and a measure of it, which Section 4 relies on.</li>
+    <li>Optional: Bass, Clements and Kazman, <em>Software Architecture in Practice</em>, 4th edition, Chapter 3, on quality attributes and why their names alone are not requirements.</li>
+  </ul>
+
+  <h2 id="ex">11. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      For each decision, name its level: (a) passwords are hashed in the Auth service and nowhere else;
+      (b) the Recommender retrains by reading all orders through Persistence at startup;
+      (c) a 300-line method in WebUI builds the cart page.
+      <details><summary>solution</summary>
+        (a) Module and interface: one module hides the hashing. (b) Architecture: it fixes which service
+        calls which, when, and with how much data. (c) Code structure.
+      </details>
+    </li>
+    <li>
+      Using the model of Section 7, find the hit ratio at which design B's mean equals design A's mean
+      (22.66 ms).
+      <details><summary>solution</summary>
+        \(1.05 + (1 - h) \times 22.66 = 22.66\) gives \(1 - h = 21.61 / 22.66 = 0.954\), so
+        \(h = 0.046\). Above 4.6% hits the cache lowers the mean. The break-even is low because the
+        lookup is cheap compared with the read.
+      </details>
+    </li>
+    <li>
+      Predict design B's mean at 95% hits. Then explain, without running anything, why its p99 will be
+      far above its mean.
+      <details><summary>solution</summary>
+        \(1.05 + 0.05 \times 22.66 = 2.18\) ms. Five requests in a hundred are misses, so the 99th
+        percentile lies among the misses: it is the time that the slowest fifth of the misses exceed,
+        a database read near the upper end of its range plus the lookup.
+      </details>
+    </li>
+    <li>
+      At 99% hits the simulated p99 is 2.8 ms and the p99.9 is 39.9 ms. Explain the jump.
+      <details><summary>solution</summary>
+        Exactly 1% of requests are misses, so the 99th percentile sits at the boundary: it is about the
+        slowest hit. The 99.9th percentile lies inside the misses, at the point exceeded by one miss in
+        ten, a database read of about 38 ms plus the lookup. A percentile reports one population or the
+        other, depending on where the miss ratio falls relative to it.
+      </details>
+    </li>
+    <li>
+      A shopper views 20 product pages. With 90% hits, what is the probability that every page is a
+      hit? What does this say about using the median to describe the shopper's visit?
+      <details><summary>solution</summary>
+        \(0.9^{20} = 0.12\). Seven visits in eight include at least one miss. The median request is a
+        hit, but the typical <em>visit</em> contains a slow page; the statistic has to match the unit
+        the user experiences.
+      </details>
+    </li>
+    <li>
+      Rewrite as an evaluation claim with all four parts: &ldquo;Splitting the store into services made
+      it more scalable.&rdquo;
+      <details><summary>solution</summary>
+        One acceptable answer: &ldquo;Under the browse-and-buy workload, with image requests growing
+        tenfold and other requests unchanged (conditions), the number of machines needed to keep the
+        99th-percentile page time under 500 ms (measure, for the quality capacity) grows by 2 machines
+        with the service design against 9 with the single-process design (comparison).&rdquo; The
+        numbers are placeholders; what matters is that all four parts are present and each could be
+        checked.
+      </details>
+    </li>
+    <li>
+      For the claim &ldquo;the Persistence interface hides the database from the other services&rdquo;,
+      name one piece of evidence of each kind in Section 5, and how each could mislead.
+      <details><summary>solution</summary>
+        Argument: only Persistence holds a database connection (but a service could still depend on
+        table shapes that the interface exposes). Model: a dependency graph with no edge from other
+        services to the database driver (the graph may miss dependencies on data formats). Inspection:
+        reviewers read the interface for database terms such as column names (they may not recognize
+        them). Measurement: change a column name and count the services that fail their tests (the
+        tests may not cover the uses). History: count past commits that changed Persistence's schema
+        together with another service (the past changes may not be the future ones).
+      </details>
+    </li>
+    <li>
+      Which ISO/IEC 25010:2011 characteristic and sub-characteristic does each statement concern?
+      (a) &ldquo;After a database failure the store is taking orders again within two minutes.&rdquo;
+      (b) &ldquo;A new developer can find where prices are computed in ten minutes.&rdquo;
+      (c) &ldquo;The store handles 500 concurrent shoppers.&rdquo;
+      <details><summary>solution</summary>
+        (a) Reliability, recoverability. (b) Maintainability, analysability. (c) Performance efficiency,
+        capacity (in the 2023 revision the growth aspect is scalability, under flexibility).
+      </details>
+    </li>
+    <li>
+      A team load-tests design B, reports a mean of 1.2 ms, and concludes that the model's 3.31 ms was
+      wrong. Give one explanation from each of the three sources of a gap.
+      <details><summary>solution</summary>
+        Model: nothing omitted that would lower the mean, so this source is the least likely here.
+        Input: the real hit ratio is higher than the assumed 90% (1.2 ms corresponds to
+        \(h = 1 - 0.15 / 22.66 = 99.3\%\)). Measurement: the test requested a small fixed set of
+        products, so nearly every request hit; the hit ratio was produced by the test, not by the
+        design.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>B. Boehm and V. R. Basili, &ldquo;Software Defect Reduction Top 10 List&rdquo;, <em>IEEE Computer</em> 34(1), 2001.</li>
+    <li>B. Fischhoff, &ldquo;Hindsight &ne; Foresight: The Effect of Outcome Knowledge on Judgment Under Uncertainty&rdquo;, <em>Journal of Experimental Psychology: Human Perception and Performance</em> 1(3), 1975.</li>
+    <li>D. A. Garvin, &ldquo;What Does &lsquo;Product Quality&rsquo; Really Mean?&rdquo;, <em>Sloan Management Review</em> 26(1), 1984.</li>
+    <li>ISO/IEC 25010:2011 and ISO/IEC 25010:2023, <em>Systems and software Quality Requirements and Evaluation (SQuaRE)</em>, product quality model.</li>
+    <li>J. von Kistowski, S. Eismann, N. Schmitt, A. Bauer, J. Grohmann and S. Kounev, &ldquo;TeaStore: A Micro-Service Reference Application for Benchmarking, Modeling and Resource Management Research&rdquo;, MASCOTS 2018.</li>
+    <li>J. A. McCall, P. K. Richards and G. F. Walters, <em>Factors in Software Quality</em>, Rome Air Development Center, 1977.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Evaluation as Evidence v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number in this chapter is printed by <code>cache_claim.py</code>.
+  </footer>
+</div>
+</body>
+</html>

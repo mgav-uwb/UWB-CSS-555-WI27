@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 555 · Lab 5: Security Verification</title>
+  <link rel="stylesheet" href="../../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="kicker">CSS 555 Evaluating Software Design · Lab 5</p>
+  <h1>Verify the Store; Reconcile with Your Threat Model</h1>
+  <p class="meta">Project teams · starts in Lecture 14 · report due before Lecture 15 (Mon Mar 1, start of class) · one PDF per team on Canvas · 20 points</p>
+
+  <p class="lead">In Lecture 13 your team predicted five threats to the reference store. In this lab you
+  observe the running store, check eight requirements, run two scanners, and then set what you found beside
+  what you predicted.</p>
+
+  <div class="aside"><span class="tag">Authorization</span>
+    Everything in this lab is aimed at the copy of the store running on your own laptop, which you own.
+    Running a scanner against a system you do not own, without written permission from its owner, is unlawful
+    in most places and a violation of university policy. Do not change the target of any script. The baseline
+    scan in Part 4 is the passive one; the active scan is not part of this lab.
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The store running, from the <a href="../setup.html">setup guide</a>, with one instance of each service.</li>
+    <li>Your team's worksheet from the Lecture 13 activity: the diagram and the five predicted threats.</li>
+    <li>From this folder: <a href="surface.sh"><code>surface.sh</code></a>, <a href="scan.sh"><code>scan.sh</code></a> and <a href="summarize.py"><code>summarize.py</code></a>. Read the two scripts before running them; say in one sentence each what they do.</li>
+    <li>A browser with developer tools.</li>
+  </ul>
+
+  <h2>Part 1: the attack surface (10 minutes)</h2>
+<pre>sh surface.sh</pre>
+  <p>The output has seven sections and is saved in <code>out/surface.txt</code>.</p>
+  <table>
+    <tr><th style="width:55%">From the output</th><th>Your answer</th></tr>
+    <tr><td>Ports published to the host, and by which containers</td><td class="fill"></td></tr>
+    <tr><td>Pages that answer 200 with no session. Which of them should a visitor not have?</td><td class="fill" style="height:4em"></td></tr>
+    <tr><td>Pages that send a visitor without a session elsewhere (and where)</td><td class="fill"></td></tr>
+    <tr><td>The session cookie: its name, its flags, and what you can read in its value</td><td class="fill" style="height:4em"></td></tr>
+    <tr><td>Section 7: what a container on the service network can obtain from Persistence without credentials. What stands between that and the internet?</td><td class="fill" style="height:4em"></td></tr>
+  </table>
+  <p>Then, in the browser: sign in as <code>user2</code>, open the developer tools, find the cookie, and confirm
+  what the script printed. Open <code>/database</code> in a private window and read the page.
+  <strong>Do not press its button</strong>: it would replace the store's data, and your Lab 1 demands with it.</p>
+
+  <h2>Part 2: eight requirements (15 minutes)</h2>
+  <p>For each requirement give a verdict (<em>pass</em>, <em>fail</em>, <em>not checked</em>, <em>not applicable</em>)
+  and the evidence: the line of output, the page, or the file that shows it. &ldquo;Not checked&rdquo; is a
+  verdict and needs a reason. The store's source is public; a requirement about stored data can be checked there.</p>
+  <table>
+    <tr><th style="width:4%" class="num">#</th><th style="width:44%">Requirement</th><th style="width:14%">Verdict</th><th>Evidence</th></tr>
+    <tr><td class="num">1</td><td>All traffic between the browser and the store is encrypted in transit.</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="num">2</td><td>The session cookie cannot be read by scripts in the page and is sent only over an encrypted connection.</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="num">3</td><td>The session token reveals nothing about the user, and a client cannot construct a valid one.</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="num">4</td><td>Passwords are stored only as the output of a slow, salted hash made for passwords.</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="num">5</td><td>Repeated failed sign-ins for one account are slowed or blocked.</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="num">6</td><td>Functions that administer the store require an authenticated administrator.</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="num">7</td><td>A signed-in customer can see only their own profile and orders.</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="num">8</td><td>Each service verifies who is calling before it answers.</td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+  <p>Count: passes, failures, not checked; and your coverage (checked over applicable).</p>
+
+  <h2>Part 3: components (10 minutes, mostly waiting)</h2>
+<pre>sh scan.sh components</pre>
+  <p>The first run downloads the vulnerability database. The scan reads the WebUI image and reports components
+  with known vulnerabilities of high or critical severity: a summary on the screen (from
+  <a href="summarize.py"><code>summarize.py</code></a>), the full table in <code>out/components.txt</code>.
+  The counts depend on the day you run it: the database grows, and the image does not change.</p>
+  <table>
+    <tr><th style="width:55%">From the report</th><th>Your answer</th></tr>
+    <tr><td>How many findings, by severity; how many in the operating system's packages and how many in Java libraries</td><td class="fill"></td></tr>
+    <tr><td>Choose one finding in a Java library. The library, its version, the version that fixes it. Does the store's own code use that library, or does it arrive with something else? (The file name in the full table is a clue.)</td><td class="fill" style="height:4em"></td></tr>
+    <tr><td>For that finding: what would have to be true of the store for an attacker to use it? Do you know that it is?</td><td class="fill" style="height:4em"></td></tr>
+    <tr><td>Most critical findings are in operating-system packages. Name two of the packages. Does a web store need them at run time?</td><td class="fill"></td></tr>
+    <tr><td>When was the image built? What does the count of findings measure, then?</td><td class="fill"></td></tr>
+  </table>
+
+  <h2>Part 4: the passive baseline scan (10 minutes, mostly waiting)</h2>
+<pre>sh scan.sh baseline</pre>
+  <p>The scanner follows the store's links for one minute and inspects each response. The warnings are printed;
+  the full report is <code>out/baseline.html</code>.</p>
+  <table>
+    <tr><th style="width:55%">From the report</th><th>Your answer</th></tr>
+    <tr><td>How many rules warned, how many passed</td><td class="fill"></td></tr>
+    <tr><td>Three warnings that agree with something you found in Parts 1 and 2</td><td class="fill" style="height:4em"></td></tr>
+    <tr><td>One failure from Part 2 that the scan did not report, and why a scanner of this kind cannot see it</td><td class="fill" style="height:4em"></td></tr>
+    <tr><td>One warning you judge not to matter for this store, with your reason</td><td class="fill"></td></tr>
+  </table>
+
+  <h2>Part 5: reconcile (in the report)</h2>
+  <p>List your five predicted threats from Lecture 13 and every finding from Parts 1 to 4. Sort them into four groups:</p>
+  <table>
+    <tr><th style="width:30%">Group</th><th>What to write for each item</th></tr>
+    <tr><td>Predicted and found</td><td>The evidence, and whether the finding is as severe as you predicted</td></tr>
+    <tr><td>Predicted, tested, not found</td><td>The test, and how strong &ldquo;not found&rdquo; is given that test</td></tr>
+    <tr><td>Predicted, not tested</td><td>What the test would have needed</td></tr>
+    <tr><td>Found, not predicted</td><td>Which element or flow of your diagram it belongs to, and why the enumeration missed it</td></tr>
+  </table>
+  <p>Then answer:</p>
+  <ol>
+    <li>What does the fourth group say about your threat model? Name one change to the diagram or the method that would have caught an item in it.</li>
+    <li>The store is a research benchmark that was never meant to face the internet. Which of your findings matter in the deployment it was built for (a laboratory network), and which only if it were exposed?</li>
+    <li>Write the most important finding in the five-part form: statement, evidence, consequence, confidence, recommendation.</li>
+    <li>Someone summarizes your lab as &ldquo;the store passed 2 of 8 checks, so it is 25% secure.&rdquo; Correct the sentence.</li>
+  </ol>
+
+  <h2>Grading (20 points)</h2>
+  <table>
+    <tr><th>Criterion</th><th class="num" style="width:12%">Points</th></tr>
+    <tr><td>Attack surface table complete, with the cookie confirmed in the browser</td><td class="num">3</td></tr>
+    <tr><td>Eight verdicts, each with evidence; coverage stated</td><td class="num">5</td></tr>
+    <tr><td>Component scan read with judgment: one finding traced, exploitability discussed</td><td class="num">3</td></tr>
+    <tr><td>Baseline scan compared with Parts 1 and 2, including what it cannot see</td><td class="num">3</td></tr>
+    <tr><td>Reconciliation in four groups; the threat model's gaps named</td><td class="num">4</td></tr>
+    <tr><td>The finding in five parts; the corrected sentence</td><td class="num">2</td></tr>
+  </table>
+  <p>A predicted threat that was not found loses nothing. A verdict without evidence earns nothing.</p>
+
+  <h2>If something fails</h2>
+  <table>
+    <tr><th style="width:38%">Symptom</th><th>Cause and remedy</th></tr>
+    <tr><td>Every page in section 2 shows 000</td><td>The store is not running, or not ready. Start it and wait two minutes.</td></tr>
+    <tr><td>The component scan stops while downloading</td><td>The vulnerability database is fetched from the internet on first use. Run it again on a better connection.</td></tr>
+    <tr><td>The baseline scan ends with &ldquo;exit code 2&rdquo; in its output</td><td>That is how the scanner says it has warnings. The report is still written.</td></tr>
+    <tr><td>Containers exit during the baseline scan</td><td>Docker is short of memory: the scanner takes about a gigabyte. Give Docker 6 GB.</td></tr>
+  </table>
+
+  <footer>CSS 555 Evaluating Software Design · Winter 2027 · Dr. Marcel Gavriliu</footer>
+</div>
+</body>
+</html>

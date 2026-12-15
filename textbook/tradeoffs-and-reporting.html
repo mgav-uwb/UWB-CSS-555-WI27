@@ -1,0 +1,474 @@
+<!doctype html>
+<!-- CSS 555 course text: Tradeoffs and Reporting.
+     Every number in sections 1 to 8 comes from topics/code/tradeoffs/cbam.py (a transit trip planner; all values illustrative);
+     figures from tools/gen-tradeoff-figures.py. Math renders via MathJax (CDN). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tradeoffs and Reporting - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Tradeoffs and Reporting</h1>
+  <blockquote class="epigraph">
+    The first principle is that you must not fool yourself, and you are the easiest person to fool.
+    <cite>Richard Feynman, &ldquo;Cargo Cult Science&rdquo;, Caltech commencement address, 1974</cite>
+  </blockquote>
+
+  <p class="lead">
+    A design decision changes several qualities at once. This chapter covers the weighing of such
+    decisions by benefit and cost with the Cost Benefit Analysis Method (CBAM), how far the
+    resulting ranking can be trusted, and the reporting of an evaluation to the people who decide:
+    the form of a finding, risk themes, the statement of limits, and the ways reported measures
+    mislead. The worked example is a city's transit trip planner; every weight, curve and cost in
+    it is illustrative.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#effects">A decision has several effects</a></li>
+      <li><a href="#weighting">&ldquo;Best&rdquo; needs a weighting</a></li>
+      <li><a href="#cbam">The Cost Benefit Analysis Method</a></li>
+      <li><a href="#utility">Utility-response curves</a></li>
+      <li><a href="#benefit">Benefit</a></li>
+      <li><a href="#return">Return on investment, and a budget</a></li>
+      <li><a href="#interactions">Benefits do not add</a></li>
+      <li><a href="#ranges">Estimates as ranges</a></li>
+      <li><a href="#number">What the number is</a></li>
+      <li><a href="#readers">Who reads a report</a></li>
+      <li><a href="#finding">The form of a finding</a></li>
+      <li><a href="#themes">Risk themes and non-risks</a></li>
+      <li><a href="#report">The report</a></li>
+      <li><a href="#validity">Threats to validity, and the limits section</a></li>
+      <li><a href="#mislead">How reported numbers mislead</a></li>
+      <li><a href="#goodhart">When the measure becomes the target</a></li>
+      <li><a href="#hands">Hands-on</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="effects">1. A decision has several effects</h2>
+  <p>A city's transit trip planner has four scenarios that matter to its stakeholders:</p>
+  <table>
+    <tr><th>Scenario</th><th>Measure</th><th>Today</th></tr>
+    <tr><td>latency</td><td>95th percentile (p95) of a trip plan at peak</td><td>1,800 ms</td></tr>
+    <tr><td>availability</td><td>downtime a month</td><td>90 minutes</td></tr>
+    <tr><td>freshness</td><td>age of the vehicle positions shown</td><td>30 s</td></tr>
+    <tr><td>modifiability</td><td>time to add a transit agency's feed</td><td>25 days</td></tr>
+  </table>
+  <p>
+    One proposed strategy is to cache computed trip plans for 60 seconds. It would bring latency from
+    1,800 ms to 700 ms, and freshness from 30 s to 75 s, since a cached plan shows old positions.
+    That is a tradeoff point in the sense of
+    <a href="scenario-based-evaluation.html#findings"><em>Scenario-Based Evaluation</em></a>: one
+    decision, two qualities, opposite directions. The review method names such points; measurement
+    supplies the numbers on each side.
+  </p>
+
+  <h2 id="weighting">2. &ldquo;Best&rdquo; needs a weighting</h2>
+  <p>
+    No strategy is best on every scenario. Which is best overall depends on how much each scenario
+    matters, and that is the stakeholders' judgment. An evaluation hands a decision maker what each
+    option does to each scenario, how sure the evaluators are, what each option costs, and what was
+    not evaluated. The decision maker supplies the weights. An evaluator who delivers a single
+    recommended option without that table has made the stakeholders' judgment for them.
+  </p>
+
+  <h2 id="cbam">3. The Cost Benefit Analysis Method</h2>
+  <p>
+    Kazman, Asundi and Klein (2001) proposed CBAM as the step after an architecture review. In
+    outline:
+  </p>
+  <ol>
+    <li>choose the scenarios that matter most, from the review's utility tree;</li>
+    <li>stakeholders vote weights onto the scenarios, 100 votes in all;</li>
+    <li>for each scenario, agree a utility-response curve;</li>
+    <li>list the candidate architectural strategies;</li>
+    <li>for each strategy, estimate the response it would achieve on each scenario it touches;</li>
+    <li>compute each strategy's benefit;</li>
+    <li>estimate each strategy's cost;</li>
+    <li>rank by return on investment, and choose within the budget.</li>
+  </ol>
+<pre>Part 1: scenarios
+  scenario        weight   worst -&gt; best (utility 0 -&gt; 100)            current   utility now
+  latency            35   4000:0, 1800:40, 800:80, 300:100              1800         40
+                           (ms, p95 of a trip plan at peak)
+  availability       30   240:0, 90:45, 20:85, 4:100                      90         45
+                           (minutes of downtime a month)
+  freshness          20   300:0, 60:60, 30:80, 10:100                     30         80
+                           (s, age of vehicle positions shown)
+  modifiability      15   60:0, 25:35, 10:75, 3:100                       25         35
+                           (days to add a transit agency's feed)
+  weighted utility of the system today: 4875 of 10000</pre>
+
+  <h2 id="utility">4. Utility-response curves</h2>
+  <figure>
+    <img src="../topics/figures/tradeoffs/tf-utility.svg" alt="The utility-response curve for latency, drawn through four points: 4000 milliseconds with utility 0, 1800 with 40, 800 with 80 and 300 with 100. Today's level of 1800 has utility 40; strategy C reaches 900 milliseconds, utility 76; strategy A reaches 700 milliseconds, utility 84.">
+    <figcaption>The latency scenario's curve, with today's level and the levels two strategies are expected to reach.</figcaption>
+  </figure>
+  <p>
+    For each scenario the stakeholders give four response levels and the utility of each: the worst
+    case (utility 0), the current level, the desired level, and the best case (utility 100).
+    Straight lines join the points. The bend is the useful part: from 1,800 ms to 800 ms is worth 40
+    points, and from 800 ms to 300 ms only 20, which records that the stakeholders stop caring past
+    a point. Without the curve, every millisecond would count the same.
+  </p>
+
+  <h2 id="benefit">5. Benefit</h2>
+  <div class="def"><span class="tag">Definition (benefit of a strategy)</span>
+    \[ B_i = \sum_{j} W_j \,\bigl(U_j(\text{expected}_{ij}) - U_j(\text{current}_j)\bigr) \]
+    summed over the scenarios \(j\) the strategy affects, with \(W_j\) the scenario's weight and
+    \(U_j\) its utility curve.
+  </div>
+  <figure>
+    <img src="../topics/figures/tradeoffs/tf-benefit.svg" alt="Stacked bars of benefit by scenario for six strategies. A, the cache: latency plus 1540, freshness minus 475, net 1065. B, a second region: availability 1341 and latency 420, net 1761. C, precompute: latency 1260. D, adapter layer: modifiability 707. E, health checks: availability 857. F, rewrite: latency 1820, modifiability minus 150, net 1670.">
+    <figcaption>Each strategy's benefit by scenario. Side effects are the parts below zero.</figcaption>
+  </figure>
+<pre>Part 2: strategies and their benefit (weight x change in utility)
+  A cache trip plans for 60 s          benefit   1065   (latency 1800 -&gt; 700: +1540; freshness 30 -&gt; 75: -475)
+  B second region with failover        benefit   1761   (availability 90 -&gt; 15: +1341; latency 1800 -&gt; 1500: +420)
+  C precompute the transfer graph      benefit   1260   (latency 1800 -&gt; 900: +1260)
+  D adapter layer for agency feeds     benefit    707   (modifiability 25 -&gt; 8: +707)
+  E health checks, automatic restart   benefit    857   (availability 90 -&gt; 40: +857)
+  F rewrite the planner's core         benefit   1670   (latency 1800 -&gt; 500: +1820; modifiability 25 -&gt; 35: -150)</pre>
+  <p>
+    A side effect enters with a minus sign, which is how the method prices a tradeoff point. The
+    cache gains 1,540 on latency and loses 475 on freshness.
+  </p>
+
+  <h2 id="return">6. Return on investment, and a budget</h2>
+  <div class="def"><span class="tag">Definition (return on investment of a strategy)</span>
+    \[ R_i = \frac{B_i}{C_i} \]
+    with \(C_i\) the cost of implementing the strategy.
+  </div>
+<pre>Part 3: return on investment (benefit per thousand dollars)
+  strategy                               cost   benefit   return   rank by benefit   rank by return
+  A cache trip plans for 60 s              30      1065     35.5                 4                1
+  B second region with failover           220      1761      8.0                 1                5
+  C precompute the transfer graph          90      1260     14.0                 3                3
+  D adapter layer for agency feeds         70       707     10.1                 6                4
+  E health checks, automatic restart       25       857     34.3                 5                2
+  F rewrite the planner's core            400      1670      4.2                 2                6</pre>
+  <figure>
+    <img src="../topics/figures/tradeoffs/tf-plane.svg" alt="Six strategies on a plane of cost against benefit, with dashed lines of equal return at 5, 10 and 30. A and E sit near the return-30 line at low cost. C and D lie between 10 and 30. B, at cost 220 and benefit 1761, and F, at cost 400 and benefit 1670, lie below the return-10 line. A, C, D and E are in the best subset under a budget of 250.">
+    <figcaption>Cost against benefit, with lines of equal return.</figcaption>
+  </figure>
+  <p>
+    The largest benefit, the second region, is fifth by return. The rewrite is last. Two cheap
+    strategies lead. Under a budget of 250 thousand dollars, taking strategies in order of return
+    gives A, E, C and D for 215; a search of all 64 subsets agrees. Order of return is a rule of
+    thumb: with indivisible items the problem is the knapsack problem, and with a handful of
+    strategies every subset can be tried.
+  </p>
+
+  <h2 id="interactions">7. Benefits do not add</h2>
+<pre>Part 4: a budget of 250 thousand dollars
+  taken in order of return:  benefit 3889, cost 215: A; E; C; D
+  best subset (all 64 tried): benefit 3889, cost 215: A; C; D; E
+  best subset if A is ruled out: benefit 2824, cost 185: C; D; E
+  A and C together: both act on latency; their benefits do not add (see the text)
+    if A and C together reach 500 ms: latency benefit 1820, against 1540 + 1260 = 2800 when added
+    C's benefit once A is in place: 280 for 90 thousand dollars, a return of 3.1
+    the chosen set's benefit, corrected: 2909, not 3889; without C: 2629 for 125 thousand dollars</pre>
+  <p>
+    A and C both act on latency. Added, their latency benefits come to 2,800. Together they might
+    reach 500 ms, worth 1,820: the utility curve is flat near the best case, and latency cannot fall
+    below zero. Once A is in place, C adds 280 for 90 thousand dollars, a return of 3.1 where the
+    table said 14.0. The same holds for B and E on availability. Strategies are evaluated in the
+    sets that would be built, and the benefit of each addition is recomputed given what is already
+    chosen.
+  </p>
+
+  <h2 id="ranges">8. Estimates as ranges</h2>
+  <figure>
+    <img src="../topics/figures/tradeoffs/tf-stable.svg" alt="For each strategy, how often it ranks first by return and how often it is in the best subset under the budget, over 10,000 draws. A: first 51%, in the subset 99%. B: 0% and 9%. C: 0% and 91%. D: 0% and 90%. E: first 49%, in the subset 99%. F: 0% and 0%.">
+    <figcaption>Ranking and choice when every estimate is a range.</figcaption>
+  </figure>
+<pre>Part 5: the estimates as ranges (improvement and side effect within 40% either way, cost within 25%; 10,000 draws)
+  strategy                               first by return   in the top three   in the best subset   benefit below zero
+  A cache trip plans for 60 s                      51%               100%                  99%                  0%
+  B second region with failover                     0%                 4%                   9%                  0%
+  C precompute the transfer graph                   0%                75%                  91%                  0%
+  D adapter layer for agency feeds                  0%                22%                  90%                  0%
+  E health checks, automatic restart               49%               100%                  99%                  0%
+  F rewrite the planner's core                      0%                 0%                   0%                  0%</pre>
+  <table>
+    <tr><th>Claim</th><th>Under uncertainty</th></tr>
+    <tr><td>&ldquo;A has the highest return&rdquo;</td><td>a coin toss with E: not supported</td></tr>
+    <tr><td>&ldquo;A and E are worth doing&rdquo;</td><td>in the best subset 99% of the time: robust</td></tr>
+    <tr><td>&ldquo;the rewrite is the worst use of money&rdquo;</td><td>never chosen: robust</td></tr>
+    <tr><td>&ldquo;do not build the second region&rdquo;</td><td>chosen 9% of the time: fairly robust, at this budget</td></tr>
+  </table>
+  <p>
+    The report states the conclusions that survive and says which did not. Where the choice is
+    unstable, a measurement is worth buying: a prototype of the cache would settle its freshness
+    cost before any larger spend. A measurement that could not change the decision is not worth its
+    cost.
+  </p>
+
+  <h2 id="number">9. What the number is</h2>
+  <p>
+    Weights are votes, utilities are elicited judgments, and responses and costs are estimates. The
+    benefit is arithmetic on judgments: in the terms of
+    <a href="measurement-as-evidence.html"><em>Measurement as Evidence</em></a>, ordinal judgments
+    placed on a numeric scale so that they can be combined. It orders options, and its third digit
+    means nothing. Its value is that every assumption is written down and can be challenged, side
+    effects are priced, and the option with the loudest advocate has to show its numbers. A CBAM
+    result is reported with its inputs.
+  </p>
+
+  <h2 id="readers">10. Who reads a report</h2>
+  <table>
+    <tr><th>Reader</th><th>Wants to know</th><th>Reads</th></tr>
+    <tr><td>the decision maker</td><td>what to do, what it costs, what happens otherwise</td><td>the first page</td></tr>
+    <tr><td>the architect or lead</td><td>which decisions are in question, and on what evidence</td><td>the findings</td></tr>
+    <tr><td>the engineer who will act</td><td>exactly what was observed, and how to reproduce it</td><td>the evidence and appendices</td></tr>
+    <tr><td>a later evaluator</td><td>what was measured, how, and what was left out</td><td>the method and limits</td></tr>
+  </table>
+  <p>
+    Each should be able to stop at the end of their part with what they need. The common failure is
+    a report in the order the work was done, with the conclusion on the last page.
+  </p>
+
+  <h2 id="finding">11. The form of a finding</h2>
+  <table>
+    <tr><th>Part</th><th>Content</th></tr>
+    <tr><td>statement</td><td>one sentence, the conclusion, in the reader's terms</td></tr>
+    <tr><td>evidence</td><td>what was measured or observed, with the number and its uncertainty</td></tr>
+    <tr><td>consequence</td><td>what it means for a scenario or business goal, and when</td></tr>
+    <tr><td>confidence</td><td>how sure, and what would change the conclusion</td></tr>
+    <tr><td>recommendation</td><td>an action, an owner, and what it would cost</td></tr>
+  </table>
+  <p>
+    The statement is a claim and not a topic. Every number has a unit, a condition and a comparison.
+    Compare:
+  </p>
+  <blockquote>Performance testing revealed some scalability concerns in the web tier under higher
+  loads. Further investigation is recommended.</blockquote>
+  <blockquote><strong>The service cannot carry the planned launch.</strong> One instance saturates at
+  about 70 requests a second (two runs: 66 and 81); the launch plan needs 250. Adding instances helps
+  up to three and then stops, because the database tier is 97% busy from three instances on.
+  Recommend: add a database replica before launch (about two days' work) and retest. Confidence:
+  high on the limit, moderate on the fix, which has not been tested.</blockquote>
+  <p>
+    The first names no number, no cause, no consequence and no action, and cannot be wrong. The
+    second can be checked and acted on.
+  </p>
+
+  <h2 id="themes">12. Risk themes and non-risks</h2>
+  <p>
+    A report with forty findings is not read. Findings are grouped into three to five
+    <a href="scenario-based-evaluation.html#findings">risk themes</a>, each a set of related findings
+    that together threaten one business goal, stated as a sentence: &ldquo;every request depends on
+    one database instance&rdquo; gathers a capacity limit, an outage when that instance stops, and
+    a scaling plateau, and puts the launch at risk. The first page is the themes; the findings are
+    their evidence.
+  </p>
+  <p>
+    What was checked and found sound is reported too. A non-risk is a finding, it tells the owner
+    what to preserve, and it earns the reader's trust in the rest.
+  </p>
+
+  <h2 id="report">13. The report</h2>
+  <table>
+    <tr><th>Part</th><th>Length</th><th>Content</th></tr>
+    <tr><td>summary</td><td>one page</td><td>the question asked; three to five themes; the recommendation; what it costs</td></tr>
+    <tr><td>findings</td><td>a paragraph to a page each</td><td>statement, evidence, consequence, confidence, recommendation</td></tr>
+    <tr><td>non-risks</td><td>short</td><td>what was checked and found sound</td></tr>
+    <tr><td>method and limits</td><td>a page or two</td><td>what was evaluated, how, on what version; what was not; threats to validity</td></tr>
+    <tr><td>appendices</td><td>as needed</td><td>data, scripts, configurations: enough to repeat it</td></tr>
+  </table>
+  <p>
+    One figure per finding, with the conclusion as its caption. The report states its date and the
+    version evaluated.
+  </p>
+
+  <h2 id="validity">14. Threats to validity, and the limits section</h2>
+  <table>
+    <tr><th>Threat to</th><th>The reader's question</th><th>In an evaluation report</th></tr>
+    <tr><td>construct validity</td><td>did you measure the thing you claim?</td><td>&ldquo;maintainability&rdquo; reported as a count of lines</td></tr>
+    <tr><td>internal validity</td><td>was it the cause you say?</td><td>the new version was tested on a quieter machine</td></tr>
+    <tr><td>external validity</td><td>does it hold elsewhere?</td><td>a laptop with test data stands for production</td></tr>
+    <tr><td>conclusion validity</td><td>is the difference real?</td><td>one run each, 4% apart, called an improvement</td></tr>
+  </table>
+  <p>
+    The limits section states what was evaluated (version, configuration, data, load), what was not
+    (qualities skipped, components out of scope, scenarios untested), what was assumed (the workload
+    mix, the user population, the attacker), and what would change the conclusions. &ldquo;Results
+    may not generalize&rdquo; is true of every study and says nothing. &ldquo;Measured on one
+    16-core laptop with each service limited to one processor and 100 products; production has
+    40,000 products, and catalog queries will be slower by an amount we did not measure&rdquo; tells
+    the reader what to doubt. &ldquo;Not evaluated&rdquo; is a finding; silence is read as
+    &ldquo;evaluated and fine&rdquo;.
+  </p>
+
+  <h2 id="mislead">15. How reported numbers mislead</h2>
+  <table>
+    <tr><th>Practice</th><th>Effect</th></tr>
+    <tr><td>the best run of several</td><td>reports luck as capability</td></tr>
+    <tr><td>a mean for a skewed measure</td><td>hides the tail that users feel</td></tr>
+    <tr><td>a truncated axis</td><td>turns 3% into a cliff</td></tr>
+    <tr><td>a percentage without the count</td><td>&ldquo;50% faster&rdquo; on two samples</td></tr>
+    <tr><td>a surrogate for the quality</td><td>test coverage for correctness; lines changed for effort</td></tr>
+    <tr><td>only the scenarios that passed</td><td>the reader assumes the rest were tested</td></tr>
+    <tr><td>precision beyond the data</td><td>a capacity given to two decimal places from two runs 20% apart</td></tr>
+  </table>
+  <p>
+    None of these needs bad faith. Each is avoided by showing the distribution, the count, the full
+    axis and the failures.
+  </p>
+
+  <h2 id="goodhart">16. When the measure becomes the target</h2>
+  <p>
+    Goodhart's law, met in <a href="measurement-as-evidence.html"><em>Measurement as
+    Evidence</em></a>: a measure used to reward or punish stops measuring what it did. The
+    evaluator's measures become the organization's targets when the report is read.
+  </p>
+  <table>
+    <tr><th>Reported upward</th><th>What a team learns to do</th></tr>
+    <tr><td>test coverage of at least 80%</td><td>write tests that execute code and assert nothing</td></tr>
+    <tr><td>zero critical scanner findings</td><td>mark findings &ldquo;accepted&rdquo;</td></tr>
+    <tr><td>a service-level objective always met</td><td>set the objective where it cannot be missed</td></tr>
+    <tr><td>mean time to close a defect</td><td>close and reopen</td></tr>
+  </table>
+  <p>Defenses:</p>
+  <ul>
+    <li>Pair each measure with its counterweight: coverage with mutation score; speed of delivery with failure rate.</li>
+    <li>Measure, at intervals, the outcome the surrogate stands for.</li>
+    <li>Write predictions before measuring, so that the analysis cannot bend toward the answer.</li>
+    <li>Attach the data and scripts.</li>
+    <li>Report what did not work: the model that was wrong, the test that found nothing.</li>
+    <li>Keep the measures used to learn apart from the measures used to judge people.</li>
+  </ul>
+
+  <h2 id="hands">17. Hands-on</h2>
+  <div class="demo"><span class="tag">Run it</span>
+    Download <a href="../topics/code/tradeoffs/cbam.py"><code>cbam.py</code></a> and run
+    <code>python3 cbam.py</code>. Predict, then run:
+    <ul>
+      <li>Move 15 votes from latency to freshness. Does the cache stay first by return?</li>
+      <li>Raise the budget to 450. Which subset is best, and does it include the second region?</li>
+      <li>Make the latency curve a straight line from (4000, 0) to (300, 100). Which strategy gains most, and why?</li>
+    </ul>
+  </div>
+
+  <h2 id="pitfalls">18. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: ranking by benefit</span>
+    The strategy with the largest benefit is often the most expensive. Rank by return, then check the budget.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: adding benefits</span>
+    Two strategies on one scenario share the same room for improvement.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the decimal point</span>
+    A return of 35.5 against 34.3 is a tie.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: the finding that cannot be wrong</span>
+    &ldquo;Some concerns were identified&rdquo; commits to nothing and changes nothing.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: only the problems</span>
+    A report with no non-risks reads as an attack and hides what should be kept.
+  </div>
+
+  <h2 id="reading">19. Reading</h2>
+  <ul>
+    <li>R. Kazman, J. Asundi and M. Klein, &ldquo;Quantifying the Costs and Benefits of Architectural Decisions&rdquo;, <em>International Conference on Software Engineering</em>, 2001 (critique paper).</li>
+    <li>N. Fenton and J. Bieman, <em>Software Metrics: A Rigorous and Practical Approach</em>, 3rd ed., CRC Press, 2014: the material on metrics for decision support.</li>
+  </ul>
+
+  <h2 id="ex">20. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      A scenario's utility-response curve passes through (500 ms, 0), (200 ms, 50), (100 ms, 90), (50 ms, 100). What is the utility at 150 ms? A strategy moves the response from 200 ms to 150 ms and the scenario has weight 40; what does it contribute?
+      <details><summary>solution</summary>
+        Between 200 ms and 100 ms utility rises 40 points over 100 ms, so at 150 ms it is \(50 + 20 = 70\).
+        Contribution: \(40 \times (70 - 50) = 800\).
+      </details>
+    </li>
+    <li>
+      A strategy improves availability (weight 30) from utility 45 to 75 and worsens modifiability (weight 15) from utility 60 to 40. It costs 50. Compute its benefit and return.
+      <details><summary>solution</summary>
+        \(30 \times 30 - 15 \times 20 = 900 - 300 = 600\). Return \(600 / 50 = 12\).
+      </details>
+    </li>
+    <li>
+      Three strategies: P (benefit 900, cost 100), Q (benefit 800, cost 60), R (benefit 500, cost 50). Budget 110. What does taking them in order of return choose, and what is the best subset?
+      <details><summary>solution</summary>
+        Returns: P 9.0, Q 13.3, R 10.0. In order: Q (60), then R (50), total 110, benefit 1,300.
+        Subsets within 110: Q + R = 1,300; P alone = 900. The best is Q and R, and here the rule of
+        thumb finds it. (With a budget of 100 the rule takes Q and then cannot afford R or P, for 800,
+        while P alone gives 900: the rule fails.)
+      </details>
+    </li>
+    <li>
+      Using the program's output in section 7: a manager proposes to fund A, C, D and E &ldquo;for a total benefit of 3,889&rdquo;. What do you say?
+      <details><summary>solution</summary>
+        A and C both act on latency and their benefits do not add: together the set is worth about
+        2,909. C's marginal benefit after A is 280 for 90 thousand dollars, a return of 3.1, the
+        lowest on the list. Fund A, D and E (2,629 for 125) and reconsider how to spend the
+        remainder; or prototype A first, since C matters only if the cache proves unacceptable.
+      </details>
+    </li>
+    <li>
+      In section 8 strategy D is in the best subset in 90% of draws although it never ranks in first place. Explain.
+      <details><summary>solution</summary>
+        The choice under a budget depends on whether a strategy fits and adds benefit, not on its
+        being first. D is cheap enough to fit beside A, E and usually C, and it is the only strategy
+        that helps modifiability, so nothing else competes for that benefit.
+      </details>
+    </li>
+    <li>
+      Rewrite as a finding in the five-part form: &ldquo;We ran the security scanner and there were quite a few issues with dependencies.&rdquo; Invent plausible specifics.
+      <details><summary>solution</summary>
+        For example. Statement: &ldquo;The service ships a logging library with a publicly known flaw
+        that allows remote code execution.&rdquo; Evidence: the scan of 3 March lists it among 131
+        components, brought in by the web framework; the vulnerable function is called on every
+        request. Consequence: anyone who can send a request can run code on the server. Confidence:
+        high that the component is present and reachable; exploitation was not attempted.
+        Recommendation: upgrade the framework to the version that carries the fixed library (the
+        owning team, about a day), and add the scan to the build.
+      </details>
+    </li>
+    <li>
+      A report states: &ldquo;Version 2 is 12% faster than version 1 (mean response 212 ms against 241 ms).&rdquo; List three things a careful reader needs before believing it.
+      <details><summary>solution</summary>
+        How many runs of each, and their spread (is 12% outside run-to-run variation?). Whether the
+        two were measured under the same conditions: machine, load, data, warm-up. Whether the mean
+        is the right summary: what happened to the 95th and 99th percentiles. Also: at what load, and
+        whether errors rose.
+      </details>
+    </li>
+    <li>
+      An organization rewards teams whose services show &ldquo;zero open findings older than 30 days&rdquo;. Predict two ways the measure will be met without the systems becoming safer, and propose a counterweight.
+      <details><summary>solution</summary>
+        Findings are closed as &ldquo;accepted risk&rdquo; or &ldquo;false positive&rdquo; without analysis;
+        findings are closed and reopened under a new number; scanners are configured to report less.
+        Counterweights: audit a sample of closed findings each month; report the share closed by a
+        fix against the share closed by a decision; track findings rediscovered after closure.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>N. Fenton and J. Bieman, <em>Software Metrics: A Rigorous and Practical Approach</em>, 3rd ed., CRC Press, 2014.</li>
+    <li>R. P. Feynman, &ldquo;Cargo Cult Science&rdquo;, <em>Engineering and Science</em>, 37(7), 1974.</li>
+    <li>R. Kazman, J. Asundi and M. Klein, &ldquo;Quantifying the Costs and Benefits of Architectural Decisions&rdquo;, <em>International Conference on Software Engineering</em>, 2001.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Tradeoffs and Reporting v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Every number in sections 1 to 8 is printed by <code>cbam.py</code>; all its inputs are illustrative.
+  </footer>
+</div>
+</body>
+</html>

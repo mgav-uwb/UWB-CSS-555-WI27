@@ -1,0 +1,1225 @@
+{
+ "prefix": "tools.descartes.teastore",
+ "modules": [
+  "entities",
+  "registryclient",
+  "auth",
+  "dockermemoryconfigurator",
+  "image",
+  "kieker.probes",
+  "kieker.rabbitmq",
+  "persistence",
+  "recommender",
+  "registry",
+  "webui"
+ ],
+ "module_uses": [
+  [
+   "auth",
+   "entities",
+   11
+  ],
+  [
+   "auth",
+   "registryclient",
+   14
+  ],
+  [
+   "image",
+   "entities",
+   18
+  ],
+  [
+   "image",
+   "registryclient",
+   12
+  ],
+  [
+   "kieker.probes",
+   "entities",
+   2
+  ],
+  [
+   "persistence",
+   "entities",
+   20
+  ],
+  [
+   "persistence",
+   "registryclient",
+   13
+  ],
+  [
+   "recommender",
+   "entities",
+   23
+  ],
+  [
+   "recommender",
+   "registryclient",
+   13
+  ],
+  [
+   "registryclient",
+   "entities",
+   9
+  ],
+  [
+   "webui",
+   "entities",
+   33
+  ],
+  [
+   "webui",
+   "registryclient",
+   70
+  ]
+ ],
+ "service_calls": [
+  [
+   "auth",
+   "persistence",
+   5
+  ],
+  [
+   "image",
+   "persistence",
+   5
+  ],
+  [
+   "recommender",
+   "persistence",
+   6
+  ],
+  [
+   "registryclient",
+   "auth",
+   8
+  ],
+  [
+   "registryclient",
+   "image",
+   3
+  ],
+  [
+   "registryclient",
+   "recommender",
+   1
+  ],
+  [
+   "webui",
+   "auth",
+   2
+  ],
+  [
+   "webui",
+   "image",
+   3
+  ],
+  [
+   "webui",
+   "persistence",
+   21
+  ],
+  [
+   "webui",
+   "recommender",
+   4
+  ]
+ ],
+ "packages": [
+  {
+   "name": "auth.rest",
+   "module": "auth",
+   "types": 3,
+   "ca": 0,
+   "ce": 2,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  },
+  {
+   "name": "auth.security",
+   "module": "auth",
+   "types": 7,
+   "ca": 2,
+   "ce": 4,
+   "I": 0.667,
+   "A": 0.429,
+   "D": 0.095
+  },
+  {
+   "name": "auth.startup",
+   "module": "auth",
+   "types": 1,
+   "ca": 0,
+   "ce": 1,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  },
+  {
+   "name": "dockermemoryconfigurator",
+   "module": "dockermemoryconfigurator",
+   "types": 1,
+   "ca": 0,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "name": "entities",
+   "module": "entities",
+   "types": 7,
+   "ca": 56,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "name": "entities.message",
+   "module": "entities",
+   "types": 1,
+   "ca": 13,
+   "ce": 1,
+   "I": 0.071,
+   "A": 0.0,
+   "D": 0.929
+  },
+  {
+   "name": "image",
+   "module": "image",
+   "types": 5,
+   "ca": 6,
+   "ce": 4,
+   "I": 0.4,
+   "A": 0.0,
+   "D": 0.6
+  },
+  {
+   "name": "image.cache",
+   "module": "image",
+   "types": 10,
+   "ca": 1,
+   "ce": 10,
+   "I": 0.909,
+   "A": 0.4,
+   "D": 0.309
+  },
+  {
+   "name": "image.cache.entry",
+   "module": "image",
+   "types": 6,
+   "ca": 15,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.5,
+   "D": 0.5
+  },
+  {
+   "name": "image.cache.rules",
+   "module": "image",
+   "types": 1,
+   "ca": 7,
+   "ce": 1,
+   "I": 0.125,
+   "A": 0.0,
+   "D": 0.875
+  },
+  {
+   "name": "image.rest",
+   "module": "image",
+   "types": 1,
+   "ca": 0,
+   "ce": 1,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  },
+  {
+   "name": "image.setup",
+   "module": "image",
+   "types": 10,
+   "ca": 2,
+   "ce": 5,
+   "I": 0.714,
+   "A": 0.0,
+   "D": 0.286
+  },
+  {
+   "name": "image.storage",
+   "module": "image",
+   "types": 3,
+   "ca": 12,
+   "ce": 3,
+   "I": 0.2,
+   "A": 0.333,
+   "D": 0.467
+  },
+  {
+   "name": "image.storage.rules",
+   "module": "image",
+   "types": 2,
+   "ca": 1,
+   "ce": 2,
+   "I": 0.667,
+   "A": 0.0,
+   "D": 0.333
+  },
+  {
+   "name": "kieker.probes",
+   "module": "kieker.probes",
+   "types": 1,
+   "ca": 0,
+   "ce": 1,
+   "I": 1.0,
+   "A": 1.0,
+   "D": 1.0
+  },
+  {
+   "name": "kieker.probes.records",
+   "module": "kieker.probes",
+   "types": 2,
+   "ca": 1,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.5,
+   "D": 0.5
+  },
+  {
+   "name": "kieker.rabbitmq",
+   "module": "kieker.rabbitmq",
+   "types": 8,
+   "ca": 0,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "name": "persistence.daemons",
+   "module": "persistence",
+   "types": 1,
+   "ca": 0,
+   "ce": 1,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  },
+  {
+   "name": "persistence.domain",
+   "module": "persistence",
+   "types": 10,
+   "ca": 7,
+   "ce": 10,
+   "I": 0.588,
+   "A": 0.0,
+   "D": 0.412
+  },
+  {
+   "name": "persistence.domain.converters",
+   "module": "persistence",
+   "types": 2,
+   "ca": 0,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "name": "persistence.repository",
+   "module": "persistence",
+   "types": 5,
+   "ca": 18,
+   "ce": 2,
+   "I": 0.1,
+   "A": 0.2,
+   "D": 0.7
+  },
+  {
+   "name": "persistence.rest",
+   "module": "persistence",
+   "types": 7,
+   "ca": 0,
+   "ce": 7,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  },
+  {
+   "name": "persistence.servlet",
+   "module": "persistence",
+   "types": 1,
+   "ca": 0,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "name": "recommender.algorithm",
+   "module": "recommender",
+   "types": 4,
+   "ca": 8,
+   "ce": 4,
+   "I": 0.333,
+   "A": 0.5,
+   "D": 0.167
+  },
+  {
+   "name": "recommender.algorithm.impl",
+   "module": "recommender",
+   "types": 2,
+   "ca": 3,
+   "ce": 1,
+   "I": 0.25,
+   "A": 0.0,
+   "D": 0.75
+  },
+  {
+   "name": "recommender.algorithm.impl.cf",
+   "module": "recommender",
+   "types": 2,
+   "ca": 1,
+   "ce": 1,
+   "I": 0.5,
+   "A": 0.0,
+   "D": 0.5
+  },
+  {
+   "name": "recommender.algorithm.impl.orderbased",
+   "module": "recommender",
+   "types": 1,
+   "ca": 1,
+   "ce": 1,
+   "I": 0.5,
+   "A": 0.0,
+   "D": 0.5
+  },
+  {
+   "name": "recommender.algorithm.impl.pop",
+   "module": "recommender",
+   "types": 1,
+   "ca": 1,
+   "ce": 1,
+   "I": 0.5,
+   "A": 0.0,
+   "D": 0.5
+  },
+  {
+   "name": "recommender.rest",
+   "module": "recommender",
+   "types": 3,
+   "ca": 0,
+   "ce": 3,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  },
+  {
+   "name": "recommender.servlet",
+   "module": "recommender",
+   "types": 4,
+   "ca": 1,
+   "ce": 3,
+   "I": 0.75,
+   "A": 0.0,
+   "D": 0.25
+  },
+  {
+   "name": "registry.rest",
+   "module": "registry",
+   "types": 4,
+   "ca": 0,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "name": "registry.servlet",
+   "module": "registry",
+   "types": 1,
+   "ca": 0,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "name": "registryclient",
+   "module": "registryclient",
+   "types": 5,
+   "ca": 30,
+   "ce": 1,
+   "I": 0.032,
+   "A": 0.2,
+   "D": 0.768
+  },
+  {
+   "name": "registryclient.loadbalancers",
+   "module": "registryclient",
+   "types": 5,
+   "ca": 30,
+   "ce": 4,
+   "I": 0.118,
+   "A": 0.0,
+   "D": 0.882
+  },
+  {
+   "name": "registryclient.rest",
+   "module": "registryclient",
+   "types": 10,
+   "ca": 18,
+   "ce": 8,
+   "I": 0.308,
+   "A": 0.0,
+   "D": 0.692
+  },
+  {
+   "name": "registryclient.tracing",
+   "module": "registryclient",
+   "types": 1,
+   "ca": 7,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "name": "registryclient.util",
+   "module": "registryclient",
+   "types": 4,
+   "ca": 23,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.25,
+   "D": 0.75
+  },
+  {
+   "name": "webui.rest",
+   "module": "webui",
+   "types": 1,
+   "ca": 0,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "name": "webui.servlet",
+   "module": "webui",
+   "types": 15,
+   "ca": 0,
+   "ce": 15,
+   "I": 1.0,
+   "A": 0.067,
+   "D": 0.067
+  },
+  {
+   "name": "webui.servlet.elhelper",
+   "module": "webui",
+   "types": 1,
+   "ca": 2,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "name": "webui.startup",
+   "module": "webui",
+   "types": 1,
+   "ca": 0,
+   "ce": 1,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  }
+ ],
+ "package_uses": [
+  [
+   "auth.rest",
+   "auth.security",
+   4
+  ],
+  [
+   "auth.rest",
+   "entities",
+   5
+  ],
+  [
+   "auth.rest",
+   "entities.message",
+   2
+  ],
+  [
+   "auth.rest",
+   "registryclient",
+   2
+  ],
+  [
+   "auth.rest",
+   "registryclient.loadbalancers",
+   1
+  ],
+  [
+   "auth.rest",
+   "registryclient.rest",
+   2
+  ],
+  [
+   "auth.rest",
+   "registryclient.util",
+   4
+  ],
+  [
+   "auth.security",
+   "entities.message",
+   4
+  ],
+  [
+   "auth.startup",
+   "registryclient",
+   2
+  ],
+  [
+   "auth.startup",
+   "registryclient.loadbalancers",
+   1
+  ],
+  [
+   "auth.startup",
+   "registryclient.tracing",
+   1
+  ],
+  [
+   "auth.startup",
+   "registryclient.util",
+   1
+  ],
+  [
+   "entities.message",
+   "entities",
+   2
+  ],
+  [
+   "image",
+   "entities",
+   5
+  ],
+  [
+   "image",
+   "image.cache.entry",
+   1
+  ],
+  [
+   "image",
+   "image.setup",
+   1
+  ],
+  [
+   "image",
+   "image.storage",
+   1
+  ],
+  [
+   "image.cache",
+   "image.cache.entry",
+   16
+  ],
+  [
+   "image.cache",
+   "image.cache.rules",
+   6
+  ],
+  [
+   "image.cache",
+   "image.storage",
+   11
+  ],
+  [
+   "image.cache.rules",
+   "image.cache.entry",
+   1
+  ],
+  [
+   "image.rest",
+   "entities",
+   1
+  ],
+  [
+   "image.rest",
+   "image",
+   1
+  ],
+  [
+   "image.rest",
+   "image.setup",
+   1
+  ],
+  [
+   "image.setup",
+   "entities",
+   10
+  ],
+  [
+   "image.setup",
+   "image",
+   6
+  ],
+  [
+   "image.setup",
+   "image.cache",
+   7
+  ],
+  [
+   "image.setup",
+   "image.cache.rules",
+   1
+  ],
+  [
+   "image.setup",
+   "image.storage",
+   2
+  ],
+  [
+   "image.setup",
+   "image.storage.rules",
+   2
+  ],
+  [
+   "image.setup",
+   "registryclient",
+   5
+  ],
+  [
+   "image.setup",
+   "registryclient.loadbalancers",
+   3
+  ],
+  [
+   "image.setup",
+   "registryclient.rest",
+   2
+  ],
+  [
+   "image.setup",
+   "registryclient.tracing",
+   1
+  ],
+  [
+   "image.setup",
+   "registryclient.util",
+   1
+  ],
+  [
+   "image.storage",
+   "entities",
+   1
+  ],
+  [
+   "image.storage",
+   "image",
+   2
+  ],
+  [
+   "image.storage",
+   "image.cache.entry",
+   2
+  ],
+  [
+   "image.storage.rules",
+   "entities",
+   1
+  ],
+  [
+   "image.storage.rules",
+   "image",
+   1
+  ],
+  [
+   "image.storage.rules",
+   "image.cache.entry",
+   1
+  ],
+  [
+   "kieker.probes",
+   "entities",
+   1
+  ],
+  [
+   "kieker.probes",
+   "entities.message",
+   1
+  ],
+  [
+   "kieker.probes",
+   "kieker.probes.records",
+   1
+  ],
+  [
+   "persistence.daemons",
+   "persistence.repository",
+   1
+  ],
+  [
+   "persistence.daemons",
+   "registryclient",
+   2
+  ],
+  [
+   "persistence.daemons",
+   "registryclient.tracing",
+   1
+  ],
+  [
+   "persistence.domain",
+   "entities",
+   10
+  ],
+  [
+   "persistence.domain",
+   "persistence.repository",
+   10
+  ],
+  [
+   "persistence.repository",
+   "entities",
+   5
+  ],
+  [
+   "persistence.repository",
+   "persistence.domain",
+   8
+  ],
+  [
+   "persistence.repository",
+   "registryclient.loadbalancers",
+   2
+  ],
+  [
+   "persistence.repository",
+   "registryclient.util",
+   2
+  ],
+  [
+   "persistence.rest",
+   "entities",
+   5
+  ],
+  [
+   "persistence.rest",
+   "persistence.domain",
+   5
+  ],
+  [
+   "persistence.rest",
+   "persistence.repository",
+   8
+  ],
+  [
+   "persistence.rest",
+   "registryclient",
+   1
+  ],
+  [
+   "persistence.rest",
+   "registryclient.util",
+   5
+  ],
+  [
+   "recommender.algorithm",
+   "entities",
+   13
+  ],
+  [
+   "recommender.algorithm",
+   "recommender.algorithm.impl",
+   1
+  ],
+  [
+   "recommender.algorithm",
+   "recommender.algorithm.impl.cf",
+   2
+  ],
+  [
+   "recommender.algorithm",
+   "recommender.algorithm.impl.orderbased",
+   1
+  ],
+  [
+   "recommender.algorithm",
+   "recommender.algorithm.impl.pop",
+   1
+  ],
+  [
+   "recommender.algorithm.impl",
+   "recommender.algorithm",
+   1
+  ],
+  [
+   "recommender.algorithm.impl.cf",
+   "recommender.algorithm",
+   1
+  ],
+  [
+   "recommender.algorithm.impl.cf",
+   "recommender.algorithm.impl",
+   1
+  ],
+  [
+   "recommender.algorithm.impl.orderbased",
+   "recommender.algorithm",
+   2
+  ],
+  [
+   "recommender.algorithm.impl.orderbased",
+   "recommender.algorithm.impl",
+   1
+  ],
+  [
+   "recommender.algorithm.impl.pop",
+   "recommender.algorithm",
+   1
+  ],
+  [
+   "recommender.rest",
+   "entities",
+   8
+  ],
+  [
+   "recommender.rest",
+   "recommender.algorithm",
+   3
+  ],
+  [
+   "recommender.rest",
+   "recommender.servlet",
+   1
+  ],
+  [
+   "recommender.servlet",
+   "entities",
+   2
+  ],
+  [
+   "recommender.servlet",
+   "recommender.algorithm",
+   1
+  ],
+  [
+   "recommender.servlet",
+   "registryclient",
+   6
+  ],
+  [
+   "recommender.servlet",
+   "registryclient.loadbalancers",
+   3
+  ],
+  [
+   "recommender.servlet",
+   "registryclient.rest",
+   1
+  ],
+  [
+   "recommender.servlet",
+   "registryclient.tracing",
+   1
+  ],
+  [
+   "recommender.servlet",
+   "registryclient.util",
+   2
+  ],
+  [
+   "registryclient",
+   "registryclient.loadbalancers",
+   1
+  ],
+  [
+   "registryclient.loadbalancers",
+   "registryclient",
+   4
+  ],
+  [
+   "registryclient.loadbalancers",
+   "registryclient.util",
+   6
+  ],
+  [
+   "registryclient.rest",
+   "entities",
+   8
+  ],
+  [
+   "registryclient.rest",
+   "entities.message",
+   1
+  ],
+  [
+   "registryclient.rest",
+   "registryclient",
+   5
+  ],
+  [
+   "registryclient.rest",
+   "registryclient.loadbalancers",
+   9
+  ],
+  [
+   "registryclient.rest",
+   "registryclient.tracing",
+   2
+  ],
+  [
+   "registryclient.rest",
+   "registryclient.util",
+   8
+  ],
+  [
+   "webui.servlet",
+   "entities",
+   28
+  ],
+  [
+   "webui.servlet",
+   "entities.message",
+   5
+  ],
+  [
+   "webui.servlet",
+   "registryclient",
+   12
+  ],
+  [
+   "webui.servlet",
+   "registryclient.loadbalancers",
+   18
+  ],
+  [
+   "webui.servlet",
+   "registryclient.rest",
+   35
+  ],
+  [
+   "webui.servlet",
+   "registryclient.util",
+   1
+  ],
+  [
+   "webui.servlet",
+   "webui.servlet.elhelper",
+   2
+  ],
+  [
+   "webui.startup",
+   "registryclient",
+   2
+  ],
+  [
+   "webui.startup",
+   "registryclient.loadbalancers",
+   1
+  ],
+  [
+   "webui.startup",
+   "registryclient.tracing",
+   1
+  ]
+ ],
+ "package_cycles": [
+  [
+   "image",
+   "image.cache",
+   "image.setup",
+   "image.storage",
+   "image.storage.rules"
+  ],
+  [
+   "recommender.algorithm",
+   "recommender.algorithm.impl",
+   "recommender.algorithm.impl.cf",
+   "recommender.algorithm.impl.orderbased",
+   "recommender.algorithm.impl.pop"
+  ],
+  [
+   "persistence.domain",
+   "persistence.repository"
+  ],
+  [
+   "registryclient",
+   "registryclient.loadbalancers"
+  ]
+ ],
+ "class_lines": [
+  4,
+  4,
+  5,
+  5,
+  5,
+  7,
+  7,
+  8,
+  8,
+  8,
+  8,
+  9,
+  9,
+  9,
+  9,
+  9,
+  9,
+  10,
+  12,
+  12,
+  13,
+  13,
+  13,
+  14,
+  14,
+  14,
+  15,
+  15,
+  16,
+  16,
+  18,
+  18,
+  18,
+  18,
+  19,
+  19,
+  19,
+  20,
+  21,
+  22,
+  22,
+  22,
+  23,
+  23,
+  23,
+  23,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  25,
+  25,
+  25,
+  26,
+  26,
+  26,
+  28,
+  29,
+  30,
+  31,
+  31,
+  32,
+  32,
+  33,
+  34,
+  34,
+  34,
+  36,
+  36,
+  36,
+  37,
+  37,
+  38,
+  38,
+  39,
+  39,
+  40,
+  41,
+  42,
+  42,
+  43,
+  44,
+  45,
+  45,
+  46,
+  46,
+  46,
+  47,
+  49,
+  50,
+  50,
+  52,
+  55,
+  55,
+  59,
+  60,
+  61,
+  63,
+  63,
+  65,
+  66,
+  67,
+  69,
+  69,
+  70,
+  70,
+  72,
+  74,
+  74,
+  75,
+  75,
+  76,
+  77,
+  77,
+  78,
+  78,
+  79,
+  79,
+  83,
+  84,
+  85,
+  85,
+  86,
+  86,
+  86,
+  91,
+  91,
+  93,
+  95,
+  96,
+  96,
+  100,
+  104,
+  105,
+  105,
+  105,
+  109,
+  115,
+  116,
+  117,
+  118,
+  118,
+  131,
+  131,
+  133,
+  139,
+  140,
+  148,
+  166,
+  171,
+  173,
+  174,
+  175,
+  202,
+  202,
+  236,
+  304,
+  548
+ ],
+ "largest": [
+  "SetupController",
+  "DataGenerator",
+  "AbstractCache"
+ ]
+}

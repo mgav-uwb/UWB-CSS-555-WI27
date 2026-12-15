@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img"><title>The scale cube</title>
+<rect width="880" height="330" fill="#fff"/>
+<defs><marker id="ahb26a00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b26a00"/></marker></defs>
+<defs><marker id="ah0a7d4d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a7d4d"/></marker></defs>
+<defs><marker id="ah2a62a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2a62a8"/></marker></defs>
+<line x1="170.0" y1="250.0" x2="760.0" y2="250.0" stroke="#2a62a8" stroke-width="1.6" marker-end="url(#ah2a62a8)"/>
+<line x1="170.0" y1="250.0" x2="170.0" y2="40.0" stroke="#0a7d4d" stroke-width="1.6" marker-end="url(#ah0a7d4d)"/>
+<line x1="170.0" y1="250.0" x2="430.0" y2="110.0" stroke="#b26a00" stroke-width="1.6" marker-end="url(#ahb26a00)"/>
+<text x="156.0" y="272.0" font-size="12.5" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">one instance, all functions, all data</text>
+<text x="760.0" y="274.0" font-size="15" fill="#2a62a8" text-anchor="end" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">X: clone</text>
+<text x="760.0" y="294.0" font-size="12.5" fill="#5c6270" text-anchor="end" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">identical copies behind a load balancer</text>
+<text x="186.0" y="36.0" font-size="15" fill="#0a7d4d" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Y: split by function</text>
+<text x="186.0" y="56.0" font-size="12.5" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">a service per kind of work</text>
+<text x="442.0" y="84.0" font-size="15" fill="#b26a00" text-anchor="start" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Z: split by data</text>
+<text x="442.0" y="104.0" font-size="12.5" fill="#5c6270" text-anchor="start" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif">each copy owns part of the data (a partition)</text>
+<rect x="520.0" y="194.0" width="66.0" height="40.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="553.0" y="218.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">copy</text>
+<rect x="600.0" y="194.0" width="66.0" height="40.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="633.0" y="218.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">copy</text>
+<rect x="680.0" y="194.0" width="66.0" height="40.0" rx="8" fill="#e9f0fa" stroke="#2a62a8" stroke-width="1.6"/>
+<text x="713.0" y="218.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">copy</text>
+<rect x="192.0" y="78.0" width="96.0" height="36.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="240.0" y="100.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">auth</text>
+<rect x="192.0" y="124.0" width="96.0" height="36.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="240.0" y="146.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">catalog</text>
+<rect x="192.0" y="170.0" width="96.0" height="36.0" rx="8" fill="#eaf6ef" stroke="#0a7d4d" stroke-width="1.6"/>
+<text x="240.0" y="192.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">orders</text>
+<rect x="452.0" y="118.0" width="92.0" height="36.0" rx="8" fill="#fff5e6" stroke="#b26a00" stroke-width="1.6"/>
+<text x="498.0" y="140.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">A to H</text>
+<rect x="556.0" y="118.0" width="92.0" height="36.0" rx="8" fill="#fff5e6" stroke="#b26a00" stroke-width="1.6"/>
+<text x="602.0" y="140.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">I to P</text>
+<rect x="660.0" y="118.0" width="92.0" height="36.0" rx="8" fill="#fff5e6" stroke="#b26a00" stroke-width="1.6"/>
+<text x="706.0" y="140.4" font-size="12.5" fill="#1a1c22" text-anchor="middle" font-weight="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">Q to Z</text>
+</svg>

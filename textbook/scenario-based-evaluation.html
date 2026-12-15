@@ -1,0 +1,396 @@
+<!doctype html>
+<!-- CSS 555 course text: Scenario-Based Evaluation.
+     Figures from tools/gen-review-figures.py. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenario-Based Evaluation - Evaluating Software Design</title>
+  <script>
+    MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, chtml: { scale: 1.0 } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <link rel="stylesheet" href="../lib/page.css">
+</head>
+<body>
+<div class="page">
+  <p class="upnav"><a href="index.html">&#8592; Contents</a></p>
+  <h1>Scenario-Based Evaluation: ATAM, ARID, TARA and Lightweight Reviews</h1>
+  <blockquote class="epigraph fact">
+    The Architecture Tradeoff Analysis Method was published by the Software Engineering Institute in
+    1998. It grew out of the Software Architecture Analysis Method of 1994, which judged a design by
+    walking scenarios through it.
+    <cite>R. Kazman et al., &ldquo;The Architecture Tradeoff Analysis Method&rdquo;, ICECCS 1998; R. Kazman, L. Bass, G. Abowd and M. Webb, &ldquo;SAAM: A Method for Analyzing the Properties of Software Architectures&rdquo;, ICSE 1994</cite>
+  </blockquote>
+
+  <p class="lead">
+    A design review is the analytical evaluation that covers every quality at once. This chapter
+    presents the reference method, the Architecture Tradeoff Analysis Method (ATAM), works one
+    scenario through it, describes the lighter methods that drop parts of it, and treats a review's
+    output as what it is: a list of predictions, to be tested.
+  </p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#for">What a review is for</a></li>
+      <li><a href="#io">Inputs and outputs of the ATAM</a></li>
+      <li><a href="#findings">Four kinds of finding, and risk themes</a></li>
+      <li><a href="#steps">The nine steps</a></li>
+      <li><a href="#worked">Worked example: one scenario, one decision</a></li>
+      <li><a href="#predict">Findings are predictions</a></li>
+      <li><a href="#light">Lighter methods</a></li>
+      <li><a href="#validity">How far to trust a review</a></li>
+      <li><a href="#report">The review report</a></li>
+      <li><a href="#hands">Hands-on: review a decision record</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#ex">Exercises (with solutions)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="for">1. What a review is for</h2>
+  <p>
+    In the vocabulary of <a href="evaluation-as-evidence.html#kinds"><em>Evaluation as Evidence</em></a>,
+    a review is <em>inspection</em>: people examine the design against scenarios. It needs no running
+    system, so it can be held while changing the design is still cheap. It looks at all qualities
+    together, which is where conflicts between them appear. Its product is a list of findings, each
+    tied to a scenario and to a design decision. A review measures nothing; it says where to measure.
+  </p>
+
+  <h2 id="io">2. Inputs and outputs of the ATAM</h2>
+  <figure>
+    <img src="../topics/figures/reviews/rv-atam-flow.svg" alt="Business goals lead to scenarios, in a rated utility tree. The architecture as documented leads to approaches, the decisions taken. The analysis takes each scenario against each approach and produces risks, non-risks, sensitivity points and tradeoff points. Risks are grouped into risk themes, fed back against the business goals they threaten.">
+    <figcaption>What goes into an ATAM analysis and what comes out (schematic).</figcaption>
+  </figure>
+  <p>
+    Two things go in. The first is what the system must be good at: the business goals, refined into a
+    rated <a href="quality-attribute-scenarios.html#tree">utility tree</a>. The second is what was
+    decided: the architecture as documented, from which the evaluators extract the
+    <strong>approaches</strong>, the method's word for design decisions aimed at a quality (replication
+    for availability, a cache for response time). The analysis asks, of each highly rated scenario,
+    which approaches bear on it and what they do to it.
+  </p>
+
+  <h2 id="findings">3. Four kinds of finding, and risk themes</h2>
+  <div class="def"><span class="tag">Definition (ATAM findings)</span>
+    <ul>
+      <li>A <strong>risk</strong> is a design decision that may cause a scenario to fail.</li>
+      <li>A <strong>non-risk</strong> is a decision that is sound, given assumptions that are now written down.</li>
+      <li>A <strong>sensitivity point</strong> is a property of the design that one quality's response depends on strongly.</li>
+      <li>A <strong>tradeoff point</strong> is a property that is a sensitivity point for more than one quality, pulling them in different directions.</li>
+    </ul>
+  </div>
+  <p>
+    A non-risk is recorded for the sake of its assumptions: when one stops holding, the non-risk
+    becomes a risk, and nobody has to rediscover why. A sensitivity point says where a small change in
+    the design moves a quality a great deal; a tradeoff point says where improving one quality costs another.
+  </p>
+  <div class="def"><span class="tag">Definition (risk theme)</span>
+    A group of risks with a shared cause, stated together with the business goal the group threatens.
+  </div>
+  <p>
+    Decision makers do not act on forty findings. They act on three themes, each attached to a goal
+    they already care about; the individual risks are the theme's evidence.
+  </p>
+
+  <h2 id="steps">4. The nine steps</h2>
+  <figure>
+    <img src="../topics/figures/reviews/rv-atam-steps.svg" alt="Phase 1, with the evaluation team and the project's decision makers: 1 present the method, 2 present the business goals, 3 present the architecture, 4 identify the approaches, 5 build the utility tree, 6 analyze the approaches. Phase 2, with the same people plus the wider stakeholders: 7 brainstorm and rank scenarios, 8 analyze the approaches again, 9 present the results.">
+    <figcaption>The ATAM's nine steps in two phases (after Kazman, Klein and Clements, 2000).</figcaption>
+  </figure>
+  <p>
+    Phase 1 brings the evaluation team together with the project's decision makers for about a day.
+    Phase 2, a week or two later and about two days long, adds the wider stakeholders: users,
+    operators, maintainers, testers. Step 7 is a check on step 5. The stakeholders brainstorm and vote
+    on scenarios, and the result is compared with the utility tree the architects built; a highly
+    ranked scenario that is missing from the tree is itself a finding, about what the architects did
+    not know mattered.
+  </p>
+  <p>
+    The cost is substantial. As an illustration, an evaluation team of 4 for 3 days, 3 decision makers
+    for 3 days and 12 stakeholders for 2 days is \(12 + 9 + 24 = 45\) person-days of meetings, before
+    preparation and the report.
+  </p>
+
+  <h2 id="worked">5. Worked example: one scenario, one decision</h2>
+  <p>
+    The scenario is the (H, H) leaf of the TeaStore utility tree: shoppers grow from 100 to 400, and
+    the response-time scenario still holds after adding WebUI instances only. The approach under
+    review: TeaStore keeps the shopper's session, the login and the cart, in a cookie that the Auth
+    service signs and checks.
+  </p>
+  <figure>
+    <img src="../topics/figures/reviews/rv-session-blob.svg" alt="A browser holds a cookie containing the shopper's cart and login. Each request carries the cookie to one of several WebUI instances; no WebUI instance keeps session state. Each WebUI instance asks the Auth service to validate the cookie's signature on every page.">
+    <figcaption>Session state in a signed cookie (schematic).</figcaption>
+  </figure>
+  <p>The analysis follows a request as shoppers multiply, and records what the decision does to it.</p>
+  <table>
+    <tr><th>Finding</th><th>Kind</th></tr>
+    <tr><td>Any WebUI instance can serve any request, so instances can be added freely.</td><td><strong>Non-risk</strong>, assuming the cookie stays small enough to send with every request.</td></tr>
+    <tr><td>Every page calls Auth to check the cookie; Auth's capacity bounds the store's.</td><td><strong>Sensitivity point</strong> for scalability.</td></tr>
+    <tr><td>Every page also reads through Persistence and one database; adding WebUI instances does not relieve them.</td><td><strong>Risk</strong> to the scenario as written.</td></tr>
+    <tr><td>The cookie's signature: a stronger check costs time on every page.</td><td><strong>Tradeoff point</strong>, security against performance.</td></tr>
+  </table>
+  <p>
+    The third finding fails the scenario as written: &ldquo;adding WebUI instances only&rdquo; will not be
+    enough if the database saturates first. Grouped with two related risks (the Recommender reads all
+    orders through the same database at startup; no scenario states what happens when the database is
+    slow), it forms a theme: <em>the database is a single point through which every scenario passes</em>,
+    threatening the goal of serving a sale at four times the ordinary load.
+  </p>
+
+  <h2 id="predict">6. Findings are predictions</h2>
+  <p>None of the findings above was measured. Each is a prediction, and each has a test.</p>
+  <table>
+    <tr><th>Finding</th><th>The measurement that would test it</th></tr>
+    <tr><td>WebUI instances add freely</td><td>Double the instances; throughput should nearly double until something else saturates.</td></tr>
+    <tr><td>Auth bounds capacity</td><td>Under rising load, find which service's processor saturates first.</td></tr>
+    <tr><td>The database is not relieved</td><td>In the same test, database time per page as shoppers grow.</td></tr>
+    <tr><td>A stronger signature costs time</td><td>Time the check with each algorithm, per page.</td></tr>
+  </table>
+  <p>
+    This is <a href="evaluation-as-evidence.html#method">predict, then measure</a> at the scale of a
+    whole evaluation: the review is the prediction. A finding passes through four stages.
+  </p>
+  <ol>
+    <li>The review produces it.</li>
+    <li>It is given the measurement that would test it.</li>
+    <li>The measurement is made.</li>
+    <li>The finding is confirmed, revised or withdrawn, with the data attached.</li>
+  </ol>
+  <p>
+    Most review reports stop at stage 1. A risk with data is a result; a risk without data is a
+    hypothesis, and a report should say which each one is.
+  </p>
+
+  <h2 id="light">7. Lighter methods</h2>
+  <p>
+    Most design decisions are smaller than an architecture, and most projects cannot gather every
+    stakeholder for three days. The lighter methods each drop something from the ATAM (the workshop,
+    the whole-system scope, or the formality) and keep the scenarios.
+  </p>
+  <h3>ARID: Active Reviews for Intermediate Designs</h3>
+  <p>
+    ARID (Clements, 2000) reviews a partial design, typically one interface, before it is finished. It
+    combines the ATAM's scenarios with the <em>active design review</em> of Parnas and Weiss (1985),
+    who proposed giving reviewers questions they can answer only by using the design. The reviewers
+    are the design's future users, the developers who will call it. They brainstorm and rank scenarios
+    of use; then, for each top scenario, they write code or pseudo-code against the interface. Every
+    place they could not, or had to guess, is a finding. A scenario passes when the reviewers could
+    write it.
+  </p>
+  <h3>TARA: the Tiny Architectural Review Approach</h3>
+  <p>
+    TARA (Woods, 2011) is an assessment by one or two people over a few days. Its inputs are the
+    documents and also the code and the running system; structure analysis and metrics computed by
+    tools take the place of the architects' account, and a short list of requirements stands in for
+    the utility tree. There is no stakeholders' workshop. TARA trades breadth of viewpoint for evidence
+    from the implementation.
+  </p>
+  <h3>Everyday reviews</h3>
+  <ul>
+    <li><strong>Decision records</strong> (often called architecture decision records): a short document per decision stating its context, the decision and its consequences, reviewed before it is accepted.</li>
+    <li><strong>Design review in a pull request:</strong> the change and its rationale, read by one or two colleagues.</li>
+    <li><strong>Checklists:</strong> a fixed list of questions per quality, asked of every design.</li>
+  </ul>
+  <p>
+    One question turns each of these into an evaluation: <em>which scenario does this decision serve,
+    and which does it hurt?</em>
+  </p>
+  <table>
+    <tr><th>Method</th><th>Reviews</th><th>Who</th><th>Effort</th><th>Blind spot</th></tr>
+    <tr><td>ATAM</td><td>a whole architecture</td><td>evaluation team and all stakeholders</td><td>tens of person-days</td><td>the built system</td></tr>
+    <tr><td>ARID</td><td>one interface, unfinished</td><td>its future users</td><td>one or two days</td><td>every quality except usability for developers</td></tr>
+    <tr><td>TARA</td><td>a built system</td><td>one or two assessors</td><td>days</td><td>viewpoints the assessor lacks</td></tr>
+    <tr><td>Decision record, pull request</td><td>one decision</td><td>one or two colleagues</td><td>an hour</td><td>the whole: decisions that conflict</td></tr>
+    <tr><td>Checklist</td><td>any design</td><td>anyone</td><td>an hour</td><td>what the list omits</td></tr>
+  </table>
+  <p>
+    The blind spots are the reason to combine methods. A project that reviews every pull request and
+    never the whole has many sound local decisions and nobody who has checked that they fit together.
+  </p>
+
+  <h2 id="validity">8. How far to trust a review</h2>
+  <table>
+    <tr><th>Threat</th><th>What happens</th></tr>
+    <tr><td>The document is not the system</td><td>The review approves a design that was never built that way.</td></tr>
+    <tr><td>Who was in the room</td><td>No operator present, no deployment findings.</td></tr>
+    <tr><td>The presenter frames the design</td><td>Reviewers examine what they were shown.</td></tr>
+    <tr><td>Severity is a vote</td><td>The loudest concern becomes the top risk.</td></tr>
+    <tr><td>Absence of findings</td><td>Read as approval, when it may be absence of expertise.</td></tr>
+  </table>
+  <p>
+    There is also evidence about what reviews tend to raise. Bellomo, Gorton and Kazman (2015)
+    analyzed the scenarios from 15 years of ATAM evaluations and found modifiability raised most
+    often, followed by performance, availability, interoperability and deployability. The most
+    frequent concern is about changing the system, a quality no load test measures. Their data are
+    scenarios stakeholders wrote, so they report what people worry about, which may differ from what
+    goes wrong.
+  </p>
+
+  <h2 id="report">9. The review report</h2>
+  <table>
+    <tr><th>Section</th><th>Contains</th></tr>
+    <tr><td>Scope</td><td>what was examined, in which version; who took part</td></tr>
+    <tr><td>Goals and scenarios</td><td>the utility tree, with ratings</td></tr>
+    <tr><td>Approaches</td><td>the design decisions that bear on the top scenarios</td></tr>
+    <tr><td>Findings</td><td>risks, non-risks, sensitivity points and tradeoff points, each tied to a scenario and a decision</td></tr>
+    <tr><td>Evidence</td><td>for each finding: prediction, method, data, and the main threat to validity</td></tr>
+    <tr><td>Risk themes</td><td>grouped risks and the goal each threatens</td></tr>
+    <tr><td>Recommendations</td><td>what to change or measure next, in priority order</td></tr>
+  </table>
+  <p>
+    The Evidence section is this course's addition to the standard ATAM outputs; the chapters on
+    performance, scalability, maintainability, usability and security supply its contents.
+  </p>
+
+  <h2 id="hands">10. Hands-on: review a decision record</h2>
+  <div class="demo"><span class="tag">Try it</span>
+    The decision record below is of the kind a team would file for the choice analyzed in Section 5.
+    Review it with the question from Section 7.
+<pre>Decision 7: Keep session state in a signed cookie
+
+Context       WebUI instances must be added and removed without losing carts.
+Decision      The cart and the login are serialized into a cookie. The Auth service
+              signs the cookie and verifies the signature on every request.
+Consequences  + WebUI holds no session state; any instance can serve any request.
+              + No session store to operate.
+              - The cookie is sent with every request.</pre>
+    <ol>
+      <li>Which scenario in the utility tree does the decision serve? Which could it hurt?</li>
+      <li>The Consequences section lists one cost. Name two it omits.</li>
+      <li>Write one finding of each of the four kinds.</li>
+    </ol>
+    <details><summary>one set of answers</summary>
+      (1) It serves the scalability scenario; it could hurt the performance scenario (a call to Auth on
+      every page, and a larger request) and the security scenario (the cart and login are held by the
+      client, protected only by the signature). (2) Omitted costs: Auth becomes a dependency of every
+      page, so its failure or saturation stops the store; a stolen cookie is a stolen session until it
+      expires, and there is no server-side record to revoke; the cart's size is limited by the cookie's.
+      (3) Risk: a large cart exceeds the cookie size limit. Non-risk: instances add freely, assuming
+      carts stay small. Sensitivity point: Auth's capacity, for scalability. Tradeoff point: the
+      signature algorithm, security against performance.
+    </details>
+  </div>
+
+  <h2 id="pitfalls">11. Pitfalls</h2>
+  <div class="aside"><span class="tag">Pitfall: a review with no scenarios</span>
+    Without stated scenarios the reviewers argue preferences, and the most senior preference wins.
+    Every method in this chapter, however light, starts from scenarios.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: reviewers who share the authors' assumptions</span>
+    Close colleagues ask the questions the authors already asked. ARID's choice of reviewers (the
+    design's users) and the ATAM's phase 2 (the wider stakeholders) both exist to bring in a different view.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: &ldquo;no risks found&rdquo; read as &ldquo;no risks&rdquo;</span>
+    A review can show the presence of risks, never their absence. Report who attended and what was
+    examined so that a reader can see which findings nobody present could have made.
+  </div>
+  <div class="aside"><span class="tag">Pitfall: findings recorded and never tested</span>
+    A finding that nobody follows with a measurement or a change was an opinion. Give each one an
+    owner and a test.
+  </div>
+
+  <h2 id="reading">12. Reading</h2>
+  <ul>
+    <li>S. Bellomo, I. Gorton and R. Kazman, &ldquo;Toward Agile Architecture: Insights from 15 Years of ATAM Data&rdquo;, <em>IEEE Software</em>, 2015 (critique paper).</li>
+    <li>E. Woods, &ldquo;Industrial Architectural Assessment Using TARA&rdquo;, WICSA 2011 (critique paper).</li>
+    <li>Optional: Bass, Clements and Kazman, <em>Software Architecture in Practice</em>, 4th edition, Chapter 21, on architecture evaluation, including a lightweight form of the ATAM.</li>
+    <li>Resource: Clements, Kazman and Klein, <em>Evaluating Software Architectures: Methods and Case Studies</em>, Addison-Wesley, 2002, for the ATAM, SAAM and ARID in full with case studies.</li>
+  </ul>
+
+  <h2 id="ex">13. Exercises (with solutions)</h2>
+  <ol>
+    <li>
+      Classify each statement as a risk, non-risk, sensitivity point or tradeoff point.
+      (a) &ldquo;Product images are resized on every request.&rdquo;
+      (b) &ldquo;Response time depends heavily on the image cache's size.&rdquo;
+      (c) &ldquo;The number of items per page sets both the page's response time and how many pages a shopper must click through.&rdquo;
+      (d) &ldquo;Order data is replicated to a second database; we assume the two are in one data centre.&rdquo;
+      <details><summary>solution</summary>
+        (a) Risk. (b) Sensitivity point: one property, one quality. (c) Tradeoff point: one property,
+        performance against usability. (d) Non-risk, with its assumption stated.
+      </details>
+    </li>
+    <li>
+      An ATAM is planned with an evaluation team of 3 for 3 days, 4 decision makers for 3 days and 10 other stakeholders for the 2 days of phase 2. How many person-days of meetings is that? Name one cost the figure leaves out.
+      <details><summary>solution</summary>
+        \(3 \times 3 + 4 \times 3 + 10 \times 2 = 41\) person-days. Left out: the evaluation team's
+        preparation and report writing, the architects' time preparing the presentation, and the cost
+        of whatever the participants would otherwise have been doing.
+      </details>
+    </li>
+    <li>
+      In step 7 the stakeholders rank highest a scenario about restoring service after a failed deployment. The architects' utility tree has no such leaf. What kind of result is this, and what should the report say?
+      <details><summary>solution</summary>
+        It is a finding in its own right: the architects did not know that this concern mattered to
+        the people who operate the system. The report adds the scenario to the tree, records that no
+        approach in the documented architecture addresses it, and lists that as a risk.
+      </details>
+    </li>
+    <li>
+      For the finding &ldquo;Auth's capacity bounds the store's&rdquo;, write the prediction, the measurement, and one way the measurement could mislead.
+      <details><summary>solution</summary>
+        Prediction: as load rises with WebUI instances added, Auth's processor reaches saturation
+        before WebUI's or the database's. Measurement: a stepped load test recording processor use per
+        service at each step. It could mislead if the test's shoppers never log in or carry empty
+        carts, making the signature check cheaper than in real use; or if the test database is so
+        small that the database never becomes the limit.
+      </details>
+    </li>
+    <li>
+      You must review each of these this week. Choose a method for each and give one reason.
+      (a) A draft interface for a new search service, not yet implemented.
+      (b) A five-year-old system your company has just acquired, with little documentation.
+      (c) A proposal to replace the database, costing six months of work.
+      <details><summary>solution</summary>
+        (a) ARID: it is a partial design, and its future callers are available to try to use it.
+        (b) TARA: the system exists, its documents do not, and an assessor can analyze the code and
+        the running system. (c) An ATAM or a reduced form of it: the decision is expensive to reverse
+        and touches every quality and stakeholder, which justifies the cost.
+      </details>
+    </li>
+    <li>
+      Three risks are found: the search index is rebuilt from scratch every night; a failed rebuild leaves yesterday's index in place with no alert; adding a product attribute requires a full rebuild. Write a risk theme, and name a business goal it might threaten.
+      <details><summary>solution</summary>
+        Theme: the search index can only be replaced whole, and its replacement is unobserved. Goal
+        threatened: showing new and changed products to shoppers promptly (and, during a catalog
+        change before a sale, showing them at all).
+      </details>
+    </li>
+    <li>
+      A review of a hospital scheduling system was attended by four developers and the product manager. List two kinds of finding this review is unlikely to have produced, and say how the report should handle that.
+      <details><summary>solution</summary>
+        Findings about operation (deployment, monitoring, recovery) and about use by clinical staff
+        under real conditions; also security findings, unless one of the developers is a specialist.
+        The report's Scope section names the attendees and states that no operator, clinical user or
+        security specialist took part, so that readers do not read silence on those topics as approval.
+      </details>
+    </li>
+    <li>
+      Why does a tradeoff point matter more to decision makers than a sensitivity point?
+      <details><summary>solution</summary>
+        A sensitivity point can be handled inside one quality: tune the property and the quality
+        improves. A tradeoff point cannot be tuned away: improving one quality by that property
+        worsens another, so someone must decide which quality gives. That is a decision about
+        priorities, which belongs to the people who own the business goals.
+      </details>
+    </li>
+  </ol>
+
+  <h2>References</h2>
+  <ul class="note">
+    <li>S. Bellomo, I. Gorton and R. Kazman, &ldquo;Toward Agile Architecture: Insights from 15 Years of ATAM Data&rdquo;, <em>IEEE Software</em> 32(5), 2015.</li>
+    <li>P. Clements, <em>Active Reviews for Intermediate Designs</em>, Software Engineering Institute, CMU/SEI-2000-TN-009, 2000.</li>
+    <li>R. Kazman, M. Klein and P. Clements, <em>ATAM: Method for Architecture Evaluation</em>, Software Engineering Institute, CMU/SEI-2000-TR-004, 2000.</li>
+    <li>D. L. Parnas and D. M. Weiss, &ldquo;Active Design Reviews: Principles and Practices&rdquo;, ICSE 1985.</li>
+    <li>E. Woods, &ldquo;Industrial Architectural Assessment Using TARA&rdquo;, WICSA 2011.</li>
+  </ul>
+
+  <footer>
+    Evaluating Software Design &middot; Scenario-Based Evaluation v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+  </footer>
+</div>
+</body>
+</html>
