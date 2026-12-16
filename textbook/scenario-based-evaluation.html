@@ -215,6 +215,23 @@
     never the whole has many sound local decisions and nobody who has checked that they fit together.
   </p>
 
+  <h3 id="running">Running a review</h3>
+  <p>
+    Every method above needs two people with a job besides reviewing. The <strong>leader</strong> keeps
+    the time and returns the discussion to the scenario in hand. The <strong>recorder</strong> writes each
+    finding down when it is made. The author of the design presents it and answers questions; the author
+    should not lead and does not record, because both jobs decide which findings survive. Reviewers raise
+    findings and leave the repair for later: a meeting that starts to redesign stops finding.
+  </p>
+  <p>
+    Who should be absent depends on the kind of review. The standard of the Institute of Electrical and
+    Electronics Engineers, IEEE 1028-2008, separates them. An <em>inspection</em> searches a document or
+    code for defects, and nobody who manages a member of the team may take part, since people hold back
+    findings in front of the person who rates their work. A <em>technical review</em> judges whether a
+    product is suitable for its intended use, and managers, customers and users may attend. The ATAM and
+    ARID are of the second kind: without the stakeholders or the future users there is no review.
+  </p>
+
   <h2 id="validity">8. How far to trust a review</h2>
   <table>
     <thead><tr><th scope="col">Threat</th><th scope="col">What happens</th></tr></thead><tbody>
@@ -381,12 +398,33 @@ Consequences  + WebUI holds no session state; any instance can serve any request
         priorities, which belongs to the people who own the business goals.
       </details>
     </li>
+    <li>
+      A design note for a weather service reads: &ldquo;Each station sends one reading a minute. The service
+      stores it in a file named with the station's name and the server's local time, to the minute, on the
+      container's disk. A job compresses the day's files at 02:30 every night.&rdquo; A reviewer records a
+      non-risk: &ldquo;No reading is overwritten, because the file names are unique.&rdquo; Name three things
+      this design takes from its platform that the note does not state, and what happens when each fails.
+      Then rewrite the non-risk with its assumptions.
+      <details><summary>solution</summary>
+        (1) That local time never repeats. Where clocks change, one hour occurs twice each autumn, so 60
+        file names per station repeat and 60 readings are overwritten. In spring the clock skips an hour; where that hour
+        contains 02:30, the job may not run that night. (2) That the container's disk outlives the
+        container. If the platform replaces the container, every file on it is gone. (3) That the file
+        system tells upper from lower case. If it does not, stations named &ldquo;Ridge&rdquo; and
+        &ldquo;ridge&rdquo; write to the same files. (That the server's clock is never set back is a fourth.)
+        Rewritten: &ldquo;No reading is overwritten, assuming that the server's time zone has no clock
+        changes, that its clock is never set back, and that station names differ by more than case.&rdquo;
+        Setting the server to Coordinated Universal Time settles the first. The loss of the disk is a
+        separate risk.
+      </details>
+    </li>
   </ol>
 
   <h2>References</h2>
   <ul class="note">
     <li>S. Bellomo, I. Gorton and R. Kazman, &ldquo;Toward Agile Architecture: Insights from 15 Years of ATAM Data&rdquo;, <em>IEEE Software</em> 32(5), 2015.</li>
     <li>P. Clements, <em>Active Reviews for Intermediate Designs</em>, Software Engineering Institute, CMU/SEI-2000-TN-009, 2000.</li>
+    <li>IEEE Std 1028-2008, <em>IEEE Standard for Software Reviews and Audits</em>, 2008.</li>
     <li>R. Kazman, M. Klein and P. Clements, <em>ATAM: Method for Architecture Evaluation</em>, Software Engineering Institute, CMU/SEI-2000-TR-004, 2000.</li>
     <li>D. L. Parnas and D. M. Weiss, &ldquo;Active Design Reviews: Principles and Practices&rdquo;, ICSE 1985.</li>
     <li>E. Woods, &ldquo;Industrial Architectural Assessment Using TARA&rdquo;, WICSA 2011.</li>
@@ -395,7 +433,7 @@ Consequences  + WebUI holds no session state; any instance can serve any request
   <p class="upnav chapnav"><a href="service-levels.html">&#8592; Service Levels: Indicators, Objectives, Error Budgets</a> <a href="index.html">Contents</a> <a href="measurement-as-evidence.html">Measurement as Evidence &#8594;</a></p>
 
   <footer>
-    Evaluating Software Design &middot; Scenario-Based Evaluation v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Evaluating Software Design &middot; Scenario-Based Evaluation v1.1 &middot; prepared by Dr. Marcel Gavriliu.
   </footer>
 </div>
 </body>

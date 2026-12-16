@@ -84,7 +84,7 @@ A failed state that persists after its trigger is gone, sustained by a feedback 
 - **backoff**: wait longer before each further attempt (for example 100 ms, 200 ms, 400 ms)
 - **jitter**: randomize the wait, so that clients do not retry in step
 - retry at **one layer** only: three layers of three attempts are 27 attempts at the bottom
-- retry only what is **safe to repeat** (an idempotent operation)
+- retry only what is **safe to repeat** (an idempotent operation): every retry is the guide word **repeated**
 
 --
 

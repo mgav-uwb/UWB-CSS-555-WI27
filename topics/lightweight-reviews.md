@@ -1,10 +1,10 @@
 <!--
   TOPIC · Lightweight design reviews.
-  Teaches: why lighter reviews exist; Active Reviews for Intermediate Designs (ARID); the Tiny Architectural Review Approach (TARA); everyday reviews (decision records, pull-request design review, checklists); a comparison by reviewer, effort, strength and blind spot; choosing among them; the common failure (a review with no scenarios).
+  Teaches: why lighter reviews exist; Active Reviews for Intermediate Designs (ARID); the Tiny Architectural Review Approach (TARA); everyday reviews (decision records, pull-request design review, checklists); a comparison by reviewer, effort, strength and blind spot; choosing among them; the common failure (a review with no scenarios); running a review (leader, recorder, author, who stays out of which kind).
   Needs:   the ATAM; quality-attribute scenarios.
   Demos:   none
   Program: none
-  Budget:  ~15 min, 7 slides.
+  Budget:  ~17 min, 8 slides.
 -->
 
 ### Lightweight reviews
@@ -98,4 +98,22 @@ The same failure threatens all of them:
 - no scenarios stated, so the review argues preferences
 - the reviewers are the authors' close colleagues and share their assumptions
 - findings are recorded and never tested
+
+--
+
+## Running a review
+
+| Role | Job |
+| --- | --- |
+| **leader** | keeps the time, keeps the discussion on the scenarios |
+| **recorder** | writes each finding down when it is made |
+| **author** | presents and answers questions; does not lead or record |
+| **reviewers** | raise findings; fixing them comes later |
+
+Who stays out:
+
+- of an **inspection** (a search for defects): anyone who **manages** a member of the team
+- of a **technical review** (is it fit for use?): nobody; managers, customers and users may attend
+
+<small>IEEE Std 1028-2008, *IEEE Standard for Software Reviews and Audits*, sections 5.2 and 6.2</small>
 

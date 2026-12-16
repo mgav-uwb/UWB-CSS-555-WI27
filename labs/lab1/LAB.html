@@ -11,7 +11,7 @@
   <p class="upnav"><a href="../../index.html">&#8592; CSS 555</a> &middot; <a href="../index.html">Labs</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Lab 1</p>
   <h1>Load-Test the Store; Compare with the Prediction</h1>
-  <p class="meta">Pairs or project teams · starts in Lecture 6 · report due Thu Jan 28, 11:59 PM · one PDF per team on Canvas · 20 points</p>
+  <p class="meta">Pairs or project teams · starts in Lecture 6 · report due Thu Jan 28, 11:59 PM · one PDF per team on Canvas · 20 points: 2 individual (predictions), 18 team (report)</p>
 
   <p class="lead">Lecture 5 predicted the product page's response time from assumed demands. In this lab you
   measure the demands, predict again from the measured ones, run the loads, and explain the difference between
@@ -25,8 +25,11 @@
   </ul>
 
   <h2>Part 1: predict (5 minutes, before running anything)</h2>
+  <p><strong>On your own.</strong> Answer alone and submit your answers on Canvas as &ldquo;Lab 1 predictions&rdquo;
+  (typed, or a photo of the page) before your team's first run. They carry 2 of the lab's 20 points, graded for
+  complete answers with a reason for each, never for being right. Then compare with your team.</p>
   <table>
-    <thead><tr><th scope="col" style="width:55%">Prediction</th><th scope="col">Your answer</th></tr></thead><tbody>
+    <thead><tr><th scope="col" style="width:55%">Prediction</th><th scope="col">Your answer, and why</th></tr></thead><tbody>
     <tr><td>Lecture 5's assumed demands gave the database as the bottleneck and a bound of 167 pages per second. Which service do you expect to be the bottleneck on your laptop?</td><td class="fill" style="height:3em"></td></tr>
     <tr><td>The largest load, in pages per second, at which the mean response time stays under 100 ms</td><td class="fill"></td></tr>
     <tr><td>The shape of response time against load: a gradual curve, or flat and then a wall?</td><td class="fill"></td></tr></tbody>
@@ -93,7 +96,7 @@ python3 run-test.py --rate 85 --duration 60 --label run1</pre>
   <h2>Report</h2>
   <p>At most three pages:</p>
   <ul>
-    <li>the Part 1 predictions as first written;</li>
+    <li>the Part 1 predictions of every member, side by side, as submitted;</li>
     <li>the environment: laptop model, processor, memory, Docker version, what else was running;</li>
     <li>the demand table, with one row checked by hand;</li>
     <li>the bottleneck, the bound, and the three loads chosen;</li>
@@ -106,7 +109,7 @@ python3 run-test.py --rate 85 --duration 60 --label run1</pre>
   <h2>Grading (20 points)</h2>
   <table>
     <thead><tr><th scope="col">Criterion</th><th scope="col" class="num" style="width:12%">Points</th></tr></thead><tbody>
-    <tr><td>Predictions written first</td><td class="num">2</td></tr>
+    <tr><td><strong>Individual:</strong> predictions submitted before the first run, complete, each with a reason</td><td class="num">2</td></tr>
     <tr><td>Demands measured correctly: idle removed, warm-up discarded, one row checked by hand</td><td class="num">5</td></tr>
     <tr><td>Bottleneck, bound and predicted response times</td><td class="num">3</td></tr>
     <tr><td>Loads run twice; table complete, with percentiles and dropped requests</td><td class="num">4</td></tr>

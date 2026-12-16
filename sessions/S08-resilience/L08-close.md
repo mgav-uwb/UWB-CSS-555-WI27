@@ -14,10 +14,10 @@
 **Inject two faults into the store and test your predictions.**
 
 - the same teams; the handout is <a href="../../labs/lab3/LAB.html">Lab 3</a>
-- first, on paper: the failure-mode table for the product page, one row per dependency and mode
+- first, on your own: the failure-mode table for the product page, submitted on Canvas before the first fault
 - then two experiments under steady load: a dependency **stopped**, and a dependency **slow**
 - for each: steady state, hypothesis, what you observed, time to recover, verdict
-- due **Thu Feb 4, 11:59 PM** on Canvas, one submission per team
+- due **Thu Feb 4, 11:59 PM** on Canvas, one report per team
 
 --
 

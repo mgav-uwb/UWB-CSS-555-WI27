@@ -319,7 +319,7 @@ static final ArchRule domain_ignores_repository =
     <tr><td>every commit</td><td>seconds to a few minutes</td><td>architecture rules, size limits, dependency scan, unit tests</td></tr>
     <tr><td>every merge</td><td>about ten minutes</td><td>a short load test on the key scenario; a passive security scan</td></tr>
     <tr><td>nightly</td><td>an hour or more</td><td>the full load test, the capacity series, failure injection</td></tr>
-    <tr><td>each release</td><td>a day</td><td>soak tests; the manual rows of the verification checklist</td></tr>
+    <tr><td>each release</td><td>a day</td><td>soak tests; the manual rows of the verification checklist; the production readiness review</td></tr>
     <tr><td>each quarter, or on a major change</td><td>days, with people</td><td>architecture review, threat model, usability test</td></tr>
     <tr><td>production, continually</td><td>always on</td><td>service-level objectives and error-budget alerts</td></tr></tbody>
   </table>
@@ -333,6 +333,22 @@ static final ArchRule domain_ignores_repository =
     system, its use and its risks, and revises the scenarios and the checks. The list of checks in
     a team's pipeline is its evaluation plan: set beside the scenarios, it shows which qualities are
     watched and which are not.
+  </p>
+  <div class="def"><span class="tag">Definition (production readiness review)</span>
+    A review of a service against a fixed list of operational concerns, passed before a team accepts
+    responsibility for running it.
+  </div>
+  <p>
+    This is the gate that people hold. Google's Site Reliability Engineering teams use it before they take
+    over a service (Beyer et al., 2016,
+    <a href="https://sre.google/sre-book/evolving-sre-engagement-model/">chapter 32</a>), and look at six
+    areas: architecture and dependencies, monitoring, emergency response, capacity planning, change
+    management, and performance. The evaluations in this course supply evidence for each: a failure-mode
+    table, service-level indicators with alerts, the time to recover from an injected fault, capacity
+    measured against the number of instances, the fitness functions and a rollback that has been tried,
+    and percentiles set against the objective. The review asks whether that evidence exists and whether
+    it is recent. An item left open should be fixed, or accepted in writing by a named owner, before the
+    release goes out.
   </p>
 
   <h2 id="machine">15. A language model as a reviewer</h2>
@@ -497,6 +513,7 @@ Of the 7 findings that could be checked, 5 are supported: precision \(5/7 = 71\%
 
   <h2>References</h2>
   <ul class="note">
+    <li>B. Beyer, C. Jones, J. Petoff and N. R. Murphy (eds.), <em>Site Reliability Engineering</em>, O'Reilly, 2016.</li>
     <li>N. Ford, R. Parsons, P. Kua and P. Sadalage, <em>Building Evolutionary Architectures</em>, 2nd edition, O'Reilly, 2022 (first edition, Ford, Parsons and Kua, 2017).</li>
     <li>D. Daly, W. Brown, H. Ingo, J. O'Leary and D. Bradford, &ldquo;The Use of Change Point Detection to Identify Software Performance Regressions in a Continuous Integration System&rdquo;, ACM/SPEC International Conference on Performance Engineering, 2020.</li>
     <li>J. Micco, &ldquo;Flaky Tests at Google and How We Mitigate Them&rdquo;, Google Testing Blog, 2016.</li>
@@ -507,7 +524,7 @@ Of the 7 findings that could be checked, 5 are supported: precision \(5/7 = 71\%
   <p class="upnav chapnav"><a href="security-verification.html">&#8592; Security Verification</a> <a href="index.html">Contents</a> <a href="tradeoffs-and-reporting.html">Tradeoffs and Reporting &#8594;</a></p>
 
   <footer>
-    Evaluating Software Design &middot; Fitness Functions, Conformance, and Continuous Evaluation v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Evaluating Software Design &middot; Fitness Functions, Conformance, and Continuous Evaluation v1.1 &middot; prepared by Dr. Marcel Gavriliu.
     Every number in this chapter is printed by <code>fitness.py</code>.
   </footer>
 </div>

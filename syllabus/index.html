@@ -241,6 +241,58 @@ as automated fitness functions in a CI pipeline.</li>
 (scales, Goal-Question-Metric, repetition) and <strong>critique</strong>
 evaluation evidence for validity threats and metric gaming.</li>
 </ol>
+<p><strong>Where each objective is assessed:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Practiced in</th>
+<th>Assessed in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Specify</td>
+<td>Activity 2</td>
+<td>E0; final exam, Question 1</td>
+</tr>
+<tr>
+<td>2. Conduct and report</td>
+<td>Activities 3 and 16</td>
+<td>E4; final exam, Questions 1 and 7</td>
+</tr>
+<tr>
+<td>3. Predict and validate</td>
+<td>Activity 5</td>
+<td>Labs 1 and 2; E1; final exam, Questions 2 and 3</td>
+</tr>
+<tr>
+<td>4. Assess maintainability</td>
+<td>Activity 9</td>
+<td>Lab 4; E2; final exam, Question 4</td>
+</tr>
+<tr>
+<td>5. Evaluate usability</td>
+<td>Activities 11 and 12</td>
+<td>E3; final exam, Question 5</td>
+</tr>
+<tr>
+<td>6. Threat-model and verify</td>
+<td>Activity 13</td>
+<td>Lab 5; E3; final exam, Question 6</td>
+</tr>
+<tr>
+<td>7. Encode as checks</td>
+<td>Activity 15</td>
+<td>E4, part C; final exam, Question 7</td>
+</tr>
+<tr>
+<td>8. Design and critique measurements</td>
+<td>Activity 4</td>
+<td>E0, section 6; paper critique; final exam, Questions 2 and 5</td>
+</tr>
+</tbody>
+</table></div>
 </section>
 <section id="course-structure" class="level2">
 <h2>Course Structure</h2>
@@ -328,12 +380,15 @@ The quizzes cover the course text; <strong>M</strong> and
 (scenario writing, mini-reviews, threat modeling, a usability pilot).
 Submitted on Canvas by 11:59 PM on the day of class; graded on
 completion and good-faith effort.</p>
-<p><strong>Labs:</strong> Five team labs: load testing, scalability
-fitting, fault injection, and security scanning on a shared reference
-app (TeaStore), and history mining (Lab 4) on your team's project
-repository. Each lab report states the prediction, the method, the data,
-and the gap. Labs start in class; a lab that starts on a Monday is due
-that Thursday at 11:59 PM, and one that starts on a Wednesday is due the
+<p><strong>Labs:</strong> Five labs: load testing, scalability fitting,
+fault injection, and security scanning on a shared reference app
+(TeaStore), and history mining (Lab 4) on your team's project
+repository. Each student first submits their own predictions on Canvas,
+before the team measures anything (2 to 4 of the 20 points); the team
+then submits one report that states the predictions, the method, the
+data, and the gap. Predictions sent after the results are known earn
+nothing. Labs start in class; a lab that starts on a Monday is due that
+Thursday at 11:59 PM, and one that starts on a Wednesday is due the
 following Monday at 11:59 PM (the dates are on the <a
 href="../labs/index.html">labs page</a>).</p>
 <p><strong>Evaluation Project:</strong> See <a
@@ -378,7 +433,8 @@ handwritten reference sheet.</p>
 <tr>
 <td>Labs</td>
 <td>10%</td>
-<td>Five team labs, 20 points each; none dropped</td>
+<td>Five labs, 20 points each: individual predictions (2 to 4 points)
+and a team report; none dropped</td>
 </tr>
 <tr>
 <td>Reading Quizzes</td>
@@ -399,7 +455,7 @@ handwritten reference sheet.</p>
 <td>Participation</td>
 <td>5%</td>
 <td>Attendance, engagement, questions during critiques and
-presentations</td>
+presentations, two findings on another team's E0</td>
 </tr>
 </tbody>
 </table></div>
@@ -469,6 +525,10 @@ presentations</td>
 </tr>
 </tbody>
 </table></div>
+<p>Between two rows the grade is interpolated linearly and rounded to
+the nearest 0.1: 87 points is a quarter of the way from 86 (3.2) to 90
+(3.5), which gives 3.3. From 95 to 100 points it rises from 3.9 to 4.0.
+Below 55 the grade is 0.0.</p>
 <p>Graduate students: a grade below 1.7 is recorded as 0.0, and 2.7 is
 the minimum grade that counts toward the degree (UW Graduate School
 Policy 1.1).</p>
@@ -556,13 +616,18 @@ in CI, presentation</td>
 prediction, method, data, and the main threat to its validity. Each
 milestone includes a short statement of who contributed what and the AI
 disclosure described under <a href="#ai-policy">AI Policy</a>.</p>
-<p><strong>Individual contribution.</strong> Project and lab grades are
-team grades. Each student submits a confidential peer evaluation on
-Canvas with E2 (for feedback) and with E4. Where the contribution
-statements, the peer evaluations and the repository history together
-show that a member contributed materially less than a fair share, that
-member's project grade is adjusted downward individually, after a
-conversation with the instructor.</p>
+<p><strong>Another team's plan.</strong> On Wed Jan 20 each team is
+assigned another team's evaluation to question. It submits two findings
+on that team's E0 by Sun Jan 24 (participation credit), and questions
+the same team's final presentation.</p>
+<p><strong>Individual contribution.</strong> Project grades and lab
+reports are team grades; lab predictions are individual. Each student
+submits a confidential peer evaluation on Canvas with E2 (for feedback)
+and with E4. Where the contribution statements, the peer evaluations and
+the repository history together show that a member contributed
+materially less than a fair share, that member's project grade is
+adjusted downward individually, after a conversation with the
+instructor.</p>
 <p><strong>Testing rules:</strong></p>
 <ul>
 <li>Load tests, fault injection, and security scans target only the
@@ -578,6 +643,9 @@ identifying data leaves the team's notes.</li>
 <h2>Make-Up and Late Policy</h2>
 <p>Deliverables are due at the stated date and time. Late work loses 10%
 per day; the maximum grade for any late submission is 90%.</p>
+<p><strong>Backups:</strong> Keep your scripts, measurement data and
+drafts in a repository or a synced folder, so that more than one machine
+has them. A lost or broken laptop is not a reason for an extension.</p>
 <p><strong>Lowest score drops:</strong></p>
 <ul>
 <li><strong>Reading quizzes:</strong> 2</li>
@@ -622,8 +690,10 @@ expected, and discussing methods with other teams is encouraged.</p>
 <p><strong>Guidelines:</strong></p>
 <ul>
 <li><strong>For labs and the project:</strong> Teams share work freely
-internally. Do not share data, scripts, or write-ups between teams. Cite
-any public dataset, benchmark, or prior evaluation you build on.</li>
+internally. Do not share data, scripts, or write-ups between teams,
+except the milestones the instructor passes to the team assigned to
+question yours. Cite any public dataset, benchmark, or prior evaluation
+you build on.</li>
 <li><strong>For writing assignments:</strong> Write your own analysis.
 Quoted or paraphrased material must be cited. AI-generated text follows
 the <a href="#ai-policy">AI Policy</a>: disclosed, checked, and backed
@@ -658,14 +728,16 @@ impacts), contact DRS directly to set up an Access Plan. <a
 href="https://disability.uw.edu">disability.uw.edu</a></p>
 <ul>
 <li><strong>UW Bothell DRS:</strong> <a
-href="mailto:uwbdrs@uw.edu">uwbdrs@uw.edu</a> · 425-352-5307</li>
+href="mailto:uwbdrs@uw.edu">uwbdrs@uw.edu</a> · 425-352-5426</li>
 </ul>
 <p><strong>For Our Veterans:</strong> Welcome! We at UW understand that
 the transition into civilian life can be challenging for our veteran
 students and we have many resources for any who may want to reach out
 for guidance or assistance. At UW Bothell, this includes our Vet Corps
-Navigator through the WDVA and our Student Veterans Association (SVA);
-contact Veteran Services at 425-352-5307.</p>
+Navigator through the Washington Department of Veterans Affairs and our
+Student Veterans Association (SVA); current contacts are on the <a
+href="https://www.uwb.edu/student-affairs/veteran-military-community-center">Veteran
+&amp; Military Community Center</a> page.</p>
 <p><strong>Religious Accommodations:</strong> Washington state law
 requires that UW develop a policy for accommodation of student absences
 or significant hardship due to reasons of faith or conscience, or for

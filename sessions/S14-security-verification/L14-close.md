@@ -14,12 +14,13 @@
 **Verify the reference store; reconcile with your threat model.**
 
 - project teams; the handout is <a href="../../labs/lab5/LAB.html">Lab 5</a>
+- your own predictions were due before class; open them
 - measure the attack surface: published ports, pages that answer without sign-in
 - check eight requirements, each with a verdict and evidence
 - scan the WebUI image for known-vulnerable components
 - run the passive baseline scan
 - reconcile: your five predicted threats against what you found
-- due **Mon Mar 1, 11:59 PM** on Canvas, one submission per team
+- due **Mon Mar 1, 11:59 PM** on Canvas, one report per team
 
 --
 

@@ -11,7 +11,7 @@
   <p class="upnav"><a href="../../index.html">&#8592; CSS 555</a> &middot; <a href="../index.html">Labs</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Lab 2</p>
   <h1>Capacity against Instances; Fit the Scalability Law</h1>
-  <p class="meta">The same teams as Lab 1 · starts in Lecture 7 · report due Mon Feb 1, 11:59 PM · one PDF per team on Canvas · 20 points</p>
+  <p class="meta">The same teams as Lab 1 · starts in Lecture 7 · report due Mon Feb 1, 11:59 PM · one PDF per team on Canvas · 20 points: 3 individual (predictions), 17 team (report)</p>
 
   <p class="lead">Lab 1 found the service that limits the store. In this lab you add instances of that service,
   measure the store's capacity at each size, fit the Universal Scalability Law, and say what the fitted
@@ -32,8 +32,11 @@
   </ul>
 
   <h2>Part 1: predict (10 minutes, before running anything)</h2>
+  <p><strong>On your own.</strong> Answer alone and submit your answers on Canvas as &ldquo;Lab 2 predictions&rdquo;
+  (typed, or a photo of the page) before your team's first run. They carry 3 of the lab's 20 points, graded for
+  complete answers with a reason for each, never for being right. Then compare with your team.</p>
   <table>
-    <thead><tr><th scope="col" style="width:60%">Prediction</th><th scope="col">Your answer</th></tr></thead><tbody>
+    <thead><tr><th scope="col" style="width:60%">Prediction</th><th scope="col">Your answer, and why</th></tr></thead><tbody>
     <tr><td>From Lab 1: the bottleneck service, its demand per page, and the capacity that bound gives for one instance</td><td class="fill" style="height:3em"></td></tr>
     <tr><td>From Lab 1: the service with the <strong>second-largest</strong> demand, and the bound it sets on the whole store however many WebUI instances there are</td><td class="fill" style="height:3em"></td></tr>
     <tr><td>Capacity with 2, 3 and 4 WebUI instances</td><td class="fill"></td></tr>
@@ -92,7 +95,7 @@
   <h2>Grading (20 points)</h2>
   <table>
     <thead><tr><th scope="col">Criterion</th><th scope="col" class="num" style="width:12%">Points</th></tr></thead><tbody>
-    <tr><td>Predictions written first, including the bound from the second-largest demand</td><td class="num">3</td></tr>
+    <tr><td><strong>Individual:</strong> predictions submitted before the first run, each with a reason, including the bound from the second-largest demand</td><td class="num">3</td></tr>
     <tr><td>Series measured twice; table complete, with the run-to-run difference stated</td><td class="num">5</td></tr>
     <tr><td>Fit reported with its largest error</td><td class="num">2</td></tr>
     <tr><td>The moving bottleneck identified from the utilizations</td><td class="num">4</td></tr>

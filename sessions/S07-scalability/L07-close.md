@@ -14,10 +14,10 @@
 **Fit the Universal Scalability Law to measured throughput.**
 
 - the measurement series started before the lecture has finished: read `out/usl.csv`
-- take back your prediction, unchanged
+- open the prediction you submitted, unchanged
 - fit the law; read off σ (sigma), κ (kappa) and the peak
 - say what the contention **is**, with evidence from the per-service processor times
-- due **Mon Feb 1, 11:59 PM** on Canvas, one submission per team
+- due **Mon Feb 1, 11:59 PM** on Canvas, one report per team
 
 --
 

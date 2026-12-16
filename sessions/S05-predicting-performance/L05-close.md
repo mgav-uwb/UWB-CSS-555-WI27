@@ -40,3 +40,4 @@
 - **Reading quiz 5**: due at the start of Lecture 6
 - **Lab 1** is in Lecture 6: bring a laptop on which the reference app runs
 - bring your prediction from today's activity
+- **Two findings on your assigned team's E0**: due **Sun Jan 24, 11:59 PM**

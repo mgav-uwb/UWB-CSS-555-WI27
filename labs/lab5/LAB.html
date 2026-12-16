@@ -11,7 +11,7 @@
   <p class="upnav"><a href="../../index.html">&#8592; CSS 555</a> &middot; <a href="../index.html">Labs</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Lab 5</p>
   <h1>Verify the Store; Reconcile with Your Threat Model</h1>
-  <p class="meta">Project teams · starts in Lecture 14 · report due Mon Mar 1, 11:59 PM · one PDF per team on Canvas · 20 points</p>
+  <p class="meta">Project teams · starts in Lecture 14 · report due Mon Mar 1, 11:59 PM · one PDF per team on Canvas · 20 points: 3 individual (predictions), 17 team (report)</p>
 
   <p class="lead">In Lecture 13 your team predicted five threats to the reference store. In this lab you
   observe the running store, check eight requirements, run two scanners, and then set what you found beside
@@ -31,6 +31,17 @@
     <li>From this folder: <a href="surface.sh"><code>surface.sh</code></a>, <a href="scan.sh"><code>scan.sh</code></a> and <a href="summarize.py"><code>summarize.py</code></a>. Read the two scripts before running them; say in one sentence each what they do.</li>
     <li>A browser with developer tools.</li>
   </ul>
+
+  <h2>Before Lecture 14: your own predictions</h2>
+  <p><strong>On your own.</strong> Submit these on Canvas as &ldquo;Lab 5 predictions&rdquo; by Wed Feb 24, 8:00 PM (typed, or a
+  photo of the page). They carry 3 of the lab's 20 points, graded for complete answers with a reason for each,
+  never for being right.</p>
+  <table>
+    <thead><tr><th scope="col" style="width:55%">Prediction</th><th scope="col">Your answer, and why</th></tr></thead><tbody>
+    <tr><td>For each of your team's five threats: will this lab find it, test it and not find it, or be unable to test it?</td><td class="fill" style="height:6em"></td></tr>
+    <tr><td>Which one of the five do you expect to be the most severe once the evidence is in?</td><td class="fill" style="height:3em"></td></tr>
+    <tr><td>One weakness you expect the lab to find that is <strong>not</strong> among the five, and the element or flow it belongs to</td><td class="fill" style="height:3em"></td></tr></tbody>
+  </table>
 
   <h2>Part 1: the attack surface (10 minutes)</h2>
 <pre>sh surface.sh</pre>
@@ -100,6 +111,7 @@
     <tr><td>Predicted, not tested</td><td>What the test would have needed</td></tr>
     <tr><td>Found, not predicted</td><td>Which element or flow of your diagram it belongs to, and why the enumeration missed it</td></tr></tbody>
   </table>
+  <p>Beside each item, give how many of you predicted it.</p>
   <p>Then answer:</p>
   <ol>
     <li>What does the fourth group say about your threat model? Name one change to the diagram or the method that would have caught an item in it.</li>
@@ -111,10 +123,11 @@
   <h2>Grading (20 points)</h2>
   <table>
     <thead><tr><th scope="col">Criterion</th><th scope="col" class="num" style="width:12%">Points</th></tr></thead><tbody>
-    <tr><td>Attack surface table complete, with the cookie confirmed in the browser</td><td class="num">3</td></tr>
+    <tr><td><strong>Individual:</strong> predictions submitted before Lecture 14, complete, each with a reason</td><td class="num">3</td></tr>
+    <tr><td>Attack surface table complete, with the cookie confirmed in the browser</td><td class="num">2</td></tr>
     <tr><td>Eight verdicts, each with evidence; coverage stated</td><td class="num">5</td></tr>
-    <tr><td>Component scan read with judgment: one finding traced, exploitability discussed</td><td class="num">3</td></tr>
-    <tr><td>Baseline scan compared with Parts 1 and 2, including what it cannot see</td><td class="num">3</td></tr>
+    <tr><td>Component scan read with judgment: one finding traced, exploitability discussed</td><td class="num">2</td></tr>
+    <tr><td>Baseline scan compared with Parts 1 and 2, including what it cannot see</td><td class="num">2</td></tr>
     <tr><td>Reconciliation in four groups; the threat model's gaps named</td><td class="num">4</td></tr>
     <tr><td>The finding in five parts; the corrected sentence</td><td class="num">2</td></tr></tbody>
   </table>

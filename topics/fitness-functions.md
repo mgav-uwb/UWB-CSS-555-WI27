@@ -1,11 +1,11 @@
 <!--
   TOPIC · Fitness functions.
-  Teaches: an evaluation is true on the day it was done; architectural drift; a fitness function as a scenario's response measure turned into an automated check (measure, threshold, trigger, action); kinds (static or dynamic, atomic or holistic, triggered or continual); one fitness function for each quality measured in the course; what makes one good; what cannot be automated.
+  Teaches: an evaluation is true on the day it was done; architectural drift; a fitness function as a scenario's response measure turned into an automated check (measure, threshold, trigger, action); kinds (static or dynamic, atomic or holistic, triggered or continual); one fitness function for each quality measured in the course; what makes one good; what cannot be automated; the production readiness review as the gate that people hold.
   Needs:   quality-attribute scenarios; the measurement topics.
   Demos:   none
   Program: none
   Figures: none
-  Budget:  ~10 min, 6 slides.
+  Budget:  ~12 min, 7 slides.
 -->
 
 ### Fitness functions
@@ -88,4 +88,25 @@ What stays with people:
 
 - whether the scenarios are still the right ones
 - anything that needs a user, an adversary, or a tradeoff
+
+--
+
+## The gate that people hold
+
+<div class="def"><span class="tag">Definition (production readiness review)</span>
+
+A review of a service against a fixed list of concerns, passed before a team agrees to run it.
+
+</div>
+
+| Reviewed | Evidence to ask for |
+| --- | --- |
+| architecture | the failure-mode table |
+| monitoring | service-level indicators, with alerts |
+| emergency response | a fault injected, and the time to recover |
+| capacity | capacity at the expected peak, with its margin |
+| change management | fitness functions; a rollback that was tried |
+| performance | percentiles against the objective |
+
+<small>Left column: B. Beyer et al., *Site Reliability Engineering*, O'Reilly, 2016, <a href="https://sre.google/sre-book/evolving-sre-engagement-model/">chapter 32</a></small>
 

@@ -14,12 +14,12 @@
 **Mine your project system's history.**
 
 - project teams; the handout is <a href="../../labs/lab4/LAB.html">Lab 4</a>
-- predict first, from what you know of the structure: the three files you expect to be hotspots
+- first, on your own: submit your predictions on Canvas, among them the three files you expect to be hotspots
 - run the history analysis on your system's repository
 - report the hotspots, the change coupling across modules, and where the fixes land
 - read ten commits of the top hotspot and say **why** it is hot
 - write one debt item in the reporting form
-- due **Thu Feb 11, 11:59 PM** on Canvas, one submission per team
+- due **Thu Feb 11, 11:59 PM** on Canvas, one report per team
 
 --
 

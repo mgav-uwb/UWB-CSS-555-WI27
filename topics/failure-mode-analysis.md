@@ -1,11 +1,11 @@
 <!--
   TOPIC · Failure-mode analysis.
-  Teaches: kinds of fault (stopped, slow, wrong, overloaded); why a slow dependency does more damage than a stopped one; the failure-mode table for a design (mode, effect, detection, mitigation, severity); blast radius; a worked table for the store.
+  Teaches: kinds of fault (stopped, slow, wrong, overloaded); guide words for timing and order (early, late, repeated, out of order); why a slow dependency does more damage than a stopped one; the failure-mode table for a design (mode, effect, detection, mitigation, severity); blast radius; a worked table for the store.
   Needs:   availability arithmetic; queueing (threads waiting).
   Demos:   none
   Program: none
   Figures: rs-slow (tools/gen-resilience-figures.py)
-  Budget:  ~14 min, 6 slides.
+  Budget:  ~14 min, 7 slides.
 -->
 
 ### Failure-Mode Analysis
@@ -28,6 +28,23 @@
 
 - "the service is down" is one mode of five, and the **easiest** to handle
 - each mode needs its own row in the analysis
+
+--
+
+## When every service is healthy
+
+Messages can still go wrong in **time** and **order**. Ask four guide words of every flow:
+
+| Word | What if a message arrives | Example |
+| --- | --- | --- |
+| **early** | before the receiver is ready? | a request reaches an instance still starting |
+| **late** | after the sender gave up? | the answer comes after the caller's timeout |
+| **repeated** | twice? | a retry stores the same order again |
+| **out of order** | after one sent later? | an older price overwrites a newer one |
+
+Each answer is a row for the failure-mode table.
+
+<small>The method is the hazard and operability study (HAZOP), from the chemical industry: IEC 61882</small>
 
 --
 

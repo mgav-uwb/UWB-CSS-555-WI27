@@ -14,6 +14,7 @@
 **A small ARID: review an interface by using it.**
 
 - teams of 3 or 4; the handout is <a href="ica03/ICA.html">In-Class Activity 3</a>
+- name a **leader** and a **recorder** before you start
 - a one-page design for a thumbnail service's interface
 - you are its future users: rank the scenarios, then write pseudo-code against the interface for the top three
 - record every place you had to guess

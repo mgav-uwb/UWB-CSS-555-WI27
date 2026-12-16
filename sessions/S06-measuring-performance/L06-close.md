@@ -14,11 +14,12 @@
 **Load-test the reference app; compare with the prediction.**
 
 - pairs or project teams; the handout is <a href="../../labs/lab1/LAB.html">Lab 1</a>
+- first, on your own: submit **your predictions** on Canvas before the first run
 - measure the idle store, then one light run: compute each service's **demand**
 - from the demands: the bottleneck, the bound, and a predicted response time at three loads
 - run those loads; put measured beside predicted
 - explain the gap in one paragraph
-- due **Thu Jan 28, 11:59 PM** on Canvas, one submission per team
+- due **Thu Jan 28, 11:59 PM** on Canvas, one report per team
 
 --
 

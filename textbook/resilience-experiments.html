@@ -167,6 +167,23 @@
     requests that never needed the slow dependency, and its own callers begin to wait on it. This is
     a <strong>cascading failure</strong>.
   </p>
+  <p>
+    The five modes describe a dependency that has failed. Messages can also go wrong in time and order
+    while every service is healthy. The hazard and operability study (HAZOP), an inspection method from
+    the chemical industry, finds such cases by asking a fixed set of <strong>guide words</strong> of every
+    flow in a diagram. Four of them suit calls between services:
+  </p>
+  <table>
+    <thead><tr><th scope="col">Guide word</th><th scope="col">Question</th><th scope="col">Example</th></tr></thead><tbody>
+    <tr><td><strong>early</strong></td><td>What if the message arrives before the receiver is ready?</td><td>a request reaches a new instance that is still loading its cache</td></tr>
+    <tr><td><strong>late</strong></td><td>What if it arrives after the sender gave up?</td><td>the answer comes after the caller's timeout</td></tr>
+    <tr><td><strong>repeated</strong></td><td>What if it arrives twice?</td><td>a retry stores the same order again</td></tr>
+    <tr><td><strong>out of order</strong></td><td>What if two messages swap?</td><td>an older price overwrites a newer one</td></tr></tbody>
+  </table>
+  <p>
+    Each answer is a row for the table of the next section. Retries produce the third case on purpose,
+    which is why <a href="#guards">section 10</a> allows them only for operations that are safe to repeat.
+  </p>
 
   <h2 id="table">7. The failure-mode table</h2>
   <p>
@@ -475,13 +492,14 @@
     <li>B. Beyer, C. Jones, J. Petoff and N. R. Murphy (eds.), <em>Site Reliability Engineering</em>, O'Reilly, 2016.</li>
     <li>N. Bronson, A. Aghayev, A. Charapko and T. Zhu, &ldquo;Metastable Failures in Distributed Systems&rdquo;, HotOS, 2021.</li>
     <li>J. Gray, &ldquo;Why Do Computers Stop and What Can Be Done About It?&rdquo;, Tandem Technical Report 85.7, 1985.</li>
+    <li>IEC 61882, <em>Hazard and Operability Studies (HAZOP Studies): Application Guide</em>, International Electrotechnical Commission, 2nd edition, 2016.</li>
     <li>M. T. Nygard, <em>Release It!</em>, Pragmatic Bookshelf, 2007.</li>
   </ul>
 
   <p class="upnav chapnav"><a href="scalability-models.html">&#8592; Scalability Models</a> <a href="index.html">Contents</a> <a href="maintainability-from-structure.html">Maintainability from Structure &#8594;</a></p>
 
   <footer>
-    Evaluating Software Design &middot; Resilience Experiments v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Evaluating Software Design &middot; Resilience Experiments v1.1 &middot; prepared by Dr. Marcel Gavriliu.
     Every number in this chapter is printed by <code>resilience.py</code>.
   </footer>
 </div>

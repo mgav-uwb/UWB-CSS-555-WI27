@@ -33,7 +33,7 @@
 | every commit | seconds to a few minutes | architecture rules, size limits, dependency scan, unit tests |
 | every merge | about ten minutes | a short load test on the key scenario; a passive security scan |
 | nightly | an hour or more | the full load test, the capacity series, failure injection |
-| each release | a day | soak tests, the verification checklist's manual rows |
+| each release | a day | soak tests, the verification checklist's manual rows, the production readiness review |
 | each quarter, or on a major change | days, with people | architecture review, threat model, usability test |
 | production, continually | always on | service-level objectives and error-budget alerts |
 

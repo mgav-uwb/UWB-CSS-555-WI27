@@ -11,7 +11,7 @@
   <p class="upnav"><a href="../../index.html">&#8592; CSS 555</a> &middot; <a href="../index.html">Labs</a></p>
   <p class="kicker">CSS 555 Evaluating Software Design · Lab 3</p>
   <h1>Inject Faults into the Store; Test Your Predictions</h1>
-  <p class="meta">Pairs or project teams · starts in Lecture 8 · report due Thu Feb 4, 11:59 PM · one PDF per team on Canvas · 20 points</p>
+  <p class="meta">Pairs or project teams · starts in Lecture 8 · report due Thu Feb 4, 11:59 PM · one PDF per team on Canvas · 20 points: 4 individual (predictions), 16 team (report)</p>
 
   <p class="lead">You write a failure-mode table for the product page, then run experiments in the form of
   Lecture 8: a steady state, a hypothesis, a fault, an observation, a verdict. Each experiment takes two and a
@@ -28,9 +28,13 @@
   <h2>Part 1: the failure-mode table (15 minutes, before any fault)</h2>
   <p>The product page passes through WebUI, which calls Auth, Persistence (which calls the database),
   Image Provider and Recommender. For each dependency and each mode, predict what a user requesting a product
-  page sees. Hand this table in as first written.</p>
+  page sees.</p>
+  <p><strong>On your own.</strong> Answer alone and submit your answers on Canvas as &ldquo;Lab 3 predictions&rdquo;
+  (typed, or a photo of the page) before your team's first run. They carry 4 of the lab's 20 points, graded for
+  complete answers with a reason for each, never for being right. Then agree with
+  your team on one hypothesis per experiment; where members disagree, report both predictions.</p>
   <table>
-    <thead><tr><th scope="col" style="width:15%">Dependency</th><th scope="col" style="width:15%">Mode</th><th scope="col">What the user sees (page as normal, page with something missing, error page, long wait then error)</th><th scope="col" style="width:14%">Share of pages failed</th><th scope="col" style="width:14%">Does it spread to pages that do not need this dependency?</th></tr></thead><tbody>
+    <thead><tr><th scope="col" style="width:15%">Dependency</th><th scope="col" style="width:15%">Mode</th><th scope="col">What the user sees (page as normal, page with something missing, error page, long wait then error), and why</th><th scope="col" style="width:14%">Share of pages failed</th><th scope="col" style="width:14%">Does it spread to pages that do not need this dependency?</th></tr></thead><tbody>
     <tr><td rowspan="2">Recommender</td><td>stopped</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td>hung (accepts connections, never answers)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
     <tr><td rowspan="2">Image Provider</td><td>stopped</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
@@ -102,7 +106,7 @@ python3 fault.py --service persistence --fault pause</pre>
   <h2>Grading (20 points)</h2>
   <table>
     <thead><tr><th scope="col">Criterion</th><th scope="col" class="num" style="width:12%">Points</th></tr></thead><tbody>
-    <tr><td>Failure-mode table written first, complete</td><td class="num">4</td></tr>
+    <tr><td><strong>Individual:</strong> failure-mode table submitted before the first fault, complete, each row with a reason</td><td class="num">4</td></tr>
     <tr><td>Steady state measured and defined as numbers</td><td class="num">2</td></tr>
     <tr><td>Four experiments, each with hypothesis, observation, time to recover and verdict</td><td class="num">6</td></tr>
     <tr><td>Mechanism explained with evidence for each refuted prediction</td><td class="num">4</td></tr>

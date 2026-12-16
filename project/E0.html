@@ -38,7 +38,7 @@
     <thead><tr><th scope="col" style="width:26%">Section</th><th scope="col">Contents</th><th scope="col" style="width:12%">Length</th></tr></thead><tbody>
     <tr><td>1. The system</td><td>Name, repository, version (commit) evaluated, what it does, who its stakeholders are. A context diagram: the system, its users, and the systems it talks to.</td><td>1 page</td></tr>
     <tr><td>2. Structure</td><td>A diagram of its main parts (services or modules) and how a typical request passes through them. Say what you learned from running it and what you took from its documents.</td><td>1 page</td></tr>
-    <tr><td>3. Business goals</td><td>Three to five goals the system's owners would recognize. The scenarios hang from these.</td><td>half a page</td></tr>
+    <tr><td>3. Business goals</td><td>Three to five goals the system's owners would recognize. The scenarios hang from these. Name two stakeholders whose goals conflict, and the scenario in which the conflict shows.</td><td>half a page</td></tr>
     <tr><td>4. Utility tree</td><td>10 to 15 scenarios, at least two under each of performance, scalability, maintainability, usability and security. Each in six parts, with a response measure that could fail. Each rated (importance, difficulty).</td><td>2 to 3 pages</td></tr>
     <tr><td>5. Method per scenario</td><td>A table: scenario, the question it raises, the metric, the method (model, inspection, measurement, history), and the milestone in which it will be done.</td><td>1 page</td></tr>
     <tr><td>6. One measurement plan</td><td>For one scenario you will test by measuring: the plan from In-Class Activity 4 (measure, scale, runs, order, threats).</td><td>1 page</td></tr>
@@ -62,7 +62,7 @@
   <table>
     <thead><tr><th scope="col" style="width:24%">Criterion</th><th scope="col">Full marks</th><th scope="col" class="num" style="width:10%">Points</th></tr></thead><tbody>
     <tr><td>System and structure</td><td>The system meets the requirements and runs; the diagrams are the team's own and match the running system.</td><td class="num">3</td></tr>
-    <tr><td>Scenarios</td><td>10 to 15, all six parts present, every response measure can fail, all five dimensions covered, ratings given and plausible.</td><td class="num">5</td></tr>
+    <tr><td>Scenarios</td><td>10 to 15, all six parts present, every response measure can fail, all five dimensions covered, ratings given and plausible; one scenario shows a conflict between two stakeholders.</td><td class="num">5</td></tr>
     <tr><td>Methods</td><td>Each scenario has a question, a metric and a feasible method; analytical and empirical methods are both present.</td><td class="num">3</td></tr>
     <tr><td>Measurement plan</td><td>Measure defined with its scale; number and order of runs justified; one threat named under each kind of validity.</td><td class="num">3</td></tr>
     <tr><td>Risks and contributions</td><td>Specific risks with mitigations; contributions stated.</td><td class="num">1</td></tr></tbody>
@@ -70,7 +70,18 @@
   <p>Late work loses 10% per day. E0 may be revised: scenarios that turn out to be untestable can be replaced in
   a later milestone, with a sentence saying why.</p>
 
-  <h2>5. Where the material is</h2>
+  <h2>5. After you submit: another team's plan</h2>
+  <p>On <strong>Wed Jan 20</strong> each team is assigned another team's evaluation to question. It is the team whose
+  presentation you will question in <a href="E4.html">E4</a>, so you follow one system all quarter. The instructor
+  sends you its E0. By <strong>Sun Jan 24, 11:59 PM</strong>, submit two findings on that plan on Canvas and send them to its authors:</p>
+  <ul>
+    <li>each names one scenario or one method, says what is wrong with it, and proposes a replacement;</li>
+    <li>look first for a response measure that cannot fail, a load or environment left out, and a measure the team could not obtain.</li>
+  </ul>
+  <p>The findings count toward your participation grade, not toward either team's E0. The authors decide what to do with
+  them: a scenario may still be replaced, as section 4 says.</p>
+
+  <h2>6. Where the material is</h2>
   <ul>
     <li>Scenarios, utility trees, Goal-Question-Metric: <a href="../textbook/quality-attribute-scenarios.html">Quality-Attribute Scenarios and Utility Trees</a></li>
     <li>Objectives over time: <a href="../textbook/service-levels.html">Service Levels</a></li>

@@ -212,8 +212,20 @@
   <h2 id="models">6. Quality models</h2>
   <p>
     People in one organization use the word &ldquo;quality&rdquo; in different senses. Garvin (1984)
-    found five definitions in use: transcendent, product-based, user-based, manufacturing-based and
-    value-based.
+    found five definitions in use:
+  </p>
+  <table>
+    <thead><tr><th scope="col" style="width:22%">Definition</th><th scope="col">Quality is</th><th scope="col">Said of software</th></tr></thead><tbody>
+    <tr><td>transcendent</td><td>recognized on sight, and not defined</td><td>&ldquo;This is an elegant design.&rdquo;</td></tr>
+    <tr><td>product-based</td><td>the amount of some measurable attribute</td><td>&ldquo;It has fewer dependency cycles.&rdquo;</td></tr>
+    <tr><td>user-based</td><td>how well the product satisfies its users</td><td>&ldquo;Customers finish checkout without help.&rdquo;</td></tr>
+    <tr><td>manufacturing-based</td><td>conformance to the specification</td><td>&ldquo;It meets every stated requirement.&rdquo;</td></tr>
+    <tr><td>value-based</td><td>performance at an acceptable price</td><td>&ldquo;It is fast enough, and we can afford to run it.&rdquo;</td></tr></tbody>
+  </table>
+  <p>
+    Two reviewers can disagree about one design and both be right, each by a different row. An
+    evaluation needs the second, third or fourth: the first cannot be tested, and the fifth needs one of
+    the others to say what is being paid for.
   </p>
   <div class="def"><span class="tag">Definition (quality model)</span>
     A fixed list of quality <strong>characteristics</strong>, each divided into
@@ -516,7 +528,7 @@ About 1% of requests are misses, so the 99th percentile sits at the boundary bet
   <p class="upnav chapnav"><span></span> <a href="index.html">Contents</a> <a href="quality-attribute-scenarios.html">Quality-Attribute Scenarios and Utility Trees &#8594;</a></p>
 
   <footer>
-    Evaluating Software Design &middot; Evaluation as Evidence v1.0 &middot; prepared by Dr. Marcel Gavriliu.
+    Evaluating Software Design &middot; Evaluation as Evidence v1.1 &middot; prepared by Dr. Marcel Gavriliu.
     Every number in this chapter is printed by <code>cache_claim.py</code>.
   </footer>
 </div>
